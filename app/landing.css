@@ -1,78 +1,76 @@
-/* ═══════════════════════════════════════════════════════════════════════════════════
-   LeadMighty landing — "The Blueprint"
-   A light drafting-paper surface: navy ink, electric-blue linework, mono
-   annotations. Everything is scoped under .lm-root so it never inherits (or
-   leaks into) the app's theme tokens.
-   ═══════════════════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   LeadMighty — "The Drawing Board"
 
-/* Registered so the live accent hue transitions smoothly as products are
-   highlighted, instead of snapping. */
+   A cool drafting surface (navy ink on blue-grey paper) where every product is
+   hung as a numbered plate. The palette is taken straight from the mark:
+   electric #2200FF against the wordmark's #1A3C8D navy. Nothing here is a
+   recreation — the plates hold real screenshots, so the chrome around them is
+   deliberately quiet.
+
+   Everything is scoped under .lm-root so it never inherits from, or leaks into,
+   the products' own themes.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 @property --lm-accent {
   syntax: "<color>";
   inherits: true;
-  initial-value: #1e56e8;
+  initial-value: #2200ff;
 }
 @property --lm-accent-2 {
   syntax: "<color>";
   inherits: true;
-  initial-value: #4b82ff;
+  initial-value: #5b6bff;
 }
 
 .lm-root {
-  /* ── Paper & ink ────────────────────────────────────────── */
-  --lm-paper: #eef3fb;     /* cool drafting paper — a hair of blue, never cream */
-  --lm-paper-2: #e5edf9;   /* slightly deeper paper for wells */
-  --lm-panel: #ffffff;     /* card / plate white */
-  --lm-panel-2: #f5f8fe;   /* inset panel */
+  /* ── Paper & ink ───────────────────────────────────────────── */
+  --lm-paper: #eaeff9;
+  --lm-paper-2: #e1e9f7;
+  --lm-panel: #ffffff;
+  --lm-panel-2: #f4f7fd;
 
-  --lm-ink: #0c1a3a;       /* primary navy ink (text) */
-  --lm-ink-2: #33436b;     /* secondary text */
-  --lm-muted: #64729a;     /* muted labels */
-  --lm-muted-2: #93a1c4;   /* faint captions */
-  --lm-cloud: var(--lm-ink);   /* back-compat alias: "primary text" */
+  --lm-ink: #0b1633;     /* headline ink */
+  --lm-ink-2: #2b3a63;   /* body */
+  --lm-muted: #5d6b93;   /* labels */
+  --lm-muted-2: #8b98bb; /* annotations */
 
-  --lm-line: #d3ddf0;      /* hairline / gridline */
-  --lm-line-2: #b9c8e6;    /* stronger rule */
+  --lm-line: #d0daee;
+  --lm-line-2: #b4c3e0;
 
-  /* ── Blue + product spectrum (tuned for light) ───────────────────── */
-  --lm-blue: #1e56e8;
-  --lm-blue-2: #4b82ff;
-  --lm-hr: #1e56e8;
-  --lm-hr-2: #4b82ff;
-  --lm-sales: #7a5af0;
-  --lm-sales-2: #9a7bff;
-  --lm-finance: #0ea5a0;
-  --lm-finance-2: #18b8d6;
-  --lm-desk: #e8850c;
-  --lm-desk-2: #f2a93c;
+  /* ── The mark's own colours ────────────────────────────────── */
+  --lm-volt: #2200ff;    /* the electric blue of the M */
+  --lm-navy: #1a3c8d;    /* the wordmark navy */
+
+  /* ── Product accents, sampled from each product's interface ─── */
+  --lm-hr: #2200ff;
+  --lm-hr-2: #5b6bff;
+  --lm-fi: #6c63e0;
+  --lm-fi-2: #9a92f2;
+  --lm-mm: #e0a233;
+  --lm-mm-2: #f2c46a;
 
   --lm-accent: var(--lm-hr);
   --lm-accent-2: var(--lm-hr-2);
 
-  --lm-shadow: 0 1px 2px rgba(12, 26, 58, 0.04), 0 12px 30px -18px rgba(12, 26, 58, 0.28);
-  --lm-shadow-lg: 0 2px 6px rgba(12, 26, 58, 0.05), 0 30px 60px -28px rgba(12, 26, 58, 0.35);
+  --lm-shadow: 0 1px 2px rgba(11, 22, 51, 0.05), 0 12px 30px -18px rgba(11, 22, 51, 0.3);
+  --lm-shadow-lg: 0 2px 6px rgba(11, 22, 51, 0.06), 0 34px 66px -30px rgba(11, 22, 51, 0.42);
+  --lm-shadow-plate: 0 3px 8px rgba(11, 22, 51, 0.07), 0 40px 80px -34px rgba(11, 22, 51, 0.5);
 
-  --lm-display: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
+  --lm-display: var(--font-display), "Archivo", system-ui, sans-serif;
   --lm-hand: var(--font-hand), "Caveat", cursive;
+  --lm-mono: var(--font-mono), ui-monospace, monospace;
 
   position: relative;
-  /* Base sheet — the deepest paper shade, so the footer (which sits outside a
-     band) blends with the contact band above it. The lighter bands paint over
-     this as you scroll up. */
-  background: #dde6f5;
+  background: #dbe3f3;
   color: var(--lm-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.008em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-/* NOTE: deliberately no `overflow: clip/hidden` on .lm-root or a fixed-nav
-   ancestor — that establishes a fixed-positioning containing block and would
-   trap the fixed nav when the page scrolls. Sideways overflow is instead
-   avoided per-component. Background is no longer fixed/full-page — each .lm-band
-   owns its own shade and texture (see below). */
+/* No overflow clip here — it would trap the fixed nav. */
 
-/* ── Section bands: each is a full-bleed sheet with its own shade + texture ── */
+/* ── Bands: each section sits on its own sheet ─────────────────────── */
 .lm-band {
   position: relative;
   isolation: isolate;
@@ -81,7 +79,6 @@
   position: relative;
   z-index: 1;
 }
-/* the texture plate for each band */
 .lm-band::before {
   content: "";
   position: absolute;
@@ -89,72 +86,101 @@
   z-index: 0;
   pointer-events: none;
 }
-/* a hairline seam where one sheet meets the next */
 .lm-band + .lm-band {
   border-top: 1px solid color-mix(in oklab, var(--lm-line) 70%, transparent);
 }
 
-/* grid — the hero sheet: brightest, engineering crosshatch + accent light */
+/* grid — brightest sheet, engineering crosshatch */
 .lm-band--grid {
   background:
-    radial-gradient(64rem 40rem at 84% -14%, color-mix(in oklab, var(--lm-accent) 15%, transparent), transparent 66%),
-    radial-gradient(48rem 38rem at -4% 2%, color-mix(in oklab, var(--lm-accent-2) 9%, transparent), transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #eef3fb 46%, #e9f0fa 100%);
+    radial-gradient(62rem 40rem at 86% -16%, color-mix(in oklab, var(--lm-accent) 13%, transparent), transparent 66%),
+    radial-gradient(46rem 36rem at -6% 4%, color-mix(in oklab, var(--lm-accent-2) 9%, transparent), transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #edf1fa 48%, #e7edf8 100%);
 }
 .lm-band--grid::before {
   opacity: 0.5;
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--lm-line-2) 68%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--lm-line-2) 68%, transparent) 1px, transparent 1px);
-  background-size: 30px 30px;
-  -webkit-mask-image: radial-gradient(130% 90% at 50% -8%, #000 0%, transparent 62%);
-  mask-image: radial-gradient(130% 90% at 50% -8%, #000 0%, transparent 62%);
+    linear-gradient(to right, color-mix(in oklab, var(--lm-line-2) 62%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--lm-line-2) 62%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(130% 92% at 50% -8%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(130% 92% at 50% -8%, #000 0%, transparent 62%);
 }
 
-/* dots — a calmer sheet: deeper paper, a fine dot lattice */
+/* dots — calmer sheet */
 .lm-band--dots {
-  background: linear-gradient(180deg, #e9eff8, #e6ecf6);
+  background: linear-gradient(180deg, #e7edf7, #e3eaf5);
 }
 .lm-band--dots::before {
-  opacity: 0.7;
-  background-image: radial-gradient(color-mix(in oklab, var(--lm-line-2) 82%, transparent) 1.3px, transparent 1.4px);
-  background-size: 22px 22px;
-  background-position: 0 0;
+  opacity: 0.66;
+  background-image: radial-gradient(color-mix(in oklab, var(--lm-line-2) 80%, transparent) 1.3px, transparent 1.4px);
+  background-size: 24px 24px;
 }
 
-/* ── Type roles ───────────────────────────────────────────── */
-.lm-display {
-  font-family: var(--lm-display);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+/* ink — the one dark sheet on the page, reserved for the featured product */
+.lm-band--ink {
+  --lm-ink: #f2f6ff;
+  --lm-ink-2: #c3cee8;
+  --lm-muted: #8f9dc0;
+  --lm-muted-2: #6b7899;
+  --lm-line: #24325a;
+  --lm-line-2: #33436f;
+  --lm-panel: #111c3b;
+  --lm-panel-2: #0d1731;
+  background: radial-gradient(70rem 46rem at 78% -10%, #1b2b58, transparent 62%), linear-gradient(180deg, #0a1330, #08102a);
   color: var(--lm-ink);
 }
+.lm-band--ink::before {
+  opacity: 0.28;
+  background-image:
+    linear-gradient(to right, #4b63a8 1px, transparent 1px),
+    linear-gradient(to bottom, #4b63a8 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(120% 80% at 50% 0%, #000 0%, transparent 68%);
+  mask-image: radial-gradient(120% 80% at 50% 0%, #000 0%, transparent 68%);
+}
+
+/* ── Type roles ────────────────────────────────────────────────────── */
+.lm-display {
+  font-family: var(--lm-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.028em;
+  line-height: 0.96;
+  color: var(--lm-ink);
+}
+/* Slightly narrower cut for long headlines so they don't wrap awkwardly. */
+.lm-display--tight {
+  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.022em;
+}
 .lm-mono {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--lm-mono);
 }
 .lm-hand {
   font-family: var(--lm-hand);
   font-weight: 600;
 }
 
-/* Eyebrow / drafting annotation label */
+/* Drafting annotation label */
 .lm-eyebrow {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-family: var(--lm-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--lm-muted);
 }
 
-/* Headline highlight — a drafted underline in the live accent, plus color. */
 .lm-accent-text {
   color: var(--lm-accent);
   transition: color 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Headline highlight — underscored in the three product accents, in order. */
 .lm-spectrum-text {
   position: relative;
-  color: var(--lm-blue);
+  color: var(--lm-volt);
   white-space: nowrap;
 }
 .lm-spectrum-text::after {
@@ -162,35 +188,36 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.06em;
-  height: 0.14em;
+  bottom: -0.05em;
+  height: 0.13em;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--lm-hr), var(--lm-sales) 45%, var(--lm-finance) 72%, var(--lm-desk));
-  opacity: 0.85;
+  background: linear-gradient(90deg, var(--lm-hr) 0%, var(--lm-hr) 34%, var(--lm-fi) 40%, var(--lm-fi) 66%, var(--lm-mm) 72%);
 }
 
-/* ── Buttons ─────────────────────────────────────────────── */
+/* ── Buttons ───────────────────────────────────────────────────────── */
 .lm-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   font-weight: 600;
-  font-size: 0.95rem;
-  border-radius: 0.7rem;
-  padding: 0.8rem 1.35rem;
+  font-size: 0.94rem;
+  border-radius: 0.65rem;
+  padding: 0.78rem 1.3rem;
   cursor: pointer;
-  transition: transform 160ms ease, box-shadow 300ms ease, background 300ms ease, border-color 300ms ease;
+  transition: transform 160ms ease, box-shadow 300ms ease, background 300ms ease,
+    border-color 300ms ease, color 300ms ease;
   white-space: nowrap;
 }
 .lm-btn-primary {
   color: #ffffff;
-  background: linear-gradient(180deg, var(--lm-accent-2), var(--lm-accent));
-  box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--lm-accent) 65%, transparent);
+  background: var(--lm-accent);
+  box-shadow: 0 10px 26px -12px color-mix(in oklab, var(--lm-accent) 85%, transparent);
 }
 .lm-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px -12px color-mix(in oklab, var(--lm-accent) 72%, transparent);
+  background: color-mix(in oklab, var(--lm-accent) 88%, #000);
+  box-shadow: 0 18px 38px -14px color-mix(in oklab, var(--lm-accent) 85%, transparent);
 }
 .lm-btn-ghost {
   color: var(--lm-ink);
@@ -204,87 +231,181 @@
   color: var(--lm-accent);
 }
 
-/* ── Cards / plates ──────────────────────────────────────── */
+/* On the ink band the ghost button reads as an outline, not a white slab. */
+.lm-band--ink .lm-btn-ghost {
+  background: transparent;
+  color: var(--lm-ink);
+  border-color: var(--lm-line-2);
+  box-shadow: none;
+}
+.lm-band--ink .lm-btn-ghost:hover {
+  background: color-mix(in oklab, #ffffff 8%, transparent);
+  border-color: color-mix(in oklab, #ffffff 34%, transparent);
+  color: #ffffff;
+}
+
 .lm-card {
   background: var(--lm-panel);
   border: 1px solid var(--lm-line);
-  border-radius: 1.15rem;
+  border-radius: 1.1rem;
   box-shadow: var(--lm-shadow);
 }
 
-/* A "browser frame" chrome used to present module recreations. */
-.lm-frame {
-  background: var(--lm-panel);
-  border: 1px solid var(--lm-line-2);
-  border-radius: 0.9rem;
-  box-shadow: var(--lm-shadow-lg);
-  overflow: hidden;
-}
-.lm-frame-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0.85rem;
-  border-bottom: 1px solid var(--lm-line);
-  background: var(--lm-panel-2);
-}
-.lm-frame-dot {
-  width: 0.6rem;
-  height: 0.6rem;
+.lm-chip {
+  font-size: 11px;
+  padding: 0.24rem 0.6rem;
   border-radius: 999px;
-  background: var(--lm-line-2);
+  white-space: nowrap;
+  color: var(--lm-ink-2);
+  background: color-mix(in oklab, var(--h, var(--lm-accent)) 8%, var(--lm-panel-2));
+  border: 1px solid color-mix(in oklab, var(--h, var(--lm-accent)) 24%, var(--lm-line));
 }
 
-/* Focus visibility (accessibility floor) */
+/* Status tag — "Live" carries the product's own accent. */
+.lm-status {
+  flex: none;
+  font-family: var(--lm-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  color: var(--h, var(--lm-accent));
+  background: color-mix(in oklab, var(--h, var(--lm-accent)) 11%, transparent);
+  border: 1px solid color-mix(in oklab, var(--h, var(--lm-accent)) 30%, transparent);
+}
+
 .lm-root :focus-visible {
   outline: 2px solid var(--lm-accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
   border-radius: 6px;
 }
 
-/* ── Motion ───────────────────────────────────────────── */
-@keyframes lm-marquee {
-  to { transform: translateX(-50%); }
-}
-@keyframes lm-caret {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-@keyframes lm-fade-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes lm-ping {
-  0% { transform: scale(1); opacity: 0.5; }
-  80%, 100% { transform: scale(2.4); opacity: 0; }
+/* ═══ THE PLATE — the signature ═════════════════════════════════════
+   Every screenshot on this site is hung as a numbered plate on the board.
+   Three chromes, because the three products genuinely run on three
+   different screens: a browser, a phone, and a mounted display. */
+
+.lm-plate {
+  position: relative;
 }
 
-/* Reveal-on-scroll base (driven by IntersectionObserver adding .is-in). */
-.lm-reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.lm-reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-.lm-marquee-track {
+/* — caption rail: the drafting annotation under each plate — */
+.lm-plate-cap {
   display: flex;
-  width: max-content;
-  animation: lm-marquee 34s linear infinite;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.75rem;
+  margin-top: 0.7rem;
+  font-family: var(--lm-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lm-muted-2);
+}
+/* Each half stays on one line; a plate too narrow for both drops the label to
+   its own row rather than breaking mid-word. */
+.lm-plate-cap > span {
+  white-space: nowrap;
+}
+.lm-plate-cap-no {
+  color: var(--h, var(--lm-accent));
+}
+.lm-plate-cap-rule {
+  flex: 1 1 1.5rem;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--lm-line-2) 0 4px,
+    transparent 4px 8px
+  );
 }
 
-/* Dwell progress on the active showcase tab / carousel auto-advance. */
-@keyframes lm-progress {
-  from { width: 0%; }
-  to { width: 100%; }
+/* — browser chrome — */
+.lm-plate-browser {
+  border-radius: 0.85rem;
+  border: 1px solid var(--lm-line-2);
+  background: var(--lm-panel);
+  box-shadow: var(--lm-shadow-plate);
+  overflow: hidden;
 }
-/* A little runner in the hero hint, echoing the auto-advance. */
-@keyframes lm-hint-run {
-  0% { transform: translateX(-130%); }
-  100% { transform: translateX(340%); }
+.lm-plate-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--lm-line);
+  background: var(--lm-panel-2);
+}
+.lm-plate-dots {
+  display: flex;
+  gap: 0.3rem;
+  flex: none;
+}
+.lm-plate-dots span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--lm-line-2);
+}
+.lm-plate-url {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--lm-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--lm-muted-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.lm-plate-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* — phone chrome — */
+.lm-plate-phone {
+  position: relative;
+  width: 100%;
+  max-width: 19rem;
+  padding: 0.55rem;
+  border-radius: 2.5rem;
+  background: linear-gradient(160deg, #1a2545, #0b1633 60%);
+  box-shadow: var(--lm-shadow-plate), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.lm-plate-phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: #fff;
+}
+.lm-plate-phone-notch {
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 4.6rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: rgba(11, 22, 51, 0.55);
+}
+
+/* — mounted display chrome (for the dark-UI product) — */
+.lm-plate-display {
+  padding: 0.7rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(165deg, #262a33, #14161c);
+  box-shadow: var(--lm-shadow-plate), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+.lm-plate-display-screen {
+  overflow: hidden;
+  border-radius: 0.65rem;
+  background: #0d0d0f;
 }
 
 /* ═══ Hero ══════════════════════════════════════════════════════════ */
@@ -294,104 +415,88 @@
   align-items: center;
   gap: 0.55rem;
   border-radius: 999px;
-  padding: 0.4rem 0.85rem;
+  padding: 0.38rem 0.85rem;
   border: 1px solid var(--lm-line-2);
-  background: color-mix(in oklab, var(--lm-panel) 82%, transparent);
+  background: color-mix(in oklab, var(--lm-panel) 84%, transparent);
   box-shadow: var(--lm-shadow);
   backdrop-filter: blur(6px);
 }
-.lm-hero-eyebrow-dot {
+.lm-live-dot {
   position: relative;
   display: inline-flex;
   width: 0.5rem;
   height: 0.5rem;
+  flex: none;
 }
-.lm-hero-eyebrow-dot > span {
+.lm-live-dot > span {
   position: absolute;
   inset: 0;
   border-radius: 999px;
   background: var(--lm-accent);
 }
-.lm-hero-eyebrow-dot > span:first-child {
+.lm-live-dot > span:first-child {
   animation: lm-ping 2.4s ease-out infinite;
 }
 
-/* ── The self-advancing product rail ─────────────────────────────── */
-.lm-rail-wrap { position: relative; }
-
-.lm-rail-frame {
-  border: 1px solid var(--lm-line-2);
-  border-radius: 1.15rem;
-  background: color-mix(in oklab, var(--lm-panel) 90%, transparent);
-  box-shadow: var(--lm-shadow-lg);
-  overflow: hidden;
-  backdrop-filter: blur(4px);
+/* The fanned stack of three plates — one per product, in plate order. */
+.lm-stack {
+  position: relative;
+  --stack-pad: 3.5rem;
+  padding-bottom: var(--stack-pad);
 }
-.lm-rail-frame-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.7rem 1rem;
-  border-bottom: 1px solid var(--lm-line);
-  background: var(--lm-panel-2);
+.lm-stack-back {
+  position: absolute;
+  z-index: 0;
 }
-.lm-rail-frame-label {
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  color: var(--lm-ink-2);
+.lm-stack-front {
+  position: relative;
+  z-index: 2;
 }
-.lm-rail-frame-meta {
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--lm-muted-2);
+/* Sits in front of the flagship plate — declared after .lm-stack-back so it
+   wins the cascade at equal specificity. */
+.lm-stack-over {
+  z-index: 3;
 }
 
-/* ── Product tabs ─────────────────────────────────────────── */
-.lm-tabs {
+/* ═══ Featured product — the module rail ════════════════════════════ */
+
+.lm-rail {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  padding: 0.7rem 0.7rem 0;
+  gap: 0.4rem;
 }
-.lm-tab {
+.lm-rail-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  gap: 0.45rem;
+  font-family: var(--lm-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  padding: 0.4rem 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.75rem;
   border-radius: 999px;
-  border: 1px solid var(--lm-line);
-  background: var(--lm-panel);
+  border: 1px solid var(--lm-line-2);
+  background: color-mix(in oklab, var(--lm-panel) 55%, transparent);
   color: var(--lm-muted);
   cursor: pointer;
-  transition: color 280ms ease, border-color 280ms ease, background 280ms ease;
+  transition: color 240ms ease, border-color 240ms ease, background 240ms ease;
 }
-.lm-tab-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-  background: var(--lm-line-2);
-  transition: background 280ms ease;
+.lm-rail-btn:hover {
+  color: var(--lm-ink);
+  border-color: color-mix(in oklab, var(--h) 45%, var(--lm-line-2));
 }
-.lm-tab[data-active="true"] {
-  color: var(--h);
-  border-color: color-mix(in oklab, var(--h) 45%, var(--lm-line));
-  background: color-mix(in oklab, var(--h) 10%, var(--lm-panel));
-}
-.lm-tab[data-active="true"] .lm-tab-dot {
+.lm-rail-btn[data-active="true"] {
+  color: #fff;
   background: var(--h);
+  border-color: var(--h);
 }
-
-.lm-tabs-progress {
-  margin: 0.55rem 0.7rem 0;
+.lm-rail-progress {
   height: 2px;
   border-radius: 999px;
   overflow: hidden;
-  background: color-mix(in oklab, var(--lm-line) 70%, transparent);
+  background: color-mix(in oklab, var(--lm-line-2) 60%, transparent);
 }
-.lm-tabs-progress-fill {
+.lm-rail-progress-fill {
   display: block;
   height: 100%;
   width: 0%;
@@ -402,465 +507,77 @@
   animation-fill-mode: forwards;
 }
 
-/* ── Product showcase stage: one big card per product, cross-fading ─────── */
-.lm-stage {
-  position: relative;
-  margin: 0.9rem 0.85rem 1rem;
-  min-height: 21.5rem;
+/* ═══ Motion ════════════════════════════════════════════════════════ */
+
+@keyframes lm-marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
-.lm-stage-panel {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(6px);
-  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes lm-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
-.lm-stage-panel[data-active="true"] {
-  position: relative;
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-}
-.lm-stage-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-.lm-stage-name {
-  font-size: 1.3rem;
-}
-.lm-stage-status {
-  flex: none;
-  font-size: 9px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  color: var(--lm-muted);
-  background: color-mix(in oklab, var(--lm-line) 45%, transparent);
-}
-.lm-stage-status[data-live="true"] {
-  color: #fff;
-  background: var(--h);
-}
-.lm-stage-kicker {
-  font-size: 0.88rem;
-  line-height: 1.4;
-  color: var(--lm-muted);
-}
-.lm-stage-cta {
-  margin-top: auto;
-}
-.lm-stage-cta-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 600;
+@keyframes lm-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
 }
 
-/* ── Mini product mockups: faithful, tiny recreations of each product's UI ── */
-.lm-mock-frame {
-  font-size: 0.76rem;
-  border-radius: 0.9em;
-  border: 1px solid var(--lm-line);
-  background: var(--lm-panel-2);
-  padding: 0.9em;
+.lm-marquee-track {
   display: flex;
-  flex-direction: column;
-  gap: 0.6em;
-}
-.lm-mock-frame--lg {
-  font-size: 0.92rem;
-}
-.lm-mock-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.lm-mock-toolbar-title {
-  font-weight: 600;
-  font-size: 0.95em;
-  color: var(--lm-ink);
-}
-.lm-mock-toolbar-chip {
-  font-size: 0.72em;
-  padding: 0.15em 0.6em;
-  border-radius: 999px;
-  background: var(--lm-panel);
-  border: 1px solid var(--lm-line);
-  color: var(--lm-muted);
-}
-.lm-mock-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5em;
-}
-.lm-mock-row {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 0.5em 0.6em;
-  border-radius: 0.7em;
-  background: var(--lm-panel);
-  border: 1px solid var(--lm-line);
-}
-.lm-mock-avatar {
-  flex: none;
-  width: 1.9em;
-  height: 1.9em;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-size: 0.7em;
-  font-weight: 700;
-  color: #fff;
-}
-.lm-mock-row-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.lm-mock-row-name {
-  font-size: 0.85em;
-  font-weight: 600;
-  color: var(--lm-ink);
-}
-.lm-mock-row-sub {
-  font-size: 0.72em;
-  color: var(--lm-muted);
-}
-.lm-mock-pill {
-  flex: none;
-  font-size: 0.68em;
-  padding: 0.25em 0.6em;
-  border-radius: 999px;
-  font-weight: 600;
-}
-.lm-mock-pill--approved {
-  color: #0ea56f;
-  background: color-mix(in oklab, #0ea56f 14%, transparent);
-}
-.lm-mock-pill--pending {
-  color: #b8860b;
-  background: color-mix(in oklab, #b8860b 14%, transparent);
-}
-.lm-mock-kanban {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.6em;
-}
-.lm-mock-kcol {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5em;
-}
-.lm-mock-kcol-label {
-  font-size: 0.7em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--lm-muted);
-}
-.lm-mock-kcard {
-  padding: 0.55em 0.6em;
-  border-radius: 0.6em;
-  background: var(--lm-panel);
-  border: 1px solid var(--lm-line);
-  display: flex;
-  flex-direction: column;
-  gap: 0.2em;
-}
-.lm-mock-kcard-name {
-  font-size: 0.78em;
-  font-weight: 600;
-  color: var(--lm-ink);
-}
-.lm-mock-kcard-amt {
-  font-size: 0.74em;
-  font-weight: 700;
-}
-.lm-mock-ledger {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--lm-line);
-  border-radius: 0.7em;
-  overflow: hidden;
-}
-.lm-mock-ledger-head,
-.lm-mock-ledger-row {
-  display: grid;
-  grid-template-columns: 1.1fr 1.4fr 0.9fr 0.9fr;
-  gap: 0.4em;
-  padding: 0.5em 0.65em;
-  align-items: center;
-}
-.lm-mock-ledger-head {
-  font-size: 0.68em;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--lm-muted);
-  background: var(--lm-panel);
-  border-bottom: 1px solid var(--lm-line);
-}
-.lm-mock-ledger-row {
-  font-size: 0.78em;
-  color: var(--lm-ink-2);
-  background: var(--lm-panel);
-  border-bottom: 1px solid var(--lm-line);
-}
-.lm-mock-ledger-row:last-child {
-  border-bottom: none;
-}
-.lm-mock-inbox {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45em;
-}
-.lm-mock-inbox-row {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 0.55em 0.6em;
-  border-radius: 0.7em;
-  background: var(--lm-panel);
-  border: 1px solid var(--lm-line);
-}
-.lm-mock-inbox-dot {
-  flex: none;
-  width: 0.5em;
-  height: 0.5em;
-  border-radius: 999px;
-}
-.lm-mock-inbox-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.lm-mock-inbox-subj {
-  font-size: 0.83em;
-  font-weight: 600;
-  color: var(--lm-ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.lm-mock-inbox-from {
-  font-size: 0.7em;
-  color: var(--lm-muted);
+  width: max-content;
+  animation: lm-marquee 40s linear infinite;
 }
 
-/* ── Products carousel ────────────────────────────────────── */
-.lm-carousel {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 2.5rem;
-}
-.lm-carousel-viewport {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 1.4rem;
-}
-.lm-carousel-track {
-  display: flex;
-  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.lm-carousel-card {
-  flex: 0 0 100%;
-  min-width: 0;
+/* ═══ Product page ══════════════════════════════════════════════════ */
+
+.lm-spec {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 2rem 2.2rem 2.4rem;
-  background: var(--lm-panel);
-  border: 1px solid color-mix(in oklab, var(--h) 30%, var(--lm-line));
-  box-shadow: var(--lm-shadow-lg);
+  gap: 0.25rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 2px solid color-mix(in oklab, var(--h) 45%, transparent);
 }
-.lm-carousel-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.lm-carousel-card-code {
-  font-size: 0.78rem;
+.lm-spec-label {
+  font-family: var(--lm-mono);
+  font-size: 10px;
   letter-spacing: 0.16em;
-  color: var(--h);
-}
-.lm-carousel-card-status {
-  font-size: 10px;
-  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  color: var(--lm-muted);
-  background: color-mix(in oklab, var(--lm-line) 45%, transparent);
+  color: var(--lm-muted-2);
 }
-.lm-carousel-card-status[data-live="true"] {
-  color: #fff;
-  background: var(--h);
-}
-.lm-carousel-card-name {
-  font-size: 1.7rem;
-  margin-top: 0.2rem;
-}
-.lm-carousel-card-blurb {
-  font-size: 0.98rem;
-  line-height: 1.5;
-  color: var(--lm-muted);
-  max-width: 46ch;
-}
-.lm-carousel-card-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.lm-chip {
-  font-size: 11px;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  color: var(--lm-ink-2);
-  background: color-mix(in oklab, var(--h) 8%, var(--lm-panel-2));
-  border: 1px solid color-mix(in oklab, var(--h) 22%, var(--lm-line));
-}
-.lm-carousel-card-cta {
-  margin-top: 0.3rem;
-}
-.lm-carousel-card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.95rem;
+.lm-spec-value {
+  font-size: 0.92rem;
   font-weight: 600;
-}
-.lm-carousel-arrow {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--lm-line-2);
-  background: var(--lm-panel);
-  color: var(--lm-ink-2);
-  box-shadow: var(--lm-shadow);
-  cursor: pointer;
-  transition: color 220ms ease, border-color 220ms ease, transform 220ms ease;
-}
-.lm-carousel-arrow:hover {
-  color: var(--lm-accent);
-  border-color: color-mix(in oklab, var(--lm-accent) 45%, var(--lm-line-2));
-  transform: translateY(-2px);
-}
-.lm-carousel-dots {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.4rem;
-}
-.lm-carousel-dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: var(--lm-line-2);
-  cursor: pointer;
-  transition: background 260ms ease, width 260ms ease;
-}
-.lm-carousel-dot[data-active="true"] {
-  background: var(--h);
-  width: 1.5rem;
+  color: var(--lm-ink);
 }
 
-/* ── "Why LeadMighty" independence diagram ───────────────────────────── */
-.lm-silo {
-  border-radius: 1rem;
-  padding: 1rem 1.1rem;
-  background: color-mix(in oklab, var(--h) 6%, var(--lm-panel));
-  border: 1px solid color-mix(in oklab, var(--h) 26%, var(--lm-line));
+/* Feature list marker — a drafting tick rather than a bullet or a checkmark. */
+.lm-tick {
   display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-}
-.lm-silo-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.lm-silo-code {
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--h);
-}
-.lm-silo-badge {
-  font-size: 9px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--lm-muted);
-}
-.lm-silo-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-.lm-silo-row {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.78rem;
+  gap: 0.65rem;
+  align-items: baseline;
+  font-size: 0.92rem;
+  line-height: 1.55;
   color: var(--lm-ink-2);
 }
-.lm-silo-row svg {
-  color: var(--h);
-  flex: none;
-}
-.lm-silo-caption {
-  margin: 1.4rem 0;
-  text-align: center;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--lm-muted);
-}
-
-.lm-rail-hint {
-  margin-top: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  font-size: 0.78rem;
-  color: var(--lm-muted);
-}
-.lm-rail-hint-run {
-  position: relative;
-  width: 1.9rem;
-  height: 2px;
-  border-radius: 2px;
-  overflow: hidden;
-  background: color-mix(in oklab, var(--lm-line-2) 80%, transparent);
-}
-.lm-rail-hint-run::after {
+.lm-tick::before {
   content: "";
-  position: absolute;
-  inset: 0;
-  width: 42%;
-  border-radius: 2px;
-  background: var(--lm-accent);
-  animation: lm-hint-run 2.4s ease-in-out infinite;
+  flex: none;
+  width: 0.7rem;
+  height: 1px;
+  margin-top: 0.72em;
+  background: var(--h, var(--lm-accent));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -870,9 +587,5 @@
     animation-iteration-count: 1 !important;
     animation-delay: 0ms !important;
     transition-duration: 0.001ms !important;
-  }
-  .lm-reveal {
-    opacity: 1;
-    transform: none;
   }
 }

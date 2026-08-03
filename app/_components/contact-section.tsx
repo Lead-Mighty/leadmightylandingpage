@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { ArrowRight, CheckCircle2, Loader2, Mail } from "lucide-react";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
-import { PRODUCTS } from "./products";
+import { PRODUCTS, FEATURED } from "./products";
 
 const schema = z.object({
   name: z.string().min(2, "Please tell us your name."),
@@ -30,7 +30,7 @@ export function ContactSection() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { product: PRODUCTS[0].name },
+    defaultValues: { product: FEATURED.name },
   });
 
   // Let product cards elsewhere on the page preselect a product here.
@@ -83,7 +83,7 @@ export function ContactSection() {
                 business <span className="lm-accent-text">mighty</span>.
               </>
             }
-            lede="Tell us what you're running today and where it hurts. We'll show you how the suite fits — and get you set up on LeadMightyHR."
+            lede="Tell us what you're running today and where it hurts. We'll tell you honestly whether one of our three products fits — and get you set up if it does."
           />
           <Reveal delay={120}>
             <a
@@ -156,12 +156,12 @@ export function ContactSection() {
                     </label>
                     <select id="c-product" className={field} style={fieldStyle} {...register("product")}>
                       {PRODUCTS.map((p) => (
-                        <option key={p.code} value={p.name} style={{ background: "var(--lm-panel)" }}>
+                        <option key={p.slug} value={p.name} style={{ background: "var(--lm-panel)" }}>
                           {p.name}
                         </option>
                       ))}
-                      <option value="The whole suite" style={{ background: "var(--lm-panel)" }}>
-                        The whole suite
+                      <option value="Something else" style={{ background: "var(--lm-panel)" }}>
+                        Something else
                       </option>
                     </select>
                   </div>

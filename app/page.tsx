@@ -1,11 +1,11 @@
 import { LandingNav } from "./_components/landing-nav";
 import { Band } from "./_components/band";
-import { BlueprintHero } from "./_components/blueprint-hero";
-import { LogoStrip } from "./_components/logo-strip";
-import { PlatformSection } from "./_components/platform-section";
-import { ProductsSection } from "./_components/products-section";
+import { Hero } from "./_components/hero";
+import { AudienceMarquee } from "./_components/audience-marquee";
+import { FeaturedProduct } from "./_components/featured-product";
+import { ProductLine } from "./_components/product-line";
+import { WhySection } from "./_components/why-section";
 import { TeamNote } from "./_components/team-note";
-import { PrinciplesSection } from "./_components/principles-section";
 import { ContactSection } from "./_components/contact-section";
 import { SiteFooter } from "./_components/site-footer";
 
@@ -14,26 +14,27 @@ export default function LandingPage() {
     <main>
       <LandingNav />
 
-      {/* Each band shifts shade + texture, so the page reads as a set of drawings. */}
+      {/* Each band is its own sheet, so scrolling reads as moving across a
+          drawing board. The one ink band is spent on the flagship. */}
       <Band variant="grid">
-        <BlueprintHero />
-        <LogoStrip />
+        <Hero />
+        <AudienceMarquee />
+      </Band>
+
+      <Band variant="ink">
+        <FeaturedProduct />
+      </Band>
+
+      <Band variant="grid">
+        <ProductLine />
       </Band>
 
       <Band variant="dots">
-        <PlatformSection />
+        <WhySection />
       </Band>
 
       <Band variant="grid">
-        <ProductsSection />
-      </Band>
-
-      <Band variant="dots">
         <TeamNote />
-      </Band>
-
-      <Band variant="grid">
-        <PrinciplesSection />
       </Band>
 
       <Band variant="dots">

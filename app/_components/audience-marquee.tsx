@@ -1,23 +1,23 @@
-// An honest stand-in for a logo wall (no invented customer marks): a marquee of
-// the kinds of teams LeadMighty is built for.
+// An honest stand-in for a logo wall: no invented customer marks, just the kinds
+// of operations the three products are actually running in today.
 const AUDIENCES = [
-  "Startups",
   "SMEs",
+  "Scale-ups",
+  "Military units",
+  "Canteens",
+  "Restaurants",
   "Agencies",
-  "Retail & F&B",
   "Clinics",
   "Logistics",
   "Professional services",
-  "Manufacturing",
-  "Non-profits",
   "Franchises",
 ];
 
-export function LogoStrip() {
+export function AudienceMarquee() {
   const items = [...AUDIENCES, ...AUDIENCES];
   return (
     <section className="relative border-y py-7" style={{ borderColor: "var(--lm-line)" }}>
-      <p className="lm-eyebrow mb-5 text-center">Built for teams across —</p>
+      <p className="lm-eyebrow mb-5 text-center">In use across —</p>
       <div
         className="relative overflow-hidden"
         style={{
@@ -29,12 +29,12 @@ export function LogoStrip() {
           {items.map((a, i) => (
             <span
               key={i}
-              className="lm-display whitespace-nowrap text-lg"
-              style={{ color: "var(--lm-muted)", fontWeight: 600 }}
+              className="lm-display lm-display--tight whitespace-nowrap text-lg"
+              style={{ color: "var(--lm-muted)" }}
             >
               {a}
-              <span className="ml-10" style={{ color: "var(--lm-accent)" }}>
-                ✦
+              <span className="ml-10" style={{ color: "var(--lm-volt)" }}>
+                /
               </span>
             </span>
           ))}
