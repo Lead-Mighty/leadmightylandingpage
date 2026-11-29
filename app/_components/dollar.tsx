@@ -9,3 +9,15 @@ export function Dollar() {
     </span>
   );
 }
+
+/** Any words with the same marker stroke, for headings that want one. */
+export function Marker({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="lm-dollar lm-marker">
+      {children}
+      <svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden>
+        <path d="M4 26 C 60 14, 140 12, 196 20 M14 33 C 80 24, 140 24, 190 28" pathLength={1} />
+      </svg>
+    </span>
+  );
+}

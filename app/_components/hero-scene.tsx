@@ -21,7 +21,7 @@ const BEAT_MS = 6200;
  * of it. A beat plays (receipt, voice, import), then the assistant says what
  * it did, typing the line out while her mouth moves.
  */
-export function HeroScene({ className = "lg:-ml-[4%] lg:w-[114%] lg:max-w-none" }: { className?: string }) {
+export function HeroScene({ className = "xl:-ml-[4%] xl:w-[114%] xl:max-w-none" }: { className?: string }) {
   const reduced = useReducedMotion();
   const [beat, setBeat] = React.useState(0);
   const [typed, setTyped] = React.useState(0);
