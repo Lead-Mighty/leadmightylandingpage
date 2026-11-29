@@ -1,47 +1,34 @@
 import { LandingNav } from "./_components/landing-nav";
-import { Band } from "./_components/band";
 import { Hero } from "./_components/hero";
-import { AudienceMarquee } from "./_components/audience-marquee";
-import { FeaturedProduct } from "./_components/featured-product";
-import { ProductLine } from "./_components/product-line";
+import { SuiteSection } from "./_components/suite-section";
+import { ModuleExplorer } from "./_components/module-explorer";
+import { ProductSpotlight } from "./_components/product-spotlight";
+import { PricingSection } from "./_components/pricing-section";
 import { WhySection } from "./_components/why-section";
-import { TeamNote } from "./_components/team-note";
+import { FaqSection } from "./_components/faq-section";
 import { ContactSection } from "./_components/contact-section";
 import { SiteFooter } from "./_components/site-footer";
+import { QuoteProvider } from "./_components/quote";
+import { RevealObserver } from "./_components/reveal-observer";
+import { PRODUCT_BY_SLUG } from "./_components/site-data";
 
 export default function LandingPage() {
   return (
-    <main>
+    <QuoteProvider>
       <LandingNav />
-
-      {/* Each band is its own sheet, so scrolling reads as moving across a
-          drawing board. The one ink band is spent on the flagship. */}
-      <Band variant="grid">
+      <main>
         <Hero />
-        <AudienceMarquee />
-      </Band>
-
-      <Band variant="ink">
-        <FeaturedProduct />
-      </Band>
-
-      <Band variant="grid">
-        <ProductLine />
-      </Band>
-
-      <Band variant="dots">
+        <SuiteSection />
+        <ModuleExplorer />
+        <ProductSpotlight product={PRODUCT_BY_SLUG.accounting} flip />
+        <ProductSpotlight product={PRODUCT_BY_SLUG["help-desk"]} />
+        <PricingSection />
         <WhySection />
-      </Band>
-
-      <Band variant="grid">
-        <TeamNote />
-      </Band>
-
-      <Band variant="dots">
+        <FaqSection />
         <ContactSection />
-      </Band>
-
+      </main>
       <SiteFooter />
-    </main>
+      <RevealObserver />
+    </QuoteProvider>
   );
 }

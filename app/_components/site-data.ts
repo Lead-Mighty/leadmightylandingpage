@@ -1,0 +1,423 @@
+// Everything the marketing site says about the suite, in one place.
+//
+// Prices mirror the rate card in the HRMS repo (`convex/lib/plans.ts`):
+// modules are priced per person per month, Accounting is a flat price per
+// company, and a Help Desk agent is a licence per person. Figures are SGD; the
+// site prints them as "$" and says SGD once, in the pricing small print. If a
+// price changes there, change it here — nothing else on the site holds one.
+//
+// Every screenshot is a capture of the shipped product.
+
+export const APP_URL = "https://hr.leadmighty.com";
+export const SIGN_UP = `${APP_URL}/onboarding`;
+export const SIGN_IN = `${APP_URL}/sign-in`;
+
+/* ── Contact ─────────────────────────────────────────────────────────── */
+
+export const CONTACT = {
+  email: "brianyuk@leadmighty.com",
+  phone: "+65 8851 9761",
+  /** wa.me wants the number in international format, digits only. */
+  whatsapp: "https://wa.me/6588519761?text=" + encodeURIComponent("Hi Lead Mighty, I'd like to know more about your software."),
+  instagram: { handle: "@leadmightyhr", url: "https://www.instagram.com/leadmightyhr" },
+  tiktok: { handle: "@lead.mighty", url: "https://www.tiktok.com/@lead.mighty" },
+};
+
+export type Shot = { src: string; w: number; h: number; alt: string };
+
+/* ── HRMS modules: the rate card ─────────────────────────────────────── */
+
+export type ModuleKey =
+  | "leave"
+  | "claims"
+  | "payment_requests"
+  | "attendance"
+  | "payroll"
+  | "timesheets"
+  | "projects"
+  | "performance";
+
+export type HrModule = {
+  key: ModuleKey;
+  name: string;
+  /** Per person, per month, in dollars. */
+  price: number;
+  line: string;
+  body: string;
+  bullets: string[];
+  shot: Shot;
+  /** The same module from an employee's side: the form or screen they use. */
+  appShot: Shot;
+};
+
+const HR = "/leadmightyHR/shots";
+
+export const MODULES: HrModule[] = [
+  {
+    key: "leave",
+    name: "Leave",
+    price: 1,
+    line: "Policies, balances, holidays and approvals.",
+    body: "Set entitlements, accrual and carry-forward once, with public holidays per office. Employees see live balances, approvers get reminded, and the team calendar shows who is away.",
+    bullets: [
+      "Year-wide calendar by department, office or leave type",
+      "Per-office public holidays and policy rules",
+      "Reminders for approvals that are waiting",
+    ],
+    shot: { src: `${HR}/leave-calendar.png`, w: 2248, h: 2082, alt: "A month of leave across the company on one calendar" },
+    appShot: { src: `${HR}/app-leave.png`, w: 896, h: 892, alt: "Applying for leave" },
+  },
+  {
+    key: "claims",
+    name: "Expense Claims",
+    price: 1,
+    line: "Claims, approval flows and reimbursement.",
+    body: "Staff submit receipts in any currency. Claims follow your approval rules, finance marks them paid, and approved claims can be pulled straight into the next payroll run.",
+    bullets: [
+      "Configurable claim types, limits and approvers",
+      "Multi-country, multi-currency in one ledger",
+      "Exports with the receipts attached",
+    ],
+    shot: { src: `${HR}/claims-admin.png`, w: 2248, h: 1550, alt: "Expense claims awaiting review" },
+    appShot: { src: `${HR}/app-claims.png`, w: 1536, h: 1620, alt: "A new claim, with AI receipt reading" },
+  },
+  {
+    key: "payment_requests",
+    name: "Payment Requests",
+    price: 1,
+    line: "Request-for-payment for vendors and payees.",
+    body: "Raise a request to pay a supplier, attach the invoice, and route it for approval. Finance sees one queue of everything owed and marks each one paid.",
+    bullets: [
+      "Vendor and payee details kept on file",
+      "Approval trail on every request",
+      "Shares the claims queue for finance",
+    ],
+    shot: { src: `${HR}/claims-payment-requests.png`, w: 2248, h: 1550, alt: "Payment requests queue" },
+    appShot: { src: `${HR}/app-payment-requests.png`, w: 1536, h: 1484, alt: "Raising a payment request" },
+  },
+  {
+    key: "attendance",
+    name: "Attendance",
+    price: 1,
+    line: "QR clock-in, rosters and overtime.",
+    body: "Staff clock in with the office QR code. Work patterns fill the roster, and late starts, overtime and missing days show up in the timesheet the same day.",
+    bullets: [
+      "QR and location clock-in",
+      "Rosters generated from work patterns",
+      "Overtime that feeds the payroll run",
+    ],
+    shot: { src: `${HR}/attendance-roster.png`, w: 1169, h: 810, alt: "Attendance roster with overtime" },
+    appShot: { src: `${HR}/app-attendance.png`, w: 780, h: 830, alt: "Clocking in from the browser" },
+  },
+  {
+    key: "payroll",
+    name: "Payroll",
+    price: 1,
+    line: "CPF payroll, payslips and IR8A.",
+    body: "Adjust, review, pay. No-pay leave is prorated, claims and overtime come in from their modules, and CPF is calculated as you go. Payslips and IR8A files come out the other end.",
+    bullets: [
+      "Employer and employee CPF on every run",
+      "Multi-currency compensation on one payroll",
+      "Payslip templates, run history and IR8A",
+    ],
+    shot: { src: `${HR}/payroll-run.png`, w: 2248, h: 1770, alt: "Adjusting a payroll run, with CPF worked out per person" },
+    appShot: { src: `${HR}/app-payroll.png`, w: 1640, h: 1490, alt: "An employee's payslip" },
+  },
+  {
+    key: "timesheets",
+    name: "Timesheets",
+    price: 1,
+    line: "Hours logged against projects and clients.",
+    body: "People log time against projects and tasks, managers approve the week, and the hours are there for project costing and reports.",
+    bullets: [
+      "Weekly timesheets with approval",
+      "Team view for managers",
+      "Hours by project or person",
+    ],
+    shot: { src: `${HR}/timesheets-team.png`, w: 2024, h: 1594, alt: "Team timesheets for the week" },
+    appShot: { src: `${HR}/app-timesheets.png`, w: 1152, h: 1584, alt: "Logging time against a task" },
+  },
+  {
+    key: "projects",
+    name: "Projects & Tasks",
+    price: 2,
+    line: "Project workspaces, boards and timers.",
+    body: "A workspace for each project with a task board, assignees, due dates and timers. Time tracked on a task lands in the timesheet without retyping.",
+    bullets: [
+      "Kanban boards and task lists",
+      "Timers that write to timesheets",
+      "Projects shared with the right teams",
+    ],
+    shot: { src: `${HR}/projects-board.png`, w: 2304, h: 1558, alt: "Project task board" },
+    appShot: { src: `${HR}/app-projects.png`, w: 1856, h: 1692, alt: "Creating a task" },
+  },
+  {
+    key: "performance",
+    name: "Performance",
+    price: 1,
+    line: "Appraisal cycles, goals and forms.",
+    body: "Run self, manager and peer appraisals in one cycle and see each stage complete on one board. You know who is holding the cycle up before the deadline, not after.",
+    bullets: [
+      "Self, manager and peer appraisals",
+      "Custom appraisal forms",
+      "Results released and acknowledged in-app",
+    ],
+    shot: { src: `${HR}/performance-cycles.png`, w: 2248, h: 1550, alt: "Annual appraisal cycle progress" },
+    appShot: { src: `${HR}/app-performance.png`, w: 1830, h: 1200, alt: "An employee's own performance view" },
+  },
+];
+
+export const MODULE_BY_KEY = Object.fromEntries(MODULES.map((m) => [m.key, m])) as Record<
+  ModuleKey,
+  HrModule
+>;
+
+/** What every seat carries at no extra charge, whichever modules are on it. */
+export const INCLUDED = [
+  { name: "Employee directory", note: "Profiles, documents and the org chart" },
+  { name: "Records & reports", note: "Headcount, turnover and a report builder" },
+  { name: "Company news", note: "Announcements everyone sees on login" },
+  { name: "Equipment tracking", note: "Who has which laptop, phone and key" },
+  { name: "Drive", note: "Files and folders, shared one folder at a time" },
+];
+
+/* ── Add-ons priced another way ──────────────────────────────────────── */
+
+export const ACCOUNTING_PRICE = 35; // per company, per month
+export const AGENT_PRICE = 9; // per Help Desk agent, per month
+export const TRIAL_DAYS = 30;
+export const TRIAL_SEATS = 30;
+
+/* ── The three products ──────────────────────────────────────────────── */
+
+export type Feature = {
+  id: string;
+  kicker: string;
+  title: string;
+  body: string;
+  bullets: string[];
+  shot?: Shot;
+  appShot?: Shot;
+  /** Tags on the pair, when they aren't admin and employee. */
+  tags?: [string, string];
+};
+
+/* ── AI built into the HRMS ──────────────────────────────────────────── */
+
+// Each is a real feature of the shipped HRMS (convex/ai.ts, convex/aiVoice.ts).
+export const AI_FEATURES = [
+  {
+    key: "assistant",
+    name: "Voice assistant",
+    line: "Ask out loud what's waiting for you, or say what you want to do. It answers from your own HR data and opens the right page.",
+  },
+  {
+    key: "receipt",
+    name: "Receipt scanning",
+    line: "Snap a receipt and the claim fills itself in: merchant, date, amount, tax and claim type.",
+  },
+  {
+    key: "import",
+    name: "Spreadsheet import",
+    line: "Drop in your old Excel files. AI maps the columns to employees, leave and payroll history.",
+  },
+  {
+    key: "voice-task",
+    name: "Voice to task",
+    line: "Say what needs doing. It becomes a task with an owner and a due date.",
+  },
+] as const;
+
+export type Product = {
+  slug: "hrms" | "accounting" | "help-desk";
+  name: string;
+  short: string;
+  tagline: string;
+  summary: string;
+  price: { amount: number; unit: string; from?: boolean };
+  accent: string;
+  signUp: string;
+  hero: Shot;
+  points: string[];
+  features: Feature[];
+};
+
+const ACC = "/accounting/shots";
+const DESK = "/helpdesk/shots";
+
+export const PRODUCTS: Product[] = [
+  {
+    slug: "hrms",
+    name: "Lead Mighty HRMS",
+    short: "HRMS",
+    tagline: "HR that does the busywork for you.",
+    summary:
+      "The whole employee record: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals. Pick the modules each group of people needs and pay for those alone.",
+    price: { amount: 1, unit: "per module" },
+    accent: "var(--blue)",
+    signUp: SIGN_UP,
+    hero: { src: `${HR}/payroll-run.png`, w: 2248, h: 1770, alt: "Running payroll in Lead Mighty HRMS" },
+    points: ["CPF payroll and IR8A built in", "AI assistant, receipt scanning and import", "Leave, claims, attendance and more"],
+    features: [
+      {
+        id: "people",
+        kicker: "People",
+        title: "A directory that knows who reports to whom",
+        body: "Records carry departments, offices, countries and roles, and the org chart is drawn from them. Drag a person onto another to change their manager, and approvals follow.",
+        bullets: ["Employee records with documents and history", "Drag-to-rearrange org chart", "Managers see their own people only"],
+        shot: { src: `${HR}/people-org-chart.png`, w: 2120, h: 705, alt: "Org chart: managers and their reports" },
+        appShot: { src: `${HR}/app-people.png`, w: 1180, h: 1492, alt: "An employee's own profile" },
+      },
+      ...MODULES.map((m) => ({
+        id: m.key,
+        kicker: `${m.name} · $${m.price}`,
+        title: m.line,
+        body: m.body,
+        bullets: m.bullets,
+        shot: m.shot,
+        appShot: m.appShot,
+      })),
+      {
+        id: "reports",
+        kicker: "Reports · included",
+        title: "The numbers, without an export",
+        body: "Headcount, joiners, leavers, turnover, leave taken and claim spend for any period, plus a report builder for the questions we didn't think of.",
+        bullets: ["Workforce trend and attrition", "Leave and payroll statistics", "Saved custom reports"],
+        shot: { src: `${HR}/reports-overview.png`, w: 2248, h: 1550, alt: "Reports overview" },
+      },
+    ],
+  },
+  {
+    slug: "accounting",
+    name: "Lead Mighty Accounting",
+    short: "Accounting",
+    tagline: "Books that write themselves.",
+    summary:
+      "A double-entry general ledger with GST, bills, bank reconciliation and the reports your accountant asks for. Inside the HRMS, every pay run and approved claim posts itself. On its own, it's a complete ledger for a small company.",
+    price: { amount: ACCOUNTING_PRICE, unit: "per company, per month" },
+    accent: "var(--green)",
+    signUp: `${SIGN_UP}?product=accounting`,
+    hero: { src: `${ACC}/payables.png`, w: 2248, h: 1598, alt: "Bills to pay, with CPF and claims posted from the HRMS" },
+    points: ["Payroll and claims post themselves", "GST returns from the ledger", "Xero integration included"],
+    features: [
+      {
+        id: "ledger",
+        kicker: "General ledger",
+        title: "Double-entry, with nothing to re-key",
+        body: "A chart of accounts, journals and a trial balance that are always current. When a pay run is released or a claim batch is approved in the HRMS, the journal is posted as it happens.",
+        bullets: ["Chart of accounts and manual journals", "Posted entries are never edited, only reversed", "Separate books for each company you run"],
+        shot: { src: `${ACC}/chart.png`, w: 2248, h: 1598, alt: "Chart of accounts" },
+      },
+      {
+        id: "gst",
+        kicker: "GST",
+        title: "Tax worked out line by line",
+        body: "Every line carries its tax code, so net plus tax always equals gross. Run the GST report on an accrual or cash basis when the return is due.",
+        bullets: ["GST and SST tax codes", "Accrual or cash basis", "Recoverable and non-recoverable tax kept apart"],
+        shot: { src: `${ACC}/gst.png`, w: 2248, h: 1798, alt: "A quarter's GST F5 return, worked out from the ledger" },
+      },
+      {
+        id: "payables",
+        kicker: "Bills & payments",
+        title: "What you owe, and when",
+        body: "Enter supplier bills, approve and pay them, and see what's due this week. Expenses, payment requests and purchase orders all land in the same payables ledger.",
+        bullets: ["Bills, expenses and purchase orders", "Approve, then pay", "One contacts list for suppliers and customers"],
+        shot: { src: `${ACC}/payables.png`, w: 2248, h: 1598, alt: "Bills to pay, by due date" },
+      },
+      {
+        id: "sales",
+        kicker: "Invoices & quotes",
+        title: "Quote it, invoice it, get paid",
+        body: "Send quotes, turn them into invoices, record receipts and set up repeating invoices for retainers.",
+        bullets: ["Quotes that become invoices", "Repeating invoices", "Receipts against invoices"],
+        shot: { src: `${ACC}/invoices.png`, w: 2248, h: 1000, alt: "Invoices awaiting payment, with what is overdue" },
+        appShot: { src: `${ACC}/quotes.png`, w: 1688, h: 830, alt: "Open quotes" },
+        tags: ["Invoices", "Quotes"],
+      },
+      {
+        id: "bank",
+        kicker: "Bank reconciliation",
+        title: "Match the statement in one sitting",
+        body: "Import your bank statement as a CSV and match each line to a payment, a receipt or a new entry.",
+        bullets: ["CSV statement import", "Create an entry straight from a line", "Reconciled balance on every account"],
+        shot: { src: `${ACC}/banking.png`, w: 2248, h: 1000, alt: "Reconciling the bank account against its statement" },
+      },
+      {
+        id: "reports",
+        kicker: "Reports & Xero",
+        title: "The reports your accountant asks for",
+        body: "Profit and loss, balance sheet, trial balance, aged payables and the accounts list. Already on Xero? The integration is included, and pushes finalised records across.",
+        bullets: ["P&L, balance sheet, trial balance", "Excel exports", "Xero integration at no extra cost"],
+        shot: { src: `${ACC}/trial-balance.png`, w: 2248, h: 1410, alt: "Trial balance with year-to-date figures" },
+      },
+    ],
+  },
+  {
+    slug: "help-desk",
+    name: "Lead Mighty Help Desk",
+    short: "Help Desk",
+    tagline: "Every customer, one inbox.",
+    summary:
+      "One inbox for every customer conversation, answered by your own team. Local phone numbers, SLAs, satisfaction surveys, a public help centre and AI-drafted replies. Pay for the people who answer, not the people who watch.",
+    price: { amount: AGENT_PRICE, unit: "per agent, per month" },
+    accent: "var(--amber)",
+    signUp: `${SIGN_UP}?product=desk`,
+    hero: { src: `${DESK}/inbox.png`, w: 2410, h: 1582, alt: "A website chat open in the Help Desk inbox" },
+    points: ["Phone, email and chat together", "Local phone numbers, bought in-app", "Supervisors and admins free"],
+    features: [
+      {
+        id: "inbox",
+        kicker: "Inbox",
+        title: "Every channel, one timeline",
+        body: "A call, the email that followed and last week's chat sit on one ticket for one customer. Assign it, add a private note, set the priority, and see when a colleague is already replying.",
+        bullets: ["Calls, email and website chat on one ticket", "Views for mine, unassigned and at risk", "See who else is on the ticket"],
+        shot: { src: `${DESK}/inbox.png`, w: 2410, h: 1582, alt: "A website chat open in the inbox" },
+      },
+      {
+        id: "calls",
+        kicker: "Calls",
+        title: "A phone line that rings in the browser",
+        body: "Buy a local number in the app, set business hours and queues, and calls ring the next free agent. Hold, transfer, listen in, voicemail and optional recording are all there.",
+        bullets: ["Singapore numbers bought in-app", "Bring your own number over SIP", "Routing that skips people on leave"],
+      },
+      {
+        id: "chat",
+        kicker: "Website chat",
+        title: "Chat on your site in one script tag",
+        body: "Add the widget to your website and visitors can chat with your team. It suggests help articles as they type, and conversations land in the same inbox.",
+        bullets: ["One-line install", "Help articles suggested as visitors type", "Satisfaction survey when the chat closes"],
+      },
+      {
+        id: "sla",
+        kicker: "SLAs & surveys",
+        title: "Deadlines counted in business hours",
+        body: "Set a first-reply and resolution target per priority. The clock pauses outside business hours and on public holidays, and tickets close to their deadline come to the top.",
+        bullets: ["Targets per priority", "Business hours and public holidays", "Satisfaction ratings on every solved ticket"],
+        shot: { src: `${DESK}/sla.png`, w: 2304, h: 1598, alt: "Response targets per priority" },
+      },
+      {
+        id: "knowledge",
+        kicker: "Knowledge base",
+        title: "A help centre your customers can search",
+        body: "Write articles once and publish them to a public help centre. Agents insert links to them in replies, and the chat widget suggests them before a visitor asks.",
+        bullets: ["Draft and published articles", "Public, searchable help centre", "Linked from replies and chat"],
+      },
+      {
+        id: "ai",
+        kicker: "AI assist",
+        title: "Suggested replies and call summaries",
+        body: "Draft a reply from the ticket's history, suggest a priority and tags, or summarise a call or voicemail. Each is a button an agent presses, never something sent on its own.",
+        bullets: ["Suggested replies", "Triage: priority and tags", "Call and voicemail summaries"],
+      },
+    ],
+  },
+];
+
+export const PRODUCT_BY_SLUG = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p])) as Record<
+  Product["slug"],
+  Product
+>;
+
+export function money(n: number) {
+  return `$${Number.isInteger(n) ? n.toLocaleString("en-SG") : n.toFixed(2)}`;
+}

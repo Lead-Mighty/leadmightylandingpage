@@ -1,64 +1,97 @@
 import Link from "next/link";
-import { LeadMightyLockup } from "./brand";
-import { PRODUCTS } from "./products";
+import { ArrowRight } from "lucide-react";
+import { Logo } from "./brand";
+import { CONTACT, APP_URL, PRODUCTS, SIGN_IN, SIGN_UP, money } from "./site-data";
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t" style={{ borderColor: "var(--lm-line)" }}>
-      <div className="mx-auto max-w-6xl px-5 py-16">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <Link href="/" className="inline-flex items-center">
-              <LeadMightyLockup className="h-8 w-auto" />
+    <footer className="lm-ink">
+      <div className="lm-container py-20">
+        <div className="flex flex-col gap-8 border-b pb-16 md:flex-row md:items-end md:justify-between" style={{ borderColor: "var(--line)" }}>
+          <h2 className="lm-h2 max-w-xl">Start with one module. Add the rest when you need them.</h2>
+          <div className="flex flex-wrap gap-3">
+            <a href={SIGN_UP} className="lm-btn lm-btn-primary">
+              Start a free month <ArrowRight className="h-4 w-4" />
+            </a>
+            <Link
+              href="/#contact"
+              className="lm-btn border text-white hover:border-white"
+              style={{ borderColor: "var(--line-2)" }}
+            >
+              Talk to us
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed" style={{ color: "var(--lm-muted)" }}>
-              A small team in Singapore building business software that ships.
-              Three products in real use, and the next one on the board.
+          </div>
+        </div>
+
+        <div className="grid gap-12 pt-14 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+          <div>
+            <Logo white className="h-6" />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+              HR, accounting and help desk software, built and supported in Singapore.
             </p>
           </div>
 
-          <div>
-            <h4 className="lm-eyebrow mb-4">Products</h4>
-            <ul className="space-y-2.5">
-              {PRODUCTS.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/products/${p.slug}`}
-                    className="flex items-center gap-2 text-sm"
-                    style={{ color: "var(--lm-muted)" }}
-                  >
-                    {p.name}
-                    <span className="lm-mono text-[9px] uppercase tracking-[0.14em]" style={{ color: p.hue }}>
-                      {p.plate}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <FooterCol title="Products">
+            {PRODUCTS.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/products/${p.slug}`} className="hover:text-white">
+                  {p.short}
+                </Link>
+                <span className="lm-mono ml-2 text-xs" style={{ color: "var(--muted)" }}>
+                  {p.price.from && "from "}
+                  {money(p.price.amount)}
+                </span>
+              </li>
+            ))}
+          </FooterCol>
 
-          <div>
-            <h4 className="lm-eyebrow mb-4">Company</h4>
-            <ul className="space-y-2.5 text-sm" style={{ color: "var(--lm-muted)" }}>
-              <li><Link href="/#why">Why LeadMighty</Link></li>
-              <li><Link href="/#products">The line</Link></li>
-              <li><a href="https://hr.leadmighty.com">Open LeadMighty HRMS</a></li>
-              <li><Link href="/#contact">Contact</Link></li>
-              <li><a href="mailto:hello@leadmighty.com">hello@leadmighty.com</a></li>
-            </ul>
-          </div>
+          <FooterCol title="Company">
+            <li><Link href="/#pricing" className="hover:text-white">Pricing</Link></li>
+            <li><Link href="/#why" className="hover:text-white">Why Lead Mighty</Link></li>
+            <li><Link href="/#faq" className="hover:text-white">FAQ</Link></li>
+            <li><Link href="/#contact" className="hover:text-white">Contact</Link></li>
+          </FooterCol>
+
+          <FooterCol title="Customers">
+            <li><a href={SIGN_IN} className="hover:text-white">Log in</a></li>
+            <li><a href={`${APP_URL}/guides`} className="hover:text-white">Video guides</a></li>
+            <li><a href={`${APP_URL}/support`} className="hover:text-white">Support</a></li>
+            <li><a href={`mailto:${CONTACT.email}`} className="hover:text-white">{CONTACT.email}</a></li>
+            <li><a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp {CONTACT.phone}</a></li>
+          </FooterCol>
         </div>
 
-        <div
-          className="mt-14 flex flex-col items-center justify-between gap-3 border-t pt-6 text-xs sm:flex-row"
-          style={{ borderColor: "var(--lm-line)", color: "var(--lm-muted-2)" }}
-        >
-          <p>© {new Date().getFullYear()} LeadMighty. All rights reserved.</p>
-          <p className="lm-mono tracking-[0.14em] uppercase">
-            {PRODUCTS.map((p) => p.plate).join(" · ")} — all live
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-xs" style={{ color: "var(--muted)" }}>
+            © {new Date().getFullYear()} Lead Mighty. Prices in Singapore dollars.
           </p>
+          <div className="flex gap-2">
+            <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="lm-social-dark" aria-label="WhatsApp">
+              <WhatsAppIcon className="h-[18px] w-[18px]" />
+            </a>
+            <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="lm-social-dark" aria-label={`Instagram ${CONTACT.instagram.handle}`}>
+              <InstagramIcon className="h-[18px] w-[18px]" />
+            </a>
+            <a href={CONTACT.tiktok.url} target="_blank" rel="noopener noreferrer" className="lm-social-dark" aria-label={`TikTok ${CONTACT.tiktok.handle}`}>
+              <TikTokIcon className="h-[18px] w-[18px]" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h3 className="lm-label" style={{ color: "var(--muted)" }}>
+        {title}
+      </h3>
+      <ul className="mt-4 grid gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
+        {children}
+      </ul>
+    </div>
   );
 }

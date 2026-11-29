@@ -2,5 +2,14 @@
 
 html,
 body {
-  background-color: #eef3fb;
+  background-color: #f6f7fa;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

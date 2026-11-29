@@ -1,66 +1,53 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono, Instrument_Sans, Caveat } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Schibsted_Grotesk } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import "./landing.css";
 
-// Display — Archivo carries a width axis, so headlines can be set slightly
-// expanded to echo the wide, heavy geometry of the LeadMighty wordmark.
-const fontDisplay = Archivo({
+// Display — a firm newsroom grotesk, so headlines read as a statement rather
+// than another rounded SaaS sans.
+const fontDisplay = Schibsted_Grotesk({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-display",
+  weight: ["500", "600", "700"],
+  variable: "--font-schibsted",
   display: "swap",
 });
 
-// Body — a grotesque with a little more warmth than the usual UI default.
-const fontSans = Instrument_Sans({
+// Body — Inter is the face the products themselves are set in (and the logo's
+// wordmark), so the page and its screenshots speak with one voice.
+const fontBody = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
-// Utility face for plate numbers, specs and drafting annotations.
+// Prices and line items.
 const fontMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-// Used exactly once — the signature on the note from the team.
-const fontHand = Caveat({
-  subsets: ["latin"],
-  weight: ["600"],
-  variable: "--font-hand",
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://leadmighty.com"),
   title: {
-    default: "LeadMighty — Software that makes your business mighty",
-    template: "%s — LeadMighty",
+    default: "Lead Mighty: HR, accounting and help desk software, from $1 a module",
+    template: "%s | Lead Mighty",
   },
   description:
-    "LeadMighty builds business software in Singapore. Three products shipping today: LeadMighty HRMS, Fall In and MenuMatch.",
-  // The favicon comes from app/icon.png via Next's file convention.
+    "HRMS, Accounting and Help Desk software built in Singapore. Pay for the modules you use, from $1 per person per month.",
   openGraph: {
-    title: "LeadMighty — Software that makes your business mighty",
-    description:
-      "Three products shipping today: LeadMighty HRMS, Fall In and MenuMatch. Built in Singapore.",
+    title: "Lead Mighty: HR, accounting and help desk software",
+    description: "Pay for the modules you use, from $1 per person per month. Built in Singapore.",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${fontSans.variable} ${fontMono.variable} ${fontDisplay.variable} ${fontHand.variable}`}
-      >
+      <body className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`}>
         <div className="lm-root">{children}</div>
         <Toaster position="top-center" />
       </body>

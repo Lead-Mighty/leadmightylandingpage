@@ -1,591 +1,1353 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   LeadMighty — "The Drawing Board"
+   Lead Mighty — "The rate card"
 
-   A cool drafting surface (navy ink on blue-grey paper) where every product is
-   hung as a numbered plate. The palette is taken straight from the mark:
-   electric #2200FF against the wordmark's #1A3C8D navy. Nothing here is a
-   recreation — the plates hold real screenshots, so the chrome around them is
-   deliberately quiet.
+   The suite's one unusual claim is its price: a dollar a module, per person.
+   So the page is built like an itemised quote. Prices sit in a mono face with
+   dotted leaders wherever a module is named, and the one live element — the
+   rate card — tallies as you tick. Everything else stays quiet: cool white
+   paper, Ink Navy type, Brand Blue for actions only.
 
-   Everything is scoped under .lm-root so it never inherits from, or leaks into,
-   the products' own themes.
+   Colours come from the Rising Bars logo kit (GUIDELINES.md §4).
    ═══════════════════════════════════════════════════════════════════════════ */
 
-@property --lm-accent {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #2200ff;
-}
-@property --lm-accent-2 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #5b6bff;
-}
+/* Component rules live in Tailwind's `components` layer, so a utility on the
+   same element (`hidden`, `w-full`, `mt-4`) wins as it should. */
+@layer components {
+  .lm-root {
+    --blue: #1e56e8;
+    --blue-deep: #1744bc;
+    --wash: #eef3fc;
+    --navy: #0e1a3a;
 
-.lm-root {
-  /* ── Paper & ink ───────────────────────────────────────────── */
-  --lm-paper: #eaeff9;
-  --lm-paper-2: #e1e9f7;
-  --lm-panel: #ffffff;
-  --lm-panel-2: #f4f7fd;
+    --ink: #0e1a3a;
+    --ink-2: #3a4664;
+    --muted: #646f8a;
+    --muted-2: #8c95ab;
 
-  --lm-ink: #0b1633;     /* headline ink */
-  --lm-ink-2: #2b3a63;   /* body */
-  --lm-muted: #5d6b93;   /* labels */
-  --lm-muted-2: #8b98bb; /* annotations */
+    --paper: #f6f7fa;
+    --panel: #ffffff;
+    --line: #e3e7ef;
+    --line-2: #cfd6e3;
 
-  --lm-line: #d0daee;
-  --lm-line-2: #b4c3e0;
+    /* One small accent per product, used on its price tag and dot only. */
+    --green: #0b7a5c;
+    --amber: #b4570e;
+    /* The AI's colour: used for its labels, badges and glow, nothing else. */
+    --violet: #6d4aff;
+    --marker: #ffc83d;
 
-  /* ── The mark's own colours ────────────────────────────────── */
-  --lm-volt: #2200ff;    /* the electric blue of the M */
-  --lm-navy: #1a3c8d;    /* the wordmark navy */
+    --radius: 14px;
+    --shadow: 0 1px 2px rgb(14 26 58 / 0.05), 0 8px 24px -16px rgb(14 26 58 / 0.25);
+    --shadow-lg: 0 2px 4px rgb(14 26 58 / 0.05), 0 30px 60px -30px rgb(14 26 58 / 0.35);
 
-  /* ── Product accents, sampled from each product's interface ─── */
-  --lm-hr: #2200ff;
-  --lm-hr-2: #5b6bff;
-  --lm-fi: #6c63e0;
-  --lm-fi-2: #9a92f2;
-  --lm-mm: #e0a233;
-  --lm-mm-2: #f2c46a;
+    --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+    --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --lm-accent: var(--lm-hr);
-  --lm-accent-2: var(--lm-hr-2);
-
-  --lm-shadow: 0 1px 2px rgba(11, 22, 51, 0.05), 0 12px 30px -18px rgba(11, 22, 51, 0.3);
-  --lm-shadow-lg: 0 2px 6px rgba(11, 22, 51, 0.06), 0 34px 66px -30px rgba(11, 22, 51, 0.42);
-  --lm-shadow-plate: 0 3px 8px rgba(11, 22, 51, 0.07), 0 40px 80px -34px rgba(11, 22, 51, 0.5);
-
-  --lm-display: var(--font-display), "Archivo", system-ui, sans-serif;
-  --lm-hand: var(--font-hand), "Caveat", cursive;
-  --lm-mono: var(--font-mono), ui-monospace, monospace;
-
-  position: relative;
-  background: #dbe3f3;
-  color: var(--lm-ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  letter-spacing: -0.008em;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-/* No overflow clip here — it would trap the fixed nav. */
-
-/* ── Bands: each section sits on its own sheet ─────────────────────── */
-.lm-band {
-  position: relative;
-  isolation: isolate;
-}
-.lm-band > * {
-  position: relative;
-  z-index: 1;
-}
-.lm-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-.lm-band + .lm-band {
-  border-top: 1px solid color-mix(in oklab, var(--lm-line) 70%, transparent);
-}
-
-/* grid — brightest sheet, engineering crosshatch */
-.lm-band--grid {
-  background:
-    radial-gradient(62rem 40rem at 86% -16%, color-mix(in oklab, var(--lm-accent) 13%, transparent), transparent 66%),
-    radial-gradient(46rem 36rem at -6% 4%, color-mix(in oklab, var(--lm-accent-2) 9%, transparent), transparent 62%),
-    linear-gradient(180deg, #ffffff 0%, #edf1fa 48%, #e7edf8 100%);
-}
-.lm-band--grid::before {
-  opacity: 0.5;
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--lm-line-2) 62%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--lm-line-2) 62%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(130% 92% at 50% -8%, #000 0%, transparent 62%);
-  mask-image: radial-gradient(130% 92% at 50% -8%, #000 0%, transparent 62%);
-}
-
-/* dots — calmer sheet */
-.lm-band--dots {
-  background: linear-gradient(180deg, #e7edf7, #e3eaf5);
-}
-.lm-band--dots::before {
-  opacity: 0.66;
-  background-image: radial-gradient(color-mix(in oklab, var(--lm-line-2) 80%, transparent) 1.3px, transparent 1.4px);
-  background-size: 24px 24px;
-}
-
-/* ink — the one dark sheet on the page, reserved for the featured product */
-.lm-band--ink {
-  --lm-ink: #f2f6ff;
-  --lm-ink-2: #c3cee8;
-  --lm-muted: #8f9dc0;
-  --lm-muted-2: #6b7899;
-  --lm-line: #24325a;
-  --lm-line-2: #33436f;
-  --lm-panel: #111c3b;
-  --lm-panel-2: #0d1731;
-  background: radial-gradient(70rem 46rem at 78% -10%, #1b2b58, transparent 62%), linear-gradient(180deg, #0a1330, #08102a);
-  color: var(--lm-ink);
-}
-.lm-band--ink::before {
-  opacity: 0.28;
-  background-image:
-    linear-gradient(to right, #4b63a8 1px, transparent 1px),
-    linear-gradient(to bottom, #4b63a8 1px, transparent 1px);
-  background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(120% 80% at 50% 0%, #000 0%, transparent 68%);
-  mask-image: radial-gradient(120% 80% at 50% 0%, #000 0%, transparent 68%);
-}
-
-/* ── Type roles ────────────────────────────────────────────────────── */
-.lm-display {
-  font-family: var(--lm-display);
-  font-weight: 800;
-  font-variation-settings: "wdth" 112;
-  letter-spacing: -0.028em;
-  line-height: 0.96;
-  color: var(--lm-ink);
-}
-/* Slightly narrower cut for long headlines so they don't wrap awkwardly. */
-.lm-display--tight {
-  font-variation-settings: "wdth" 100;
-  letter-spacing: -0.022em;
-}
-.lm-mono {
-  font-family: var(--lm-mono);
-}
-.lm-hand {
-  font-family: var(--lm-hand);
-  font-weight: 600;
-}
-
-/* Drafting annotation label */
-.lm-eyebrow {
-  font-family: var(--lm-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--lm-muted);
-}
-
-.lm-accent-text {
-  color: var(--lm-accent);
-  transition: color 500ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Headline highlight — underscored in the three product accents, in order. */
-.lm-spectrum-text {
-  position: relative;
-  color: var(--lm-volt);
-  white-space: nowrap;
-}
-.lm-spectrum-text::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.05em;
-  height: 0.13em;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--lm-hr) 0%, var(--lm-hr) 34%, var(--lm-fi) 40%, var(--lm-fi) 66%, var(--lm-mm) 72%);
-}
-
-/* ── Buttons ───────────────────────────────────────────────────────── */
-.lm-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  font-size: 0.94rem;
-  border-radius: 0.65rem;
-  padding: 0.78rem 1.3rem;
-  cursor: pointer;
-  transition: transform 160ms ease, box-shadow 300ms ease, background 300ms ease,
-    border-color 300ms ease, color 300ms ease;
-  white-space: nowrap;
-}
-.lm-btn-primary {
-  color: #ffffff;
-  background: var(--lm-accent);
-  box-shadow: 0 10px 26px -12px color-mix(in oklab, var(--lm-accent) 85%, transparent);
-}
-.lm-btn-primary:hover {
-  transform: translateY(-2px);
-  background: color-mix(in oklab, var(--lm-accent) 88%, #000);
-  box-shadow: 0 18px 38px -14px color-mix(in oklab, var(--lm-accent) 85%, transparent);
-}
-.lm-btn-ghost {
-  color: var(--lm-ink);
-  background: var(--lm-panel);
-  border: 1px solid var(--lm-line-2);
-  box-shadow: var(--lm-shadow);
-}
-.lm-btn-ghost:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in oklab, var(--lm-accent) 55%, var(--lm-line-2));
-  color: var(--lm-accent);
-}
-
-/* On the ink band the ghost button reads as an outline, not a white slab. */
-.lm-band--ink .lm-btn-ghost {
-  background: transparent;
-  color: var(--lm-ink);
-  border-color: var(--lm-line-2);
-  box-shadow: none;
-}
-.lm-band--ink .lm-btn-ghost:hover {
-  background: color-mix(in oklab, #ffffff 8%, transparent);
-  border-color: color-mix(in oklab, #ffffff 34%, transparent);
-  color: #ffffff;
-}
-
-.lm-card {
-  background: var(--lm-panel);
-  border: 1px solid var(--lm-line);
-  border-radius: 1.1rem;
-  box-shadow: var(--lm-shadow);
-}
-
-.lm-chip {
-  font-size: 11px;
-  padding: 0.24rem 0.6rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  color: var(--lm-ink-2);
-  background: color-mix(in oklab, var(--h, var(--lm-accent)) 8%, var(--lm-panel-2));
-  border: 1px solid color-mix(in oklab, var(--h, var(--lm-accent)) 24%, var(--lm-line));
-}
-
-/* Status tag — "Live" carries the product's own accent. */
-.lm-status {
-  flex: none;
-  font-family: var(--lm-mono);
-  font-size: 10px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  color: var(--h, var(--lm-accent));
-  background: color-mix(in oklab, var(--h, var(--lm-accent)) 11%, transparent);
-  border: 1px solid color-mix(in oklab, var(--h, var(--lm-accent)) 30%, transparent);
-}
-
-.lm-root :focus-visible {
-  outline: 2px solid var(--lm-accent);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-
-/* ═══ THE PLATE — the signature ═════════════════════════════════════
-   Every screenshot on this site is hung as a numbered plate on the board.
-   Three chromes, because the three products genuinely run on three
-   different screens: a browser, a phone, and a mounted display. */
-
-.lm-plate {
-  position: relative;
-}
-
-/* — caption rail: the drafting annotation under each plate — */
-.lm-plate-cap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem 0.75rem;
-  margin-top: 0.7rem;
-  font-family: var(--lm-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--lm-muted-2);
-}
-/* Each half stays on one line; a plate too narrow for both drops the label to
-   its own row rather than breaking mid-word. */
-.lm-plate-cap > span {
-  white-space: nowrap;
-}
-.lm-plate-cap-no {
-  color: var(--h, var(--lm-accent));
-}
-.lm-plate-cap-rule {
-  flex: 1 1 1.5rem;
-  height: 1px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--lm-line-2) 0 4px,
-    transparent 4px 8px
-  );
-}
-
-/* — browser chrome — */
-.lm-plate-browser {
-  border-radius: 0.85rem;
-  border: 1px solid var(--lm-line-2);
-  background: var(--lm-panel);
-  box-shadow: var(--lm-shadow-plate);
-  overflow: hidden;
-}
-.lm-plate-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.55rem 0.8rem;
-  border-bottom: 1px solid var(--lm-line);
-  background: var(--lm-panel-2);
-}
-.lm-plate-dots {
-  display: flex;
-  gap: 0.3rem;
-  flex: none;
-}
-.lm-plate-dots span {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--lm-line-2);
-}
-.lm-plate-url {
-  flex: 1;
-  min-width: 0;
-  font-family: var(--lm-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  color: var(--lm-muted-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: center;
-}
-.lm-plate-shot {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* — phone chrome — */
-.lm-plate-phone {
-  position: relative;
-  width: 100%;
-  max-width: 19rem;
-  padding: 0.55rem;
-  border-radius: 2.5rem;
-  background: linear-gradient(160deg, #1a2545, #0b1633 60%);
-  box-shadow: var(--lm-shadow-plate), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
-}
-.lm-plate-phone-screen {
-  position: relative;
-  overflow: hidden;
-  border-radius: 2rem;
-  background: #fff;
-}
-.lm-plate-phone-notch {
-  position: absolute;
-  top: 0.55rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  width: 4.6rem;
-  height: 0.42rem;
-  border-radius: 999px;
-  background: rgba(11, 22, 51, 0.55);
-}
-
-/* — mounted display chrome (for the dark-UI product) — */
-.lm-plate-display {
-  padding: 0.7rem;
-  border-radius: 1.1rem;
-  background: linear-gradient(165deg, #262a33, #14161c);
-  box-shadow: var(--lm-shadow-plate), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
-}
-.lm-plate-display-screen {
-  overflow: hidden;
-  border-radius: 0.65rem;
-  background: #0d0d0f;
-}
-
-/* ═══ Hero ══════════════════════════════════════════════════════════ */
-
-.lm-hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  border-radius: 999px;
-  padding: 0.38rem 0.85rem;
-  border: 1px solid var(--lm-line-2);
-  background: color-mix(in oklab, var(--lm-panel) 84%, transparent);
-  box-shadow: var(--lm-shadow);
-  backdrop-filter: blur(6px);
-}
-.lm-live-dot {
-  position: relative;
-  display: inline-flex;
-  width: 0.5rem;
-  height: 0.5rem;
-  flex: none;
-}
-.lm-live-dot > span {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: var(--lm-accent);
-}
-.lm-live-dot > span:first-child {
-  animation: lm-ping 2.4s ease-out infinite;
-}
-
-/* The fanned stack of three plates — one per product, in plate order. */
-.lm-stack {
-  position: relative;
-  --stack-pad: 3.5rem;
-  padding-bottom: var(--stack-pad);
-}
-.lm-stack-back {
-  position: absolute;
-  z-index: 0;
-}
-.lm-stack-front {
-  position: relative;
-  z-index: 2;
-}
-/* Sits in front of the flagship plate — declared after .lm-stack-back so it
-   wins the cascade at equal specificity. */
-.lm-stack-over {
-  z-index: 3;
-}
-
-/* ═══ Featured product — the module rail ════════════════════════════ */
-
-.lm-rail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.lm-rail-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--lm-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.45rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--lm-line-2);
-  background: color-mix(in oklab, var(--lm-panel) 55%, transparent);
-  color: var(--lm-muted);
-  cursor: pointer;
-  transition: color 240ms ease, border-color 240ms ease, background 240ms ease;
-}
-.lm-rail-btn:hover {
-  color: var(--lm-ink);
-  border-color: color-mix(in oklab, var(--h) 45%, var(--lm-line-2));
-}
-.lm-rail-btn[data-active="true"] {
-  color: #fff;
-  background: var(--h);
-  border-color: var(--h);
-}
-.lm-rail-progress {
-  height: 2px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: color-mix(in oklab, var(--lm-line-2) 60%, transparent);
-}
-.lm-rail-progress-fill {
-  display: block;
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--h), var(--h2));
-  animation-name: lm-progress;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-
-/* ═══ Motion ════════════════════════════════════════════════════════ */
-
-@keyframes lm-marquee {
-  to {
-    transform: translateX(-50%);
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-}
-@keyframes lm-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.55;
+
+  .lm-root ::selection {
+    background: color-mix(in oklab, var(--blue) 22%, transparent);
   }
-  80%,
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
+
+  .lm-root :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
-}
-@keyframes lm-progress {
-  from {
-    width: 0%;
+
+  /* ── Type ──────────────────────────────────────────────────────────────── */
+
+  .lm-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    color: var(--ink);
+    text-wrap: balance;
   }
-  to {
+  .lm-h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-wrap: balance;
+  }
+  .lm-h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-size: 1.35rem;
+  }
+  .lm-lead {
+    color: var(--ink-2);
+    font-size: 1.075rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .lm-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  /* A section's name, above its headline: small enough to sit back, big and
+     dark enough to find at a glance. */
+  .lm-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  .lm-eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .text-center > .lm-eyebrow::after {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .lm-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .lm-muted {
+    color: var(--muted);
+  }
+
+  /* ── Layout ────────────────────────────────────────────────────────────── */
+
+  .lm-container {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .lm-container {
+      padding-inline: 2rem;
+    }
+  }
+  .lm-section {
+    padding-block: 4rem;
+    scroll-margin-top: 5rem;
+  }
+  @media (min-width: 768px) {
+    .lm-section {
+      padding-block: 5.5rem;
+    }
+  }
+  .lm-rule {
+    border-top: 1px solid var(--line);
+  }
+
+  /* ── Buttons ───────────────────────────────────────────────────────────── */
+
+  .lm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 10px;
+    padding: 0.75rem 1.15rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 150ms, border-color 150ms, color 150ms, transform 150ms;
+  }
+  .lm-btn:active {
+    transform: translateY(1px);
+  }
+  .lm-btn-primary {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.15), 0 1px 2px rgb(14 26 58 / 0.15);
+  }
+  .lm-btn-primary:hover {
+    background: var(--blue-deep);
+  }
+  .lm-btn-ghost {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line-2);
+  }
+  .lm-btn-ghost:hover {
+    border-color: var(--ink-2);
+  }
+  .lm-btn-sm {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.875rem;
+  }
+  .lm-link {
+    color: var(--blue);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .lm-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── Surfaces ──────────────────────────────────────────────────────────── */
+
+  .lm-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  /* A screenshot in a plain window frame: three neutral dots, a hairline, the
+     capture. No device mock-ups, no tilt. */
+  .lm-screen {
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  /* A screen cut to a fixed height, fading out at the bottom. */
+  .lm-screen-peek {
+    position: relative;
+    max-height: 24rem;
+  }
+  .lm-screen-peek::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 4.5rem;
+    background: linear-gradient(to bottom, transparent, var(--panel));
+    pointer-events: none;
+  }
+  /* Admin screen with the employee's form floating over its corner. */
+  .lm-pair {
+    position: relative;
+    padding-bottom: 2.5rem;
+  }
+  .lm-pair-admin {
+    position: relative;
     width: 100%;
   }
-}
+  @media (min-width: 640px) {
+    .lm-pair-admin {
+      width: 76%;
+    }
+  }
+  .lm-pair-app {
+    position: relative;
+    width: 70%;
+    margin: -5rem 0 0 auto;
+    animation: lm-beat-in 600ms 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @media (min-width: 640px) {
+    .lm-pair-app {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 41.5%;
+      margin: 0;
+    }
+  }
+  .lm-pair-app-frame {
+    max-height: 24rem;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--line-2);
+    background: var(--panel);
+    box-shadow:
+      0 2px 4px rgb(14 26 58 / 0.06),
+      0 30px 60px -20px rgb(14 26 58 / 0.45);
+  }
+  .lm-pair-tag {
+    position: absolute;
+    top: -0.7rem;
+    left: 0.9rem;
+    z-index: 2;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--ink);
+  }
+  .lm-pair-app .lm-pair-tag {
+    left: auto;
+    right: 0.9rem;
+    background: var(--blue);
+  }
+  .lm-screen-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding-inline: 12px;
+    border-bottom: 1px solid var(--line);
+    background: #fafbfd;
+  }
+  .lm-screen-bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-2);
+  }
+  .lm-screen-bar span {
+    margin-left: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-2);
+  }
 
-.lm-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: lm-marquee 40s linear infinite;
-}
+  /* ── The rate card: the page's signature ─────────────────────────────── */
 
-/* ═══ Product page ══════════════════════════════════════════════════ */
+  .lm-rate {
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+  }
+  .lm-rate-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    transition: background-color 120ms, color 120ms;
+  }
+  .lm-rate-row:hover {
+    background: var(--paper);
+  }
+  .lm-rate-row[aria-pressed="true"],
+  .lm-rate-row[aria-checked="true"] {
+    color: var(--ink);
+  }
+  .lm-tick {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--line-2);
+    background: var(--panel);
+    color: transparent;
+    transition: background-color 120ms, border-color 120ms, color 120ms;
+  }
+  [aria-pressed="true"] > .lm-tick,
+  [aria-checked="true"] > .lm-tick {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  /* Dotted leader between a line item's name and its price. */
+  .lm-leader {
+    flex: 1;
+    min-width: 1rem;
+    align-self: flex-end;
+    margin-bottom: 0.3em;
+    border-bottom: 1.5px dotted var(--line-2);
+  }
+  .lm-price {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+  .lm-total {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  @keyframes lm-tally {
+    from {
+      opacity: 0.35;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .lm-tally {
+    display: inline-block;
+    animation: lm-tally 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-.lm-spec {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.9rem 1.1rem;
-  border-left: 2px solid color-mix(in oklab, var(--h) 45%, transparent);
-}
-.lm-spec-label {
-  font-family: var(--lm-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--lm-muted-2);
-}
-.lm-spec-value {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--lm-ink);
-}
+  .lm-step {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line-2);
+    border-radius: 9px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .lm-step button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    color: var(--ink-2);
+  }
+  .lm-step button:hover {
+    background: var(--paper);
+  }
+  .lm-step input {
+    width: 3.5rem;
+    height: 32px;
+    text-align: center;
+    border-inline: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+    outline: none;
+  }
 
-/* Feature list marker — a drafting tick rather than a bullet or a checkmark. */
-.lm-tick {
-  display: flex;
-  gap: 0.65rem;
-  align-items: baseline;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--lm-ink-2);
-}
-.lm-tick::before {
-  content: "";
-  flex: none;
-  width: 0.7rem;
-  height: 1px;
-  margin-top: 0.72em;
-  background: var(--h, var(--lm-accent));
+  .lm-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--blue) 0 var(--fill, 0%),
+      var(--line) var(--fill, 0%) 100%
+    );
+    cursor: pointer;
+  }
+  .lm-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--panel);
+    border: 2px solid var(--blue);
+    box-shadow: var(--shadow);
+  }
+  .lm-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--panel);
+    border: 2px solid var(--blue);
+  }
+
+  /* A product's price tag: mono figure on a hairline pill. */
+  .lm-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    background: var(--panel);
+    white-space: nowrap;
+  }
+  .lm-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  /* ── Nav ───────────────────────────────────────────────────────────────── */
+
+  .lm-nav {
+    background: color-mix(in oklab, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms;
+  }
+  .lm-nav[data-scrolled="true"] {
+    border-bottom-color: var(--line);
+  }
+  .lm-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: color 120ms, background-color 120ms;
+  }
+  .lm-nav-link:hover,
+  .lm-nav-link[aria-expanded="true"] {
+    color: var(--ink);
+    background: color-mix(in oklab, var(--ink) 5%, transparent);
+  }
+
+  .lm-mega {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-mega[data-open="true"] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .lm-mega-item {
+    display: block;
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  .lm-mega-item:hover {
+    color: var(--blue);
+  }
+
+  /* Accordions (mobile nav, FAQ): animate height with grid rows. */
+  .lm-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-collapse[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .lm-collapse > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* A module's line icon: monochrome, a step quieter than its name. */
+  .lm-mod-icon {
+    flex: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    stroke-width: 1.75;
+    color: var(--muted);
+    transition: color 120ms;
+  }
+  [aria-checked="true"] > .lm-mod-icon,
+  [aria-selected="true"] > .lm-mod-icon {
+    color: var(--ink);
+  }
+  .lm-rate-row > .lm-mod-icon {
+    align-self: flex-start;
+    margin-top: 0.15rem;
+  }
+
+  /* ── Module explorer tabs ──────────────────────────────────────────────── */
+
+  .lm-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    border: 1px solid transparent;
+    transition: background-color 120ms, border-color 120ms, color 120ms;
+  }
+  @media (min-width: 1024px) {
+    .lm-tab {
+      width: 100%;
+    }
+  }
+  .lm-tab:hover {
+    background: var(--panel);
+  }
+  .lm-tab[aria-selected="true"] {
+    background: var(--panel);
+    border-color: var(--line-2);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+    /* ── Hero ──────────────────────────────────────────────────────────────── */
+
+  /* A faint dot grid that fades out toward the bottom of the hero. */
+  .lm-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(color-mix(in oklab, var(--ink) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 75%);
+    pointer-events: none;
+  }
+  .lm-hero > * {
+    position: relative;
+  }
+
+  .lm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem 0.4rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--violet) 28%, var(--line));
+    background: color-mix(in oklab, var(--violet) 6%, var(--panel));
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: border-color 150ms;
+  }
+  .lm-chip:hover {
+    border-color: var(--violet);
+  }
+
+  /* "$1": brand blue, with a marker stroke that draws itself in. */
+  .lm-dollar {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    color: var(--blue);
+    padding-inline: 0.04em;
+  }
+  .lm-dollar svg {
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    bottom: -0.08em;
+    width: 112%;
+    height: 0.38em;
+    z-index: -1;
+    overflow: visible;
+  }
+  .lm-dollar path {
+    fill: none;
+    stroke: var(--marker);
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: lm-draw 900ms 500ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+  @keyframes lm-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes lm-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .lm-rise {
+    animation: lm-rise-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* ── Hero scene: the product behind, the AI in front ───────────────────── */
+
+  .lm-scene {
+    animation: lm-rise-in 900ms 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .lm-glow {
+    position: absolute;
+    inset: 10% 0 0 10%;
+    background:
+      radial-gradient(40% 45% at 30% 70%, color-mix(in oklab, var(--violet) 30%, transparent), transparent 70%),
+      radial-gradient(45% 50% at 75% 35%, color-mix(in oklab, var(--blue) 28%, transparent), transparent 70%);
+    filter: blur(30px);
+    animation: lm-drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes lm-drift {
+    to {
+      transform: translate(-4%, 3%) scale(1.06);
+    }
+  }
+  @keyframes lm-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  .lm-float {
+    animation: lm-bob 9s ease-in-out infinite;
+  }
+  .lm-float-card {
+    animation: lm-bob 7s 1.2s ease-in-out infinite;
+  }
+  .lm-float-slow {
+    animation: lm-bob 8s 0.4s ease-in-out infinite;
+  }
+
+  .lm-ai-card {
+    background: color-mix(in oklab, var(--panel) 92%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    padding: 0.9rem 1rem;
+    box-shadow:
+      0 1px 2px rgb(14 26 58 / 0.06),
+      0 24px 50px -20px rgb(14 26 58 / 0.4);
+  }
+
+  @keyframes lm-beat-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .lm-beat {
+    animation: lm-beat-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes lm-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  .lm-pulse {
+    animation: lm-pulse 1.4s ease-in-out infinite;
+  }
+
+  /* The assistant's face, with the app's own frame rules. */
+  .lm-avatar {
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(160deg, #e9eefc, #f6f1ff);
+  }
+  .lm-avatar svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .lm-avatar [data-slot] {
+    display: none;
+  }
+  .lm-avatar[data-eyes="open"] [data-slot="eyes"][data-frame="open"],
+  .lm-avatar[data-eyes="closed"] [data-slot="eyes"][data-frame="closed"],
+  .lm-avatar[data-mouth="rest"] [data-slot="mouth"][data-frame="rest"],
+  .lm-avatar[data-mouth="closed"] [data-slot="mouth"][data-frame="closed"],
+  .lm-avatar[data-mouth="mid"] [data-slot="mouth"][data-frame="mid"],
+  .lm-avatar[data-mouth="open"] [data-slot="mouth"][data-frame="open"] {
+    display: inline;
+  }
+  .lm-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid var(--violet);
+    opacity: 0.35;
+    transition: opacity 200ms;
+  }
+  .lm-ring[data-on="true"] {
+    opacity: 1;
+    animation: lm-ring 1.1s ease-out infinite;
+  }
+  @keyframes lm-ring {
+    from {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--violet) 45%, transparent);
+    }
+    to {
+      box-shadow: 0 0 0 12px transparent;
+    }
+  }
+  .lm-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 1px;
+    vertical-align: -0.15em;
+    background: var(--violet);
+    animation: lm-pulse 0.8s steps(1) infinite;
+  }
+
+  /* ── AI demos ──────────────────────────────────────────────────────────── */
+
+  .lm-ai-field {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    font-size: 11px;
+    background: var(--paper);
+    animation: lm-field 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes lm-field {
+    from {
+      opacity: 0;
+      transform: translateX(-6px);
+      background: color-mix(in oklab, var(--violet) 14%, var(--panel));
+    }
+    60% {
+      background: color-mix(in oklab, var(--violet) 10%, var(--panel));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .lm-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--violet);
+    background: color-mix(in oklab, var(--violet) 10%, var(--panel));
+    animation: lm-beat-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lm-receipt {
+    position: relative;
+    flex: none;
+    width: 88px;
+    padding: 8px 8px 10px;
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    color: var(--ink);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transform: rotate(-3deg);
+  }
+  .lm-receipt i {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line-2);
+  }
+  .lm-scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 22px;
+    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--violet) 35%, transparent));
+    border-bottom: 2px solid var(--violet);
+    animation: lm-scan 1.4s 2 ease-in-out both;
+  }
+  @keyframes lm-scan {
+    from {
+      transform: translateY(-24px);
+    }
+    to {
+      transform: translateY(120px);
+    }
+  }
+
+  .lm-mic {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--violet);
+    animation: lm-ring 1.2s ease-out 2;
+  }
+  .lm-wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+  }
+  .lm-wave i {
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--violet) 70%, var(--blue));
+    transform-origin: center;
+    animation: lm-wave 600ms ease-in-out 4 alternate both;
+  }
+  @keyframes lm-wave {
+    from {
+      transform: scaleY(0.2);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  .lm-ai-quote {
+    animation: lm-beat-in 500ms 900ms both;
+  }
+  .lm-ai-task {
+    animation: lm-beat-in 500ms 1900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .lm-tick-sm {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-2);
+    flex: none;
+  }
+  .lm-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .lm-bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--violet));
+    animation: lm-fill 2.2s 400ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  @keyframes lm-fill {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  .lm-ai-tile {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 200ms, box-shadow 200ms, transform 200ms;
+  }
+  .lm-ai-tile:hover {
+    border-color: color-mix(in oklab, var(--violet) 40%, var(--line));
+    box-shadow: var(--shadow-lg);
+  }
+  .lm-ai-stage {
+    display: flex;
+    align-items: center;
+    min-height: 13.5rem;
+    padding: 1.1rem;
+    background:
+      radial-gradient(80% 70% at 50% 0%, color-mix(in oklab, var(--violet) 9%, transparent), transparent),
+      var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* ── Product names: the biggest words after the headline ───────────────── */
+
+  .lm-product-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    font-size: clamp(2.2rem, 3.75vw, 3rem);
+    background: linear-gradient(100deg, var(--c1), var(--c2), var(--c1));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.06em;
+    animation: lm-sheen 8s ease-in-out infinite;
+  }
+  .lm-product-name-xl {
+    font-size: clamp(2.7rem, 7.95vw, 5.8rem);
+  }
+  /* In a half-width column: sized so "Accounting" never clips. */
+  .lm-product-name-lg {
+    font-size: clamp(2.4rem, 5.1vw, 4.45rem);
+  }
+  .lm-product-name[data-product="hrms"] {
+    --c1: #1e56e8;
+    --c2: #6d4aff;
+  }
+  .lm-product-name[data-product="accounting"] {
+    --c1: #0b7a5c;
+    --c2: #12a37e;
+  }
+  .lm-product-name[data-product="help-desk"] {
+    --c1: #b4570e;
+    --c2: #e8862a;
+  }
+  @keyframes lm-sheen {
+    50% {
+      background-position: 100% 0;
+    }
+  }
+  .lm-feature-name {
+    font-size: clamp(2.1rem, 4.25vw, 3.2rem);
+    text-wrap: balance;
+  }
+  .lm-feature-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 14px;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    box-shadow: var(--shadow);
+  }
+  .lm-product-card {
+    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 250ms;
+  }
+  .lm-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* ── Sync diagram: HRMS in the middle, data flowing out ────────────────── */
+
+  .lm-sync {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0;
+  }
+  @media (min-width: 900px) {
+    .lm-sync {
+      grid-template-columns: minmax(0, 1.25fr) minmax(6rem, 0.8fr) minmax(0, 1.25fr) minmax(9rem, 0.95fr) minmax(0, 1.25fr);
+      align-items: center;
+    }
+  }
+  .lm-sync-node {
+    width: 100%;
+    max-width: 18rem;
+    padding: 1.4rem 1.25rem;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .lm-sync-node[data-hub] {
+    padding-block: 2rem;
+    border-color: color-mix(in oklab, var(--blue) 40%, var(--line-2));
+    box-shadow:
+      0 0 0 6px color-mix(in oklab, var(--blue) 7%, transparent),
+      var(--shadow-lg);
+    animation: lm-hub 3.6s ease-in-out infinite;
+  }
+  @keyframes lm-hub {
+    50% {
+      box-shadow:
+        0 0 0 12px color-mix(in oklab, var(--blue) 4%, transparent),
+        var(--shadow-lg);
+    }
+  }
+
+  /* A pipe: vertical on phones, horizontal on wide screens. Packets travel
+     away from the hub. */
+  .lm-pipe {
+    position: relative;
+    width: 2px;
+    height: 7.5rem;
+  }
+  @media (min-width: 900px) {
+    .lm-pipe {
+      width: 100%;
+      height: 2px;
+    }
+  }
+  .lm-pipe-line {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to bottom, var(--line-2) 50%, transparent 50%);
+    background-size: 2px 10px;
+    animation: lm-dash-y 0.8s linear infinite;
+  }
+  @media (min-width: 900px) {
+    .lm-pipe-line {
+      background-image: linear-gradient(to right, var(--line-2) 50%, transparent 50%);
+      background-size: 10px 2px;
+      animation-name: lm-dash-x;
+    }
+    .lm-pipe[data-dir="left"] .lm-pipe-line {
+      animation-direction: reverse;
+    }
+  }
+  /* On phones the Help Desk pipe runs up from the hub, the Accounting one down. */
+  .lm-pipe[data-dir="left"] .lm-pipe-line {
+    animation-direction: reverse;
+  }
+  @keyframes lm-dash-x {
+    to {
+      background-position: 10px 0;
+    }
+  }
+  @keyframes lm-dash-y {
+    to {
+      background-position: 0 10px;
+    }
+  }
+  .lm-packet {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    white-space: nowrap;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(90deg, var(--blue), var(--violet));
+    box-shadow: 0 4px 12px -4px color-mix(in oklab, var(--blue) 60%, transparent);
+    opacity: 0;
+    animation: lm-packet-down 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .lm-pipe[data-dir="left"] .lm-packet {
+    animation-name: lm-packet-up;
+  }
+  @keyframes lm-packet-down {
+    0% { opacity: 0; transform: translate(-50%, 0%); }
+    15%, 80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, calc(7.5rem - 100%)); }
+  }
+  @keyframes lm-packet-up {
+    0% { opacity: 0; transform: translate(-50%, calc(7.5rem - 100%)); }
+    15%, 80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, 0%); }
+  }
+  @media (min-width: 900px) {
+    .lm-packet {
+      left: 0;
+      top: 50%;
+      animation-name: lm-packet-right;
+    }
+    .lm-pipe[data-dir="left"] .lm-packet {
+      left: auto;
+      right: 0;
+      animation-name: lm-packet-left;
+    }
+    @keyframes lm-packet-right {
+      0% { opacity: 0; left: 0; transform: translate(0, -50%); }
+      15%, 80% { opacity: 1; }
+      100% { opacity: 0; left: 100%; transform: translate(-100%, -50%); }
+    }
+    @keyframes lm-packet-left {
+      0% { opacity: 0; right: 0; transform: translate(0, -50%); }
+      15%, 80% { opacity: 1; }
+      100% { opacity: 0; right: 100%; transform: translate(100%, -50%); }
+    }
+  }
+  /* Several packets on one pipe take turns: each travels in its own slice of
+     the cycle and waits out the rest. */
+  .lm-packet[data-queue] {
+    animation-name: lm-queue-down;
+  }
+  @keyframes lm-queue-down {
+    0% { opacity: 0; transform: translate(-50%, 0%); }
+    5%, 27% { opacity: 1; }
+    33%, 100% { opacity: 0; transform: translate(-50%, calc(7.5rem - 100%)); }
+  }
+  @media (min-width: 900px) {
+    .lm-packet[data-queue] {
+      animation-name: lm-queue-right;
+    }
+    @keyframes lm-queue-right {
+      0% { opacity: 0; left: 0; transform: translate(0, -50%); }
+      5%, 27% { opacity: 1; }
+      33%, 100% { opacity: 0; left: 100%; transform: translate(-100%, -50%); }
+    }
+  }
+  .lm-spin {
+    animation: lm-spin 4s linear infinite;
+  }
+  @keyframes lm-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ── Contact: WhatsApp card and social links ──────────────────────────── */
+
+  .lm-wa {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
+    border: 1px solid color-mix(in oklab, #25d366 35%, var(--line-2));
+    background: color-mix(in oklab, #25d366 7%, var(--panel));
+    box-shadow: var(--shadow);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms, border-color 200ms;
+  }
+  .lm-wa:hover {
+    transform: translateY(-2px);
+    border-color: #25d366;
+    box-shadow: 0 18px 40px -18px color-mix(in oklab, #25d366 70%, transparent);
+  }
+  .lm-wa-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: #fff;
+    background: #25d366;
+  }
+  .lm-wa-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    animation: lm-wa-ping 2.4s ease-out infinite;
+  }
+  @keyframes lm-wa-ping {
+    from {
+      box-shadow: 0 0 0 0 color-mix(in oklab, #25d366 55%, transparent);
+    }
+    70%,
+    to {
+      box-shadow: 0 0 0 12px transparent;
+    }
+  }
+  .lm-social {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    background: var(--panel);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: color 150ms, border-color 150ms;
+  }
+  .lm-social:hover {
+    color: var(--ink);
+    border-color: var(--ink-2);
+  }
+  .lm-social-dark {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    color: #c9d3ea;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    transition: color 150ms, background-color 150ms;
+  }
+  .lm-social-dark:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  /* ── The team photo ────────────────────────────────────────────────────── */
+
+  .lm-team {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-1deg);
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-team:hover {
+    transform: rotate(0deg) scale(1.01);
+  }
+  .lm-team-tag {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: color-mix(in oklab, var(--panel) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* ── Scroll reveal (only once JS has said it will reveal) ──────────────── */
+
+  .lm-js .lm-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-js .lm-reveal[data-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── Dark band (footer and the closing call to action) ─────────────────── */
+
+  .lm-ink {
+    background: var(--navy);
+    color: #dfe6f5;
+    --ink: #ffffff;
+    --ink-2: #c9d3ea;
+    --muted: #94a1c2;
+    --line: rgb(255 255 255 / 0.1);
+    --line-2: rgb(255 255 255 / 0.18);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lm-root *,
-  .lm-marquee-track {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.001ms !important;
+  .lm-root *::before,
+  .lm-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .lm-root .lm-dollar path {
+    stroke-dashoffset: 0;
+  }
+  .lm-js .lm-reveal {
+    opacity: 1;
+    transform: none;
   }
 }
