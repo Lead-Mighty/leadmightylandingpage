@@ -19,7 +19,8 @@ const BEAT_MS = 6200;
 /**
  * The hero's picture: the real payroll screen behind, the AI working in front
  * of it. A beat plays (receipt, voice, import), then the assistant says what
- * it did, typing the line out while her mouth moves.
+ * it did, typing the line out while her mouth moves. On a phone the screens are
+ * too small to read, so only the assistant stays, full width.
  */
 export function HeroScene({ className = "xl:-ml-[4%] xl:w-[114%] xl:max-w-none" }: { className?: string }) {
   const reduced = useReducedMotion();
@@ -59,11 +60,11 @@ export function HeroScene({ className = "xl:-ml-[4%] xl:w-[114%] xl:max-w-none" 
   const hr = PRODUCTS[0].hero;
 
   return (
-    <div className={cn("lm-scene relative mx-auto aspect-[5/4] w-full max-w-[40rem]", className)}>
+    <div className={cn("lm-scene relative mx-auto w-full max-w-[40rem] md:aspect-[5/4]", className)}>
       <div className="lm-glow" aria-hidden />
 
       {/* The product, at rest behind the AI. */}
-      <div className="lm-screen lm-float absolute top-[4%] right-0 w-[88%]">
+      <div className="lm-screen lm-float absolute top-[4%] right-0 w-[88%] max-md:hidden">
         <div className="lm-screen-bar" aria-hidden>
           <i />
           <i />
@@ -74,7 +75,7 @@ export function HeroScene({ className = "xl:-ml-[4%] xl:w-[114%] xl:max-w-none" 
       </div>
 
       {/* The AI at work. */}
-      <div className="lm-float-card absolute top-[30%] right-[-2%] hidden w-[58%] sm:block">
+      <div className="lm-float-card absolute top-[30%] right-[-2%] hidden w-[58%] md:block">
         <div className="lm-ai-card">
           <p className="lm-label mb-2.5 flex items-center gap-1.5" style={{ color: "var(--violet)" }}>
             <span className="lm-dot lm-pulse" style={{ background: "var(--violet)" }} />
@@ -87,7 +88,7 @@ export function HeroScene({ className = "xl:-ml-[4%] xl:w-[114%] xl:max-w-none" 
       </div>
 
       {/* The assistant. */}
-      <div className="lm-float-slow absolute bottom-[2%] left-0 w-[64%] sm:w-[52%]">
+      <div className="lm-float-slow relative w-full md:absolute md:bottom-[2%] md:left-0 md:w-[52%]">
         <div className="lm-ai-card flex items-start gap-3">
           <div className="relative flex-none">
             <TalkingAvatar talking={talking} className="h-14 w-14" />
@@ -100,7 +101,7 @@ export function HeroScene({ className = "xl:-ml-[4%] xl:w-[114%] xl:max-w-none" 
                 · {talking ? "speaking" : "listening"}
               </span>
             </p>
-            <p className="mt-1 min-h-[2.6em] text-[12.5px] leading-snug" style={{ color: "var(--ink-2)" }} aria-live="off">
+            <p className="mt-1 min-h-[2.6em] text-[14px] leading-snug md:text-[12.5px]" style={{ color: "var(--ink-2)" }} aria-live="off">
               {b.says.slice(0, typed)}
               {talking && <span className="lm-caret" aria-hidden />}
             </p>

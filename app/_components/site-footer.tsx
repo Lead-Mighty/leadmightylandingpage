@@ -7,8 +7,8 @@ import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 export function SiteFooter() {
   return (
     <footer className="lm-ink">
-      <div className="lm-container py-20">
-        <div className="flex flex-col gap-8 border-b pb-16 md:flex-row md:items-end md:justify-between" style={{ borderColor: "var(--line)" }}>
+      <div className="lm-container py-14 md:py-20">
+        <div className="flex flex-col gap-8 border-b pb-12 md:flex-row md:pb-16 md:items-end md:justify-between" style={{ borderColor: "var(--line)" }}>
           <h2 className="lm-h2 max-w-xl">Start with one module. Add the rest when you need them.</h2>
           <div className="flex flex-wrap gap-3">
             <a href={SIGN_UP} className="lm-btn lm-btn-primary">
@@ -24,8 +24,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="grid gap-12 pt-14 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
-          <div>
+        {/* Two columns of links on a phone; the long contact column takes a full row. */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:gap-12 md:pt-14">
+          <div className="col-span-2 md:col-span-1">
             <Logo white className="h-6" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
               HR, accounting and help desk software, built and supported in Singapore.
@@ -53,7 +54,7 @@ export function SiteFooter() {
             <li><Link href="/#contact" className="hover:text-white">Contact</Link></li>
           </FooterCol>
 
-          <FooterCol title="Customers">
+          <FooterCol title="Customers" className="col-span-2 md:col-span-1">
             <li><a href={SIGN_IN} className="hover:text-white">Log in</a></li>
             <li><a href={`${APP_URL}/guides`} className="hover:text-white">Video guides</a></li>
             <li><a href={`${APP_URL}/support`} className="hover:text-white">Support</a></li>
@@ -62,7 +63,7 @@ export function SiteFooter() {
           </FooterCol>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 md:mt-16">
           <p className="text-xs" style={{ color: "var(--muted)" }}>
             © {new Date().getFullYear()} Lead Mighty. Prices in Singapore dollars.
           </p>
@@ -83,9 +84,9 @@ export function SiteFooter() {
   );
 }
 
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterCol({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
   return (
-    <div>
+    <div className={className}>
       <h3 className="lm-label" style={{ color: "var(--muted)" }}>
         {title}
       </h3>

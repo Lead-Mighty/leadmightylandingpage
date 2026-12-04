@@ -8,11 +8,12 @@ const TO_DESK = ["Who's on leave"];
 /**
  * The three products as one system: HRMS in the middle, data flowing out to
  * Accounting and Help Desk. Horizontal on wide screens, vertical on phones;
- * the packets are CSS animations along each pipe, one at a time.
+ * the packets are CSS animations along each pipe, one at a time. A phone gets
+ * the sentence without the diagram, which would take two screens to draw.
  */
 export function SyncDiagram() {
   return (
-    <div className="lm-reveal mt-20">
+    <div className="lm-reveal mt-14 md:mt-20">
       <div className="text-center">
         <p className="lm-eyebrow inline-flex items-center gap-2" style={{ color: "var(--violet)" }}>
           <RefreshCw className="lm-spin h-3.5 w-3.5" /> Always in sync
@@ -23,7 +24,7 @@ export function SyncDiagram() {
         </p>
       </div>
 
-      <div className="lm-sync mt-12">
+      <div className="lm-sync mt-12 max-md:hidden">
         <Node slug="help-desk" name="Help Desk" note="Routes calls around leave" />
         <Pipe dir="left" labels={TO_DESK} />
         <Node slug="hrms" name="HRMS" note="One login, one company record" hub />

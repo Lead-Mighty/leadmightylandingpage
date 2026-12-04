@@ -8,6 +8,7 @@ import { WhySection } from "./_components/why-section";
 import { FaqSection } from "./_components/faq-section";
 import { ContactSection } from "./_components/contact-section";
 import { SiteFooter } from "./_components/site-footer";
+import { MobileDock } from "./_components/mobile-dock";
 import { QuoteProvider } from "./_components/quote";
 import { RevealObserver } from "./_components/reveal-observer";
 import { PRODUCT_BY_SLUG } from "./_components/site-data";
@@ -28,6 +29,7 @@ export default function LandingPage() {
         <ContactSection />
       </main>
       <SiteFooter />
+      <MobileDock />
       <RevealObserver />
     </QuoteProvider>
   );

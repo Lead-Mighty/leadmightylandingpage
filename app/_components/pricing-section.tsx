@@ -1,7 +1,8 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { MODULE_ICONS } from "./module-icons";
 import { Dollar } from "./dollar";
 import { Stepper, useQuote } from "./quote";
@@ -24,6 +25,8 @@ import {
 export function PricingSection() {
   const q = useQuote();
   const picked = MODULES.filter((m) => q.modules.has(m.key));
+  // A phone folds the free extras away until asked; wider screens always show them.
+  const [included, setIncluded] = React.useState(false);
 
   return (
     <section id="pricing" className="lm-section lm-rule" style={{ background: "var(--panel)" }}>
@@ -41,7 +44,7 @@ export function PricingSection() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-10">
+        <div className="mt-10 grid gap-6 md:mt-14 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-10">
           {/* ── What you can buy ──────────────────────────────────────── */}
           <div className="grid gap-6">
             <div className="lm-card p-5 sm:p-6">
@@ -206,13 +209,27 @@ export function PricingSection() {
         </div>
 
         {/* ── Included, and Enterprise ──────────────────────────────────── */}
-        <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-10">
+        <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-10">
           <div>
             <h3 className="lm-h3">Included with every seat</h3>
             <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
               Whatever modules someone has, they also get these at no charge.
             </p>
-            <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            <button
+              type="button"
+              className="lm-link mt-4 text-sm md:hidden"
+              aria-expanded={included}
+              aria-controls="lm-included"
+              onClick={() => setIncluded((v) => !v)}
+            >
+              {included ? "Hide the list" : `See all ${INCLUDED.length}`}
+              <ChevronDown
+                className="h-3.5 w-3.5 transition-transform duration-200"
+                style={{ transform: included ? "rotate(180deg)" : "none" }}
+                aria-hidden
+              />
+            </button>
+            <ul id="lm-included" className={`mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2 ${included ? "" : "max-md:hidden"}`}>
               {INCLUDED.map((f) => (
                 <li key={f.name} className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--blue)" }} />

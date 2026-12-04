@@ -55,7 +55,7 @@ export function ModuleExplorer() {
 
         <AiStrip />
 
-        <div className="mt-20 grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
+        <div className="mt-14 grid gap-6 md:mt-20 md:gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
           <div
             ref={list}
             role="tablist"
@@ -111,7 +111,7 @@ export function ModuleExplorer() {
                 </Link>
               </div>
             </div>
-            <ShotPair key={m.key} admin={m.shot} app={m.appShot} url={`hr.leadmighty.com/${m.key.replace("_", "-")}`} className="mt-6" />
+            <ShotPair key={m.key} admin={m.shot} app={m.appShot} url={`hr.leadmighty.com/${m.key.replace("_", "-")}`} className="mt-6 max-md:hidden" />
           </div>
         </div>
       </div>

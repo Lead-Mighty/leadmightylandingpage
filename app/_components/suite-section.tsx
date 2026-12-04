@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { PRODUCTS, money } from "./site-data";
+import { SwipeRow } from "./swipe-row";
 import { SyncDiagram } from "./sync-diagram";
 
 export function SuiteSection() {
@@ -14,7 +15,8 @@ export function SuiteSection() {
           <p className="lm-lead mx-auto mt-4 max-w-md">Use one, or all three on a single login.</p>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        {/* A phone swipes through the three, without their screenshots. */}
+        <SwipeRow label="Products" className="mt-10 md:mt-14 md:grid md:gap-5 lg:grid-cols-3">
           {PRODUCTS.map((p) => (
             <Link
               key={p.slug}
@@ -50,7 +52,7 @@ export function SuiteSection() {
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
-              <div className="relative mt-auto ml-6 h-80 overflow-hidden rounded-tl-xl border-t border-l" style={{ borderColor: "var(--line-2)", background: "var(--panel)" }}>
+              <div className="relative mt-auto ml-6 h-80 overflow-hidden max-md:hidden rounded-tl-xl border-t border-l" style={{ borderColor: "var(--line-2)", background: "var(--panel)" }}>
                 <Image
                   src={p.hero.src}
                   alt={p.hero.alt}
@@ -62,7 +64,7 @@ export function SuiteSection() {
               </div>
             </Link>
           ))}
-        </div>
+        </SwipeRow>
 
         <SyncDiagram />
       </div>

@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Loader2, Mail, Phone } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 import { CONTACT, PRODUCTS } from "./site-data";
 
@@ -20,6 +21,17 @@ type FormValues = z.infer<typeof schema>;
 
 export function ContactSection() {
   const [done, setDone] = React.useState(false);
+  // On a phone WhatsApp leads and the form waits behind a button; wider
+  // screens always show it.
+  const [formOpen, setFormOpen] = React.useState(false);
+  const focusForm = React.useRef(false);
+
+  // Opened by its button: put the cursor in the first field once it's shown.
+  React.useEffect(() => {
+    if (!formOpen || !focusForm.current) return;
+    focusForm.current = false;
+    document.getElementById("c-name")?.focus();
+  }, [formOpen]);
 
   const {
     register,
@@ -36,7 +48,9 @@ export function ContactSection() {
   React.useEffect(() => {
     const onSelect = (e: Event) => {
       const name = (e as CustomEvent<string>).detail;
-      if (name) setValue("product", name);
+      if (!name) return;
+      setValue("product", name);
+      setFormOpen(true);
     };
     window.addEventListener("lm-select-product", onSelect);
     return () => window.removeEventListener("lm-select-product", onSelect);
@@ -110,7 +124,7 @@ export function ContactSection() {
             </li>
           </ul>
 
-          <div className="mt-6 flex gap-2.5">
+          <div className="mt-6 flex flex-wrap gap-2.5">
             <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="lm-social" aria-label={`Instagram ${CONTACT.instagram.handle}`}>
               <InstagramIcon className="h-[18px] w-[18px]" />
               {CONTACT.instagram.handle}
@@ -122,7 +136,21 @@ export function ContactSection() {
           </div>
         </div>
 
-        <div className="lm-card p-6 md:p-8">
+        <button
+          type="button"
+          className="lm-btn lm-btn-ghost -mt-4 w-full whitespace-normal text-center md:hidden"
+          aria-expanded={formOpen}
+          aria-controls="lm-contact-form"
+          hidden={formOpen}
+          onClick={() => {
+            focusForm.current = true;
+            setFormOpen(true);
+          }}
+        >
+          <Mail className="h-4 w-4" /> Prefer email? Send us a message
+        </button>
+
+        <div id="lm-contact-form" className={cn("lm-card p-6 md:p-8", !formOpen && "max-md:hidden")}>
           {done ? (
             <div className="flex min-h-[22rem] flex-col items-center justify-center text-center">
               <CheckCircle2 className="h-9 w-9" style={{ color: "var(--blue)" }} />
