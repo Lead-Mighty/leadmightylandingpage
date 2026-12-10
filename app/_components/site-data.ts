@@ -2,7 +2,9 @@
 //
 // Prices mirror the rate card in the HRMS repo (`convex/lib/plans.ts`):
 // modules are priced per person per month, Accounting is a flat price per
-// company, and a Help Desk agent is a licence per person. Figures are SGD; the
+// company, and a Help Desk agent is a licence per person. (Accounting and Help
+// Desk are the exception for now — see the note at `ACCOUNTING_PRICE`.) The
+// packages are sized from the module prices, not priced. Figures are SGD; the
 // site prints them as "$" and says SGD once, in the pricing small print. If a
 // price changes there, change it here — nothing else on the site holds one.
 //
@@ -172,6 +174,64 @@ export const MODULE_BY_KEY = Object.fromEntries(MODULES.map((m) => [m.key, m])) 
   HrModule
 >;
 
+/** The modules a package's picks come from: every one on the $1 base rate. */
+export const PICKABLE = MODULES.filter((m) => m.price === 1);
+
+/** Priced above the base rate, so never a pick: in Mighty, an add-on below it. */
+export const EXTRAS = MODULES.filter((m) => m.price !== 1);
+
+/* ── Packages: a way to size the quote, not a different price ────────── */
+
+// A package is only how many $1 modules each person gets. The bill is still
+// worked out module by module, so a package costs exactly what its modules
+// add up to — there is no package discount to keep in step with the app.
+
+export type PackageKey = "essentials" | "growth" | "mighty";
+
+export type HrPackage = {
+  key: PackageKey;
+  name: string;
+  /** How many $1 modules each person picks; `null` takes every module. */
+  picks: number | null;
+  line: string;
+};
+
+export const PACKAGES: HrPackage[] = [
+  {
+    key: "essentials",
+    name: "Essentials",
+    picks: 3,
+    line: "The basics, such as leave, claims and payroll.",
+  },
+  {
+    key: "growth",
+    name: "Growth",
+    picks: 5,
+    line: "Bring attendance and appraisals off spreadsheets too.",
+  },
+  {
+    key: "mighty",
+    name: "Mighty",
+    picks: null,
+    line: "Every module on every person, Projects & Tasks included.",
+  },
+];
+
+export const PACKAGE_BY_KEY = Object.fromEntries(PACKAGES.map((p) => [p.key, p])) as Record<
+  PackageKey,
+  HrPackage
+>;
+
+/** A package's price per person per month: its picks at $1, or every module. */
+export function packagePrice(p: HrPackage) {
+  return p.picks ?? MODULES.reduce((sum, m) => sum + m.price, 0);
+}
+
+/** How many modules a package puts on each person. */
+export function packageSize(p: HrPackage) {
+  return p.picks ?? MODULES.length;
+}
+
 /** What every seat carries at no extra charge, whichever modules are on it. */
 export const INCLUDED = [
   { name: "Employee directory", note: "Profiles, documents and the org chart" },
@@ -183,8 +243,11 @@ export const INCLUDED = [
 
 /* ── Add-ons priced another way ──────────────────────────────────────── */
 
-export const ACCOUNTING_PRICE = 35; // per company, per month
-export const AGENT_PRICE = 9; // per Help Desk agent, per month
+// Ahead of the app's rate card (`ADDON_MONTHLY_CENTS.accounting`,
+// `SEAT_ADDON_CENTS.helpdesk_agent`), which still bills $35 and $9 until the
+// matching Stripe prices exist.
+export const ACCOUNTING_PRICE = 49; // per company, per month
+export const AGENT_PRICE = 29; // per Help Desk agent, per month
 export const TRIAL_DAYS = 30;
 export const TRIAL_SEATS = 30;
 

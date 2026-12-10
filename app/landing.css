@@ -434,6 +434,138 @@
     outline: none;
   }
 
+  /* ── Packages: how many modules, as slots ──────────────────────────────── */
+
+  /* A pricing step's heading. Numbered because the steps are an order: the
+     package, then the headcount, then which modules. */
+  .lm-q-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+  .lm-q-n {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-2);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .lm-pkg {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 1.2rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: border-color 150ms, background-color 150ms, box-shadow 150ms;
+  }
+  .lm-pkg:hover {
+    border-color: var(--line-2);
+  }
+  .lm-pkg:has(input:checked) {
+    border-color: var(--blue);
+    background: color-mix(in oklab, var(--wash) 60%, var(--panel));
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--blue) 14%, transparent), var(--shadow);
+  }
+  .lm-pkg:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+  .lm-pkg-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    font-size: 1.35rem;
+    line-height: 1.1;
+  }
+  .lm-pkg:has(input:checked) .lm-pkg-name {
+    color: var(--blue);
+  }
+  /* What this package comes to at the headcount below: the first answer to
+     "what will I pay", before anything else is set. */
+  .lm-pkg-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--line-2);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .lm-pkg-foot .lm-tally {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* One slot per module. A package fills as many as it includes; picking one
+     fills them left to right. */
+  .lm-meter {
+    display: flex;
+    gap: 3px;
+    margin-top: 0.85rem;
+  }
+  .lm-meter > i {
+    flex: 1;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--line);
+    transition: background-color 220ms;
+  }
+  .lm-meter > i[data-on="true"] {
+    background: var(--muted-2);
+  }
+  .lm-pkg:has(input:checked) .lm-meter > i[data-on="true"] {
+    background: var(--blue);
+  }
+  .lm-pkg:has(input:checked) .lm-meter > i {
+    transition-delay: calc(var(--i, 0) * 35ms);
+  }
+  .lm-meter[data-compact="true"] {
+    margin-top: 0;
+  }
+  .lm-meter[data-compact="true"] > i {
+    flex: none;
+    width: 14px;
+  }
+  .lm-meter[data-compact="true"] > i[data-on="true"] {
+    background: var(--blue);
+  }
+
+  /* A module that can't be ticked: the package is full. Faded, but still
+     focusable, so pressing it can say why. */
+  .lm-rate-row[aria-disabled="true"] {
+    cursor: default;
+  }
+  .lm-rate-row[aria-disabled="true"][aria-checked="false"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .lm-rate-row[aria-disabled="true"]:hover {
+    background: transparent;
+  }
+  .lm-pick-full {
+    color: var(--amber);
+  }
+  .lm-pick-full[data-show="true"] {
+    margin-top: 0.6rem;
+  }
+
   .lm-range {
     -webkit-appearance: none;
     appearance: none;

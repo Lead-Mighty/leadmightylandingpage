@@ -7,11 +7,11 @@ import { ACCOUNTING_PRICE, AGENT_PRICE, TRIAL_DAYS, TRIAL_SEATS } from "./site-d
 const FAQS = [
   {
     q: "What counts as a person?",
-    a: "Anyone you give modules to. You pay for each module on each person's seat, so someone with Leave and Claims costs $2 a month. Former employees and people with no modules cost nothing.",
+    a: "Anyone you put on a package. Each person costs their package's price a month, so 25 people on Essentials is $75. Former employees and people with no modules cost nothing.",
   },
   {
-    q: "Can different people have different modules?",
-    a: "Yes, and that's the point. Put your field staff on Attendance and Leave, your office on Leave, Claims and Payroll, and your project team on Timesheets and Projects. Each group pays for its own set.",
+    q: "Can different people be on different packages?",
+    a: "Yes, and that's the point. Put your field staff on Essentials with Attendance, Leave and Claims, your office on Growth, and your project team on Mighty. Each group pays for its own package.",
   },
   {
     q: "Do I need the HRMS to use Accounting or Help Desk?",
@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: "What does the free trial include?",
-    a: `${TRIAL_DAYS} days with the modules you pick, for up to ${TRIAL_SEATS} people. After that, the plan is simply the modules you keep.`,
+    a: `${TRIAL_DAYS} days with the modules you pick, for up to ${TRIAL_SEATS} people. After that, you pay for the package each person is on.`,
   },
   {
     q: "Is there an annual discount?",
