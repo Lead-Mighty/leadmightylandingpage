@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { MODULE_ICONS } from "./module-icons";
 import { Dollar } from "./dollar";
-import { Stepper, useQuote } from "./quote";
+import { Stepper, packagePerPerson, useQuote } from "./quote";
 import {
   ACCOUNTING_PRICE,
   AGENT_PRICE,
@@ -18,17 +18,18 @@ import {
   TRIAL_DAYS,
   TRIAL_SEATS,
   money,
+  PACKAGE_BY_KEY,
   packagePrice,
-  packageSize,
   type HrModule,
+  type PackageKey,
 } from "./site-data";
 
 /** The headcount slider's reach; the box beside it takes any number. */
 const SLIDER_MAX = 300;
 
 /**
- * The full quote, built in the order a buyer thinks: how many modules (the
- * package), for how many people, and which ones. Accounting per company and
+ * The full quote, built in the order a buyer thinks: a package and the modules
+ * in it, side by side so they compare, then how many people. Accounting per company and
  * Help Desk per agent sit beside it on the same bill. Laid out as the two
  * halves of an order — what you can buy, and what you're paying.
  */
@@ -36,10 +37,13 @@ export function PricingSection() {
   const q = useQuote();
   // A phone folds the free extras away until asked; wider screens always show them.
   const [included, setIncluded] = React.useState(false);
-  // Said once, when a full package is asked for one more module.
-  const [full, setFull] = React.useState(false);
+  // Which package, if any, was just asked for one more module than it holds.
+  const [full, setFull] = React.useState<PackageKey | null>(null);
 
-  const size = q.plan.picks;
+  const choose = (key: PackageKey) => {
+    setFull(null);
+    q.choosePackage(key);
+  };
 
   return (
     <section id="pricing" className="lm-section lm-rule" style={{ background: "var(--panel)" }}>
@@ -52,9 +56,7 @@ export function PricingSection() {
             Pick how many you need.
           </h2>
           <p className="lm-lead mt-5 max-w-2xl">
-            Every module is $1 per person a month, and Projects & Tasks is $2. A package is simply how
-            many each person gets. No platform fee, no headcount bands, and you can move between
-            packages any month.
+            Every module is $1 per person a month, and Projects & Tasks is $2.
           </p>
         </div>
 
@@ -69,51 +71,120 @@ export function PricingSection() {
               </legend>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 {PACKAGES.map((p) => {
-                  const price = packagePrice(p);
+                  const all = p.picks === null;
+                  const mine = q.picks[p.key];
+                  const added = q.extras[p.key];
+                  const open = all ? 0 : Math.max(0, (p.picks ?? 0) - mine.length);
+                  const count = all ? MODULES.length : mine.length + added.length;
+                  const perPerson = packagePerPerson(q, p.key);
                   return (
-                    <label key={p.key} className="lm-pkg" data-testid={`package-${p.key}`}>
-                      <input
-                        type="radio"
-                        name="package"
-                        value={p.key}
-                        className="sr-only"
-                        checked={q.pkg === p.key}
-                        onChange={() => {
-                          setFull(false);
-                          q.choosePackage(p.key);
-                        }}
-                      />
-                      <span className="flex items-baseline justify-between gap-3">
-                        <span className="lm-pkg-name">{p.name}</span>
-                        <span className="lm-label">
-                          {p.picks === null ? `All ${MODULES.length}` : `${p.picks} modules`}
+                    <div
+                      key={p.key}
+                      className="lm-pkg"
+                      data-tier={p.key}
+                      data-on={q.pkg === p.key}
+                      data-testid={`package-${p.key}`}
+                      // The radio is the keyboard's way in; a click anywhere on the card is the mouse's.
+                      onClick={() => q.pkg !== p.key && choose(p.key)}
+                    >
+                      <label className="block cursor-pointer">
+                        <input
+                          type="radio"
+                          name="package"
+                          value={p.key}
+                          className="sr-only"
+                          checked={q.pkg === p.key}
+                          onChange={() => choose(p.key)}
+                        />
+                        <span className="flex items-baseline justify-between gap-3">
+                          <span className="lm-pkg-name">{p.name}</span>
+                          <span className="lm-label">
+                            {all ? `All ${MODULES.length}` : `${p.picks} modules`}
+                          </span>
                         </span>
-                      </span>
-                      <Meter filled={packageSize(p)} of={MODULES.length} />
-                      <span className="mt-4 flex items-baseline gap-1.5">
-                        <span className="lm-total text-[2.4rem] leading-none">{money(price)}</span>
-                        <span className="text-sm" style={{ color: "var(--muted)" }}>
-                          per person / month
+                        <span className="mt-2 flex items-baseline gap-1.5">
+                          <span className="lm-total text-[2.1rem] leading-none">{money(packagePrice(p))}</span>
+                          <span className="text-sm" style={{ color: "var(--muted)" }}>
+                            per person / month
+                          </span>
                         </span>
-                      </span>
-                      <span className="mb-4 mt-2 block text-sm" style={{ color: "var(--ink-2)" }}>
-                        {p.line}
-                      </span>
-                      <span className="lm-pkg-foot lm-mono">
+                      </label>
+                      <Meter on={count} open={open} of={MODULES.length} />
+
+                      <div className="lm-pkg-list">
+                        <p className="lm-label mb-1 flex justify-between gap-2">
+                          <span>{all ? "Every module" : `Pick ${p.picks}`}</span>
+                          {!all && (
+                            <span style={{ color: open ? "var(--muted)" : "var(--tier)" }}>
+                              {mine.length} of {p.picks}
+                            </span>
+                          )}
+                        </p>
+                        <ul>
+                          {PICKABLE.map((m) => {
+                            const on = all || mine.includes(m.key);
+                            const locked = all || (!on && open === 0);
+                            return (
+                              <li key={m.key}>
+                                <ModuleRow
+                                  module={m}
+                                  on={on}
+                                  locked={locked}
+                                  price={money(m.price)}
+                                  onClick={(e) => {
+                                    if (all) return;
+                                    e.stopPropagation();
+                                    if (locked) {
+                                      q.choosePackage(p.key);
+                                      setFull(p.key);
+                                    } else {
+                                      setFull(null);
+                                      q.togglePick(p.key, m.key);
+                                    }
+                                  }}
+                                />
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        <ul className="lm-pkg-extras">
+                          {EXTRAS.map((m) => (
+                            <li key={m.key}>
+                              <ModuleRow
+                                module={m}
+                                on={all || added.includes(m.key)}
+                                locked={all}
+                                price={all ? money(m.price) : `+${money(m.price)}`}
+                                onClick={(e) => {
+                                  if (all) return;
+                                  e.stopPropagation();
+                                  setFull(null);
+                                  q.toggleExtra(p.key, m.key);
+                                }}
+                              />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <p className="lm-pkg-foot lm-mono">
                         <span>
                           {q.people.toLocaleString("en-SG")} {q.people === 1 ? "person" : "people"}
                         </span>
                         <span>
-                          <span key={q.people} className="lm-tally">
-                            {money(price * q.people)}
+                          <span key={`${q.people}-${perPerson}`} className="lm-tally">
+                            {money(perPerson * q.people)}
                           </span>
                           /mo
                         </span>
-                      </span>
-                    </label>
+                      </p>
+                    </div>
                   );
                 })}
               </div>
+              <p className="lm-pick-full text-sm" role="status" data-show={full !== null}>
+                {full ? `${PACKAGE_BY_KEY[full].name} is full. Untick one to swap it, or move up a package.` : ""}
+              </p>
             </fieldset>
 
             {/* 2 · Headcount */}
@@ -140,78 +211,6 @@ export function PricingSection() {
                   </div>
                 </div>
                 <Stepper value={q.people} onChange={q.setPeople} label="employees" min={1} />
-              </div>
-            </section>
-
-            {/* 3 · Modules */}
-            <section aria-labelledby="pricing-modules">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                <h3 id="pricing-modules" className="lm-q-head">
-                  <span className="lm-q-n" aria-hidden>3</span>
-                  {size === null ? "Every module is in" : `Pick your ${size} modules`}
-                </h3>
-                {size !== null && (
-                  <p className="flex items-center gap-2.5" aria-live="polite">
-                    <Meter filled={q.picks.length} of={size} compact />
-                    <span className="lm-mono text-xs" style={{ color: q.open ? "var(--muted)" : "var(--ink)" }}>
-                      {q.picks.length} of {size} picked
-                    </span>
-                  </p>
-                )}
-              </div>
-
-              <div className="lm-card mt-4 p-5 sm:p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-sm" style={{ color: "var(--ink-2)" }}>
-                    {size === null
-                      ? "Mighty puts all of them on every person."
-                      : "Any mix of these. Swap them whenever you like."}
-                  </p>
-                  <p className="lm-label">per person / month</p>
-                </div>
-                <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
-                  {PICKABLE.map((m) => {
-                    const on = q.all || q.picks.includes(m.key);
-                    const locked = q.all || (!on && q.open === 0);
-                    return (
-                      <li key={m.key}>
-                        <ModuleRow
-                          module={m}
-                          on={on}
-                          locked={locked}
-                          price={money(m.price)}
-                          onClick={() => {
-                            if (q.all) return;
-                            setFull(locked);
-                            if (!locked) q.togglePick(m.key);
-                          }}
-                        />
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className="lm-pick-full text-sm" role="status" data-show={full}>
-                  {full && size !== null
-                    ? `All ${size} picked. Untick one to swap it, or move up a package.`
-                    : ""}
-                </p>
-
-                <div className="mt-4 border-t pt-4" style={{ borderColor: "var(--line)" }}>
-                  <p className="lm-label">{q.all ? "Also included" : "Add on to any package"}</p>
-                  <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
-                    {EXTRAS.map((m) => (
-                      <li key={m.key}>
-                        <ModuleRow
-                          module={m}
-                          on={q.all || q.extras.has(m.key)}
-                          locked={q.all}
-                          price={q.all ? money(m.price) : `+${money(m.price)}`}
-                          onClick={() => !q.all && q.toggleExtra(m.key)}
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </div>
             </section>
 
@@ -405,12 +404,15 @@ export function PricingSection() {
   );
 }
 
-/** A package's size as a row of module slots: filled for each one it includes. */
-function Meter({ filled, of, compact = false }: { filled: number; of: number; compact?: boolean }) {
+/**
+ * One slot per module: filled for each module the package has, tinted for each
+ * it can still take, blank for the rest.
+ */
+function Meter({ on, open, of }: { on: number; open: number; of: number }) {
   return (
-    <span className="lm-meter" data-compact={compact} aria-hidden>
+    <span className="lm-meter" aria-hidden>
       {Array.from({ length: of }, (_, i) => (
-        <i key={i} data-on={i < filled} style={{ ["--i" as string]: i }} />
+        <i key={i} data-state={i < on ? "on" : i < on + open ? "open" : "off"} style={{ ["--i" as string]: i }} />
       ))}
     </span>
   );
@@ -427,7 +429,7 @@ function ModuleRow({
   on: boolean;
   locked: boolean;
   price: string;
-  onClick: () => void;
+  onClick: (e: React.MouseEvent) => void;
 }) {
   const Icon = MODULE_ICONS[m.key];
   return (
@@ -436,20 +438,16 @@ function ModuleRow({
       role="checkbox"
       aria-checked={on}
       aria-disabled={locked || undefined}
-      className="lm-rate-row"
+      className="lm-rate-row lm-pkg-row"
+      title={m.line}
       onClick={onClick}
     >
       <span className="lm-tick" aria-hidden>
         <Check className="h-3 w-3" strokeWidth={3.5} />
       </span>
       <Icon className="lm-mod-icon" aria-hidden />
-      <span className="min-w-0 flex-1">
-        <span className="block whitespace-nowrap font-medium">{m.name}</span>
-        <span className="block text-xs" style={{ color: "var(--muted)" }}>
-          {m.line}
-        </span>
-      </span>
-      <span className="lm-price self-start pt-0.5">{price}</span>
+      <span className="min-w-0 flex-1 truncate">{m.name}</span>
+      <span className="lm-price">{price}</span>
     </button>
   );
 }

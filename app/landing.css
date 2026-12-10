@@ -462,63 +462,128 @@
     color: var(--ink-2);
   }
 
+  /* Each package has a colour, and the colour deepens as the package grows:
+     sky, then the brand blue, then the HRMS blue-to-violet. Kept clear of
+     Accounting's green and Help Desk's amber. */
+  .lm-pkg[data-tier="essentials"] {
+    --tier: #0e8fd6;
+    --tier-2: #0e8fd6;
+  }
+  .lm-pkg[data-tier="growth"] {
+    --tier: #1e56e8;
+    --tier-2: #1e56e8;
+  }
+  .lm-pkg[data-tier="mighty"] {
+    --tier: #1e56e8;
+    --tier-2: #6d4aff;
+  }
+
   .lm-pkg {
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 1.15rem 1.2rem 1rem;
+    padding: 1.05rem 1rem 0.9rem;
     border: 1.5px solid var(--line);
     border-radius: var(--radius);
     background: var(--panel);
     box-shadow: var(--shadow);
+    overflow: hidden;
     cursor: pointer;
     transition: border-color 150ms, background-color 150ms, box-shadow 150ms;
+  }
+  /* The package's colour along the top edge. */
+  .lm-pkg::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--tier), var(--tier-2));
   }
   .lm-pkg:hover {
     border-color: var(--line-2);
   }
-  .lm-pkg:has(input:checked) {
-    border-color: var(--blue);
-    background: color-mix(in oklab, var(--wash) 60%, var(--panel));
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--blue) 14%, transparent), var(--shadow);
+  .lm-pkg[data-on="true"] {
+    border-color: color-mix(in oklab, var(--tier) 70%, var(--tier-2));
+    background: color-mix(in oklab, var(--tier-2) 4%, var(--panel));
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--tier) 14%, transparent), var(--shadow);
   }
   .lm-pkg:has(input:focus-visible) {
-    outline: 2px solid var(--blue);
+    outline: 2px solid var(--tier);
     outline-offset: 3px;
   }
   .lm-pkg-name {
     font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: -0.025em;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     line-height: 1.1;
+    background: linear-gradient(90deg, var(--tier), var(--tier-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .lm-pkg:has(input:checked) .lm-pkg-name {
-    color: var(--blue);
+
+  /* The checklist inside a package: one line per module, no descriptions
+     (they're on hover), so three packages fit side by side. */
+  .lm-pkg-list {
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
   }
-  /* What this package comes to at the headcount below: the first answer to
-     "what will I pay", before anything else is set. */
+  .lm-pkg-row {
+    gap: 0.5rem;
+    padding: 0.3rem 0.35rem;
+    margin-inline: -0.35rem;
+    width: calc(100% + 0.7rem);
+    font-size: 0.86rem;
+  }
+  .lm-pkg-row > .lm-mod-icon {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+  .lm-pkg-row > .lm-price {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .lm-pkg [aria-checked="true"] > .lm-tick {
+    background: var(--tier);
+    border-color: var(--tier);
+  }
+  .lm-pkg[data-tier="mighty"] [aria-checked="true"] > .lm-tick {
+    background: linear-gradient(135deg, var(--tier), var(--tier-2));
+    border-color: transparent;
+  }
+  .lm-pkg-extras {
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px dashed var(--line-2);
+  }
+
+  /* What this package comes to at the headcount below. */
   .lm-pkg-foot {
     display: flex;
     justify-content: space-between;
     gap: 0.5rem;
     margin-top: auto;
-    padding-top: 0.8rem;
+    padding-top: 0.7rem;
     border-top: 1px dashed var(--line-2);
     font-size: 0.78rem;
     color: var(--muted);
+  }
+  .lm-pkg-list + .lm-pkg-foot {
+    margin-top: 0.7rem;
   }
   .lm-pkg-foot .lm-tally {
     color: var(--ink);
     font-weight: 600;
   }
 
-  /* One slot per module. A package fills as many as it includes; picking one
-     fills them left to right. */
+  /* One slot per module: the package's colour for each it has, a tint of it
+     for each it can still take. Choosing a package fills them left to right. */
   .lm-meter {
     display: flex;
     gap: 3px;
-    margin-top: 0.85rem;
+    margin-top: 0.8rem;
   }
   .lm-meter > i {
     flex: 1;
@@ -526,25 +591,24 @@
     border-radius: 2px;
     background: var(--line);
     transition: background-color 220ms;
-  }
-  .lm-meter > i[data-on="true"] {
-    background: var(--muted-2);
-  }
-  .lm-pkg:has(input:checked) .lm-meter > i[data-on="true"] {
-    background: var(--blue);
-  }
-  .lm-pkg:has(input:checked) .lm-meter > i {
     transition-delay: calc(var(--i, 0) * 35ms);
   }
-  .lm-meter[data-compact="true"] {
-    margin-top: 0;
+  .lm-meter > i[data-state="on"] {
+    background: color-mix(in oklab, var(--tier-2) calc(var(--i, 0) * 14%), var(--tier));
   }
-  .lm-meter[data-compact="true"] > i {
-    flex: none;
-    width: 14px;
+  .lm-meter > i[data-state="open"] {
+    background: color-mix(in oklab, var(--tier) 22%, var(--panel));
   }
-  .lm-meter[data-compact="true"] > i[data-on="true"] {
-    background: var(--blue);
+  .lm-pkg:not([data-on="true"]) .lm-meter > i[data-state="on"] {
+    opacity: 0.55;
+  }
+
+  /* A phone shows only the chosen package's checklist; the others fold to
+     their name, price and total. */
+  @media (max-width: 639px) {
+    .lm-pkg:not([data-on="true"]) .lm-pkg-list {
+      display: none;
+    }
   }
 
   /* A module that can't be ticked: the package is full. Faded, but still
