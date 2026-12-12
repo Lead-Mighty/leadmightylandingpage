@@ -5,11 +5,11 @@ import { Minus, Plus } from "lucide-react";
 import {
   ACCOUNTING_PRICE,
   AGENT_PRICE,
-  EXTRAS,
   PACKAGE_BY_KEY,
   PACKAGES,
   PICKABLE,
   packagePrice,
+  weightOf,
   type ModuleKey,
   type PackageKey,
 } from "./site-data";
@@ -21,17 +21,14 @@ import {
 
 type Quote = {
   pkg: PackageKey;
-  /** Each package's $1 modules, in the order picked. Mighty's is unused: it has them all. */
+  /** Each package's picked functions, in the order picked. Professional's is unused: it has them all. */
   picks: Record<PackageKey, ModuleKey[]>;
-  /** Modules above the base rate, added on to a package that doesn't include them. */
-  extras: Record<PackageKey, ModuleKey[]>;
   people: number;
   accounting: boolean;
   agents: number;
   choosePackage: (key: PackageKey) => void;
   /** Tick or untick a module in a package, which also chooses that package. */
   togglePick: (pkg: PackageKey, key: ModuleKey) => void;
-  toggleExtra: (pkg: PackageKey, key: ModuleKey) => void;
   setPeople: (n: number) => void;
   setAccounting: (on: boolean) => void;
   setAgents: (n: number) => void;
@@ -48,22 +45,32 @@ const FILL_ORDER: ModuleKey[] = [
   "timesheets",
 ];
 
+/** The picks a set of modules takes — Projects & Tasks counts as two. */
+export function picksUsed(keys: readonly ModuleKey[]): number {
+  return keys.reduce((sum, k) => sum + weightOf(PICKABLE.find((m) => m.key === k) ?? {}), 0);
+}
+
 /** A package's starting picks: the most asked-for modules, as many as it holds. */
 function startingPicks(pkg: PackageKey): ModuleKey[] {
-  return FILL_ORDER.slice(0, PACKAGE_BY_KEY[pkg].picks ?? 0);
+  const size = PACKAGE_BY_KEY[pkg].picks ?? 0;
+  const out: ModuleKey[] = [];
+  for (const key of FILL_ORDER) {
+    if (picksUsed([...out, key]) <= size) out.push(key);
+  }
+  return out;
 }
 
 function perPackage<T>(make: (pkg: PackageKey) => T) {
   return Object.fromEntries(PACKAGES.map((p) => [p.key, make(p.key)])) as Record<PackageKey, T>;
 }
 
-/** What one person on `pkg` costs a month: the package, plus anything added on. */
-export function packagePerPerson(q: Pick<Quote, "extras">, pkg: PackageKey) {
-  if (PACKAGE_BY_KEY[pkg].picks === null) return packagePrice(PACKAGE_BY_KEY[pkg]);
-  return (
-    packagePrice(PACKAGE_BY_KEY[pkg]) +
-    EXTRAS.reduce((sum, m) => sum + (q.extras[pkg].includes(m.key) ? m.price : 0), 0)
-  );
+/**
+ * What one person on `pkg` costs a month: the package's price, whichever
+ * functions are picked. A function is a slot in the package, not a line on the
+ * bill, so there is nothing to add on.
+ */
+export function packagePerPerson(pkg: PackageKey) {
+  return packagePrice(PACKAGE_BY_KEY[pkg]);
 }
 
 const QuoteContext = React.createContext<Quote | null>(null);
@@ -71,7 +78,6 @@ const QuoteContext = React.createContext<Quote | null>(null);
 export function QuoteProvider({ children }: { children: React.ReactNode }) {
   const [pkg, setPkg] = React.useState<PackageKey>("essentials");
   const [picks, setPicks] = React.useState(() => perPackage(startingPicks));
-  const [extras, setExtras] = React.useState(() => perPackage((): ModuleKey[] => []));
   const [people, setPeople] = React.useState(25);
   const [accounting, setAccounting] = React.useState(false);
   const [agents, setAgents] = React.useState(0);
@@ -80,7 +86,6 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
     () => ({
       pkg,
       picks,
-      extras,
       people,
       accounting,
       agents,
@@ -92,23 +97,16 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
         setPicks((prev) => {
           const mine = prev[to];
           if (mine.includes(key)) return { ...prev, [to]: mine.filter((k) => k !== key) };
-          if (mine.length >= size) return prev;
+          // Refused when it doesn't fit — Projects & Tasks needs two free picks.
+          if (picksUsed([...mine, key]) > size) return prev;
           return { ...prev, [to]: [...mine, key] };
-        });
-      },
-      toggleExtra: (to, key) => {
-        setPkg(to);
-        if (PACKAGE_BY_KEY[to].picks === null) return;
-        setExtras((prev) => {
-          const mine = prev[to];
-          return { ...prev, [to]: mine.includes(key) ? mine.filter((k) => k !== key) : [...mine, key] };
         });
       },
       setPeople: (n) => setPeople(clamp(n, 1, 2000)),
       setAccounting,
       setAgents: (n) => setAgents(clamp(n, 0, 200)),
     }),
-    [pkg, picks, extras, people, accounting, agents],
+    [pkg, picks, people, accounting, agents],
   );
 
   return <QuoteContext.Provider value={value}>{children}</QuoteContext.Provider>;
@@ -120,12 +118,11 @@ export function useQuote() {
   const plan = PACKAGE_BY_KEY[q.pkg];
   const all = plan.picks === null;
   const pickedModules = PICKABLE.filter((m) => all || q.picks[q.pkg].includes(m.key));
-  const addOns = all ? [] : EXTRAS.filter((m) => q.extras[q.pkg].includes(m.key));
-  const open = all ? 0 : Math.max(0, (plan.picks ?? 0) - q.picks[q.pkg].length);
-  const perPerson = packagePerPerson(q, q.pkg);
+  const open = all ? 0 : Math.max(0, (plan.picks ?? 0) - picksUsed(q.picks[q.pkg]));
+  const perPerson = packagePerPerson(q.pkg);
   const seats = perPerson * q.people;
   const total = seats + (q.accounting ? ACCOUNTING_PRICE : 0) + q.agents * AGENT_PRICE;
-  return { ...q, plan, all, pickedModules, addOns, open, perPerson, seats, total };
+  return { ...q, plan, all, pickedModules, open, perPerson, seats, total };
 }
 
 function clamp(n: number, min: number, max: number) {

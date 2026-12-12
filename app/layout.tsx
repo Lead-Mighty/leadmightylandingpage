@@ -32,14 +32,14 @@ const fontMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://leadmighty.com"),
   title: {
-    default: "Lead Mighty: HR, accounting and help desk software, from $1 a module",
+    default: "Lead Mighty: HR, accounting and help desk software, from $5 a person",
     template: "%s | Lead Mighty",
   },
   description:
-    "HRMS, Accounting and Help Desk software built in Singapore. Pay for the modules you use, from $1 per person per month.",
+    "HRMS with AI built in, plus Accounting and Help Desk. Built in Singapore. From $5 a person a month.",
   openGraph: {
     title: "Lead Mighty: HR, accounting and help desk software",
-    description: "Pay for the modules you use, from $1 per person per month. Built in Singapore.",
+    description: "HRMS with AI built in, plus Accounting and Help Desk. From $5 a person a month.",
     type: "website",
   },
 };

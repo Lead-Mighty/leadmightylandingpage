@@ -3,7 +3,7 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "./brand-icons";
-import { CONTACT, SIGN_UP } from "./site-data";
+import { CONTACT, FROM_PRICE, SIGN_UP, money } from "./site-data";
 
 /**
  * Phones only: the sign-up button and WhatsApp, docked to the bottom of the
@@ -35,8 +35,8 @@ export function MobileDock() {
   return (
     <div className="lm-dock md:hidden" data-show={show} inert={!show} data-testid="mobile-dock">
       <p className="lm-dock-price">
-        <span className="lm-mono">from $1</span>
-        <span>a module</span>
+        <span className="lm-mono">from {money(FROM_PRICE)}</span>
+        <span>a person</span>
       </p>
       <a href={SIGN_UP} className="lm-btn lm-btn-primary min-w-0 flex-1">
         Start a free month <ArrowRight className="h-4 w-4" />

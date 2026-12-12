@@ -6,7 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { AiStrip } from "./ai-strip";
 import { MODULE_ICONS } from "./module-icons";
 import { ShotPair } from "./shot-pair";
-import { MODULES, money, type ModuleKey } from "./site-data";
+import { FROM_PRICE, MODULES, money, type ModuleKey } from "./site-data";
 
 /**
  * The HRMS, one module at a time. Each tab carries its real price, because the
@@ -48,7 +48,7 @@ export function ModuleExplorer() {
           <div className="lg:border-l lg:pb-3 lg:pl-12" style={{ borderColor: "var(--line-2)" }}>
             <p className="lm-h2 text-[clamp(1.7rem,3.4vw,2.55rem)]">HR that does the busywork for you.</p>
             <p className="lm-lead mt-3 max-w-xl">
-              Pick the modules you need at $1 each, and let the AI do the typing.
+              Pick the functions you need, from {money(FROM_PRICE)} a person, and let the AI do the typing.
             </p>
           </div>
         </div>
@@ -80,10 +80,6 @@ export function ModuleExplorer() {
               >
                 <Icon className="lm-mod-icon" aria-hidden />
                 <span className="whitespace-nowrap">{mod.name}</span>
-                <span className="lm-leader hidden lg:block" aria-hidden />
-                <span className="lm-price text-xs" style={{ color: "var(--muted)" }}>
-                  {money(mod.price)}
-                </span>
               </button>
               );
             })}

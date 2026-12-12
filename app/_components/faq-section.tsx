@@ -7,11 +7,11 @@ import { ACCOUNTING_PRICE, AGENT_PRICE, TRIAL_DAYS, TRIAL_SEATS } from "./site-d
 const FAQS = [
   {
     q: "What counts as a person?",
-    a: "Anyone you put on a package. Each person costs their package's price a month, so 25 people on Essentials is $75. Former employees and people with no modules cost nothing.",
+    a: "Anyone you put on a package. Each person costs their package's price a month, so 25 people on Essentials is $125. Former employees and people with no modules cost nothing.",
   },
   {
     q: "Can different people be on different packages?",
-    a: "Yes, and that's the point. Put your field staff on Essentials with Attendance, Leave and Claims, your office on Growth, and your project team on Mighty. Each group pays for its own package.",
+    a: "Yes, and that's the point. Put your field staff on Essentials with Attendance, Leave and Claims, your office on Growth, and your project team on Professional. Each group pays for its own package, and every package includes employee management, asset & inventory management, the Company Drive and company news.",
   },
   {
     q: "Do I need the HRMS to use Accounting or Help Desk?",

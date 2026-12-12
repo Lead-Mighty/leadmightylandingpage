@@ -1,12 +1,15 @@
 // Everything the marketing site says about the suite, in one place.
 //
-// Prices mirror the rate card in the HRMS repo (`convex/lib/plans.ts`):
-// modules are priced per person per month, Accounting is a flat price per
-// company, and a Help Desk agent is a licence per person. (Accounting and Help
-// Desk are the exception for now — see the note at `ACCOUNTING_PRICE`.) The
-// packages are sized from the module prices, not priced. Figures are SGD; the
-// site prints them as "$" and says SGD once, in the pricing small print. If a
-// price changes there, change it here — nothing else on the site holds one.
+// The HRMS is sold as three packages at a flat price per person per month —
+// $5, $7 and $9 — each carrying the four modules every seat includes plus a
+// number of functions the buyer picks. Accounting is a flat price per company,
+// and a Help Desk agent is a licence per person. Figures are SGD; the site
+// prints them as "$" and says SGD once, in the pricing small print. Nothing
+// else on the site holds a price.
+//
+// The packages are AHEAD of the app's billing, which still charges per module
+// per seat (`convex/lib/plans.ts`). That is deliberate and temporary (2026-12):
+// the site states the new model first and billing follows.
 //
 // Every screenshot is a capture of the shipped product.
 
@@ -42,8 +45,13 @@ export type ModuleKey =
 export type HrModule = {
   key: ModuleKey;
   name: string;
-  /** Per person, per month, in dollars. */
-  price: number;
+  /**
+   * How many of a package's picks this takes. Projects & Tasks is two
+   * functions — a project workspace and a task system — so it fills two slots.
+   */
+  weight?: number;
+  /** What the module carries, for the info tooltip on the pricing cards. */
+  entails: string[];
   line: string;
   body: string;
   bullets: string[];
@@ -58,7 +66,7 @@ export const MODULES: HrModule[] = [
   {
     key: "leave",
     name: "Leave",
-    price: 1,
+    entails: ["Leave applications and approvals", "Balances, entitlements and carry-forward", "Team leave calendar", "Public holidays per office", "Leave policies and rules"],
     line: "Policies, balances, holidays and approvals.",
     body: "Set entitlements, accrual and carry-forward once, with public holidays per office. Employees see live balances, approvers get reminded, and the team calendar shows who is away.",
     bullets: [
@@ -72,7 +80,7 @@ export const MODULES: HrModule[] = [
   {
     key: "claims",
     name: "Expense Claims",
-    price: 1,
+    entails: ["Claims with receipt scanning", "Claim types, limits and approvers", "Multi-currency claims", "Batches for finance", "Exports with receipts attached"],
     line: "Claims, approval flows and reimbursement.",
     body: "Staff submit receipts in any currency. Claims follow your approval rules, finance marks them paid, and approved claims can be pulled straight into the next payroll run.",
     bullets: [
@@ -86,7 +94,7 @@ export const MODULES: HrModule[] = [
   {
     key: "payment_requests",
     name: "Payment Requests",
-    price: 1,
+    entails: ["Requests to pay vendors and payees", "Payee details kept on file", "Approval trail on every request", "Bank payment files"],
     line: "Request-for-payment for vendors and payees.",
     body: "Raise a request to pay a supplier, attach the invoice, and route it for approval. Finance sees one queue of everything owed and marks each one paid.",
     bullets: [
@@ -100,7 +108,7 @@ export const MODULES: HrModule[] = [
   {
     key: "attendance",
     name: "Attendance",
-    price: 1,
+    entails: ["QR and location clock-in", "Offices and geofences", "Work patterns and rosters", "Corrections and team attendance", "Overtime that feeds payroll"],
     line: "QR clock-in, rosters and overtime.",
     body: "Staff clock in with the office QR code. Work patterns fill the roster, and late starts, overtime and missing days show up in the timesheet the same day.",
     bullets: [
@@ -114,7 +122,7 @@ export const MODULES: HrModule[] = [
   {
     key: "payroll",
     name: "Payroll",
-    price: 1,
+    entails: ["Payroll runs with CPF", "Allowances, deductions and pay items", "Payslip templates and release", "Run history", "IR8A and IRAS submission"],
     line: "CPF payroll, payslips and IR8A.",
     body: "Adjust, review, pay. No-pay leave is prorated, claims and overtime come in from their modules, and CPF is calculated as you go. Payslips and IR8A files come out the other end.",
     bullets: [
@@ -128,7 +136,7 @@ export const MODULES: HrModule[] = [
   {
     key: "timesheets",
     name: "Timesheets",
-    price: 1,
+    entails: ["Weekly timesheets", "Approval by managers", "Hours by project or person", "Team timesheet view"],
     line: "Hours logged against projects and clients.",
     body: "People log time against projects and tasks, managers approve the week, and the hours are there for project costing and reports.",
     bullets: [
@@ -142,7 +150,8 @@ export const MODULES: HrModule[] = [
   {
     key: "projects",
     name: "Projects & Tasks",
-    price: 2,
+    weight: 2,
+    entails: ["Project workspaces with boards, lists and timelines", "Tasks with flows, stages and approvals", "Sprints, epics and milestones", "Timers that write to timesheets", "Task exports in your own designed layout"],
     line: "Project workspaces, boards and timers.",
     body: "A workspace for each project with a task board, assignees, due dates and timers. Time tracked on a task lands in the timesheet without retyping.",
     bullets: [
@@ -156,7 +165,7 @@ export const MODULES: HrModule[] = [
   {
     key: "performance",
     name: "Performance",
-    price: 1,
+    entails: ["Self, manager and peer appraisals", "Custom appraisal forms", "Goals and KPIs", "Talent grid and succession", "Results released and acknowledged"],
     line: "Appraisal cycles, goals and forms.",
     body: "Run self, manager and peer appraisals in one cycle and see each stage complete on one board. You know who is holding the cycle up before the deadline, not after.",
     bullets: [
@@ -174,24 +183,32 @@ export const MODULE_BY_KEY = Object.fromEntries(MODULES.map((m) => [m.key, m])) 
   HrModule
 >;
 
-/** The modules a package's picks come from: every one on the $1 base rate. */
-export const PICKABLE = MODULES.filter((m) => m.price === 1);
+/** Every function a package's picks come from. */
+export const PICKABLE = MODULES;
 
-/** Priced above the base rate, so never a pick: in Mighty, an add-on below it. */
-export const EXTRAS = MODULES.filter((m) => m.price !== 1);
+/** How many of a package's picks a module takes — Projects & Tasks takes two. */
+export function weightOf(m: Pick<HrModule, "weight">): number {
+  return m.weight ?? 1;
+}
 
-/* ── Packages: a way to size the quote, not a different price ────────── */
+/** The picks every pickable function together would take. */
+export const PICK_UNITS = PICKABLE.reduce((sum, m) => sum + weightOf(m), 0);
 
-// A package is only how many $1 modules each person gets. The bill is still
-// worked out module by module, so a package costs exactly what its modules
-// add up to — there is no package discount to keep in step with the app.
+/* ── Packages: a flat price, a fixed number of picks ─────────────────── */
 
-export type PackageKey = "essentials" | "growth" | "mighty";
+// A package is a price per person and how many functions each person on it
+// gets, on top of the four modules every package includes (`CORE`). The
+// price does not depend on WHICH functions are picked — Projects & Tasks is a
+// pick like any other — so the quote is the package price times the people.
+
+export type PackageKey = "essentials" | "growth" | "professional";
 
 export type HrPackage = {
   key: PackageKey;
   name: string;
-  /** How many $1 modules each person picks; `null` takes every module. */
+  /** Per person, per month, in dollars. */
+  price: number;
+  /** How many functions each person picks; `null` takes every one. */
   picks: number | null;
   line: string;
 };
@@ -200,20 +217,23 @@ export const PACKAGES: HrPackage[] = [
   {
     key: "essentials",
     name: "Essentials",
+    price: 5,
     picks: 3,
     line: "The basics, such as leave, claims and payroll.",
   },
   {
     key: "growth",
     name: "Growth",
+    price: 7,
     picks: 5,
     line: "Bring attendance and appraisals off spreadsheets too.",
   },
   {
-    key: "mighty",
-    name: "Mighty",
+    key: "professional",
+    name: "Professional",
+    price: 9,
     picks: null,
-    line: "Every module on every person, Projects & Tasks included.",
+    line: "Every function on every person, Projects & Tasks included.",
   },
 ];
 
@@ -222,24 +242,78 @@ export const PACKAGE_BY_KEY = Object.fromEntries(PACKAGES.map((p) => [p.key, p])
   HrPackage
 >;
 
-/** A package's price per person per month: its picks at $1, or every module. */
+/** A package's price per person per month. */
 export function packagePrice(p: HrPackage) {
-  return p.picks ?? MODULES.reduce((sum, m) => sum + m.price, 0);
+  return p.price;
 }
 
-/** How many modules a package puts on each person. */
+/**
+ * How many functions a package puts on each person — the four it always
+ * includes plus its picks. Projects & Tasks counts as two.
+ */
 export function packageSize(p: HrPackage) {
-  return p.picks ?? MODULES.length;
+  return CORE.length + (p.picks ?? PICK_UNITS);
 }
 
-/** What every seat carries at no extra charge, whichever modules are on it. */
-export const INCLUDED = [
-  { name: "Employee directory", note: "Profiles, documents and the org chart" },
-  { name: "Records & reports", note: "Headcount, turnover and a report builder" },
-  { name: "Company news", note: "Announcements everyone sees on login" },
-  { name: "Equipment tracking", note: "Who has which laptop, phone and key" },
-  { name: "Drive", note: "Files and folders, shared one folder at a time" },
-];
+/** The cheapest package — what "from $…" means anywhere on the site. */
+export const FROM_PRICE = Math.min(...PACKAGES.map((p) => p.price));
+
+/**
+ * The four modules every package carries, whatever is picked. Not a choice:
+ * the pricing section draws them ticked and locked in every package.
+ */
+export const CORE = [
+  {
+    key: "employees",
+    name: "Employee management",
+    note: "Profiles, documents, the directory and the org chart",
+    entails: [
+      "Employee profiles and documents",
+      "Employee directory",
+      "Org chart, departments and offices",
+      "Roles and permissions",
+      "Records and reports",
+    ],
+  },
+  {
+    key: "inventory",
+    name: "Asset & inventory management",
+    note: "Who has which laptop, phone and key, and when it is due for service",
+    entails: [
+      "Asset register",
+      "Assign and return equipment, with acknowledgement",
+      "Asset requests from employees",
+      "Maintenance schedules and reminders",
+      "Asset history per person",
+    ],
+  },
+  {
+    key: "drive",
+    name: "Company Drive",
+    note: "Files and folders, shared one folder at a time",
+    entails: [
+      "Company files and folders",
+      "Sharing one folder at a time",
+      "Preview and edit Office files",
+      "Version history",
+    ],
+  },
+  {
+    key: "news",
+    name: "Company news",
+    note: "Announcements everyone sees when they log in",
+    entails: [
+      "Announcements with photos and video",
+      "Posts for everyone, or one office, department or team",
+      "Pinned posts and company events",
+      "An email to everyone a post is for",
+    ],
+  },
+] as const;
+
+/** Every function the HRMS has — the four included plus every pick. */
+export const TOTAL_UNITS = CORE.length + PICK_UNITS;
+
 
 /* ── Add-ons priced another way ──────────────────────────────────────── */
 
@@ -315,8 +389,8 @@ export const PRODUCTS: Product[] = [
     short: "HRMS",
     tagline: "HR that does the busywork for you.",
     summary:
-      "The whole employee record: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals. Pick the modules each group of people needs and pay for those alone.",
-    price: { amount: 1, unit: "per module" },
+      "The whole employee record: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals. Choose a package for each group of people and pick the functions it carries.",
+    price: { amount: FROM_PRICE, unit: "per person, per month", from: true },
     accent: "var(--blue)",
     signUp: SIGN_UP,
     hero: { src: `${HR}/payroll-run.png`, w: 2248, h: 1770, alt: "Running payroll in Lead Mighty HRMS" },
@@ -333,7 +407,7 @@ export const PRODUCTS: Product[] = [
       },
       ...MODULES.map((m) => ({
         id: m.key,
-        kicker: `${m.name} · $${m.price}`,
+        kicker: m.name,
         title: m.line,
         body: m.body,
         bullets: m.bullets,
