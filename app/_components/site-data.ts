@@ -14,7 +14,18 @@
 // Every screenshot is a capture of the shipped product.
 
 export const APP_URL = "https://hr.leadmighty.com";
-export const SIGN_UP = `${APP_URL}/onboarding`;
+/**
+ * Whether a visitor can register a company by themselves. Off since 2026-12:
+ * companies are set up by Lead Mighty, so every "Start a free month" button
+ * opens this site's contact form. Mirrors `lib/self-sign-up.ts` in the HRMS
+ * repo, where /onboarding now redirects to its own contact form.
+ */
+const SELF_SIGN_UP: boolean = false;
+export const SIGN_UP = SELF_SIGN_UP ? `${APP_URL}/onboarding` : "/#contact";
+/** The sign-up for one product; the contact form while self sign-up is off. */
+export function signUpFor(product: "accounting" | "desk") {
+  return SELF_SIGN_UP ? `${SIGN_UP}?product=${product}` : SIGN_UP;
+}
 export const SIGN_IN = `${APP_URL}/sign-in`;
 
 /* ── Contact ─────────────────────────────────────────────────────────── */
@@ -433,7 +444,7 @@ export const PRODUCTS: Product[] = [
       "A double-entry general ledger with GST, bills, bank reconciliation and the reports your accountant asks for. Inside the HRMS, every pay run and approved claim posts itself. On its own, it's a complete ledger for a small company.",
     price: { amount: ACCOUNTING_PRICE, unit: "per company, per month" },
     accent: "var(--green)",
-    signUp: `${SIGN_UP}?product=accounting`,
+    signUp: signUpFor("accounting"),
     hero: { src: `${ACC}/payables.png`, w: 2248, h: 1598, alt: "Bills to pay, with CPF and claims posted from the HRMS" },
     points: ["Payroll and claims post themselves", "GST returns from the ledger", "Xero integration included"],
     features: [
@@ -498,7 +509,7 @@ export const PRODUCTS: Product[] = [
       "One inbox for every customer conversation, answered by your own team. Local phone numbers, SLAs, satisfaction surveys, a public help centre and AI-drafted replies. Pay for the people who answer, not the people who watch.",
     price: { amount: AGENT_PRICE, unit: "per agent, per month" },
     accent: "var(--amber)",
-    signUp: `${SIGN_UP}?product=desk`,
+    signUp: signUpFor("desk"),
     hero: { src: `${DESK}/inbox.png`, w: 2410, h: 1582, alt: "A website chat open in the Help Desk inbox" },
     points: ["Phone, email and chat together", "Local phone numbers, bought in-app", "Supervisors and admins free"],
     features: [
