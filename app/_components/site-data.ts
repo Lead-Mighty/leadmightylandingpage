@@ -32,9 +32,9 @@ export const SIGN_IN = `${APP_URL}/sign-in`;
 
 export const CONTACT = {
   email: "brianyuk@leadmighty.com",
-  phone: "+65 8851 9761",
+  phone: "+65 8822 3640",
   /** wa.me wants the number in international format, digits only. */
-  whatsapp: "https://wa.me/6588519761?text=" + encodeURIComponent("Hi Lead Mighty, I'd like to know more about your software."),
+  whatsapp: "https://wa.me/6588223640?text=" + encodeURIComponent("Hi Lead Mighty, I'd like to know more about your software."),
   instagram: { handle: "@leadmightyhr", url: "https://www.instagram.com/leadmightyhr" },
   tiktok: { handle: "@lead.mighty", url: "https://www.tiktok.com/@lead.mighty" },
 };
