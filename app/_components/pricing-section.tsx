@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, BriefcaseBusiness, Building2, Check, FolderOpen, Info, Newspaper, Package, Sprout, TrendingUp, Users } from "lucide-react";
-import { MODULE_ICONS } from "./module-icons";
+import { ArrowRight, BriefcaseBusiness, Building2, Check, Info, Sprout, TrendingUp } from "lucide-react";
+import { CORE_ICONS, MODULE_ICONS } from "./module-icons";
 import { Marker } from "./dollar";
 import { Stepper, packagePerPerson, picksUsed, useQuote } from "./quote";
 import {
@@ -35,12 +35,7 @@ const PACKAGE_ICON: Record<PackageKey, React.ComponentType<{ className?: string 
 };
 
 /** The icon each always-included module is drawn with. */
-const CORE_ICON: Record<(typeof CORE)[number]["key"], React.ComponentType<{ className?: string }>> = {
-  employees: Users,
-  inventory: Package,
-  drive: FolderOpen,
-  news: Newspaper,
-};
+const CORE_ICON = CORE_ICONS;
 
 /** "a, b and c". */
 function andList(items: string[]) {

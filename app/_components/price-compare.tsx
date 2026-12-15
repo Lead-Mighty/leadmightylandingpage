@@ -1,10 +1,48 @@
 "use client";
 
 import React from "react";
-import { Check } from "lucide-react";
-import { useQuote } from "./quote";
+import Image from "next/image";
+import {
+  Blocks,
+  CalendarDays,
+  Check,
+  Clock,
+  DoorOpen,
+  FileText,
+  GraduationCap,
+  Receipt,
+  Target,
+  Timer,
+  UserPlus,
+  Users,
+  UsersRound,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
+import { Logo } from "./brand";
+import { CORE_ICONS, MODULE_ICONS } from "./module-icons";
 import { useInView } from "./use-in-view";
-import { CORE, PACKAGE_BY_KEY, PICKABLE, RIVALS, RIVALS_CHECKED, money, savingVs } from "./site-data";
+import { COMPARE_PEOPLE, CORE, PACKAGE_BY_KEY, PICKABLE, RIVALS, RIVALS_CHECKED, money, savingVs } from "./site-data";
+
+/** An icon for each feature a rival lists, in their words. */
+const RIVAL_ICON: Record<string, LucideIcon> = {
+  "Payroll with CPF, IRAS and MOM": Wallet,
+  "Payroll with CPF and IR8A": Wallet,
+  Payroll: Wallet,
+  Leave: CalendarDays,
+  Claims: Receipt,
+  "Expense claims": Receipt,
+  "Employee profiles": Users,
+  "Workforce management": UsersRound,
+  "Advanced modules": Blocks,
+  "Time & attendance": Clock,
+  Timesheets: Timer,
+  Performance: Target,
+  Training: GraduationCap,
+  Documents: FileText,
+  Recruitment: UserPlus,
+  Onboarding: DoorOpen,
+};
 
 /** Where each note starts across the gap, its tilt, and when it lifts off. */
 const NOTES = [
@@ -16,16 +54,28 @@ const NOTES = [
   { x: 50, r: -12, d: 2.6 },
 ];
 
+function Features({ items }: { items: { label: string; Icon: LucideIcon }[] }) {
+  return (
+    <ul className="lm-vs-feats mt-4">
+      {items.map(({ label, Icon }) => (
+        <li key={label}>
+          <Icon className="h-3.5 w-3.5 flex-none" aria-hidden />
+          {label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
- * Rival by rival: their published plan flashes in beside the package of ours
- * that carries the same functions, and the difference rises out of the gap as
- * money. The tabs advance on their own (the active tab's progress bar ending
- * is the clock) and stop while the pointer or focus is on the comparison, or
- * for anyone who asks for less motion. The yearly figure uses the headcount
- * from the pricing section's quote.
+ * The rivals on a carousel: the one at the front faces our package with the
+ * same functions, and the difference rises out of the gap as money. The
+ * carousel turns on its own (the active tab's progress bar ending is the
+ * clock), stops while the pointer or focus is on it, and turns by hand from
+ * the tabs or by clicking a card at the side. Under reduced motion it only
+ * turns by hand.
  */
 export function PriceCompare() {
-  const q = useQuote();
   const ref = React.useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
   const [i, setI] = React.useState(0);
@@ -34,14 +84,19 @@ export function PriceCompare() {
   const r = RIVALS[i];
   const pkg = PACKAGE_BY_KEY[r.ours];
   const diff = r.price - pkg.price;
-  const picks = r.picks === "all" ? PICKABLE : PICKABLE.filter((m) => r.picks.includes(m.key));
-  const run = inView && !hold;
+  const ours = [
+    ...(r.picks === "all" ? PICKABLE : PICKABLE.filter((m) => r.picks.includes(m.key))).map((m) => ({
+      label: m.name,
+      Icon: MODULE_ICONS[m.key],
+    })),
+    ...CORE.map((c) => ({ label: c.name, Icon: CORE_ICONS[c.key] })),
+  ];
 
   return (
     <div
       ref={ref}
       className="lm-vs"
-      data-run={run}
+      data-run={inView && !hold}
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}
@@ -67,28 +122,45 @@ export function PriceCompare() {
       </div>
 
       <div id="vs-panel" role="tabpanel" aria-labelledby={`vs-tab-${r.key}`} className="lm-vs-stage">
-        {/* Theirs: keyed, so it flashes in fresh each time */}
-        <article key={r.key} className="lm-vs-card lm-vs-them">
-          <header className="flex items-baseline justify-between gap-3">
-            <h4 className="lm-vs-name">{r.name}</h4>
-            <span className="lm-vs-plan">{r.plan}</span>
-          </header>
-          <p className="mt-4 flex items-baseline gap-1.5">
-            {r.from && <span className="text-sm" style={{ color: "var(--muted)" }}>from</span>}
-            <span className="lm-total text-[2.4rem] leading-none">{money(r.price)}</span>
-          </p>
-          <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
-            per employee / month{r.printed ? ` (${r.printed})` : ""}
-          </p>
-          <ul className="lm-vs-chips mt-4">
-            {r.features.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-          <p className="lm-mono mt-auto pt-4 text-[0.68rem]" style={{ color: "var(--muted-2)" }}>
-            {r.source}
-          </p>
-        </article>
+        {/* Theirs, on a turning carousel */}
+        <div className="lm-carousel">
+          {RIVALS.map((x, k) => {
+            const offset = (k - i + RIVALS.length) % RIVALS.length;
+            const pos = offset === 0 ? "front" : offset === 1 ? "next" : "prev";
+            return (
+              <article
+                key={x.key}
+                className="lm-vs-card lm-vs-them"
+                data-pos={pos}
+                aria-hidden={pos !== "front"}
+                onClick={() => pos !== "front" && setI(k)}
+              >
+                <header className="flex items-center justify-between gap-3">
+                  <Image
+                    src={x.logo.src}
+                    alt={x.name}
+                    width={x.logo.w}
+                    height={x.logo.h}
+                    unoptimized
+                    className="h-7 w-auto max-w-[9rem] object-contain object-left"
+                  />
+                  <span className="lm-vs-plan">{x.plan}</span>
+                </header>
+                <p className="mt-4 flex items-baseline gap-1.5">
+                  {x.from && <span className="text-sm" style={{ color: "var(--muted)" }}>from</span>}
+                  <span className="lm-total text-[2.4rem] leading-none">{money(x.price)}</span>
+                </p>
+                <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
+                  per employee / month{x.printed ? ` (${x.printed})` : ""}
+                </p>
+                <Features items={x.features.map((f) => ({ label: f, Icon: RIVAL_ICON[f] ?? Check }))} />
+                <p className="lm-mono mt-auto pt-4 text-[0.68rem]" style={{ color: "var(--muted-2)" }}>
+                  {x.source}
+                </p>
+              </article>
+            );
+          })}
+        </div>
 
         {/* The gap between the two prices, as money kept */}
         <div className="lm-vs-gap">
@@ -108,9 +180,9 @@ export function PriceCompare() {
           <p key={r.key} className="lm-vs-pct">−{savingVs(r)}%</p>
           <p className="mt-1 text-sm font-medium">{money(diff)} less a person, every month</p>
           <p className="lm-vs-keep mt-3">
-            Your {q.people} {q.people === 1 ? "person keeps" : "people keep"}{" "}
-            <b key={`${r.key}-${q.people}`} className="lm-tally">
-              {money(diff * q.people * 12)}
+            {COMPARE_PEOPLE} people keep{" "}
+            <b key={r.key} className="lm-tally">
+              {money(diff * COMPARE_PEOPLE * 12)}
             </b>{" "}
             a year
           </p>
@@ -118,8 +190,8 @@ export function PriceCompare() {
 
         {/* Ours: the package with the same functions */}
         <article key={`us-${r.key}`} className="lm-vs-card lm-vs-us">
-          <header className="flex items-baseline justify-between gap-3">
-            <h4 className="lm-vs-name">Lead Mighty</h4>
+          <header className="flex items-center justify-between gap-3">
+            <Logo className="h-6" />
             <span className="lm-vs-plan">{pkg.name}</span>
           </header>
           <p className="mt-4 flex items-baseline gap-1.5">
@@ -130,14 +202,7 @@ export function PriceCompare() {
           <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
             per person / month, billed yearly
           </p>
-          <ul className="lm-vs-chips mt-4">
-            {[...picks.map((m) => m.name), ...CORE.map((c) => c.name)].map((f) => (
-              <li key={f}>
-                <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
-                {f}
-              </li>
-            ))}
-          </ul>
+          <Features items={ours} />
           <p className="lm-mono mt-auto pt-4 text-[0.68rem]" style={{ color: "var(--muted-2)" }}>
             one price, whichever functions you pick
           </p>

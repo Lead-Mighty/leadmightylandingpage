@@ -8,11 +8,11 @@ import { FREE_MAN_DAYS, type Shot } from "./site-data";
 const HR = "/leadmightyHR/shots";
 
 /**
- * Work built into a customer's account, each with the man-days it took. They
- * add up to the free allowance, so the meter under the screen fills as the
- * order plays through.
+ * Work built into a customer's account, each with the man-days it took; the
+ * meter under the screen shows that job's share of the free days. `fit`
+ * keeps a very wide capture whole instead of cropping it.
  */
-const JOBS: { title: string; days: number; shot: Shot }[] = [
+const JOBS: { title: string; days: number; shot: Shot; fit?: "contain" }[] = [
   {
     title: "Custom payslip template",
     days: 2,
@@ -29,14 +29,25 @@ const JOBS: { title: string; days: number; shot: Shot }[] = [
     shot: { src: `${HR}/reports-builder.png`, w: 1169, h: 810, alt: "Report builder with the company's own report types" },
   },
   {
-    title: "Custom work patterns",
+    title: "Custom claim types & limits",
+    days: 1,
+    shot: { src: `${HR}/claims-types.png`, w: 1169, h: 755, alt: "The company's own claim types, each with its limit and receipt rule" },
+  },
+  {
+    title: "Custom home dashboard",
     days: 2,
-    shot: { src: `${HR}/attendance-patterns.png`, w: 1169, h: 810, alt: "Work patterns that fill the roster for salaried staff" },
+    shot: { src: `${HR}/home-dashboard.png`, w: 2392, h: 1305, alt: "An employee's home page with the company's own tiles" },
+  },
+  {
+    title: "Custom org chart",
+    days: 2,
+    shot: { src: `${HR}/people-org-chart.png`, w: 2120, h: 705, alt: "The org chart with the company's departments and reporting lines" },
+    fit: "contain",
   },
 ];
 
-/** Where each job's days start on the meter. */
-const STARTS = JOBS.reduce<number[]>((acc, _, j) => [...acc, j === 0 ? 0 : acc[j - 1] + JOBS[j - 1].days], []);
+/** Every screen sits in the same frame, so the card doesn't jump as they change. */
+const FRAME = "1169 / 810";
 
 export function CustomWork() {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -44,7 +55,6 @@ export function CustomWork() {
   const [i, setI] = React.useState(0);
   const [hold, setHold] = React.useState(false);
   const job = JOBS[i];
-  const used = STARTS[i] + job.days;
 
   return (
     <div
@@ -63,7 +73,7 @@ export function CustomWork() {
           <i />
           <span>Built for one customer</span>
         </div>
-        <div className="lm-cw-frame" style={{ aspectRatio: `${job.shot.w} / ${job.shot.h}` }}>
+        <div className="lm-cw-frame" style={{ aspectRatio: FRAME }}>
           {JOBS.map((j, k) => (
             <Image
               key={j.title}
@@ -75,6 +85,7 @@ export function CustomWork() {
               sizes="(min-width: 1024px) 34rem, 100vw"
               className="lm-cw-shot"
               data-on={k === i}
+              data-fit={j.fit}
             />
           ))}
           <span key={job.title} className="lm-cw-badge">
@@ -88,18 +99,14 @@ export function CustomWork() {
           {job.title}
         </h4>
         <span className="lm-mono whitespace-nowrap text-xs" style={{ color: "var(--muted)" }}>
-          {used} of {FREE_MAN_DAYS} free days
+          {job.days} of your {FREE_MAN_DAYS} free days
         </span>
       </div>
 
-      {/* The free days: earlier jobs spent, this job lit, the rest to come */}
+      {/* The free days, this job's share lit */}
       <div className="lm-days mt-3" aria-hidden>
         {Array.from({ length: FREE_MAN_DAYS }, (_, d) => (
-          <i
-            key={`${i}-${d}`}
-            data-state={d < STARTS[i] ? "spent" : d < used ? "now" : "free"}
-            style={{ ["--k" as string]: d - STARTS[i] }}
-          />
+          <i key={`${i}-${d}`} data-state={d < job.days ? "now" : "free"} style={{ ["--k" as string]: d }} />
         ))}
       </div>
 

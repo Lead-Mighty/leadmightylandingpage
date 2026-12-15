@@ -5,120 +5,146 @@ import { Check } from "lucide-react";
 import { MODULE_ICONS } from "./module-icons";
 import { useInView } from "./use-in-view";
 import { useReducedMotion } from "./use-reduced-motion";
-import { PACKAGE_BY_KEY, PICKABLE, money, weightOf, type ModuleKey, type PackageKey } from "./site-data";
+import { PACKAGE_BY_KEY, PICKABLE, money, weightOf, type ModuleKey } from "./site-data";
 
-/** Three teams on three packages: the FAQ's example. Professional takes everything. */
-const TEAMS: { name: string; pkg: PackageKey }[] = [
-  { name: "Field staff", pkg: "essentials" },
-  { name: "Office", pkg: "growth" },
-  { name: "Project team", pkg: "professional" },
-];
-
-const START: ModuleKey[][] = [
-  ["attendance", "leave", "claims"],
-  ["leave", "claims", "payment_requests", "payroll", "performance"],
-];
-
+/** Essentials: the cheapest package, so the point lands hardest. */
+const PKG = PACKAGE_BY_KEY.essentials;
+const START: ModuleKey[] = ["attendance", "leave", "claims"];
 const NAME = Object.fromEntries(PICKABLE.map((m) => [m.key, m.name])) as Record<ModuleKey, string>;
-
-/** What a swap may bring in. Projects & Tasks takes two picks, so it sits out. */
+/** What the pointer may tick in. Projects & Tasks takes two picks, so it sits out. */
 const SWAPPABLE = PICKABLE.filter((m) => weightOf(m) === 1).map((m) => m.key);
 
+const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
+
 /**
- * The two picking rows take turns changing their mind: the oldest pick is
- * unticked and another function ticked in its place. The count stays the
- * same and so does the price, which is the point.
+ * One Essentials seat's functions, two columns, and a pointer changing its
+ * mind: it unticks the oldest pick, then ticks another function, Payroll
+ * included. The count dips and refills, the price never moves. Runs only
+ * while on screen; under reduced motion the list just sits there, ticked.
  */
 export function MixMatch() {
   const ref = React.useRef<HTMLDivElement>(null);
+  const boxes = React.useRef<Partial<Record<ModuleKey, HTMLElement | null>>>({});
   const inView = useInView(ref);
   const reduced = useReducedMotion();
-  const [rows, setRows] = React.useState(START);
-  const [swap, setSwap] = React.useState<{ row: number; on: ModuleKey; off: ModuleKey; n: number } | null>(null);
-  const live = React.useRef({ rows: START, n: 0 });
+  const [picks, setPicks] = React.useState(START);
+  const [cursor, setCursor] = React.useState<{ x: number; y: number } | null>(null);
+  const [press, setPress] = React.useState<{ x: number; y: number; n: number } | null>(null);
+  const [log, setLog] = React.useState<{ off: ModuleKey; on: ModuleKey; n: number } | null>(null);
+  const live = React.useRef({ picks: START, n: 0 });
 
   React.useEffect(() => {
     if (!inView || reduced) return;
-    const t = window.setInterval(() => {
-      const n = live.current.n++;
-      const row = n % 2;
-      const mine = live.current.rows[row];
-      const pool = SWAPPABLE.filter((k) => !mine.includes(k));
-      const on = pool[Math.floor(n / 2) % pool.length];
-      const off = mine[0];
-      const next = live.current.rows.map((r, k) => (k === row ? [...r.slice(1), on] : r));
-      live.current.rows = next;
-      setRows(next);
-      setSwap({ row, on, off, n });
-    }, 1700);
-    return () => window.clearInterval(t);
+    let alive = true;
+
+    const at = (key: ModuleKey) => {
+      const box = boxes.current[key];
+      const root = ref.current;
+      if (!box || !root) return null;
+      const b = box.getBoundingClientRect();
+      const c = root.getBoundingClientRect();
+      return { x: b.left - c.left + b.width / 2, y: b.top - c.top + b.height / 2 };
+    };
+    const click = async (key: ModuleKey, next: ModuleKey[]) => {
+      const p = at(key);
+      if (!p) return;
+      setCursor(p);
+      await wait(800);
+      if (!alive) return;
+      setPress({ ...p, n: live.current.n++ });
+      live.current.picks = next;
+      setPicks(next);
+      await wait(180);
+      if (alive) setPress(null);
+    };
+
+    (async () => {
+      await wait(500);
+      while (alive) {
+        const mine = live.current.picks;
+        const pool = SWAPPABLE.filter((k) => !mine.includes(k));
+        const on = pool[live.current.n % pool.length];
+        const off = mine[0];
+        await click(off, mine.slice(1));
+        if (!alive) return;
+        await wait(500);
+        if (!alive) return;
+        await click(on, [...live.current.picks, on]);
+        if (!alive) return;
+        setLog({ off, on, n: live.current.n });
+        await wait(1400);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
   }, [inView, reduced]);
 
   return (
-    <div ref={ref} className="lm-mix">
-      <div className="lm-mix-row lm-mix-head" aria-hidden>
-        <span />
-        <span className="lm-mix-cells">
-          {PICKABLE.map((m) => {
-            const Icon = MODULE_ICONS[m.key];
-            return (
-              <span key={m.key} title={m.name} data-hot={swap?.on === m.key}>
-                <Icon className="h-4 w-4" />
-              </span>
-            );
-          })}
-        </span>
-        <span className="lm-mix-price" />
+    <div ref={ref} className="lm-mm">
+      <div className="flex items-end justify-between gap-3">
+        <p>
+          <span className="block text-[0.95rem] font-semibold">{PKG.name}</span>
+          <span className="lm-mono text-xs" style={{ color: "var(--muted)" }}>
+            <span key={picks.length} className="lm-tally">
+              {picks.length}
+            </span>{" "}
+            of {PKG.picks} picked
+          </span>
+        </p>
+        <p className="lm-mix-price">
+          {money(PKG.price)}
+          <small>/person</small>
+        </p>
       </div>
-      <ul>
-        {TEAMS.map((t, r) => {
-          const pkg = PACKAGE_BY_KEY[t.pkg];
-          const picked = PICKABLE.filter((m) => r >= rows.length || rows[r].includes(m.key));
+
+      <ul className="lm-mm-list mt-3">
+        {PICKABLE.map((m) => {
+          const Icon = MODULE_ICONS[m.key];
+          const on = picks.includes(m.key);
           return (
-            <li key={t.name} className="lm-mix-row">
+            <li key={m.key} data-on={on}>
+              <span
+                className="lm-mm-box"
+                ref={(el) => {
+                  boxes.current[m.key] = el;
+                }}
+                aria-hidden
+              >
+                <Check className="h-3 w-3" strokeWidth={3} />
+              </span>
+              <Icon className="h-4 w-4 flex-none" aria-hidden />
               <span className="min-w-0">
-                <span className="block text-[0.92rem] font-semibold">{t.name}</span>
-                <span className="lm-mono block text-xs" style={{ color: "var(--muted)" }}>
-                  {pkg.name} · {pkg.picks ? `${pkg.picks} picks` : "all"}
-                </span>
-                <span className="sr-only">: {picked.map((m) => m.name).join(", ")}</span>
+                {m.name}
+                {weightOf(m) > 1 && <small> · 2 picks</small>}
               </span>
-              <span className="lm-mix-cells" aria-hidden>
-                {PICKABLE.map((m, c) => {
-                  const fresh = swap?.row === r && (swap.on === m.key ? "on" : swap.off === m.key ? "off" : undefined);
-                  return (
-                    <span key={fresh ? `${m.key}-${swap?.n}` : m.key}>
-                      <i
-                        className="lm-mix-dot"
-                        data-on={picked.includes(m)}
-                        data-fresh={fresh}
-                        style={{ ["--d" as string]: `${(r * PICKABLE.length + c) * 30}ms` }}
-                      >
-                        <Check className="h-3 w-3" strokeWidth={3} />
-                      </i>
-                    </span>
-                  );
-                })}
-              </span>
-              <span className="lm-mix-price">
-                {money(pkg.price)}
-                <small>/person</small>
-              </span>
+              <span className="sr-only">{on ? " (picked)" : ""}</span>
             </li>
           );
         })}
       </ul>
-      {/* What just changed, in words: the grid's motion, said once. */}
+
       <p className="mt-4 border-t pt-3 text-sm" style={{ borderColor: "var(--line-2)", color: "var(--muted)" }}>
-        {swap ? (
-          <span key={swap.n} className="lm-mix-log">
-            <b>{TEAMS[swap.row].name}</b> swapped {NAME[swap.off]} for {NAME[swap.on]}. Still{" "}
-            {money(PACKAGE_BY_KEY[TEAMS[swap.row].pkg].price)} a person.
+        {log ? (
+          <span key={log.n} className="lm-mix-log">
+            Swapped <b>{NAME[log.off]}</b> for <b>{NAME[log.on]}</b>. Still {money(PKG.price)} a person.
           </span>
         ) : (
           "Swap any function for any other. The price stays where it is."
         )}
       </p>
+
+      {press && <span key={press.n} className="lm-mm-ripple" style={{ left: press.x, top: press.y }} aria-hidden />}
+      <svg
+        className="lm-mm-cursor"
+        viewBox="0 0 24 24"
+        aria-hidden
+        data-show={cursor !== null}
+        data-press={press !== null}
+        style={cursor ? { transform: `translate(${cursor.x - 3}px, ${cursor.y - 2}px)` } : undefined}
+      >
+        <path d="M3 2 L3 19 L7.5 14.8 L10.6 21.5 L13.6 20.2 L10.5 13.6 L16.5 13.6 Z" />
+      </svg>
     </div>
   );
 }

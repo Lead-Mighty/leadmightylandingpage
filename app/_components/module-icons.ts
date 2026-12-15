@@ -5,11 +5,14 @@ import {
   CalendarDays,
   Clock,
   FileText,
+  FolderOpen,
   Gauge,
   Inbox,
   Landmark,
   LibraryBig,
   MessageCircle,
+  Newspaper,
+  Package,
   Percent,
   Phone,
   Receipt,
@@ -17,6 +20,7 @@ import {
   SquareKanban,
   Target,
   Timer,
+  Users,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -32,6 +36,14 @@ export const MODULE_ICONS: Record<ModuleKey, LucideIcon> = {
   timesheets: Timer,
   projects: SquareKanban,
   performance: Target,
+};
+
+/** The four functions every package includes. */
+export const CORE_ICONS: Record<"employees" | "inventory" | "drive" | "news", LucideIcon> = {
+  employees: Users,
+  inventory: Package,
+  drive: FolderOpen,
+  news: Newspaper,
 };
 
 /** The same treatment for Accounting and Help Desk features, keyed by feature id. */

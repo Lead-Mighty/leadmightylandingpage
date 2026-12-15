@@ -1708,7 +1708,7 @@
   }
   @media (min-width: 900px) {
     .lm-vs-stage {
-      grid-template-columns: minmax(0, 1fr) 13rem minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.25fr) 11.5rem minmax(0, 1fr);
       gap: 1.25rem;
     }
   }
@@ -1754,17 +1754,74 @@
     overflow: hidden;
     background: var(--paper);
     border: 1px solid var(--line-2);
-    animation: lm-flash-in 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  /* The flash: a sheen across their card as it arrives. */
+  /* The flash: a sheen across their card as it comes round to the front. */
   .lm-vs-them::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.9) 50%, transparent 70%);
     transform: translateX(100%);
-    animation: lm-glare 900ms ease 150ms backwards;
     pointer-events: none;
+  }
+  .lm-vs-them[data-pos="front"]::after {
+    animation: lm-glare 900ms ease 450ms backwards;
+  }
+
+  /* The carousel: three cards on a ring, the front one facing ours. */
+  .lm-carousel {
+    display: grid;
+    perspective: 1400px;
+    perspective-origin: 50% 40%;
+  }
+  .lm-carousel > .lm-vs-card {
+    grid-area: 1 / 1;
+    justify-self: center;
+    width: min(86%, 23rem);
+    transition:
+      transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 850ms ease,
+      filter 850ms ease,
+      box-shadow 850ms ease;
+  }
+  .lm-carousel > [data-pos="front"] {
+    z-index: 2;
+    box-shadow: var(--shadow-lg);
+  }
+  .lm-carousel > [data-pos="prev"],
+  .lm-carousel > [data-pos="next"] {
+    z-index: 1;
+    opacity: 0.5;
+    filter: saturate(0.4);
+    cursor: pointer;
+  }
+  .lm-carousel > [data-pos="prev"] {
+    transform: translateX(-30%) translateZ(-240px) rotateY(34deg);
+  }
+  .lm-carousel > [data-pos="next"] {
+    transform: translateX(30%) translateZ(-240px) rotateY(-34deg);
+  }
+  .lm-carousel > [data-pos="prev"]:hover,
+  .lm-carousel > [data-pos="next"]:hover {
+    opacity: 0.75;
+  }
+  /* On a wide screen the side cards stand further out, so the ring reads. */
+  @media (min-width: 900px) {
+    .lm-carousel > .lm-vs-card {
+      width: min(76%, 22rem);
+    }
+    .lm-carousel > [data-pos="prev"] {
+      transform: translateX(-42%) translateZ(-240px) rotateY(34deg);
+    }
+    .lm-carousel > [data-pos="next"] {
+      transform: translateX(42%) translateZ(-240px) rotateY(-34deg);
+    }
+  }
+  @media (max-width: 899px) {
+    .lm-carousel {
+      overflow: clip;
+      padding-block: 0.25rem;
+    }
   }
   .lm-vs-us {
     background: var(--panel);
@@ -1793,28 +1850,28 @@
     color: var(--blue);
     border-color: color-mix(in oklab, var(--blue) 35%, white);
   }
-  .lm-vs-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-  .lm-vs-chips li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.22rem 0.55rem;
-    border-radius: 6px;
-    font-size: 0.78rem;
+  /* What each plan includes: two columns, an icon each */
+  .lm-vs-feats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    line-height: 1.3;
     color: var(--ink-2);
-    background: var(--panel);
-    border: 1px solid var(--line);
   }
-  .lm-vs-us .lm-vs-chips li {
+  .lm-vs-feats li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .lm-vs-feats svg {
+    margin-top: 0.05rem;
+    color: var(--muted);
+  }
+  .lm-vs-us .lm-vs-feats li {
     color: var(--ink);
-    background: var(--wash);
-    border-color: transparent;
   }
-  .lm-vs-us .lm-vs-chips svg {
+  .lm-vs-us .lm-vs-feats svg {
     color: var(--blue);
   }
 
@@ -1938,6 +1995,10 @@
       opacity 600ms ease,
       transform 5s ease-out;
   }
+  .lm-cw-shot[data-fit="contain"] {
+    object-fit: contain;
+    object-position: center;
+  }
   .lm-cw-shot[data-on="true"] {
     opacity: 1;
     transform: scale(1);
@@ -1979,9 +2040,6 @@
     background: var(--line);
     transform-origin: bottom;
   }
-  .lm-days > i[data-state="spent"] {
-    background: color-mix(in oklab, var(--blue) 30%, white);
-  }
   .lm-days > i[data-state="now"] {
     background: var(--blue);
     animation: lm-day 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
@@ -1989,7 +2047,7 @@
   }
   .lm-cw-tabs {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 6px;
   }
   .lm-cw-tab {
@@ -2017,33 +2075,19 @@
     animation-duration: 4.5s;
   }
 
-  /* Mix and match: teams down the side, functions across, the price on the right */
-  .lm-mix-row {
-    display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr) 3.5rem;
-    align-items: center;
-    gap: 0.75rem;
+  /* Mix and match: one seat's functions in two columns, and a pointer */
+  .lm-mm {
+    position: relative;
   }
-  .lm-mix li.lm-mix-row {
-    padding-block: 0.7rem;
-    border-top: 1px solid var(--line);
+  .lm-mix-price {
+    text-align: right;
+    font: 600 1.05rem var(--font-mono);
   }
-  .lm-mix-head {
-    padding-bottom: 0.6rem;
+  .lm-mix-price small {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 400;
     color: var(--muted);
-  }
-  .lm-mix-head [data-hot="true"] {
-    color: var(--blue);
-  }
-  .lm-mix-cells {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    justify-items: center;
-  }
-  .lm-mix-cells > span {
-    display: grid;
-    place-items: center;
-    transition: color 200ms;
   }
   .lm-mix-log {
     display: inline-block;
@@ -2053,38 +2097,40 @@
     font-weight: 600;
     color: var(--ink);
   }
-  .lm-mix-price {
-    text-align: right;
-    font: 600 0.95rem var(--font-mono);
+  .lm-mm-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
   }
-  .lm-mix-price small {
-    display: block;
-    font-size: 0.65rem;
-    font-weight: 400;
+  .lm-mm-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 0.86rem;
+    line-height: 1.25;
+    color: var(--ink-2);
+    transition:
+      background-color 200ms,
+      border-color 200ms,
+      color 200ms;
+  }
+  .lm-mm-list li > svg {
     color: var(--muted);
   }
-  .lm-mix-dot {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 999px;
-    border: 1.5px solid var(--line-2);
-    color: transparent;
-    transition:
-      transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1),
-      background-color 200ms,
-      border-color 200ms;
-    transition-delay: calc(var(--d) + 300ms);
+  .lm-mm-list li[data-on="true"] {
+    color: var(--ink);
+    background: var(--wash);
+    border-color: color-mix(in oklab, var(--blue) 30%, white);
   }
-  .lm-mix-dot[data-on="true"] {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #fff;
+  .lm-mm-list li[data-on="true"] > svg {
+    color: var(--blue);
   }
-  .lm-mix-dot[data-fresh] {
-    transition-delay: 0ms;
+  .lm-mm-list small {
+    font-size: 0.72rem;
+    color: var(--muted);
   }
   @keyframes lm-tick-on {
     0% {
@@ -2097,54 +2143,73 @@
       transform: scale(1);
     }
   }
-  @keyframes lm-tick-off {
-    0% {
-      transform: scale(1.15);
-      background: color-mix(in oklab, var(--blue) 45%, white);
-      border-color: var(--blue);
-    }
+  .lm-mm-box {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--line-2);
+    background: var(--panel);
+    color: transparent;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
   }
-  @keyframes lm-ring {
+  [data-on="true"] > .lm-mm-box {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    animation: lm-tick-on 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .lm-mm-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    width: 26px;
+    height: 26px;
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgb(14 26 58 / 0.3));
+    transition:
+      transform 750ms cubic-bezier(0.45, 0, 0.2, 1),
+      opacity 300ms ease,
+      scale 140ms ease;
+  }
+  .lm-mm-cursor path {
+    fill: var(--navy);
+    stroke: #fff;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .lm-mm-cursor[data-show="true"] {
+    opacity: 1;
+  }
+  .lm-mm-cursor[data-press="true"] {
+    scale: 0.82;
+  }
+  @keyframes lm-ripple {
     from {
       opacity: 0.8;
-      transform: scale(0.6);
+      transform: scale(0.4);
     }
     to {
       opacity: 0;
-      transform: scale(1.6);
+      transform: scale(1.5);
     }
   }
-  .lm-mix-dot[data-fresh="on"] {
-    animation: lm-tick-on 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .lm-mix-dot[data-fresh="off"] {
-    animation: lm-tick-off 450ms ease;
-  }
-  .lm-mix-dot[data-fresh="on"]::after {
-    content: "";
+  .lm-mm-ripple {
     position: absolute;
-    inset: -5px;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
     border-radius: 999px;
     border: 2px solid var(--blue);
-    animation: lm-ring 700ms ease-out forwards;
-  }
-  .lm-js .lm-reveal:not([data-in]) .lm-mix-dot[data-on="true"] {
-    transform: scale(0.3);
-    background: transparent;
-    border-color: var(--line-2);
-  }
-  @media (max-width: 639px) {
-    .lm-mix-row {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0.5rem;
-    }
-    .lm-mix-row > .lm-mix-cells {
-      grid-column: 1 / -1;
-      order: 3;
-    }
-    .lm-mix-head > span:not(.lm-mix-cells) {
-      display: none;
-    }
+    pointer-events: none;
+    animation: lm-ripple 600ms ease-out forwards;
   }
 
   /* ── Scroll reveal (only once JS has said it will reveal) ──────────────── */

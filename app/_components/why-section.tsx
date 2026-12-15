@@ -4,7 +4,6 @@ import { PriceCompare } from "./price-compare";
 import { FREE_MAN_DAYS, RIVALS, savingVs } from "./site-data";
 
 const BEST = Math.max(...RIVALS.map(savingVs));
-const NAMES = RIVALS.map((r) => r.name);
 
 export function WhySection() {
   return (
@@ -17,16 +16,8 @@ export function WhySection() {
 
         {/* The price: rival by rival, plan for plan. */}
         <article className="lm-why lm-reveal mt-12">
-          <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-14">
-            <div>
-              <p className="lm-label">Price</p>
-              <h3 className="lm-why-title mt-3">Up to {BEST}% less than Singapore&apos;s HR software.</h3>
-            </div>
-            <p className="text-[0.98rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
-              Matched plan for plan against the prices {NAMES.slice(0, -1).join(", ")} and {NAMES[NAMES.length - 1]}{" "}
-              publish themselves. The yearly figure uses the headcount from your quote.
-            </p>
-          </div>
+          <p className="lm-label">Price</p>
+          <h3 className="lm-why-title mt-3">Up to {BEST}% less than Singapore&apos;s HR software.</h3>
           <div className="mt-8">
             <PriceCompare />
           </div>

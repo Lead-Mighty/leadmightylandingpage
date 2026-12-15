@@ -348,10 +348,14 @@ export const FREE_MAN_DAYS = 10;
 // Essentials), Employment Hero (no like-for-like plan), Payboy (no prices
 // published).
 export const RIVALS_CHECKED = "15 Dec 2026";
+/** The headcount the yearly saving is worked out for. */
+export const COMPARE_PEOPLE = 50;
 
 export type Rival = {
   key: string;
   name: string;
+  /** Their own logo, from their site (Talenox's white mark recoloured for a light card). */
+  logo: { src: string; w: number; h: number };
   plan: string;
   /** Per person per month, SGD, before GST. */
   price: number;
@@ -370,6 +374,7 @@ export const RIVALS: Rival[] = [
   {
     key: "quickhr",
     name: "QuickHR",
+    logo: { src: "/rivals/quickhr.png", w: 385, h: 113 },
     plan: "Growth",
     price: 10,
     from: true,
@@ -381,6 +386,7 @@ export const RIVALS: Rival[] = [
   {
     key: "talenox",
     name: "Talenox",
+    logo: { src: "/rivals/talenox.png", w: 292, h: 60 },
     plan: "Suite",
     price: 7,
     printed: "S$7.63 with GST, billed yearly",
@@ -392,6 +398,7 @@ export const RIVALS: Rival[] = [
   {
     key: "briohr",
     name: "BrioHR",
+    logo: { src: "/rivals/briohr.svg", w: 166, h: 44 },
     plan: "All-In-One",
     price: 12,
     from: true,
