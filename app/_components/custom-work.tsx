@@ -14,35 +14,19 @@ const HR = "/leadmightyHR/shots";
  */
 const JOBS: { title: string; days: number; shot: Shot; fit?: "contain" }[] = [
   {
-    title: "Custom payslip template",
-    days: 2,
-    shot: { src: `${HR}/payroll-templates.png`, w: 1169, h: 810, alt: "A payslip template with the company's own layout, colours and logo" },
-  },
-  {
-    title: "Custom customer-satisfaction form",
+    title: "Custom reports",
     days: 3,
-    shot: { src: `${HR}/performance-reviews.png`, w: 1169, h: 810, alt: "A customer-satisfaction form built into performance reviews" },
+    shot: { src: `${HR}/reports-builder.png`, w: 1169, h: 810, alt: "A report builder with the company's own report types" },
   },
   {
-    title: "Custom report builder",
+    title: "Custom dashboard",
+    days: 4,
+    shot: { src: `${HR}/reports-overview.png`, w: 2248, h: 1550, alt: "A dashboard of headcount, hires, workforce trajectory and composition" },
+  },
+  {
+    title: "Custom timesheet reports",
     days: 3,
-    shot: { src: `${HR}/reports-builder.png`, w: 1169, h: 810, alt: "Report builder with the company's own report types" },
-  },
-  {
-    title: "Custom claim types & limits",
-    days: 1,
-    shot: { src: `${HR}/claims-types.png`, w: 1169, h: 755, alt: "The company's own claim types, each with its limit and receipt rule" },
-  },
-  {
-    title: "Custom home dashboard",
-    days: 2,
-    shot: { src: `${HR}/home-dashboard.png`, w: 2392, h: 1305, alt: "An employee's home page with the company's own tiles" },
-  },
-  {
-    title: "Custom org chart",
-    days: 2,
-    shot: { src: `${HR}/people-org-chart.png`, w: 2120, h: 705, alt: "The org chart with the company's departments and reporting lines" },
-    fit: "contain",
+    shot: { src: `${HR}/reports-timesheets.png`, w: 1169, h: 810, alt: "Timesheet reports with hours per day and the billable split" },
   },
 ];
 
@@ -110,7 +94,12 @@ export function CustomWork() {
         ))}
       </div>
 
-      <div role="tablist" aria-label="Custom work" className="lm-cw-tabs mt-4">
+      <div
+        role="tablist"
+        aria-label="Custom work"
+        className="lm-cw-tabs mt-4"
+        style={{ ["--n" as string]: JOBS.length }}
+      >
         {JOBS.map((j, k) => (
           <button
             key={j.title}

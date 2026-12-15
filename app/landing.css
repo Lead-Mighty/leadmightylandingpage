@@ -2047,7 +2047,7 @@
   }
   .lm-cw-tabs {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     gap: 6px;
   }
   .lm-cw-tab {
@@ -2128,6 +2128,20 @@
   .lm-mm-list li[data-on="true"] > svg {
     color: var(--blue);
   }
+  /* The four every package carries: ticked, locked, quieter than the picks. */
+  .lm-mm-list li[data-core] {
+    background: var(--paper);
+    border-color: var(--line);
+    color: var(--ink-2);
+  }
+  .lm-mm-list li[data-core] > svg {
+    color: var(--ink-2);
+  }
+  .lm-mm-list [data-core] > .lm-mm-box {
+    background: var(--ink-2);
+    border-color: var(--ink-2);
+    animation: none;
+  }
   .lm-mm-list small {
     font-size: 0.72rem;
     color: var(--muted);
@@ -2174,8 +2188,13 @@
     opacity: 0;
     pointer-events: none;
     filter: drop-shadow(0 2px 3px rgb(14 26 58 / 0.3));
+    /* Moved with "translate", not "transform": the browser applies
+       "scale" before "transform", so a click would scale the whole offset
+       and throw the pointer diagonally. And it shrinks towards its tip, so
+       the tip stays on the box. */
+    transform-origin: 3px 2px;
     transition:
-      transform 750ms cubic-bezier(0.45, 0, 0.2, 1),
+      translate 750ms cubic-bezier(0.45, 0, 0.2, 1),
       opacity 300ms ease,
       scale 140ms ease;
   }

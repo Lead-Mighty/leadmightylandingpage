@@ -2,14 +2,14 @@
 
 import React from "react";
 import { Check } from "lucide-react";
-import { MODULE_ICONS } from "./module-icons";
+import { CORE_ICONS, MODULE_ICONS } from "./module-icons";
 import { useInView } from "./use-in-view";
 import { useReducedMotion } from "./use-reduced-motion";
-import { PACKAGE_BY_KEY, PICKABLE, money, weightOf, type ModuleKey } from "./site-data";
+import { CORE, PACKAGE_BY_KEY, PICKABLE, money, weightOf, type ModuleKey } from "./site-data";
 
-/** Essentials: the cheapest package, so the point lands hardest. */
-const PKG = PACKAGE_BY_KEY.essentials;
-const START: ModuleKey[] = ["attendance", "leave", "claims"];
+/** Growth: five picks on top of the four every package includes. */
+const PKG = PACKAGE_BY_KEY.growth;
+const START: ModuleKey[] = ["attendance", "leave", "claims", "payroll", "performance"];
 const NAME = Object.fromEntries(PICKABLE.map((m) => [m.key, m.name])) as Record<ModuleKey, string>;
 /** What the pointer may tick in. Projects & Tasks takes two picks, so it sits out. */
 const SWAPPABLE = PICKABLE.filter((m) => weightOf(m) === 1).map((m) => m.key);
@@ -17,9 +17,10 @@ const SWAPPABLE = PICKABLE.filter((m) => weightOf(m) === 1).map((m) => m.key);
 const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
 
 /**
- * One Essentials seat's functions, two columns, and a pointer changing its
- * mind: it unticks the oldest pick, then ticks another function, Payroll
- * included. The count dips and refills, the price never moves. Runs only
+ * One Growth seat's functions in two columns, the four it always includes
+ * ticked and locked above its picks, and a pointer changing its mind: it
+ * unticks the oldest pick, then ticks another function. The count dips and
+ * refills, the price never moves. Runs only
  * while on screen; under reduced motion the list just sits there, ticked.
  */
 export function MixMatch() {
@@ -98,7 +99,24 @@ export function MixMatch() {
         </p>
       </div>
 
-      <ul className="lm-mm-list mt-3">
+      <p className="lm-plabel mt-4 mb-1.5">Always included</p>
+      <ul className="lm-mm-list">
+        {CORE.map((c) => {
+          const Icon = CORE_ICONS[c.key];
+          return (
+            <li key={c.key} data-on data-core>
+              <span className="lm-mm-box" aria-hidden>
+                <Check className="h-3 w-3" strokeWidth={3} />
+              </span>
+              <Icon className="h-4 w-4 flex-none" aria-hidden />
+              <span className="min-w-0">{c.name}</span>
+            </li>
+          );
+        })}
+      </ul>
+
+      <p className="lm-plabel mt-4 mb-1.5">Pick {PKG.picks}</p>
+      <ul className="lm-mm-list">
         {PICKABLE.map((m) => {
           const Icon = MODULE_ICONS[m.key];
           const on = picks.includes(m.key);
@@ -141,7 +159,7 @@ export function MixMatch() {
         aria-hidden
         data-show={cursor !== null}
         data-press={press !== null}
-        style={cursor ? { transform: `translate(${cursor.x - 3}px, ${cursor.y - 2}px)` } : undefined}
+        style={cursor ? { translate: `${cursor.x - 3}px ${cursor.y - 2}px` } : undefined}
       >
         <path d="M3 2 L3 19 L7.5 14.8 L10.6 21.5 L13.6 20.2 L10.5 13.6 L16.5 13.6 Z" />
       </svg>
