@@ -1,75 +1,153 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import React from "react";
+import { Check } from "lucide-react";
 import { useQuote } from "./quote";
-import { SAVING, money } from "./site-data";
+import { useInView } from "./use-in-view";
+import { CORE, PACKAGE_BY_KEY, PICKABLE, RIVALS, RIVALS_CHECKED, money, savingVs } from "./site-data";
+
+/** Where each note starts across the gap, its tilt, and when it lifts off. */
+const NOTES = [
+  { x: 8, r: -14, d: 0 },
+  { x: 62, r: 10, d: 0.5 },
+  { x: 34, r: -4, d: 1.1 },
+  { x: 78, r: 16, d: 1.6 },
+  { x: 18, r: 8, d: 2.1 },
+  { x: 50, r: -12, d: 2.6 },
+];
 
 /**
- * The visitor's own quote from the pricing section, for one year, set against
- * what a typical Singapore HRMS charges for the same people. Our bar stops
- * short of theirs; the gap is drawn as the money kept. Only the HRMS seats
- * are compared — Accounting and Help Desk are priced another way.
+ * Rival by rival: their published plan flashes in beside the package of ours
+ * that carries the same functions, and the difference rises out of the gap as
+ * money. The tabs advance on their own (the active tab's progress bar ending
+ * is the clock) and stop while the pointer or focus is on the comparison, or
+ * for anyone who asks for less motion. The yearly figure uses the headcount
+ * from the pricing section's quote.
  */
 export function PriceCompare() {
   const q = useQuote();
-  const ours = q.perPerson * q.people * 12;
-  const theirs = Math.round(ours / (1 - SAVING));
-  const kept = theirs - ours;
-  const pct = `${Math.round(SAVING * 100)}%`;
+  const ref = React.useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+  const [i, setI] = React.useState(0);
+  const [hold, setHold] = React.useState(false);
+
+  const r = RIVALS[i];
+  const pkg = PACKAGE_BY_KEY[r.ours];
+  const diff = r.price - pkg.price;
+  const picks = r.picks === "all" ? PICKABLE : PICKABLE.filter((m) => r.picks.includes(m.key));
+  const run = inView && !hold;
 
   return (
-    <figure className="lm-cmp" aria-label={`One year for ${q.people} people: ${money(theirs)} on a typical Singapore HRMS, ${money(ours)} on Lead Mighty.`}>
-      <figcaption className="lm-label flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <span>
-          {q.people} {q.people === 1 ? "person" : "people"} on {q.plan.name} · one year
-        </span>
-        <a href="#pricing" className="lm-cmp-edit">
-          Change in pricing <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-        </a>
-      </figcaption>
-
-      <div className="mt-6 space-y-6" aria-hidden>
-        <div>
-          <div className="flex items-baseline gap-2 text-[0.92rem]">
-            <span style={{ color: "var(--ink-2)" }}>Typical Singapore HRMS</span>
-            <span className="lm-leader" />
-            <span className="lm-price">
-              <span key={theirs} className="lm-tally">{money(theirs)}</span>
-            </span>
-          </div>
-          <div className="lm-cmp-track mt-2">
-            <i className="lm-cmp-them" />
-          </div>
-        </div>
-
-        <div>
-          <div className="flex items-baseline gap-2 text-[0.92rem]">
-            <span className="font-semibold">Lead Mighty</span>
-            <span className="lm-leader" />
-            <span className="lm-price font-semibold">
-              <span key={ours} className="lm-tally">{money(ours)}</span>
-            </span>
-          </div>
-          <div className="lm-cmp-track mt-2" style={{ ["--ours" as string]: `${(1 - SAVING) * 100}%` }}>
-            <i className="lm-cmp-us" />
-            <i className="lm-cmp-kept">
-              <span>
-                <span className="lm-cmp-keep-word">You keep </span><b key={kept} className="lm-tally">{money(kept)}</b>
-              </span>
-            </i>
-          </div>
-        </div>
+    <div
+      ref={ref}
+      className="lm-vs"
+      data-run={run}
+      onMouseEnter={() => setHold(true)}
+      onMouseLeave={() => setHold(false)}
+      onFocus={() => setHold(true)}
+      onBlur={() => setHold(false)}
+    >
+      <div role="tablist" aria-label="Compare with" className="lm-vs-tabs">
+        {RIVALS.map((x, j) => (
+          <button
+            key={x.key}
+            type="button"
+            role="tab"
+            id={`vs-tab-${x.key}`}
+            aria-selected={j === i}
+            aria-controls="vs-panel"
+            className="lm-vs-tab"
+            onClick={() => setI(j)}
+          >
+            <span>vs {x.name}</span>
+            <span className="lm-mono">−{savingVs(x)}%</span>
+            {j === i && <i className="lm-vs-progress" onAnimationEnd={() => setI((j + 1) % RIVALS.length)} />}
+          </button>
+        ))}
       </div>
 
-      <p className="mt-6 flex items-baseline gap-3">
-        <span className="lm-total text-[2.6rem] leading-none" style={{ color: "var(--blue)" }}>
-          −{pct}
-        </span>
-        <span className="text-sm leading-snug" style={{ color: "var(--muted)" }}>
-          on every package, billed yearly. Typical is the going per-person rate for an HRMS in Singapore with the same
-          functions.
-        </span>
+      <div id="vs-panel" role="tabpanel" aria-labelledby={`vs-tab-${r.key}`} className="lm-vs-stage">
+        {/* Theirs: keyed, so it flashes in fresh each time */}
+        <article key={r.key} className="lm-vs-card lm-vs-them">
+          <header className="flex items-baseline justify-between gap-3">
+            <h4 className="lm-vs-name">{r.name}</h4>
+            <span className="lm-vs-plan">{r.plan}</span>
+          </header>
+          <p className="mt-4 flex items-baseline gap-1.5">
+            {r.from && <span className="text-sm" style={{ color: "var(--muted)" }}>from</span>}
+            <span className="lm-total text-[2.4rem] leading-none">{money(r.price)}</span>
+          </p>
+          <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
+            per employee / month{r.printed ? ` (${r.printed})` : ""}
+          </p>
+          <ul className="lm-vs-chips mt-4">
+            {r.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+          <p className="lm-mono mt-auto pt-4 text-[0.68rem]" style={{ color: "var(--muted-2)" }}>
+            {r.source}
+          </p>
+        </article>
+
+        {/* The gap between the two prices, as money kept */}
+        <div className="lm-vs-gap">
+          <div className="lm-cash" aria-hidden>
+            {NOTES.map((n, k) => (
+              <svg
+                key={k}
+                viewBox="0 0 40 24"
+                style={{ left: `${n.x}%`, ["--r" as string]: `${n.r}deg`, animationDelay: `${n.d}s` }}
+              >
+                <rect x="1" y="1" width="38" height="22" rx="3" />
+                <circle cx="20" cy="12" r="6" />
+                <text x="20" y="15.5" textAnchor="middle">$</text>
+              </svg>
+            ))}
+          </div>
+          <p key={r.key} className="lm-vs-pct">−{savingVs(r)}%</p>
+          <p className="mt-1 text-sm font-medium">{money(diff)} less a person, every month</p>
+          <p className="lm-vs-keep mt-3">
+            Your {q.people} {q.people === 1 ? "person keeps" : "people keep"}{" "}
+            <b key={`${r.key}-${q.people}`} className="lm-tally">
+              {money(diff * q.people * 12)}
+            </b>{" "}
+            a year
+          </p>
+        </div>
+
+        {/* Ours: the package with the same functions */}
+        <article key={`us-${r.key}`} className="lm-vs-card lm-vs-us">
+          <header className="flex items-baseline justify-between gap-3">
+            <h4 className="lm-vs-name">Lead Mighty</h4>
+            <span className="lm-vs-plan">{pkg.name}</span>
+          </header>
+          <p className="mt-4 flex items-baseline gap-1.5">
+            <span className="lm-total text-[2.4rem] leading-none" style={{ color: "var(--blue)" }}>
+              {money(pkg.price)}
+            </span>
+          </p>
+          <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
+            per person / month, billed yearly
+          </p>
+          <ul className="lm-vs-chips mt-4">
+            {[...picks.map((m) => m.name), ...CORE.map((c) => c.name)].map((f) => (
+              <li key={f}>
+                <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
+                {f}
+              </li>
+            ))}
+          </ul>
+          <p className="lm-mono mt-auto pt-4 text-[0.68rem]" style={{ color: "var(--muted-2)" }}>
+            one price, whichever functions you pick
+          </p>
+        </article>
+      </div>
+
+      <p className="mt-5 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
+        Each vendor&apos;s own published price for the plan shown, per person per month in SGD before GST, as of{" "}
+        {RIVALS_CHECKED}. &ldquo;From&rdquo; prices are where theirs start, so the real gap is at least this.
       </p>
-    </figure>
+    </div>
   );
 }

@@ -1612,10 +1612,13 @@
     background: rgb(255 255 255 / 0.08);
   }
 
-  /* ── Why Lead Mighty: three reasons, each with its own small chart ───────
-     The charts draw themselves in once their card is revealed: the bars grow
-     and the money kept opens up, the work order fills day by day, the picks
-     tick across the grid. Without JS (no `lm-js`) they are simply drawn. */
+  /* ── Why Lead Mighty: three reasons, each shown moving ───────────────────
+     The price comparison flashes rival after rival in beside our matching
+     package while the difference rises as money; the custom-work screen
+     cycles through real builds and fills the free days; the mix-and-match
+     grid swaps picks in and out at the same price. Each runs only while on
+     screen and stops under the pointer; under reduced motion nothing loops
+     and the tabs still switch by hand. */
 
   .lm-why {
     background: var(--panel);
@@ -1637,153 +1640,387 @@
     font-size: clamp(1.4rem, 2.3vw, 1.8rem);
     text-wrap: balance;
   }
+  .lm-why-fig {
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+
+  /* Self-running tabs: the active tab's bar filling up is the clock. */
+  @keyframes lm-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .lm-vs-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--blue);
+    transform-origin: left;
+    animation: lm-progress 5.5s linear forwards;
+    animation-play-state: paused;
+  }
+  [data-run="true"] .lm-vs-progress {
+    animation-play-state: running;
+  }
 
   /* The price comparison */
-  .lm-cmp-edit {
+  .lm-vs-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .lm-vs-tab {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
-    gap: 0.2rem;
+    gap: 0.6rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--panel);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    transition: border-color 150ms, color 150ms;
+  }
+  .lm-vs-tab:hover {
+    border-color: var(--ink-2);
+  }
+  .lm-vs-tab[aria-selected="true"] {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .lm-vs-tab .lm-mono {
+    font-size: 0.78rem;
+    color: var(--green);
+  }
+  .lm-vs-stage {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 900px) {
+    .lm-vs-stage {
+      grid-template-columns: minmax(0, 1fr) 13rem minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+  }
+  .lm-vs-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    padding: 1.25rem;
+  }
+  @keyframes lm-flash-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  @keyframes lm-glare {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes lm-settle {
+    from {
+      transform: scale(0.985);
+    }
+    50% {
+      transform: scale(1.012);
+    }
+    to {
+      transform: none;
+    }
+  }
+  .lm-vs-them {
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--line-2);
+    animation: lm-flash-in 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* The flash: a sheen across their card as it arrives. */
+  .lm-vs-them::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.9) 50%, transparent 70%);
+    transform: translateX(100%);
+    animation: lm-glare 900ms ease 150ms backwards;
+    pointer-events: none;
+  }
+  .lm-vs-us {
+    background: var(--panel);
+    border: 1.5px solid var(--blue);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--blue) 10%, transparent), var(--shadow-lg);
+    animation: lm-settle 650ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+  }
+  .lm-vs-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  .lm-vs-plan {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--muted);
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+  }
+  .lm-vs-us .lm-vs-plan {
+    color: var(--blue);
+    border-color: color-mix(in oklab, var(--blue) 35%, white);
+  }
+  .lm-vs-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .lm-vs-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .lm-vs-us .lm-vs-chips li {
+    color: var(--ink);
+    background: var(--wash);
+    border-color: transparent;
+  }
+  .lm-vs-us .lm-vs-chips svg {
     color: var(--blue);
   }
-  .lm-cmp-edit:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .lm-cmp-track {
+
+  /* The gap between the prices: the saving, and the money rising out of it */
+  .lm-vs-gap {
+    position: relative;
+    overflow: hidden;
     display: flex;
-    height: 2.75rem;
-    border-radius: 10px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.75rem 0.75rem;
+    text-align: center;
+    border-radius: 16px;
+    background: radial-gradient(ellipse at 50% 70%, color-mix(in oklab, var(--green) 12%, transparent), transparent 70%);
+  }
+  .lm-vs-gap > p {
+    position: relative;
+    z-index: 1;
+  }
+  @keyframes lm-pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .lm-vs-pct {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 6vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    color: var(--green);
+    animation: lm-pop-in 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  /* A pill, so the notes rising behind it never cross the figure. */
+  .lm-vs-keep {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    background: color-mix(in oklab, var(--panel) 90%, transparent);
+    border: 1px solid color-mix(in oklab, var(--green) 25%, white);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+  .lm-vs-keep b {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--green);
+  }
+  @keyframes lm-cash {
+    0% {
+      opacity: 0;
+      transform: translateY(0) rotate(var(--r));
+    }
+    15% {
+      opacity: 0.8;
+    }
+    55% {
+      opacity: 0.35;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-17rem) rotate(calc(var(--r) * -1));
+    }
+  }
+  .lm-cash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .lm-cash svg {
+    position: absolute;
+    bottom: -1.5rem;
+    width: 2.4rem;
+    height: auto;
+    opacity: 0;
+    animation: lm-cash 3.2s ease-in infinite;
+    animation-play-state: paused;
+  }
+  [data-run="true"] .lm-cash svg {
+    animation-play-state: running;
+  }
+  .lm-cash rect {
+    fill: color-mix(in oklab, var(--green) 16%, white);
+    stroke: var(--green);
+    stroke-width: 1.5;
+  }
+  .lm-cash circle {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 1.2;
+  }
+  .lm-cash text {
+    font: 700 9px var(--font-mono);
+    fill: var(--green);
+  }
+
+  /* Custom work: real builds, one after another, and the free days they use */
+  .lm-cw-frame {
+    position: relative;
     overflow: hidden;
     background: var(--paper);
   }
-  .lm-cmp-them,
-  .lm-cmp-us {
-    display: block;
-    transform-origin: left;
-    transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1) 250ms;
-  }
-  .lm-cmp-them {
+  .lm-cw-shot {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    background: color-mix(in oklab, var(--muted-2) 55%, var(--line));
-  }
-  .lm-cmp-us {
-    width: var(--ours);
-    background: var(--blue);
-  }
-  /* The gap our bar leaves under theirs: the money kept, in marker yellow. */
-  .lm-cmp-kept {
-    flex: 1;
-    display: grid;
-    place-items: center;
-    min-width: 0;
-    font-style: normal;
-    font-size: 0.8rem;
-    font-weight: 500;
-    white-space: nowrap;
-    color: var(--ink);
-    background: repeating-linear-gradient(
-      -45deg,
-      color-mix(in oklab, var(--marker) 75%, white) 0 7px,
-      color-mix(in oklab, var(--marker) 40%, white) 7px 14px
-    );
-    transition: opacity 500ms ease 1150ms;
-  }
-  .lm-cmp-kept b {
-    font-family: var(--font-mono);
-    font-weight: 600;
-  }
-  @media (max-width: 519px) {
-    .lm-cmp-keep-word {
-      display: none;
-    }
-  }
-  .lm-js .lm-reveal:not([data-in]) .lm-cmp-them,
-  .lm-js .lm-reveal:not([data-in]) .lm-cmp-us {
-    transform: scaleX(0);
-  }
-  .lm-js .lm-reveal:not([data-in]) .lm-cmp-kept {
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
     opacity: 0;
+    transform: scale(1.05);
+    transition:
+      opacity 600ms ease,
+      transform 5s ease-out;
   }
-
-  /* The same comparison per package, as rate-card lines */
-  .lm-cmp-rates {
-    border-collapse: collapse;
-    font-size: 0.92rem;
+  .lm-cw-shot[data-on="true"] {
+    opacity: 1;
+    transform: scale(1);
   }
-  .lm-cmp-rates tr {
-    border-top: 1px dotted var(--line-2);
+  .lm-cw-badge {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    font: 600 0.8rem var(--font-mono);
+    color: #fff;
+    background: var(--navy);
+    box-shadow: var(--shadow-lg);
+    animation: lm-pop-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms backwards;
   }
-  .lm-cmp-rates th,
-  .lm-cmp-rates td {
-    padding: 0.55rem 0;
-  }
-  .lm-cmp-rates th {
-    text-align: left;
-    font-weight: 500;
-    color: var(--ink-2);
-  }
-  .lm-cmp-rates td {
-    width: 5rem;
-    text-align: right;
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-  }
-  .lm-cmp-rates s {
-    font-weight: 400;
-    color: var(--muted-2);
-    text-decoration-thickness: 1.5px;
-  }
-
-  /* The work order: ten days, coloured by the job that used them */
-  .lm-order,
-  .lm-mix {
-    border-top: 1px solid var(--line);
-    padding-top: 1.25rem;
+  .lm-cw-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    animation: lm-flash-in 450ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .lm-days {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: 4px;
   }
+  @keyframes lm-day {
+    from {
+      transform: scaleY(0.3);
+      background: var(--line);
+    }
+  }
   .lm-days > i {
     display: block;
-    height: 2.25rem;
-    border-radius: 6px;
+    height: 0.85rem;
+    border-radius: 4px;
+    background: var(--line);
     transform-origin: bottom;
-    transition:
-      transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 450ms ease;
-    transition-delay: calc(var(--i) * 70ms + 250ms);
   }
-  .lm-js .lm-reveal:not([data-in]) .lm-days > i {
-    transform: scaleY(0.15);
-    opacity: 0.2;
+  .lm-days > i[data-state="spent"] {
+    background: color-mix(in oklab, var(--blue) 30%, white);
   }
-  .lm-job-key {
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-    align-self: center;
-  }
-  [data-job="0"] {
-    background: var(--navy);
-  }
-  [data-job="1"] {
+  .lm-days > i[data-state="now"] {
     background: var(--blue);
+    animation: lm-day 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(var(--k) * 140ms + 250ms);
   }
-  [data-job="2"] {
-    background: color-mix(in oklab, var(--blue) 55%, white);
+  .lm-cw-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
   }
-  [data-job="3"] {
-    background: color-mix(in oklab, var(--blue) 28%, white);
+  .lm-cw-tab {
+    position: relative;
+    height: 20px;
+  }
+  .lm-cw-tab::before,
+  .lm-cw .lm-vs-progress {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 8px;
+    height: 4px;
+    border-radius: 999px;
+  }
+  .lm-cw-tab::before {
+    background: var(--line);
+  }
+  .lm-cw-tab[aria-selected="true"]::before {
+    background: color-mix(in oklab, var(--blue) 22%, white);
+  }
+  .lm-cw .lm-vs-progress {
+    bottom: auto;
+    animation-duration: 4.5s;
   }
 
-  /* Mix and match: teams down the side, functions across the top */
+  /* Mix and match: teams down the side, functions across, the price on the right */
   .lm-mix-row {
     display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-columns: 9rem minmax(0, 1fr) 3.5rem;
     align-items: center;
     gap: 0.75rem;
   }
@@ -1795,12 +2032,39 @@
     padding-bottom: 0.6rem;
     color: var(--muted);
   }
+  .lm-mix-head [data-hot="true"] {
+    color: var(--blue);
+  }
   .lm-mix-cells {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
     justify-items: center;
   }
+  .lm-mix-cells > span {
+    display: grid;
+    place-items: center;
+    transition: color 200ms;
+  }
+  .lm-mix-log {
+    display: inline-block;
+    animation: lm-flash-in 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-mix-log b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .lm-mix-price {
+    text-align: right;
+    font: 600 0.95rem var(--font-mono);
+  }
+  .lm-mix-price small {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
   .lm-mix-dot {
+    position: relative;
     display: grid;
     place-items: center;
     width: 1.5rem;
@@ -1819,6 +2083,51 @@
     border-color: var(--blue);
     color: #fff;
   }
+  .lm-mix-dot[data-fresh] {
+    transition-delay: 0ms;
+  }
+  @keyframes lm-tick-on {
+    0% {
+      transform: scale(0.4);
+    }
+    60% {
+      transform: scale(1.22);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes lm-tick-off {
+    0% {
+      transform: scale(1.15);
+      background: color-mix(in oklab, var(--blue) 45%, white);
+      border-color: var(--blue);
+    }
+  }
+  @keyframes lm-ring {
+    from {
+      opacity: 0.8;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+  .lm-mix-dot[data-fresh="on"] {
+    animation: lm-tick-on 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .lm-mix-dot[data-fresh="off"] {
+    animation: lm-tick-off 450ms ease;
+  }
+  .lm-mix-dot[data-fresh="on"]::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 999px;
+    border: 2px solid var(--blue);
+    animation: lm-ring 700ms ease-out forwards;
+  }
   .lm-js .lm-reveal:not([data-in]) .lm-mix-dot[data-on="true"] {
     transform: scale(0.3);
     background: transparent;
@@ -1826,10 +2135,14 @@
   }
   @media (max-width: 639px) {
     .lm-mix-row {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 0.5rem;
     }
-    .lm-mix-head > span:first-child {
+    .lm-mix-row > .lm-mix-cells {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+    .lm-mix-head > span:not(.lm-mix-cells) {
       display: none;
     }
   }

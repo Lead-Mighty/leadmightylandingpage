@@ -335,10 +335,88 @@ export const ACCOUNTING_PRICE = 49; // per company, per month
 export const AGENT_PRICE = 29; // per Help Desk agent, per month
 export const TRIAL_DAYS = 30;
 
-/** How far below a typical Singapore HRMS every package is priced. */
-export const SAVING = 0.3;
 /** Custom development every customer gets once, free. */
 export const FREE_MAN_DAYS = 10;
+
+/* ── Singapore rivals, plan for plan ─────────────────────────────────── */
+
+// Each rival's plan against the package that carries the same functions.
+// Prices are what the vendor publishes on its own pricing page, per person per
+// month, before GST; "from" prices are their floor, so the real gap is at
+// least the one shown. Re-check them when the date below is a quarter old.
+// Left out on purpose: Swingvy (S$4.25 billed yearly, cheaper than
+// Essentials), Employment Hero (no like-for-like plan), Payboy (no prices
+// published).
+export const RIVALS_CHECKED = "15 Dec 2026";
+
+export type Rival = {
+  key: string;
+  name: string;
+  plan: string;
+  /** Per person per month, SGD, before GST. */
+  price: number;
+  from?: boolean;
+  /** How the vendor prints it, when that differs from `price`. */
+  printed?: string;
+  /** What their plan includes, in their words. */
+  features: string[];
+  /** Our package with the same functions, and the picks that match theirs. */
+  ours: PackageKey;
+  picks: ModuleKey[] | "all";
+  source: string;
+};
+
+export const RIVALS: Rival[] = [
+  {
+    key: "quickhr",
+    name: "QuickHR",
+    plan: "Growth",
+    price: 10,
+    from: true,
+    features: ["Payroll with CPF, IRAS and MOM", "Leave", "Workforce management", "Advanced modules"],
+    ours: "growth",
+    picks: ["payroll", "leave", "attendance", "claims", "performance"],
+    source: "quickhr.co/sme/pricing",
+  },
+  {
+    key: "talenox",
+    name: "Talenox",
+    plan: "Suite",
+    price: 7,
+    printed: "S$7.63 with GST, billed yearly",
+    features: ["Payroll with CPF and IR8A", "Leave", "Claims", "Employee profiles"],
+    ours: "essentials",
+    picks: ["payroll", "leave", "claims"],
+    source: "talenox.com.sg/pricing",
+  },
+  {
+    key: "briohr",
+    name: "BrioHR",
+    plan: "All-In-One",
+    price: 12,
+    from: true,
+    features: [
+      "Payroll",
+      "Time & attendance",
+      "Leave",
+      "Expense claims",
+      "Timesheets",
+      "Performance",
+      "Training",
+      "Documents",
+      "Recruitment",
+      "Onboarding",
+    ],
+    ours: "professional",
+    picks: "all",
+    source: "briohr.com/pricing",
+  },
+];
+
+/** How much less our matching package costs, as a whole percentage. */
+export function savingVs(r: Rival) {
+  return Math.round(((r.price - PACKAGE_BY_KEY[r.ours].price) / r.price) * 100);
+}
 export const TRIAL_SEATS = 30;
 
 /* ── The three products ──────────────────────────────────────────────── */
