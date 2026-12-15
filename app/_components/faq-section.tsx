@@ -7,7 +7,7 @@ import { ACCOUNTING_PRICE, AGENT_PRICE, TRIAL_DAYS, TRIAL_SEATS } from "./site-d
 const FAQS = [
   {
     q: "What counts as a person?",
-    a: "Anyone you put on a package. Each person costs their package's price a month, so 25 people on Essentials is $125. Former employees and people with no modules cost nothing.",
+    a: "Anyone you put on a package. Each person costs their package's price a month, billed yearly, so 25 people on Essentials is $125 a month, or $1,500 a year. Former employees and people with no modules cost nothing.",
   },
   {
     q: "Can different people be on different packages?",
@@ -22,8 +22,8 @@ const FAQS = [
     a: `${TRIAL_DAYS} days with the modules you pick, for up to ${TRIAL_SEATS} people. After that, you pay for the package each person is on.`,
   },
   {
-    q: "Is there an annual discount?",
-    a: "No. A year is twelve months at the monthly price. We'd rather keep the monthly price low than lock you into a year to get it.",
+    q: "How is it billed?",
+    a: "Yearly, in advance. Prices are shown per person per month so they're easy to compare, and a year's bill is twelve months of that. Accounting and Help Desk go on the same yearly bill.",
   },
   {
     q: "How are Help Desk calls charged?",

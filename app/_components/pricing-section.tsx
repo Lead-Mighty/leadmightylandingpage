@@ -78,8 +78,8 @@ export function PricingSection() {
             Pick the functions you need.
           </h2>
           <p className="lm-lead mt-5 max-w-2xl">
-            Three packages at {andList(PACKAGES.map((p) => money(p.price)))} per person a month.
-            Every one includes {andList(CORE.map((c) => c.name.toLowerCase()))}. Then pick{" "}
+            Three packages at {andList(PACKAGES.map((p) => money(p.price)))} per person a month, billed
+            yearly. Every one includes {andList(CORE.map((c) => c.name.toLowerCase()))}. Then pick{" "}
             {PACKAGES.filter((p) => p.picks !== null).map((p) => p.picks).join(" or ")} more,
             or take all {TOTAL_UNITS} functions with {PACKAGES.find((p) => p.picks === null)?.name}.
             Projects & Tasks counts as two.
@@ -139,8 +139,10 @@ export function PricingSection() {
                         </span>
                         <span className="mt-2 flex items-baseline gap-1.5">
                           <span className="lm-total text-[2.1rem] leading-none">{money(packagePrice(p))}</span>
-                          <span className="text-sm" style={{ color: "var(--muted)" }}>
+                          <span className="text-sm leading-tight" style={{ color: "var(--muted)" }}>
                             per person / month
+                            <br />
+                            billed yearly
                           </span>
                         </span>
                       </label>
@@ -296,7 +298,7 @@ export function PricingSection() {
                     </span>
                   </div>
                   <p className="lm-mono mt-1 text-right text-xs" style={{ color: "var(--muted)" }}>
-                    {money(q.perPerson)} per person for HRMS
+                    {money(q.total * 12)} billed yearly · {money(q.perPerson)} per person for HRMS
                   </p>
                 </div>
 
@@ -304,7 +306,7 @@ export function PricingSection() {
                   Start a free month <ArrowRight className="h-4 w-4" />
                 </a>
                 <p className="mt-2 text-center text-xs" style={{ color: "var(--muted)" }}>
-                  {TRIAL_DAYS} days free for up to {TRIAL_SEATS} people. Prices in SGD.
+                  {TRIAL_DAYS} days free for up to {TRIAL_SEATS} people. Billed yearly, in SGD.
                 </p>
               </div>
             </aside>

@@ -1,7 +1,7 @@
 // Everything the marketing site says about the suite, in one place.
 //
 // The HRMS is sold as three packages at a flat price per person per month —
-// $5, $7 and $9 — each carrying the four modules every seat includes plus a
+// $5, $7 and $9, billed yearly — each carrying the four modules every seat includes plus a
 // number of functions the buyer picks. Accounting is a flat price per company,
 // and a Help Desk agent is a licence per person. Figures are SGD; the site
 // prints them as "$" and says SGD once, in the pricing small print. Nothing
@@ -334,6 +334,11 @@ export const TOTAL_UNITS = CORE.length + PICK_UNITS;
 export const ACCOUNTING_PRICE = 49; // per company, per month
 export const AGENT_PRICE = 29; // per Help Desk agent, per month
 export const TRIAL_DAYS = 30;
+
+/** How far below a typical Singapore HRMS every package is priced. */
+export const SAVING = 0.3;
+/** Custom development every customer gets once, free. */
+export const FREE_MAN_DAYS = 10;
 export const TRIAL_SEATS = 30;
 
 /* ── The three products ──────────────────────────────────────────────── */
