@@ -115,7 +115,7 @@ export function PriceCompare() {
             onClick={() => setI(j)}
           >
             <span>vs {x.name}</span>
-            <span className="lm-mono">−{savingVs(x)}%</span>
+            <span className="lm-num">−{savingVs(x)}%</span>
             {j === i && <i className="lm-vs-progress" onAnimationEnd={() => setI((j + 1) % RIVALS.length)} />}
           </button>
         ))}
@@ -154,7 +154,7 @@ export function PriceCompare() {
                   per employee / month{x.printed ? ` (${x.printed})` : ""}
                 </p>
                 <Features items={x.features.map((f) => ({ label: f, Icon: RIVAL_ICON[f] ?? Check }))} />
-                <p className="lm-mono mt-auto pt-4 text-[0.68rem]" style={{ color: "var(--muted-2)" }}>
+                <p className="lm-num mt-auto pt-4 text-[0.68rem]" style={{ color: "var(--muted-2)" }}>
                   {x.source}
                 </p>
               </article>
@@ -203,7 +203,7 @@ export function PriceCompare() {
             per person / month, billed yearly
           </p>
           <Features items={ours} />
-          <p className="lm-mono mt-auto pt-4 text-[0.68rem]" style={{ color: "var(--muted-2)" }}>
+          <p className="lm-num mt-auto pt-4 text-[0.68rem]" style={{ color: "var(--muted-2)" }}>
             one price, whichever functions you pick
           </p>
         </article>

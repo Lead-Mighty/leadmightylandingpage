@@ -82,7 +82,7 @@ export function CustomWork() {
         <h4 key={job.title} className="lm-cw-title">
           {job.title}
         </h4>
-        <span className="lm-mono whitespace-nowrap text-xs" style={{ color: "var(--muted)" }}>
+        <span className="lm-num whitespace-nowrap text-xs" style={{ color: "var(--muted)" }}>
           {job.days} of your {FREE_MAN_DAYS} free days
         </span>
       </div>

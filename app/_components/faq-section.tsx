@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Plus } from "lucide-react";
-import { ACCOUNTING_PRICE, AGENT_PRICE, TRIAL_DAYS, TRIAL_SEATS } from "./site-data";
+import { ACCOUNTING_PRICE, AGENT_PRICE, BUSINESS_PRICE, TRIAL_DAYS, TRIAL_SEATS } from "./site-data";
 
 const FAQS = [
   {
@@ -14,8 +14,8 @@ const FAQS = [
     a: "Yes, and that's the point. Put your field staff on Essentials with Attendance, Leave and Claims, your office on Growth, and your project team on Professional. Each group pays for its own package, and every package includes employee management, asset & inventory management, the Company Drive and company news.",
   },
   {
-    q: "Do I need the HRMS to use Accounting or Help Desk?",
-    a: `No. Each has its own sign-up and works on its own: Accounting is $${ACCOUNTING_PRICE} per company per month, Help Desk is $${AGENT_PRICE} per agent per month. If you also use the HRMS, they share one login and one bill, and payroll and claims post into the books automatically.`,
+    q: "Do I need the HRMS to use Accounting, Help Desk or Business?",
+    a: `No. Each has its own sign-up and works on its own: Accounting is $${ACCOUNTING_PRICE} per company per month, Help Desk is $${AGENT_PRICE} per agent per month, Business is $${BUSINESS_PRICE} per seller per month. If you also use the HRMS, they share one login and one bill, and payroll and claims post into the books automatically.`,
   },
   {
     q: "What does the free trial include?",
@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: "How is it billed?",
-    a: "Yearly, in advance. Prices are shown per person per month so they're easy to compare, and a year's bill is twelve months of that. Accounting and Help Desk go on the same yearly bill.",
+    a: "Yearly, in advance. Prices are shown per person per month so they're easy to compare, and a year's bill is twelve months of that. Accounting, Help Desk and Business go on the same yearly bill.",
   },
   {
     q: "How are Help Desk calls charged?",
@@ -41,8 +41,7 @@ export function FaqSection() {
     <section id="faq" className="lm-section lm-rule" style={{ background: "var(--panel)" }}>
       <div className="lm-container grid gap-12 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-20">
         <div>
-          <p className="lm-eyebrow">FAQ</p>
-          <h2 className="lm-h2 mt-4">Questions we get every week.</h2>
+          <h2 className="lm-h2">Questions we get every week.</h2>
         </div>
         <ul className="border-t" style={{ borderColor: "var(--line-2)" }}>
           {FAQS.map((f, i) => {

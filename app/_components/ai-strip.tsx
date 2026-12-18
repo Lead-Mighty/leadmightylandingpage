@@ -34,7 +34,7 @@ export function AiStrip() {
 
   return (
     <div ref={ref} className="mt-10 md:mt-14">
-      <p className="lm-eyebrow flex items-center gap-2" style={{ color: "var(--violet)" }}>
+      <p className="lm-caption flex items-center gap-2" style={{ color: "var(--violet)" }}>
         <Sparkles className="h-3.5 w-3.5" /> AI, built into the HRMS
       </p>
       <SwipeRow as="ul" label="AI features" className="mt-5 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-4">

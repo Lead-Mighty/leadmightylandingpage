@@ -5,6 +5,7 @@ import { Minus, Plus } from "lucide-react";
 import {
   ACCOUNTING_PRICE,
   AGENT_PRICE,
+  BUSINESS_PRICE,
   PACKAGE_BY_KEY,
   PACKAGES,
   PICKABLE,
@@ -26,12 +27,14 @@ type Quote = {
   people: number;
   accounting: boolean;
   agents: number;
+  sellers: number;
   choosePackage: (key: PackageKey) => void;
   /** Tick or untick a module in a package, which also chooses that package. */
   togglePick: (pkg: PackageKey, key: ModuleKey) => void;
   setPeople: (n: number) => void;
   setAccounting: (on: boolean) => void;
   setAgents: (n: number) => void;
+  setSellers: (n: number) => void;
 };
 
 /** What a package starts with: the most asked-for modules first. */
@@ -81,6 +84,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
   const [people, setPeople] = React.useState(25);
   const [accounting, setAccounting] = React.useState(false);
   const [agents, setAgents] = React.useState(0);
+  const [sellers, setSellers] = React.useState(0);
 
   const value = React.useMemo<Quote>(
     () => ({
@@ -89,6 +93,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
       people,
       accounting,
       agents,
+      sellers,
       choosePackage: setPkg,
       togglePick: (to, key) => {
         setPkg(to);
@@ -105,8 +110,9 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
       setPeople: (n) => setPeople(clamp(n, 1, 2000)),
       setAccounting,
       setAgents: (n) => setAgents(clamp(n, 0, 200)),
+      setSellers: (n) => setSellers(clamp(n, 0, 200)),
     }),
-    [pkg, picks, people, accounting, agents],
+    [pkg, picks, people, accounting, agents, sellers],
   );
 
   return <QuoteContext.Provider value={value}>{children}</QuoteContext.Provider>;
@@ -121,7 +127,7 @@ export function useQuote() {
   const open = all ? 0 : Math.max(0, (plan.picks ?? 0) - picksUsed(q.picks[q.pkg]));
   const perPerson = packagePerPerson(q.pkg);
   const seats = perPerson * q.people;
-  const total = seats + (q.accounting ? ACCOUNTING_PRICE : 0) + q.agents * AGENT_PRICE;
+  const total = seats + (q.accounting ? ACCOUNTING_PRICE : 0) + q.agents * AGENT_PRICE + q.sellers * BUSINESS_PRICE;
   return { ...q, plan, all, pickedModules, open, perPerson, seats, total };
 }
 

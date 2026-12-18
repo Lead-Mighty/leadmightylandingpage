@@ -40,8 +40,7 @@ export function ModuleExplorer() {
       <div className="lm-container">
         <div className="lm-reveal grid gap-x-12 gap-y-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end">
           <div>
-            <p className="lm-eyebrow">Lead Mighty</p>
-            <h2 className="lm-product-name lm-product-name-xl mt-2" data-product="hrms">
+            <h2 className="lm-product-name lm-product-name-xl" data-product="hrms">
               HRMS
             </h2>
           </div>

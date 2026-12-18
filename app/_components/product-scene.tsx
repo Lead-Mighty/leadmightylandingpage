@@ -19,17 +19,18 @@ function Line({ label, value, i, strong = false }: { label: string; value: strin
   return (
     <div className="lm-ai-field" style={{ animationDelay: `${500 + i * 380}ms` }}>
       <span style={{ color: "var(--muted)" }}>{label}</span>
-      <span className={cn("lm-mono", strong ? "font-semibold" : "font-medium")} style={{ color: "var(--ink)" }}>
+      <span className={cn("lm-num", strong ? "font-semibold" : "font-medium")} style={{ color: "var(--ink)" }}>
         {value}
       </span>
     </div>
   );
 }
 
-function Badge({ children, delay = 2200 }: { children: React.ReactNode; delay?: number }) {
+/** A note under a beat, in the product's colour; only the AI's own work wears the sparkle. */
+function Badge({ children, delay = 2200, ai = false }: { children: React.ReactNode; delay?: number; ai?: boolean }) {
   return (
     <span className="lm-ai-badge" style={{ animationDelay: `${delay}ms` }}>
-      <Sparkles className="h-3 w-3" /> {children}
+      {ai && <Sparkles className="h-3 w-3" />} {children}
     </span>
   );
 }
@@ -110,6 +111,57 @@ const ACCOUNTING: Beat[] = [
   },
 ];
 
+const BUSINESS: Beat[] = [
+  {
+    key: "next",
+    title: "Every deal has a next step",
+    body: (
+      <>
+        <p className="text-xs font-semibold">Novena Pet Clinic · fit-out · S$182,000</p>
+        <div className="mt-2 grid gap-1">
+          <Line i={0} label="Stage" value="Proposal · 50%" />
+          <Line i={1} label="Next step" value="Send proposal v2" strong />
+          <Line i={2} label="Due" value="Today 11:00" />
+          <Line i={3} label="Owner" value="Sarah Lim" />
+        </div>
+        <Badge>No next step = stalled, and the board says so</Badge>
+      </>
+    ),
+  },
+  {
+    key: "won",
+    title: "Won means a quote and a project",
+    body: (
+      <>
+        <p className="text-xs font-semibold">Keppel Bay MCST · lobby · S$210,000</p>
+        <div className="mt-2 grid gap-1">
+          <Line i={0} label="Quote Q-0142" value="Accepted" />
+          <Line i={1} label="Deal" value="Won · December" strong />
+          <Line i={2} label="Project" value="Keppel Bay lobby · created" />
+          <Line i={3} label="Target" value="112% of S$200,000" />
+        </div>
+        <Badge>Accounting and Projects, no re-keying</Badge>
+      </>
+    ),
+  },
+  {
+    key: "timeline",
+    title: "One timeline across the suite",
+    body: (
+      <>
+        <p className="text-xs font-semibold">Kaya Toast &amp; Co</p>
+        <div className="mt-2 grid gap-1">
+          <Line i={0} label="Today" value="Call with Arjun · 8 min" />
+          <Line i={1} label="Tue" value="Ticket #412 opened · Help Desk" />
+          <Line i={2} label="Fri" value="INV-0192 sent · Accounting" />
+          <Line i={3} label="Outstanding" value="S$12,400 · due 28 Dec" strong />
+        </div>
+        <Badge>What the suite did, beside what you logged</Badge>
+      </>
+    ),
+  },
+];
+
 const DESK: Beat[] = [
   {
     key: "reply",
@@ -122,7 +174,7 @@ const DESK: Beat[] = [
         <p className="mt-2 min-h-[3.2em] rounded-lg border px-2.5 py-1.5 text-[11.5px] leading-snug" style={{ borderColor: "color-mix(in oklab, var(--violet) 35%, var(--line))", color: "var(--ink)" }}>
           <Typed text="Yes! We have two loaves left. Shall I hold one for you until 6pm?" />
         </p>
-        <Badge delay={2900}>Drafted from the ticket · you press send</Badge>
+        <Badge delay={2900} ai>Drafted from the ticket · you press send</Badge>
       </>
     ),
   },
@@ -137,7 +189,7 @@ const DESK: Beat[] = [
           <Line i={1} label="Queue" value="Billing" />
           <Line i={2} label="Tags" value="invoice, address" />
         </div>
-        <Badge>Suggested by AI</Badge>
+        <Badge ai>Suggested by AI</Badge>
       </>
     ),
   },
@@ -154,7 +206,7 @@ const DESK: Beat[] = [
             </li>
           ))}
         </ul>
-        <Badge>Summarised from the recording</Badge>
+        <Badge ai>Summarised from the recording</Badge>
       </>
     ),
   },
@@ -162,12 +214,12 @@ const DESK: Beat[] = [
 
 const BEAT_MS = 5600;
 
-export function ProductScene({ kind, shot, url, className }: { kind: "accounting" | "help-desk"; shot: Shot; url: string; className?: string }) {
+export function ProductScene({ kind, shot, url, className }: { kind: "accounting" | "help-desk" | "business"; shot: Shot; url: string; className?: string }) {
   const reduced = useReducedMotion();
-  const beats = kind === "accounting" ? ACCOUNTING : DESK;
+  const beats = kind === "accounting" ? ACCOUNTING : kind === "business" ? BUSINESS : DESK;
   const [i, setI] = React.useState(0);
   const b = beats[i];
-  const accent = kind === "accounting" ? "var(--green)" : "var(--violet)";
+  const accent = kind === "accounting" ? "var(--green)" : kind === "business" ? "var(--rose)" : "var(--violet)";
 
   React.useEffect(() => {
     if (reduced) return;
@@ -176,8 +228,7 @@ export function ProductScene({ kind, shot, url, className }: { kind: "accounting
   }, [reduced, beats.length]);
 
   return (
-    <div className={cn("lm-scene relative mx-auto aspect-[5/4] w-full max-w-[40rem]", className)}>
-      <div className="lm-glow" aria-hidden />
+    <div className={cn("lm-scene relative mx-auto aspect-[5/4] w-full max-w-[40rem]", className)} style={{ ["--badge" as string]: accent }}>
 
       <div className="lm-screen lm-float absolute top-[4%] right-0 w-[88%]">
         <div className="lm-screen-bar" aria-hidden>
@@ -191,9 +242,10 @@ export function ProductScene({ kind, shot, url, className }: { kind: "accounting
 
       <div className="lm-float-card absolute top-[28%] right-[-2%] hidden w-[56%] sm:block">
         <div className="lm-ai-card">
-          <p className="lm-label mb-2.5 flex items-center gap-1.5" style={{ color: accent }}>
+          <p className="lm-caption mb-2.5 flex items-center gap-1.5" style={{ color: accent }}>
             <span className="lm-dot lm-pulse" style={{ background: accent }} />
-            {kind === "accounting" ? "Live" : "AI"} · {b.title}
+            {kind === "accounting" ? "Live · " : kind === "help-desk" ? "AI · " : ""}
+            {b.title}
           </p>
           <div key={b.key} className="lm-beat">
             {b.body}
@@ -214,7 +266,7 @@ export function ProductScene({ kind, shot, url, className }: { kind: "accounting
               </p>
             </div>
           </div>
-        ) : (
+        ) : kind === "help-desk" ? (
           <div className="lm-ai-card flex items-center gap-3">
             <span className="lm-mic grid h-10 w-10 flex-none place-items-center rounded-full" style={{ background: "var(--green)" }}>
               <PhoneIncoming className="h-4 w-4" />
@@ -226,7 +278,7 @@ export function ProductScene({ kind, shot, url, className }: { kind: "accounting
               </p>
             </div>
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );

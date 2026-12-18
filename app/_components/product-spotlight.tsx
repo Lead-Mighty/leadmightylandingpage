@@ -14,8 +14,7 @@ export function ProductSpotlight({ product: p, flip = false }: { product: Produc
       <div className="lm-container">
         <div className={`lm-reveal grid items-center gap-12 lg:grid-cols-2 lg:gap-16 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
           <div>
-            <p className="lm-eyebrow">Lead Mighty</p>
-            <h2 className="lm-product-name lm-product-name-lg mt-2" data-product={p.slug}>
+            <h2 className="lm-product-name lm-product-name-lg" data-product={p.slug}>
               {p.short}
             </h2>
             <p className="lm-h3 mt-3 text-[1.4rem]">{p.tagline}</p>
@@ -37,7 +36,7 @@ export function ProductSpotlight({ product: p, flip = false }: { product: Produc
               </Link>
             </div>
           </div>
-          <Screen className="max-md:hidden" shot={p.hero} url={`hr.leadmighty.com/${p.slug === "help-desk" ? "desk" : "accounting"}`} />
+          <Screen className="max-md:hidden" shot={p.hero} url={`hr.leadmighty.com/${p.slug === "help-desk" ? "desk" : p.slug}`} />
         </div>
 
         <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 md:mt-16 md:gap-x-10 md:gap-y-8 lg:grid-cols-3">

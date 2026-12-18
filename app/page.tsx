@@ -23,6 +23,7 @@ export default function LandingPage() {
         <ModuleExplorer />
         <ProductSpotlight product={PRODUCT_BY_SLUG.accounting} flip />
         <ProductSpotlight product={PRODUCT_BY_SLUG["help-desk"]} />
+        <ProductSpotlight product={PRODUCT_BY_SLUG.business} flip />
         <PricingSection />
         <WhySection />
         <FaqSection />

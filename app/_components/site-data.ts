@@ -23,7 +23,7 @@ export const APP_URL = "https://hr.leadmighty.com";
 const SELF_SIGN_UP: boolean = false;
 export const SIGN_UP = SELF_SIGN_UP ? `${APP_URL}/onboarding` : "/#contact";
 /** The sign-up for one product; the contact form while self sign-up is off. */
-export function signUpFor(product: "accounting" | "desk") {
+export function signUpFor(product: "accounting" | "desk" | "business") {
   return SELF_SIGN_UP ? `${SIGN_UP}?product=${product}` : SIGN_UP;
 }
 export const SIGN_IN = `${APP_URL}/sign-in`;
@@ -333,6 +333,7 @@ export const TOTAL_UNITS = CORE.length + PICK_UNITS;
 // matching Stripe prices exist.
 export const ACCOUNTING_PRICE = 49; // per company, per month
 export const AGENT_PRICE = 29; // per Help Desk agent, per month
+export const BUSINESS_PRICE = 29; // per Business user (seller), per month
 export const TRIAL_DAYS = 30;
 
 /** Custom development every customer gets once, free. */
@@ -467,7 +468,7 @@ export const AI_FEATURES = [
 ] as const;
 
 export type Product = {
-  slug: "hrms" | "accounting" | "help-desk";
+  slug: "hrms" | "accounting" | "help-desk" | "business";
   name: string;
   short: string;
   tagline: string;
@@ -482,6 +483,7 @@ export type Product = {
 
 const ACC = "/accounting/shots";
 const DESK = "/helpdesk/shots";
+const BIZ = "/business/shots";
 
 export const PRODUCTS: Product[] = [
   {
@@ -646,6 +648,59 @@ export const PRODUCTS: Product[] = [
         title: "Suggested replies and call summaries",
         body: "Draft a reply from the ticket's history, suggest a priority and tags, or summarise a call or voicemail. Each is a button an agent presses, never something sent on its own.",
         bullets: ["Suggested replies", "Triage: priority and tags", "Call and voicemail summaries"],
+      },
+    ],
+  },
+  {
+    slug: "business",
+    name: "Lead Mighty Business",
+    short: "Business",
+    tagline: "Every deal has a next step.",
+    summary:
+      "A simple CRM for a small team: the companies and people you sell to, one deal pipeline, and a Today page that says what to do next. A won deal becomes a quote in Accounting and a project in Projects without re-keying. Pay for the people who sell, not the people who watch.",
+    price: { amount: BUSINESS_PRICE, unit: "per seller, per month" },
+    accent: "var(--rose)",
+    signUp: signUpFor("business"),
+    hero: { src: `${BIZ}/board.png`, w: 2880, h: 1920, alt: "The deal board, one column per stage" },
+    points: ["Companies, people and one pipeline", "A next step on every deal", "Managers and admins free"],
+    features: [
+      {
+        id: "today",
+        kicker: "Today",
+        title: "What to do next, every morning",
+        body: "Your follow-ups grouped by overdue, today, tomorrow and this week, the pipeline's shape, and the deals that have gone quiet. Tick a step off and the deal asks for the next one.",
+        bullets: ["Overdue · Today · Tomorrow · This week", "Stalled deals, with why", "What the team did"],
+        shot: { src: `${BIZ}/today.png`, w: 2880, h: 1920, alt: "Today: follow-ups grouped by when they are due" },
+      },
+      {
+        id: "board",
+        kicker: "Deals",
+        title: "A board you can drag",
+        body: "One column per stage with its count and total. Drag a deal to move it, drop it on Won or Lost to close it. Stages, win odds and stale days are yours to change.",
+        bullets: ["Weighted total from your odds", "Stale deals marked", "Won and lost drop zones"],
+        shot: { src: `${BIZ}/board.png`, w: 2880, h: 1920, alt: "The deal board" },
+      },
+      {
+        id: "timeline",
+        kicker: "Timeline",
+        title: "One timeline across the suite",
+        body: "Calls, notes, meetings and email on the deal, with what the suite did beside them: the quote sent from Accounting, the project handed over, the ticket Help Desk opened.",
+        bullets: ["Notes, calls, meetings, email", "Quote sent, invoice paid, ticket opened", "Set the next step as you log"],
+        shot: { src: `${BIZ}/deal.png`, w: 2880, h: 1920, alt: "A deal's timeline and next step" },
+      },
+      {
+        id: "suite",
+        kicker: "The suite",
+        title: "Won means a quote and a project, not a copy-paste",
+        body: "Raise a quote from the deal and an accepted quote wins it. Winning offers a project to deliver it. The company page shows what Accounting has invoiced and what Help Desk has open.",
+        bullets: ["Quote from the deal", "Project when you win", "Invoices and tickets on the company"],
+      },
+      {
+        id: "reports",
+        kicker: "Reports",
+        title: "Four charts, nothing to configure",
+        body: "Pipeline by stage, won and lost by month, won by owner this quarter, and where deals drop off. A target per seller shows in their appraisal.",
+        bullets: ["Weighted pipeline", "Win rate and lost reasons", "Targets that reach Performance"],
       },
     ],
   },

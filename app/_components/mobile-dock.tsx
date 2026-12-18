@@ -35,7 +35,7 @@ export function MobileDock() {
   return (
     <div className="lm-dock md:hidden" data-show={show} inert={!show} data-testid="mobile-dock">
       <p className="lm-dock-price">
-        <span className="lm-mono">from {money(FROM_PRICE)}</span>
+        <span className="lm-num">from {money(FROM_PRICE)}</span>
         <span>a person</span>
       </p>
       <a href={SIGN_UP} className="lm-btn lm-btn-primary min-w-0 flex-1">

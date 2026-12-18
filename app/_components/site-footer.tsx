@@ -29,7 +29,7 @@ export function SiteFooter() {
           <div className="col-span-2 md:col-span-1">
             <Logo white className="h-6" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-              HR, accounting and help desk software, built and supported in Singapore.
+              HR, accounting, help desk and CRM software, built and supported in Singapore.
             </p>
           </div>
 
@@ -39,7 +39,7 @@ export function SiteFooter() {
                 <Link href={`/products/${p.slug}`} className="hover:text-white">
                   {p.short}
                 </Link>
-                <span className="lm-mono ml-2 text-xs" style={{ color: "var(--muted)" }}>
+                <span className="lm-num ml-2 text-xs" style={{ color: "var(--muted)" }}>
                   {p.price.from && "from "}
                   {money(p.price.amount)}
                 </span>
@@ -87,7 +87,7 @@ export function SiteFooter() {
 function FooterCol({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
   return (
     <div className={className}>
-      <h3 className="lm-label" style={{ color: "var(--muted)" }}>
+      <h3 className="text-sm font-semibold text-white">
         {title}
       </h3>
       <ul className="mt-4 grid gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>

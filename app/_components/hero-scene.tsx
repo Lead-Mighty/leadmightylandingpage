@@ -61,7 +61,6 @@ export function HeroScene({ className = "xl:-ml-[4%] xl:w-[114%] xl:max-w-none" 
 
   return (
     <div className={cn("lm-scene relative mx-auto w-full max-w-[40rem] md:aspect-[5/4]", className)}>
-      <div className="lm-glow" aria-hidden />
 
       {/* The product, at rest behind the AI. */}
       <div className="lm-screen lm-float absolute top-[4%] right-0 w-[88%] max-md:hidden">
@@ -77,7 +76,7 @@ export function HeroScene({ className = "xl:-ml-[4%] xl:w-[114%] xl:max-w-none" 
       {/* The AI at work. */}
       <div className="lm-float-card absolute top-[30%] right-[-2%] hidden w-[58%] md:block">
         <div className="lm-ai-card">
-          <p className="lm-label mb-2.5 flex items-center gap-1.5" style={{ color: "var(--violet)" }}>
+          <p className="lm-caption mb-2.5 flex items-center gap-1.5" style={{ color: "var(--violet)" }}>
             <span className="lm-dot lm-pulse" style={{ background: "var(--violet)" }} />
             AI · {b.title}
           </p>

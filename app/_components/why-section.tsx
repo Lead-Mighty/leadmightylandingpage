@@ -10,8 +10,7 @@ export function WhySection() {
     <section id="why" className="lm-section lm-rule">
       <div className="lm-container">
         <div className="lm-reveal max-w-3xl">
-          <p className="lm-eyebrow">Why Lead Mighty</p>
-          <h2 className="lm-h2 mt-4">Pay less. Get it built your way. Use any function.</h2>
+          <h2 className="lm-h2">Pay less. Get it built your way. Use any function.</h2>
         </div>
 
         {/* The price: rival by rival, plan for plan. */}

@@ -1,11 +1,16 @@
 import {
+  ArrowLeftRight,
   Banknote,
   BarChart3,
   BookOpen,
+  BriefcaseBusiness,
+  Calculator,
   CalendarDays,
   Clock,
   FileText,
   FolderOpen,
+  Headset,
+  History,
   Gauge,
   Inbox,
   Landmark,
@@ -18,13 +23,22 @@ import {
   Receipt,
   Sparkles,
   SquareKanban,
+  Sun,
   Target,
   Timer,
   Users,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import type { ModuleKey } from "./site-data";
+import type { ModuleKey, Product } from "./site-data";
+
+/** Each product line's mark: the same icon the app switcher shows for it. */
+export const PRODUCT_ICONS: Record<Product["slug"], LucideIcon> = {
+  hrms: Users,
+  accounting: Calculator,
+  "help-desk": Headset,
+  business: BriefcaseBusiness,
+};
 
 /** One plain line icon per HRMS module, drawn in the text colour. */
 export const MODULE_ICONS: Record<ModuleKey, LucideIcon> = {
@@ -46,7 +60,7 @@ export const CORE_ICONS: Record<"employees" | "inventory" | "drive" | "news", Lu
   news: Newspaper,
 };
 
-/** The same treatment for Accounting and Help Desk features, keyed by feature id. */
+/** The same treatment for Accounting, Help Desk and Business features, keyed by feature id. */
 export const FEATURE_ICONS: Record<string, Record<string, LucideIcon>> = {
   accounting: {
     ledger: BookOpen,
@@ -63,5 +77,12 @@ export const FEATURE_ICONS: Record<string, Record<string, LucideIcon>> = {
     sla: Gauge,
     knowledge: LibraryBig,
     ai: Sparkles,
+  },
+  business: {
+    today: Sun,
+    board: SquareKanban,
+    timeline: History,
+    suite: ArrowLeftRight,
+    reports: BarChart3,
   },
 };

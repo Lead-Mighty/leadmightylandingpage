@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = find((await params).slug);
   if (!p) notFound();
-  const path = p.slug === "help-desk" ? "desk" : p.slug === "accounting" ? "accounting" : "dashboard";
+  const path = p.slug === "help-desk" ? "desk" : p.slug === "hrms" ? "dashboard" : p.slug;
 
   return (
     <>
@@ -41,8 +41,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <section className="lm-hero relative overflow-hidden pt-28 pb-16 md:pt-32 md:pb-20">
           <div className="lm-container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10">
             <div className="lm-rise">
-              <p className="lm-eyebrow">Lead Mighty</p>
-              <p className="lm-product-name lm-product-name-lg mt-2" data-product={p.slug}>
+              <p className="lm-product-name lm-product-name-lg" data-product={p.slug}>
                 {p.short}
               </p>
               <h1 className="lm-display mt-4 text-[clamp(1.9rem,3.3vw,2.85rem)]">{p.tagline}</h1>
@@ -126,7 +125,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         <section className="lm-rule py-20">
           <div className="lm-container">
-            <p className="lm-eyebrow">The rest of the suite</p>
+            <h2 className="lm-h3">The rest of the suite</h2>
             <ul className="mt-6 grid gap-5 md:grid-cols-2">
               {PRODUCTS.filter((o) => o.slug !== p.slug).map((o) => (
                 <li key={o.slug}>

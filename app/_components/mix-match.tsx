@@ -86,7 +86,7 @@ export function MixMatch() {
       <div className="flex items-end justify-between gap-3">
         <p>
           <span className="block text-[0.95rem] font-semibold">{PKG.name}</span>
-          <span className="lm-mono text-xs" style={{ color: "var(--muted)" }}>
+          <span className="lm-num text-xs" style={{ color: "var(--muted)" }}>
             <span key={picks.length} className="lm-tally">
               {picks.length}
             </span>{" "}

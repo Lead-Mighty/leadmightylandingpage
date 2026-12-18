@@ -112,7 +112,7 @@ export function ImportDemo() {
       <div className="mt-2.5 grid gap-1">
         {MAP.map(([from, to], i) => (
           <div key={from} className="lm-ai-field" style={{ animationDelay: `${500 + i * 380}ms` }}>
-            <span className="lm-mono text-[10px]" style={{ color: "var(--muted)" }}>
+            <span className="lm-num text-[10px]" style={{ color: "var(--muted)" }}>
               {from}
             </span>
             <span className="flex items-center gap-1 font-medium" style={{ color: "var(--ink)" }}>
@@ -125,7 +125,7 @@ export function ImportDemo() {
       <div className="mt-3">
         <div className="flex justify-between text-[10px]" style={{ color: "var(--muted)" }}>
           <span>Employees ready</span>
-          <span className="lm-mono">112</span>
+          <span className="lm-num">112</span>
         </div>
         <div className="lm-bar mt-1">
           <i />

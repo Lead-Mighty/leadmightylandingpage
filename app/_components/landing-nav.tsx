@@ -182,7 +182,7 @@ export function LandingNav() {
             className="max-h-[calc(100vh-4rem)] overflow-y-auto border-b px-5 pb-6"
             style={{ background: "var(--panel)", borderColor: "var(--line)" }}
           >
-            <p className="lm-label pt-5 pb-2">Products</p>
+            <p className="lm-caption pt-5 pb-2">Products</p>
             <ul>
               {MENU.map(({ product: p, links }) => {
                 const isOpen = mobileProduct === p.slug;

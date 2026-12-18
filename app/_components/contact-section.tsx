@@ -89,7 +89,6 @@ export function ContactSection() {
     <section id="contact" className="lm-section lm-rule">
       <div className="lm-container grid gap-12 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-20">
         <div>
-          <p className="lm-eyebrow">Contact</p>
           <h2 className="lm-h2 mt-4">Tell us how you run things today.</h2>
           <p className="lm-lead mt-5">
             We&apos;ll tell you plainly which modules fit, help you move your data across, and set

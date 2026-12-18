@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Inter, Schibsted_Grotesk } from "next/font/google";
+import { Inter, Schibsted_Grotesk } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import "./landing.css";
@@ -14,32 +14,25 @@ const fontDisplay = Schibsted_Grotesk({
 });
 
 // Body — Inter is the face the products themselves are set in (and the logo's
-// wordmark), so the page and its screenshots speak with one voice.
+// wordmark), so the page and its screenshots speak with one voice. It sets
+// the prices and figures too, in tabular figures.
 const fontBody = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
 });
 
-// Prices and line items.
-const fontMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://leadmighty.com"),
   title: {
-    default: "Lead Mighty: HR, accounting and help desk software, from $5 a person",
+    default: "Lead Mighty: HR, accounting, help desk and CRM software, from $5 a person",
     template: "%s | Lead Mighty",
   },
   description:
-    "HRMS with AI built in, plus Accounting and Help Desk. Built in Singapore. From $5 a person a month.",
+    "HRMS with AI built in, plus Accounting, Help Desk and a Business CRM. Built in Singapore. From $5 a person a month.",
   openGraph: {
-    title: "Lead Mighty: HR, accounting and help desk software",
-    description: "HRMS with AI built in, plus Accounting and Help Desk. From $5 a person a month.",
+    title: "Lead Mighty: HR, accounting, help desk and CRM software",
+    description: "HRMS with AI built in, plus Accounting, Help Desk and a Business CRM. From $5 a person a month.",
     type: "website",
   },
 };
@@ -47,7 +40,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`}>
+      <body className={`${fontDisplay.variable} ${fontBody.variable}`}>
         <div className="lm-root">{children}</div>
         <Toaster position="top-center" />
       </body>

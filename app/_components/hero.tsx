@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Dollar } from "./dollar";
 import { HeroScene } from "./hero-scene";
 import { SIGN_UP, TRIAL_DAYS, TRIAL_SEATS } from "./site-data";
@@ -9,8 +9,7 @@ export function Hero() {
     <section className="lm-hero relative overflow-hidden pt-[5.5rem] pb-14 md:pt-36 md:pb-28">
       <div className="lm-container grid items-center gap-8 md:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-8">
         <div className="lm-rise">
-          <Link href="#hrms" className="lm-chip">
-            <Sparkles className="h-3.5 w-3.5" style={{ color: "var(--violet)" }} />
+          <Link href="#hrms" className="lm-news">
             <span className="md:hidden">New: an AI assistant in the HRMS</span>
             <span className="hidden md:inline">New: an AI assistant in Lead Mighty HRMS</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -28,7 +27,7 @@ export function Hero() {
           </h1>
 
           <p className="lm-lead mt-5 max-w-md md:mt-7">
-            HR with AI built in, plus accounting and a help desk. Made in Singapore.
+            HR with AI built in, plus accounting, a help desk and a CRM. Made in Singapore.
           </p>
 
           <div id="hero-cta" className="mt-7 flex flex-wrap items-center gap-3 md:mt-9">

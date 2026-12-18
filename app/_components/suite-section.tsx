@@ -1,73 +1,96 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { PRODUCT_ICONS } from "./module-icons";
 import { PRODUCTS, money } from "./site-data";
-import { SwipeRow } from "./swipe-row";
-import { SyncDiagram } from "./sync-diagram";
 
+/**
+ * The four products as a printed rate card: one row each, a dotted leader from
+ * its line to its price. Down the left, each product's mark, joined to the next
+ * by arrows that point both ways: what one enters, the others know.
+ */
 export function SuiteSection() {
   return (
     <section id="products" className="lm-section lm-rule" style={{ background: "var(--panel)" }}>
       <div className="lm-container">
-        <div className="lm-reveal text-center">
-          <p className="lm-eyebrow">The products</p>
-          <h2 className="lm-h2 mt-4">Meet the Mighty three.</h2>
-          <p className="lm-lead mx-auto mt-4 max-w-md">Use one, or all three on a single login.</p>
+        <div className="lm-reveal grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-end md:gap-12">
+          <h2 className="lm-h2">Meet the Mighty four.</h2>
+          <p className="lm-lead">Use one, or all four on a single login.</p>
         </div>
 
-        {/* A phone swipes through the three, without their screenshots. */}
-        <SwipeRow label="Products" className="mt-10 md:mt-14 md:grid md:gap-5 lg:grid-cols-3">
-          {PRODUCTS.map((p) => (
-            <Link
-              key={p.slug}
-              href={`/products/${p.slug}`}
-              className="lm-product-card lm-reveal group flex flex-col overflow-hidden rounded-2xl border"
-              style={{ borderColor: "var(--line-2)", background: "var(--paper)" }}
-            >
-              <div className="p-6 pb-5 sm:p-7">
-                <h3 className="lm-product-name" data-product={p.slug}>
-                  {p.short}
-                </h3>
-                <p className="mt-3 text-[1.05rem] font-medium" style={{ color: "var(--ink)" }}>
-                  {p.tagline}
-                </p>
-                <p className="mt-4 flex items-baseline gap-1.5">
-                  <span className="lm-total text-3xl" style={{ color: p.accent }}>
-                    {money(p.price.amount)}
+        <ul className="lm-suite lm-reveal mt-10 md:mt-14">
+          {PRODUCTS.map((p, i) => {
+            const Icon = PRODUCT_ICONS[p.slug];
+            const next = PRODUCTS[i + 1];
+            return (
+              <li key={p.slug} className="lm-suite-row" style={{ ["--pc" as string]: p.accent }}>
+                {next && <SyncLink from={p.accent} to={next.accent} />}
+                <Link href={`/products/${p.slug}`} className="lm-suite-link group">
+                  <span className="lm-suite-icon" aria-hidden>
+                    <Icon className="h-[1.35rem] w-[1.35rem]" strokeWidth={1.75} />
                   </span>
-                  <span className="text-sm" style={{ color: "var(--muted)" }}>
-                    {p.price.unit}
+                  <span className="lm-product-name lm-suite-name" data-product={p.slug}>
+                    {p.short}
                   </span>
-                </p>
-                <ul className="mt-5 grid gap-2">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2 text-sm" style={{ color: "var(--ink-2)" }}>
-                      <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: p.accent }} />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-                <span className="lm-link mt-6 text-sm">
-                  Explore {p.short}{" "}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </div>
-              <div className="relative mt-auto ml-6 h-80 overflow-hidden max-md:hidden rounded-tl-xl border-t border-l" style={{ borderColor: "var(--line-2)", background: "var(--panel)" }}>
-                <Image
-                  src={p.hero.src}
-                  alt={p.hero.alt}
-                  width={p.hero.w}
-                  height={p.hero.h}
-                  sizes="(min-width: 1024px) 30vw, 90vw"
-                  className="absolute top-0 left-0 h-auto w-[120%] max-w-none transition-transform duration-700 ease-out group-hover:-translate-y-[8%]"
-                />
-              </div>
-            </Link>
-          ))}
-        </SwipeRow>
-
-        <SyncDiagram />
+                  <span className="lm-suite-body">
+                    <span className="flex items-end gap-3">
+                      <span className="lm-suite-tagline">{p.tagline}</span>
+                      <span className="lm-leader max-lg:hidden" aria-hidden />
+                    </span>
+                    <span className="lm-suite-points">
+                      {p.points.map((pt) => (
+                        <span key={pt} className="inline-flex items-center gap-1.5">
+                          <Check className="h-3.5 w-3.5 flex-none" strokeWidth={2.5} style={{ color: p.accent }} aria-hidden />
+                          {pt}
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                  <span className="lm-suite-price">
+                    <span className="flex items-baseline gap-1.5">
+                      {p.price.from && (
+                        <span className="text-sm" style={{ color: "var(--muted)" }}>
+                          from
+                        </span>
+                      )}
+                      <span className="lm-total text-[2rem] leading-none" style={{ color: p.accent }}>
+                        {money(p.price.amount)}
+                      </span>
+                    </span>
+                    <span className="text-[0.85rem]" style={{ color: "var(--muted)" }}>
+                      {p.price.unit}
+                    </span>
+                    <span className="lm-link mt-2 text-sm">
+                      Explore {p.short}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
+  );
+}
+
+/**
+ * Between two products' marks: an arrow up to one, an arrow down to the other,
+ * and a record travelling each way along the line in its sender's colour.
+ */
+function SyncLink({ from, to }: { from: string; to: string }) {
+  return (
+    <span className="lm-sync-link" style={{ ["--from" as string]: from, ["--to" as string]: to }} aria-hidden>
+      <svg viewBox="0 0 10 6" className="lm-sync-head">
+        <path d="M1 5 5 1l4 4" />
+      </svg>
+      <span className="lm-sync-line">
+        <i data-dir="down" />
+        <i data-dir="up" />
+      </span>
+      <svg viewBox="0 0 10 6" className="lm-sync-head">
+        <path d="M1 1l4 4 4-4" />
+      </svg>
+    </span>
   );
 }

@@ -4,11 +4,11 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, Building2, Check, Info, Sprout, TrendingUp } from "lucide-react";
 import { CORE_ICONS, MODULE_ICONS } from "./module-icons";
-import { Marker } from "./dollar";
 import { Stepper, packagePerPerson, picksUsed, useQuote } from "./quote";
 import {
   ACCOUNTING_PRICE,
   AGENT_PRICE,
+  BUSINESS_PRICE,
   CORE,
   FROM_PRICE,
   PACKAGES,
@@ -47,8 +47,8 @@ const SLIDER_MAX = 300;
 
 /**
  * The full quote, built in the order a buyer thinks: a package and the modules
- * in it, side by side so they compare, then how many people. Accounting per company and
- * Help Desk per agent sit beside it on the same bill. Laid out as the two
+ * in it, side by side so they compare, then how many people. Accounting per company,
+ * Help Desk per agent and Business per seller sit beside it on the same bill. Laid out as the two
  * halves of an order — what you can buy, and what you're paying.
  */
 export function PricingSection() {
@@ -66,9 +66,8 @@ export function PricingSection() {
     <section id="pricing" className="lm-section lm-rule" style={{ background: "var(--panel)" }}>
       <div className="lm-container">
         <div className="max-w-4xl">
-          <p className="lm-eyebrow">Pricing</p>
-          <h2 className="lm-display mt-4 text-[clamp(2.6rem,5.6vw,4.4rem)]">
-            From <Marker>{money(FROM_PRICE)}</Marker> a person.
+          <h2 className="lm-display text-[clamp(2.6rem,5.6vw,4.4rem)]">
+            From {money(FROM_PRICE)} a person.
             <br />
             Pick the functions you need.
           </h2>
@@ -207,7 +206,7 @@ export function PricingSection() {
                         </ul>
                       </div>
 
-                      <p className="lm-pkg-foot lm-mono">
+                      <p className="lm-pkg-foot lm-num">
                         <span>
                           {q.people.toLocaleString("en-SG")} {q.people === 1 ? "person" : "people"}
                         </span>
@@ -241,7 +240,7 @@ export function PricingSection() {
             <aside aria-label="Your quote">
               <div className="lm-rate p-4 sm:p-5" data-testid="quote">
                 <p className="lm-plabel">Your quote</p>
-                <ul className="lm-mono mt-2.5 grid gap-2 text-sm">
+                <ul className="lm-num mt-2.5 grid gap-2 text-sm">
                   <li>
                     <div className="flex items-baseline gap-2">
                       <span className="whitespace-nowrap font-sans font-semibold" style={{ color: "var(--ink)" }}>
@@ -281,6 +280,18 @@ export function PricingSection() {
                       <span className="w-16 text-right">{money(AGENT_PRICE * q.agents)}</span>
                     </li>
                   )}
+                  {q.sellers > 0 && (
+                    <li className="flex items-baseline gap-2">
+                      <span className="whitespace-nowrap font-sans" style={{ color: "var(--ink-2)" }}>
+                        Business sellers
+                      </span>
+                      <span className="lm-leader" aria-hidden />
+                      <span style={{ color: "var(--muted)" }}>
+                        {money(BUSINESS_PRICE)} × {q.sellers}
+                      </span>
+                      <span className="w-16 text-right">{money(BUSINESS_PRICE * q.sellers)}</span>
+                    </li>
+                  )}
                 </ul>
 
                 <div className="mt-3.5 border-t pt-3" style={{ borderColor: "var(--line-2)" }}>
@@ -292,7 +303,7 @@ export function PricingSection() {
                       </span>
                     </span>
                   </div>
-                  <p className="lm-mono mt-1 text-right text-xs" style={{ color: "var(--muted)" }}>
+                  <p className="lm-num mt-1 text-right text-xs" style={{ color: "var(--muted)" }}>
                     {money(q.total * 12)} billed yearly · {money(q.perPerson)} per person for HRMS
                   </p>
                 </div>
@@ -324,14 +335,14 @@ export function PricingSection() {
                 aria-label="Employees"
                 style={{ ["--fill" as string]: `${((Math.min(q.people, SLIDER_MAX) - 1) / (SLIDER_MAX - 1)) * 100}%` }}
               />
-              <div className="lm-mono mt-1 flex justify-between text-xs" style={{ color: "var(--muted-2)" }} aria-hidden>
+              <div className="lm-num mt-1 flex justify-between text-xs" style={{ color: "var(--muted-2)" }} aria-hidden>
                 <span>1</span>
                 <span>{SLIDER_MAX}+</span>
               </div>
             </section>
 
             {/* Billed beside the HRMS: a name, a price, one line, one control. */}
-            <section aria-label="Accounting and Help Desk" className="lm-card divide-y p-0" style={{ borderColor: "var(--line)" }}>
+            <section aria-label="Accounting, Help Desk and Business" className="lm-card divide-y p-0" style={{ borderColor: "var(--line)" }}>
               <div className="flex flex-col gap-1.5 px-4 py-3" style={{ borderColor: "var(--line)" }}>
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="lm-product-name text-[1.15rem]" data-product="accounting">
@@ -373,6 +384,23 @@ export function PricingSection() {
                     Only people who answer need a licence.
                   </p>
                   <Stepper value={q.agents} onChange={q.setAgents} label="agents" />
+                </div>
+              </div>
+              <div className="flex flex-col gap-1.5 px-4 py-3" style={{ borderColor: "var(--line)" }}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="lm-product-name text-[1.15rem]" data-product="business">
+                    Business
+                  </h3>
+                  <span className="whitespace-nowrap text-xs" style={{ color: "var(--muted)" }}>
+                    <span className="lm-total text-base" style={{ color: "var(--ink)" }}>{money(BUSINESS_PRICE)}</span>{" "}
+                    / seller / mo
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs" style={{ color: "var(--ink-2)" }}>
+                    Only people who sell need a licence.
+                  </p>
+                  <Stepper value={q.sellers} onChange={q.setSellers} label="sellers" />
                 </div>
               </div>
             </section>
