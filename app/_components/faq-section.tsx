@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Plus } from "lucide-react";
-import { ACCOUNTING_PRICE, AGENT_PRICE, BUSINESS_PRICE, TRIAL_DAYS, TRIAL_SEATS } from "./site-data";
+import { ACCOUNTING_PRICE, AGENT_PRICE, BUSINESS_PRICE, TRIAL_DAYS, TRIAL_SEATS, WEBSITE_PRICE } from "./site-data";
 
 const FAQS = [
   {
@@ -28,6 +28,10 @@ const FAQS = [
   {
     q: "How are Help Desk calls charged?",
     a: "The agent licence covers the inbox, email, chat and the softphone. Phone minutes and numbers are drawn from prepaid credit at the per-minute rates listed in the app.",
+  },
+  {
+    q: `What does a website from $${WEBSITE_PRICE} a year include?`,
+    a: "We design and build it, host it, register and renew the domain name, and make the changes you send us through the year: new prices, photos, opening hours. You don't need any of our software to get one. A site with more pages or more to do costs more, so tell us about yours and we'll quote it.",
   },
   {
     q: "We already use Xero. Can we keep it?",

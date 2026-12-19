@@ -18,6 +18,7 @@ const MENU = PRODUCTS.map((p) => ({
 }));
 
 const LINKS = [
+  { name: "Websites", href: "/#websites" },
   { name: "Pricing", href: "/#pricing" },
   { name: "Why Lead Mighty", href: "/#why" },
   { name: "FAQ", href: "/#faq" },
@@ -164,7 +165,7 @@ export function LandingNav() {
             <div className="border-t" style={{ borderColor: "var(--line)", background: "var(--paper)" }}>
               <div className="lm-container flex items-center justify-between py-3.5 text-sm">
                 <span style={{ color: "var(--muted)" }}>
-                  Use one product, or all three on the same login.
+                  Use one product, or all four on the same login.
                 </span>
                 <Link href="/#pricing" className="lm-link" onClick={() => setMenu(false)}>
                   See pricing <ArrowRight className="h-3.5 w-3.5" />

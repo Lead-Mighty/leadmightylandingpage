@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Loader2, Mail, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
-import { CONTACT, PRODUCTS } from "./site-data";
+import { CONTACT, PRODUCTS, WEBSITE_ENQUIRY } from "./site-data";
 
 const schema = z.object({
   name: z.string().min(2, "Enter your name."),
@@ -188,6 +188,7 @@ export function ContactSection() {
                     {PRODUCTS.map((p) => (
                       <option key={p.slug} value={p.name}>{p.name}</option>
                     ))}
+                    <option value={WEBSITE_ENQUIRY}>{WEBSITE_ENQUIRY}</option>
                     <option value="More than one product">More than one product</option>
                     <option value="Enterprise">Enterprise</option>
                   </select>

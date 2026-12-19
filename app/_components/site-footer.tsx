@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Logo } from "./brand";
-import { CONTACT, APP_URL, PRODUCTS, SIGN_IN, SIGN_UP, money } from "./site-data";
+import { CONTACT, APP_URL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, money } from "./site-data";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 
 export function SiteFooter() {
@@ -29,7 +29,7 @@ export function SiteFooter() {
           <div className="col-span-2 md:col-span-1">
             <Logo white className="h-6" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-              HR, accounting, help desk and CRM software, built and supported in Singapore.
+              HR, accounting, help desk and CRM software, and websites we build and host. Made and supported in Singapore.
             </p>
           </div>
 
@@ -45,6 +45,14 @@ export function SiteFooter() {
                 </span>
               </li>
             ))}
+            <li>
+              <Link href="/#websites" className="hover:text-white">
+                Websites
+              </Link>
+              <span className="lm-num ml-2 text-xs" style={{ color: "var(--muted)" }}>
+                from {money(WEBSITE_PRICE)} a year
+              </span>
+            </li>
           </FooterCol>
 
           <FooterCol title="Company">

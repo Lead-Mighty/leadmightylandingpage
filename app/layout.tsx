@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Lead Mighty",
   },
   description:
-    "HRMS with AI built in, plus Accounting, Help Desk and a Business CRM. Built in Singapore. From $5 a person a month.",
+    "HRMS with AI built in, plus Accounting, Help Desk and a Business CRM, from $5 a person a month. We build and host websites too, from $260 a year. Built in Singapore.",
   openGraph: {
     title: "Lead Mighty: HR, accounting, help desk and CRM software",
     description: "HRMS with AI built in, plus Accounting, Help Desk and a Business CRM. From $5 a person a month.",

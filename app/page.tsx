@@ -3,6 +3,7 @@ import { Hero } from "./_components/hero";
 import { SuiteSection } from "./_components/suite-section";
 import { ModuleExplorer } from "./_components/module-explorer";
 import { ProductSpotlight } from "./_components/product-spotlight";
+import { WebsitesSection } from "./_components/websites-section";
 import { PricingSection } from "./_components/pricing-section";
 import { WhySection } from "./_components/why-section";
 import { FaqSection } from "./_components/faq-section";
@@ -24,6 +25,7 @@ export default function LandingPage() {
         <ProductSpotlight product={PRODUCT_BY_SLUG.accounting} flip />
         <ProductSpotlight product={PRODUCT_BY_SLUG["help-desk"]} />
         <ProductSpotlight product={PRODUCT_BY_SLUG.business} flip />
+        <WebsitesSection />
         <PricingSection />
         <WhySection />
         <FaqSection />
