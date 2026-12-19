@@ -1,6 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The same site at leadmightylandingpage.vercel.app (and on localhost) is a
+  // duplicate of www.leadmighty.com, and Vercel marks only PREVIEW deployments
+  // `noindex`. Next anchors the pattern and matches it against the hostname
+  // without its port.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?:.+\\.vercel\\.app|localhost)" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
   // Product pages that were retired, and the old HRMS slug.
   async redirects() {
     return [

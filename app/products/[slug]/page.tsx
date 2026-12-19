@@ -10,6 +10,7 @@ import { ProductScene } from "../../_components/product-scene";
 import { Screen } from "../../_components/screen";
 import { ShotPair } from "../../_components/shot-pair";
 import { PRODUCTS, PRODUCT_BY_SLUG, TRIAL_DAYS, money, type ModuleKey, type Product } from "../../_components/site-data";
+import { JsonLd, marketingMetadata, productJsonLd } from "../../_components/seo";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -22,11 +23,13 @@ function find(slug: string): Product | undefined {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = find((await params).slug);
   if (!p) return {};
-  return {
-    title: `${p.name}: ${p.tagline.replace(/\.$/, "")}`,
-    description: p.summary,
-    openGraph: { title: p.name, description: p.summary, images: [p.hero.src] },
-  };
+  return marketingMetadata({
+    title: p.seo.title,
+    shareTitle: `${p.name}: ${p.tagline.replace(/\.$/, "")}`,
+    description: p.seo.description,
+    path: `/products/${p.slug}`,
+    image: p.hero,
+  });
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -36,6 +39,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <JsonLd data={productJsonLd(p)} />
       <LandingNav />
       <main>
         <section className="lm-hero relative overflow-hidden pt-28 pb-16 md:pt-32 md:pb-20">

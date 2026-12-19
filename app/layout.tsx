@@ -3,6 +3,8 @@ import { Inter, Schibsted_Grotesk } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import "./landing.css";
+import { HOME_SEO, SITE_ORIGIN } from "./_components/site-data";
+import { SITE_METADATA_DEFAULTS } from "./_components/seo";
 
 // Display — a firm newsroom grotesk, so headlines read as a statement rather
 // than another rounded SaaS sans.
@@ -22,24 +24,20 @@ const fontBody = Inter({
   display: "swap",
 });
 
+// No canonical here: one set in the root layout is inherited by every page
+// that doesn't set its own. The home and product pages set theirs
+// (`marketingMetadata`).
 export const metadata: Metadata = {
-  metadataBase: new URL("https://leadmighty.com"),
-  title: {
-    default: "Lead Mighty: HR, accounting, help desk and CRM software, from $5 a person",
-    template: "%s | Lead Mighty",
-  },
-  description:
-    "HRMS with AI built in, plus Accounting, Help Desk and a Business CRM, from $5 a person a month. We build and host websites too, from $260 a year. Built in Singapore.",
-  openGraph: {
-    title: "Lead Mighty: HR, accounting, help desk and CRM software",
-    description: "HRMS with AI built in, plus Accounting, Help Desk and a Business CRM. From $5 a person a month.",
-    type: "website",
-  },
+  // The host the site is served from: the apex redirects here.
+  metadataBase: new URL(SITE_ORIGIN),
+  title: { default: HOME_SEO.title, template: "%s | Lead Mighty" },
+  description: HOME_SEO.description,
+  ...SITE_METADATA_DEFAULTS,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en-SG">
       <body className={`${fontDisplay.variable} ${fontBody.variable}`}>
         <div className="lm-root">{children}</div>
         <Toaster position="top-center" />

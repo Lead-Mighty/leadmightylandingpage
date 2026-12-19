@@ -28,6 +28,16 @@ export function signUpFor(product: "accounting" | "desk" | "business") {
 }
 export const SIGN_IN = `${APP_URL}/sign-in`;
 
+/**
+ * Where search engines file the marketing pages. The home page and the product
+ * pages are served twice — by the leadmightylandingpage repo at
+ * www.leadmighty.com and by the HRMS at hr.leadmighty.com — and both copies
+ * name this host as canonical, so the two never compete as duplicates. Pages
+ * only the HRMS serves (/guides, /support, /legal) are canonical on their own
+ * host. Same value in both repos.
+ */
+export const SITE_ORIGIN = "https://www.leadmighty.com";
+
 /* ── Contact ─────────────────────────────────────────────────────────── */
 
 export const CONTACT = {
@@ -332,6 +342,8 @@ export const TOTAL_UNITS = CORE.length + PICK_UNITS;
 // Ahead of the app's rate card (`ADDON_MONTHLY_CENTS.accounting`,
 // `SEAT_ADDON_CENTS.helpdesk_agent`), which still bills $35 and $9 until the
 // matching Stripe prices exist.
+// These and FROM_PRICE are also printed on the share card, a picture
+// (scripts/og-card in the HRMS repo): re-render it when one changes.
 export const ACCOUNTING_PRICE = 49; // per company, per month
 export const AGENT_PRICE = 29; // per Help Desk agent, per month
 export const BUSINESS_PRICE = 29; // per Business user (seller), per month
@@ -523,6 +535,13 @@ export type Product = {
   short: string;
   tagline: string;
   summary: string;
+  /**
+   * What a search result shows: never on the page itself. The title leads with
+   * what a buyer in Singapore types (keep it near 60 characters, the brand
+   * last, so a cut drops the brand rather than the subject); the description is
+   * a plain sentence of up to ~160 characters that says only what the page says.
+   */
+  seo: { title: string; description: string };
   price: { amount: number; unit: string; from?: boolean };
   accent: string;
   signUp: string;
@@ -543,6 +562,10 @@ export const PRODUCTS: Product[] = [
     tagline: "HR that does the busywork for you.",
     summary:
       "The whole employee record: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals. Choose a package for each group of people and pick the functions it carries.",
+    seo: {
+      title: "HR & Payroll Software in Singapore, CPF & IR8A | Lead Mighty",
+      description: `Singapore HRMS with CPF payroll and IR8A, leave, expense claims, attendance, timesheets and appraisals, plus an AI assistant. From ${money(FROM_PRICE)} a person a month.`,
+    },
     price: { amount: FROM_PRICE, unit: "per person, per month", from: true },
     accent: "var(--blue)",
     signUp: SIGN_UP,
@@ -584,6 +607,10 @@ export const PRODUCTS: Product[] = [
     tagline: "Books that write themselves.",
     summary:
       "A double-entry general ledger with GST, bills, bank reconciliation and the reports your accountant asks for. Inside the HRMS, every pay run and approved claim posts itself. On its own, it's a complete ledger for a small company.",
+    seo: {
+      title: "Accounting Software for Singapore SMEs, GST F5 | Lead Mighty",
+      description: `Double-entry accounting for small companies in Singapore: GST F5 returns, invoices, bills, bank reconciliation and Xero integration. ${money(ACCOUNTING_PRICE)} per company a month.`,
+    },
     price: { amount: ACCOUNTING_PRICE, unit: "per company, per month" },
     accent: "var(--green)",
     signUp: signUpFor("accounting"),
@@ -649,6 +676,10 @@ export const PRODUCTS: Product[] = [
     tagline: "Every customer, one inbox.",
     summary:
       "One inbox for every customer conversation, answered by your own team. Local phone numbers, SLAs, satisfaction surveys, a public help centre and AI-drafted replies. Pay for the people who answer, not the people who watch.",
+    seo: {
+      title: "Help Desk Software Singapore: Calls, Email & Chat | Lead Mighty",
+      description: `One inbox for phone calls, email and website chat, with Singapore numbers bought in-app, SLAs, a help centre and AI-drafted replies. ${money(AGENT_PRICE)} per agent a month.`,
+    },
     price: { amount: AGENT_PRICE, unit: "per agent, per month" },
     accent: "var(--amber)",
     signUp: signUpFor("desk"),
@@ -708,6 +739,10 @@ export const PRODUCTS: Product[] = [
     tagline: "Every deal has a next step.",
     summary:
       "A simple CRM for a small team: the companies and people you sell to, one deal pipeline, and a Today page that says what to do next. A won deal becomes a quote in Accounting and a project in Projects without re-keying. Pay for the people who sell, not the people who watch.",
+    seo: {
+      title: "Simple CRM for Singapore Small Businesses | Lead Mighty",
+      description: `A sales CRM for small teams: companies, contacts, one deal pipeline and a daily follow-up list. Won deals become quotes and projects. ${money(BUSINESS_PRICE)} per seller a month.`,
+    },
     price: { amount: BUSINESS_PRICE, unit: "per seller, per month" },
     accent: "var(--rose)",
     signUp: signUpFor("business"),
@@ -764,3 +799,51 @@ export const PRODUCT_BY_SLUG = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p
 export function money(n: number) {
   return `$${Number.isInteger(n) ? n.toLocaleString("en-SG") : n.toFixed(2)}`;
 }
+
+/* ── Search ──────────────────────────────────────────────────────────── */
+
+/** The home page's search result, on the same rules as `Product.seo`. */
+export const HOME_SEO = {
+  title: "HR, Payroll & Accounting Software in Singapore | Lead Mighty",
+  description: `HR and CPF payroll software for Singapore SMEs, from ${money(FROM_PRICE)} a person a month, plus accounting with GST, a help desk and a CRM. We build and host websites too.`,
+};
+
+/* ── FAQ ─────────────────────────────────────────────────────────────── */
+
+// Here rather than in faq-section.tsx: that is a client component, and the
+// home page's structured data (seo.tsx) repeats these word for word on the
+// server. Search engines want the two to match.
+export const FAQS = [
+  {
+    q: "What counts as a person?",
+    a: "Anyone you put on a package. Each person costs their package's price a month, billed yearly, so 25 people on Essentials is $125 a month, or $1,500 a year. Former employees and people with no modules cost nothing.",
+  },
+  {
+    q: "Can different people be on different packages?",
+    a: "Yes, and that's the point. Put your field staff on Essentials with Attendance, Leave and Claims, your office on Growth, and your project team on Professional. Each group pays for its own package, and every package includes employee management, asset & inventory management, the Company Drive and company news.",
+  },
+  {
+    q: "Do I need the HRMS to use Accounting, Help Desk or Business?",
+    a: `No. Each has its own sign-up and works on its own: Accounting is $${ACCOUNTING_PRICE} per company per month, Help Desk is $${AGENT_PRICE} per agent per month, Business is $${BUSINESS_PRICE} per seller per month. If you also use the HRMS, they share one login and one bill, and payroll and claims post into the books automatically.`,
+  },
+  {
+    q: "What does the free trial include?",
+    a: `${TRIAL_DAYS} days with the modules you pick, for up to ${TRIAL_SEATS} people. After that, you pay for the package each person is on.`,
+  },
+  {
+    q: "How is it billed?",
+    a: "Yearly, in advance. Prices are shown per person per month so they're easy to compare, and a year's bill is twelve months of that. Accounting, Help Desk and Business go on the same yearly bill.",
+  },
+  {
+    q: "How are Help Desk calls charged?",
+    a: "The agent licence covers the inbox, email, chat and the softphone. Phone minutes and numbers are drawn from prepaid credit at the per-minute rates listed in the app.",
+  },
+  {
+    q: `What does a website from $${WEBSITE_PRICE} a year include?`,
+    a: "We design and build it, host it, register and renew the domain name, and make the changes you send us through the year: new prices, photos, opening hours. You don't need any of our software to get one. A site with more pages or more to do costs more, so tell us about yours and we'll quote it.",
+  },
+  {
+    q: "We already use Xero. Can we keep it?",
+    a: "Yes. The Xero integration is included with Accounting, so you can push finalised records into Xero, or move your books over to Lead Mighty when you're ready.",
+  },
+];
