@@ -9,6 +9,7 @@ import {
   Clock,
   FileText,
   FolderOpen,
+  Globe,
   Headset,
   History,
   Gauge,
@@ -19,8 +20,11 @@ import {
   Newspaper,
   Package,
   Percent,
+  PencilRuler,
   Phone,
   Receipt,
+  RefreshCw,
+  Server,
   Sparkles,
   SquareKanban,
   Sun,
@@ -30,7 +34,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import type { ModuleKey, Product } from "./site-data";
+import type { ModuleKey, Product, WebsiteInclude } from "./site-data";
 
 /** Each product line's mark: the same icon the app switcher shows for it. */
 export const PRODUCT_ICONS: Record<Product["slug"], LucideIcon> = {
@@ -85,4 +89,12 @@ export const FEATURE_ICONS: Record<string, Record<string, LucideIcon>> = {
     suite: ArrowLeftRight,
     reports: BarChart3,
   },
+};
+
+/** What a website's yearly price covers, one icon each. */
+export const WEBSITE_ICONS: Record<WebsiteInclude, LucideIcon> = {
+  build: PencilRuler,
+  hosting: Server,
+  domain: Globe,
+  changes: RefreshCw,
 };

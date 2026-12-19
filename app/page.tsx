@@ -25,9 +25,9 @@ export default function LandingPage() {
         <ProductSpotlight product={PRODUCT_BY_SLUG.accounting} flip />
         <ProductSpotlight product={PRODUCT_BY_SLUG["help-desk"]} />
         <ProductSpotlight product={PRODUCT_BY_SLUG.business} flip />
-        <WebsitesSection />
         <PricingSection />
         <WhySection />
+        <WebsitesSection />
         <FaqSection />
         <ContactSection />
       </main>

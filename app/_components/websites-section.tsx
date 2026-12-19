@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "./brand-icons";
+import { WEBSITE_ICONS } from "./module-icons";
 import {
   CONTACT,
   WEBSITE_ENQUIRY,
@@ -14,22 +15,35 @@ import {
 } from "./site-data";
 
 /**
- * Websites we build and look after, shown by two we made. Beside the pitch,
- * the price as an itemised bill: every part included, one yearly total.
+ * Websites we build and look after: the pitch and its yearly price, what the
+ * price covers in one row, then two sites we made. Sized so all of it fits
+ * one laptop screen.
  */
 export function WebsitesSection() {
   return (
-    <section id="websites" className="lm-section lm-rule">
+    <section id="websites" className="lm-section lm-rule md:pt-14">
       <div className="lm-container">
-        <div className="lm-reveal grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16">
+        <div className="lm-reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
           <div>
-            <h2 className="lm-product-name lm-product-name-lg">Websites</h2>
-            <p className="lm-h3 mt-3 text-[1.4rem]">Made for your business, not from a template.</p>
-            <p className="lm-lead mt-5 max-w-xl">
-              We design and build your site, put it online, register the domain name and keep it all running. When
-              your menu, prices or opening hours change, send us a message and we update it.
+            <h2 className="lm-product-name">Websites</h2>
+            <p className="lm-h3 mt-2 text-[1.2rem]">Made for your business, not from a template.</p>
+            <p className="mt-3 max-w-3xl text-[1rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
+              We design and build your site, put it online, register the domain name and keep it running. When your
+              menu, prices or opening hours change, send us a message and we update it.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+          </div>
+
+          <div>
+            <p className="flex items-baseline gap-2">
+              <span className="text-sm" style={{ color: "var(--muted)" }}>
+                from
+              </span>
+              <span className="lm-total text-[2.4rem] leading-none">{money(WEBSITE_PRICE)}</span>
+              <span className="text-sm" style={{ color: "var(--ink-2)" }}>
+                a year, all included
+              </span>
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
               <a
                 href="#contact"
                 className="lm-btn lm-btn-primary max-md:w-full"
@@ -48,38 +62,31 @@ export function WebsitesSection() {
               </a>
             </div>
           </div>
-
-          <div className="lm-rate p-5 md:p-7">
-            <p className="lm-caption">Everything in one yearly price</p>
-            <ul className="mt-3">
-              {WEBSITE_INCLUDES.map((item) => (
-                <li key={item.name} className="lm-bill-row">
-                  <span className="flex items-end gap-3">
-                    <span className="font-semibold">{item.name}</span>
-                    <span className="lm-leader" aria-hidden />
-                    <span className="text-sm" style={{ color: "var(--ink-2)" }}>
-                      Included
-                    </span>
-                  </span>
-                  <span className="mt-1 block text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    {item.note}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="lm-bill-total">
-              <span className="text-sm" style={{ color: "var(--muted)" }}>
-                from
-              </span>
-              <span className="lm-total text-[2.6rem] leading-none">{money(WEBSITE_PRICE)}</span>
-              <span className="text-sm" style={{ color: "var(--ink-2)" }}>
-                a year
-              </span>
-            </p>
-          </div>
         </div>
 
-        <ul className="mt-14 grid gap-14 md:mt-20 md:grid-cols-2 md:gap-10">
+        <ul
+          className="lm-reveal mt-7 grid grid-cols-2 gap-x-4 gap-y-4 border-y py-5 lg:grid-cols-4 lg:gap-x-8"
+          style={{ borderColor: "var(--line-2)" }}
+        >
+          {WEBSITE_INCLUDES.map((item) => {
+            const Icon = WEBSITE_ICONS[item.key];
+            return (
+              <li key={item.key} className="flex items-start gap-3">
+                <span className="lm-feature-icon h-9 w-9 flex-none rounded-[10px]" aria-hidden>
+                  <Icon className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.75} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[0.95rem] font-semibold">{item.name}</span>
+                  <span className="mt-0.5 block text-sm leading-snug" style={{ color: "var(--muted)" }}>
+                    {item.note}
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+
+        <ul className="mt-9 grid gap-10 md:grid-cols-2">
           {WEBSITE_EXAMPLES.map((site) => (
             <li key={site.name} className="lm-reveal">
               <SiteShowcase site={site} />
@@ -92,50 +99,46 @@ export function WebsitesSection() {
 }
 
 /**
- * One site: its home page in a browser frame, its phone view over the corner.
- * Under the pointer the frame scrolls the whole page, top to bottom, at a pace
- * set by the page's length.
+ * One site on a laptop, with the same site on an iPhone standing in front of
+ * it. Under the pointer the laptop scrolls the whole home page, top to bottom,
+ * at a pace set by the page's length.
  */
 function SiteShowcase({ site }: { site: WebsiteExample }) {
   return (
     <figure>
       <div className="lm-site" style={{ ["--scroll" as string]: `${Math.round(site.page.h / 550)}s` }}>
-        <div className="lm-screen lm-site-browser">
-          <div className="lm-screen-bar" aria-hidden>
-            <i />
-            <i />
-            <i />
-            <span>{site.name}</span>
+        <div className="lm-laptop">
+          <div className="lm-laptop-lid">
+            <div className="lm-laptop-screen">
+              <Image
+                src={site.page.src}
+                alt={site.page.alt}
+                width={site.page.w}
+                height={site.page.h}
+                sizes="(min-width: 768px) 28rem, 80vw"
+                className="lm-site-page"
+              />
+            </div>
           </div>
-          <div className="lm-site-frame">
+          <div className="lm-laptop-base" aria-hidden />
+        </div>
+        <div className="lm-iphone">
+          <div className="lm-iphone-screen" style={{ background: site.theme }}>
             <Image
-              src={site.page.src}
-              alt={site.page.alt}
-              width={site.page.w}
-              height={site.page.h}
-              sizes="(min-width: 768px) 32rem, 85vw"
-              className="lm-site-page"
+              src={site.phone.src}
+              alt={site.phone.alt}
+              width={site.phone.w}
+              height={site.phone.h}
+              sizes="(min-width: 768px) 8rem, 25vw"
+              className="block h-auto w-full"
             />
           </div>
         </div>
-        <div className="lm-site-phone">
-          <Image
-            src={site.phone.src}
-            alt={site.phone.alt}
-            width={site.phone.w}
-            height={site.phone.h}
-            sizes="(min-width: 768px) 9rem, 30vw"
-            className="block h-auto w-full"
-          />
-        </div>
       </div>
-      <figcaption className="mt-6">
-        <h3 className="lm-h3">{site.name}</h3>
-        <p className="mt-1.5 text-[0.95rem]" style={{ color: "var(--ink-2)" }}>
+      <figcaption className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <h3 className="text-[1.05rem] font-semibold">{site.name}</h3>
+        <p className="text-sm" style={{ color: "var(--muted)" }}>
           {site.line}
-        </p>
-        <p className="mt-3 text-sm" style={{ color: "var(--muted)" }}>
-          {site.has.join(" · ")}
         </p>
       </figcaption>
     </figure>

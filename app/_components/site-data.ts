@@ -349,22 +349,24 @@ export const WEBSITE_PRICE = 260; // per website, per year, from
 /** What the contact form's "Interested in" reads for a website. */
 export const WEBSITE_ENQUIRY = "A website";
 
-export const WEBSITE_INCLUDES = [
-  { name: "Design and build", note: "Made around your business, for phones and computers" },
-  { name: "Hosting", note: "Fast to load anywhere, with HTTPS" },
-  { name: "Domain name", note: "We register it and renew it every year" },
-  { name: "Changes", note: "Send new prices, photos or opening hours and we update the site" },
-] as const;
+export type WebsiteInclude = "build" | "hosting" | "domain" | "changes";
+
+export const WEBSITE_INCLUDES: { key: WebsiteInclude; name: string; note: string }[] = [
+  { key: "build", name: "Design and build", note: "Made for phones and computers" },
+  { key: "hosting", name: "Hosting", note: "Fast to load, with HTTPS" },
+  { key: "domain", name: "Domain name", note: "Registered and renewed for you" },
+  { key: "changes", name: "Changes", note: "Updated whenever you ask" },
+];
 
 export type WebsiteExample = {
   name: string;
   line: string;
-  /** What the site has, section by section. */
-  has: string[];
   /** The whole home page at 1440px wide, top to bottom. */
   page: Shot;
   /** The first screen on a phone. */
   phone: Shot;
+  /** The site's header colour, which a phone's status bar takes. */
+  theme: string;
 };
 
 const WEB = "/websites";
@@ -374,16 +376,16 @@ export const WEBSITE_EXAMPLES: WebsiteExample[] = [
   {
     name: "Muscle Prep",
     line: "High-protein meals at KINEX, Paya Lebar.",
-    has: ["Menu", "Bulk orders", "Reviews", "Map", "Contact form"],
     page: { src: `${WEB}/muscle-prep-page.jpg`, w: 1440, h: 6061, alt: "The Muscle Prep website, from its menu to its contact form" },
     phone: { src: `${WEB}/muscle-prep-phone.jpg`, w: 780, h: 1688, alt: "The Muscle Prep website on a phone" },
+    theme: "#092819",
   },
   {
     name: "Ministry of Spud",
     line: "Loaded baked spuds at pasar malams across Singapore.",
-    has: ["Menu", "Where the stall is next", "Meet the Minister", "Enquiries"],
     page: { src: `${WEB}/ministry-of-spud-page.jpg`, w: 1440, h: 4856, alt: "The Ministry of Spud website, from its menu to its enquiry form" },
     phone: { src: `${WEB}/ministry-of-spud-phone.jpg`, w: 780, h: 1688, alt: "The Ministry of Spud website on a phone" },
+    theme: "#000000",
   },
 ];
 

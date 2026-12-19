@@ -2176,38 +2176,58 @@
     animation: lm-ripple 600ms ease-out forwards;
   }
 
-  /* ── Websites: two sites we built, and the bill for one ───────────────────
-     Each site is its whole home page in a browser frame, its phone view over
-     the corner. Under a pointer the page scrolls through, top to bottom, at a
-     pace set by its length (--scroll), and comes back quickly when the
-     pointer leaves. Under reduced motion it stays on the first screen. */
-
-  .lm-bill-row {
-    padding-block: 0.85rem;
-  }
-  .lm-bill-row + .lm-bill-row {
-    border-top: 1px solid var(--line);
-  }
-  .lm-bill-total {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    margin-top: 0.4rem;
-    padding-top: 1.1rem;
-    border-top: 2px solid var(--ink);
-  }
+  /* ── Websites: two sites we built, each on a laptop and an iPhone ─────────
+     The two devices are drawn, not photographed: a dark lid on a silver base,
+     and a phone with a dark bezel and an island. Every size is in cqw of the
+     pair (.lm-site), so the drawing scales as one at any width. Under a
+     pointer the laptop scrolls its whole page, top to bottom, at a pace set by
+     the page's length (--scroll), and comes back quickly when the pointer
+     leaves. Under reduced motion it stays on the first screen. */
 
   .lm-site {
+    --device: #16181d;
     position: relative;
-    padding-bottom: 18%;
+    container-type: inline-size;
+    padding-bottom: 3%;
   }
-  .lm-site-browser {
-    width: 86%;
+  .lm-laptop {
+    width: 88%;
   }
-  .lm-site-frame {
+  .lm-laptop-lid {
+    width: 88%;
+    margin-inline: auto;
+    padding: 1.3cqw 1.3cqw 1.6cqw;
+    background: var(--device);
+    border-radius: 2cqw 2cqw 0 0;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+  .lm-laptop-screen {
     aspect-ratio: 16 / 10;
     overflow: hidden;
     container-type: inline-size;
+    border-radius: 0.4cqw;
+    background: #000;
+  }
+  .lm-laptop-base {
+    position: relative;
+    height: 1.9cqw;
+    border-radius: 0 0 1.8cqw 1.8cqw / 0 0 1.5cqw 1.5cqw;
+    background: linear-gradient(to bottom, #eef0f4, #c4c9d3);
+    box-shadow:
+      0 1px 0 #a9afbb,
+      0 18px 30px -14px rgb(14 26 58 / 0.5);
+  }
+  /* The notch you open the lid by. */
+  .lm-laptop-base::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 14%;
+    height: 45%;
+    transform: translateX(-50%);
+    border-radius: 0 0 0.8cqw 0.8cqw;
+    background: #b3b9c5;
   }
   .lm-site-page {
     display: block;
@@ -2217,23 +2237,42 @@
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .lm-site:hover .lm-site-page {
-      /* Up by the page's height less the frame's, which is 10/16 of its width. */
+      /* Up by the page's height less the screen's, which is 10/16 of its width. */
       transform: translateY(calc(-100% + 62.5cqw));
       transition: transform var(--scroll, 10s) cubic-bezier(0.45, 0, 0.55, 1);
     }
   }
-  .lm-site-phone {
+  .lm-iphone {
     position: absolute;
     right: 0;
     bottom: 0;
-    width: 27%;
-    overflow: hidden;
-    border-radius: 14px;
-    border: 1px solid var(--line-2);
-    background: var(--panel);
+    width: 24%;
+    padding: 1cqw;
+    border-radius: 4.4cqw;
+    background: var(--device);
     box-shadow:
-      0 2px 4px rgb(14 26 58 / 0.06),
-      0 30px 60px -20px rgb(14 26 58 / 0.45);
+      0 0 0 1px #c9ced8,
+      0 26px 44px -18px rgb(14 26 58 / 0.6);
+  }
+  /* The status bar is the site's header colour (set inline), so the page
+     starts below the island as it does in Safari. */
+  .lm-iphone-screen {
+    position: relative;
+    overflow: hidden;
+    padding-top: 4.2cqw;
+    border-radius: 3.5cqw;
+  }
+  .lm-iphone-screen::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 1.1cqw;
+    left: 50%;
+    width: 7.5cqw;
+    height: 2.1cqw;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #000;
   }
 
   /* ── Scroll reveal (only once JS has said it will reveal) ──────────────── */
