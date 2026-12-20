@@ -4,7 +4,7 @@ import React from "react";
 import { Play, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const PLAYER = "https://www.youtube-nocookie.com/embed";
+const PLAYER_ORIGIN = "https://www.youtube-nocookie.com";
 
 /**
  * "Watch video": plays a YouTube video in a pop-up over the page.
@@ -16,7 +16,26 @@ const PLAYER = "https://www.youtube-nocookie.com/embed";
  */
 export function VideoButton({ video, className }: { video: { youtubeId: string; title: string }; className?: string }) {
   const dialog = React.useRef<HTMLDialogElement | null>(null);
+  const frame = React.useRef<HTMLIFrameElement | null>(null);
   const [open, setOpen] = React.useState(false);
+
+  // Captions off. YouTube switches them on when it autoplays muted, and has
+  // no parameter to keep them off (cc_load_policy can only force them on), so
+  // while the player loads, keep asking it to unload its captions module
+  // through the IFrame API's postMessage protocol. Anyone who wants them can
+  // still press CC once it's playing.
+  React.useEffect(() => {
+    if (!open) return;
+    let tries = 0;
+    const ask = window.setInterval(() => {
+      if (++tries > 16) return window.clearInterval(ask);
+      frame.current?.contentWindow?.postMessage(
+        JSON.stringify({ event: "command", func: "unloadModule", args: ["captions"] }),
+        PLAYER_ORIGIN,
+      );
+    }, 500);
+    return () => window.clearInterval(ask);
+  }, [open]);
 
   React.useEffect(() => {
     const el = dialog.current;
@@ -51,7 +70,8 @@ export function VideoButton({ video, className }: { video: { youtubeId: string; 
             </button>
             <div className="lm-video-frame">
               <iframe
-                src={`${PLAYER}/${video.youtubeId}?autoplay=1&rel=0&playsinline=1`}
+                ref={frame}
+                src={playerSrc(video.youtubeId)}
                 title={video.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                 allowFullScreen
@@ -63,4 +83,16 @@ export function VideoButton({ video, className }: { video: { youtubeId: string; 
       </dialog>
     </>
   );
+}
+
+/** The embed address: playing at once, inline, and taking postMessage commands. */
+function playerSrc(youtubeId: string): string {
+  const q = new URLSearchParams({
+    autoplay: "1",
+    rel: "0",
+    playsinline: "1",
+    enablejsapi: "1",
+    origin: window.location.origin,
+  });
+  return `${PLAYER_ORIGIN}/embed/${youtubeId}?${q}`;
 }

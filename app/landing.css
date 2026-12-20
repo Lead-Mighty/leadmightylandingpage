@@ -807,7 +807,7 @@
      round, the CSS minifier keeps only the -webkit- line, which Chromium
      ignores, and the bar turns see-through. */
   .lm-nav {
-    background: color-mix(in oklab, var(--paper) 88%, transparent);
+    background: color-mix(in oklab, var(--panel) 96%, transparent);
     -webkit-backdrop-filter: saturate(1.4) blur(12px);
     backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid transparent;
@@ -1000,17 +1000,40 @@
 
     /* ── Hero ──────────────────────────────────────────────────────────────── */
 
-  /* Above the headline: what the suite is, ringed in the price's marker gold. */
+  /* The home hero: a soft blue band under the white nav, so the page opens
+     on its own block. */
+  .lm-hero-home {
+    background: linear-gradient(170deg, #e6eefc 0%, var(--wash) 55%, #f3f6fd 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .lm-hero-note {
+    color: var(--muted);
+  }
+
+  /* Above the headline: what the suite is, on a white chip with the violet
+     dot the AI's cards carry. */
   .lm-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.5rem 1.15rem;
-    border: 1.5px solid var(--marker);
+    gap: 0.6rem;
+    padding: 0.45rem 1.05rem 0.45rem 0.85rem;
+    border: 1px solid color-mix(in oklab, var(--blue) 16%, var(--line));
     border-radius: 999px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 600;
     color: var(--ink);
-    background: color-mix(in oklab, var(--marker) 14%, var(--panel));
+    background: var(--panel);
+    box-shadow:
+      0 1px 2px rgb(14 26 58 / 0.06),
+      0 8px 20px -12px rgb(30 86 232 / 0.45);
+  }
+  .lm-pill-dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--violet);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--violet) 18%, transparent);
   }
 
   /* "Watch video": the film in a pop-up over the dimmed page, about three

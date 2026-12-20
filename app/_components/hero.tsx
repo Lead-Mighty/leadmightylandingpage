@@ -6,10 +6,13 @@ import { VideoButton } from "./video-button";
 
 export function Hero() {
   return (
-    <section className="lm-hero relative overflow-hidden pt-[5.5rem] pb-14 md:pt-36 md:pb-28">
+    <section className="lm-hero lm-hero-home relative overflow-hidden pt-[5.5rem] pb-14 md:pt-36 md:pb-28">
       <div className="lm-container grid items-center gap-8 md:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-8">
         <div className="lm-rise">
-          <p className="lm-pill">AI-Powered Business Systems</p>
+          <p className="lm-pill">
+            <span className="lm-pill-dot" aria-hidden />
+            AI-Powered Business Systems
+          </p>
 
           {/* On a phone the headline is sized so "For Your Business" holds one
               line at any width: three lines, always broken in the same places. */}
@@ -32,7 +35,7 @@ export function Hero() {
             </a>
             <VideoButton video={HERO_VIDEO} className="max-md:flex-1 max-md:py-3.5" />
           </div>
-          <p className="mt-3 text-sm max-md:text-center md:mt-4" style={{ color: "var(--muted)" }}>
+          <p className="lm-hero-note mt-3 text-sm max-md:text-center md:mt-4">
             {TRIAL_DAYS} days free, for up to {TRIAL_SEATS} people. We set it up for you.
           </p>
         </div>
