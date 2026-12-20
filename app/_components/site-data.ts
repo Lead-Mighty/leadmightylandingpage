@@ -40,30 +40,22 @@ export const SITE_ORIGIN = "https://www.leadmighty.com";
 
 /* ── Contact ─────────────────────────────────────────────────────────── */
 
+/** A chat with the company's WhatsApp line, `text` already typed in. */
+export function whatsappTo(text: string) {
+  // wa.me wants the number in international format, digits only.
+  return `https://wa.me/6588223640?text=${encodeURIComponent(text)}`;
+}
+
 export const CONTACT = {
   email: "brianyuk@leadmighty.com",
   phone: "+65 8822 3640",
-  /** wa.me wants the number in international format, digits only. */
-  whatsapp: "https://wa.me/6588223640?text=" + encodeURIComponent("Hi Lead Mighty, I'd like to know more about your software."),
-  whatsappWebsite: "https://wa.me/6588223640?text=" + encodeURIComponent("Hi Lead Mighty, I'd like a website for my business."),
+  whatsapp: whatsappTo("Hi Lead Mighty, I'd like to know more about your software."),
+  whatsappWebsite: whatsappTo("Hi Lead Mighty, I'd like a website for my business."),
   instagram: { handle: "@leadmightyhr", url: "https://www.instagram.com/leadmightyhr" },
   tiktok: { handle: "@lead.mighty", url: "https://www.tiktok.com/@lead.mighty" },
 };
 
 export type Shot = { src: string; w: number; h: number; alt: string };
-
-/**
- * Who answers. The founder's own WhatsApp is on this card only; everywhere
- * else the site gives the company line in CONTACT.
- */
-export const FOUNDER = {
-  name: "Brian Yuk",
-  first: "Brian",
-  role: "Founder",
-  phone: "+65 8851 9871",
-  whatsapp: "https://wa.me/6588519871?text=" + encodeURIComponent("Hi Brian, I'd like to know more about Lead Mighty."),
-  photo: { src: "/team/brian-yuk.jpg", w: 480, h: 480, alt: "Brian Yuk" } as Shot,
-};
 
 /* ── Customers ───────────────────────────────────────────────────────── */
 
@@ -111,14 +103,6 @@ export const COUNTRIES = [
   { code: "jp", name: "Japan" },
 ];
 
-/** One customer's payroll, before and after, in the owner's figures. */
-export const PAYROLL_RESULT = {
-  customer: "Deye",
-  people: "100+",
-  hoursBefore: 12,
-  hoursAfter: 1,
-};
-
 /**
  * What the security section says, each line taken from the HRMS's own
  * /legal/security page. Change that page and this together.
@@ -156,21 +140,46 @@ export const PROVIDERS: { key: ProviderKey; name: string; role: string; holds: s
 ];
 
 /**
- * The standards those providers hold, one tile each on the home page, with the
- * providers that hold it named under it. `key` matches `PROVIDERS[].holds`.
+ * The standards those providers hold, a card each on the home page, naming the
+ * providers that hold it. `holds` matches `PROVIDERS[].holds`; `seal` is the
+ * two lines on the card's emblem, which is drawn for this site and is never a
+ * standards body's own mark (those are licensed to audited companies only).
  */
-export type StandardKey = "soc2" | "iso27001" | "pci" | "hipaa" | "gdpr";
-export const STANDARDS: { key: StandardKey; holds: string; mark: string; what: string }[] = [
-  { key: "soc2", holds: "SOC 2 Type II", mark: "SOC 2", what: "Type II audit" },
-  { key: "iso27001", holds: "ISO 27001", mark: "ISO 27001", what: "Information security" },
-  { key: "pci", holds: "PCI DSS", mark: "PCI DSS", what: "Card data security" },
-  { key: "hipaa", holds: "HIPAA", mark: "HIPAA", what: "Health data" },
-  { key: "gdpr", holds: "GDPR", mark: "GDPR", what: "EU data protection" },
+export type StandardKey = "soc2" | "iso27001" | "pci" | "privacy";
+export const STANDARDS: { key: StandardKey; title: string; seal: [string, string]; what: string; holds: string[] }[] = [
+  {
+    key: "soc2",
+    title: "SOC 2 Type II",
+    seal: ["SOC 2", "TYPE II"],
+    what: "An independent auditor's report on security, availability and confidentiality controls.",
+    holds: ["SOC 2 Type II"],
+  },
+  {
+    key: "iso27001",
+    title: "ISO/IEC 27001",
+    seal: ["ISO", "27001"],
+    what: "The international standard for managing information security.",
+    holds: ["ISO 27001"],
+  },
+  {
+    key: "pci",
+    title: "PCI DSS",
+    seal: ["PCI", "DSS"],
+    what: "The card industry's standard for keeping payment data secure.",
+    holds: ["PCI DSS"],
+  },
+  {
+    key: "privacy",
+    title: "GDPR and HIPAA",
+    seal: ["GDPR", "HIPAA"],
+    what: "Europe's personal data law, and the US rules for health data.",
+    holds: ["GDPR", "HIPAA"],
+  },
 ];
 
-/** Who holds a standard, in PROVIDERS order. */
-export function holdersOf(holds: string) {
-  return PROVIDERS.filter((p) => p.holds.includes(holds)).map((p) => p.name);
+/** The providers that hold any of `holds`, in PROVIDERS order. */
+export function holdersOf(holds: string[]) {
+  return PROVIDERS.filter((p) => p.holds.some((h) => holds.includes(h)));
 }
 
 /** The legal pages live with the HRMS; both copies of the site link there. */
@@ -536,92 +545,6 @@ export const WEBSITE_EXAMPLES: WebsiteExample[] = [
   },
 ];
 
-/* ── Singapore rivals, plan for plan ─────────────────────────────────── */
-
-// Each rival's plan against the package that carries the same functions.
-// Prices are what the vendor publishes on its own pricing page, per person per
-// month, before GST; "from" prices are their floor, so the real gap is at
-// least the one shown. Re-check them when the date below is a quarter old.
-// Left out on purpose: Swingvy (S$4.25 billed yearly, cheaper than
-// Essentials), Employment Hero (no like-for-like plan), Payboy (no prices
-// published).
-export const RIVALS_CHECKED = "15 Dec 2026";
-/** The headcount the yearly saving is worked out for. */
-export const COMPARE_PEOPLE = 50;
-
-export type Rival = {
-  key: string;
-  name: string;
-  /** Their own logo, from their site (Talenox's white mark recoloured for a light card). */
-  logo: { src: string; w: number; h: number };
-  plan: string;
-  /** Per person per month, SGD, before GST. */
-  price: number;
-  from?: boolean;
-  /** How the vendor prints it, when that differs from `price`. */
-  printed?: string;
-  /** What their plan includes, in their words. */
-  features: string[];
-  /** Our package with the same functions, and the picks that match theirs. */
-  ours: PackageKey;
-  picks: ModuleKey[] | "all";
-  source: string;
-};
-
-export const RIVALS: Rival[] = [
-  {
-    key: "quickhr",
-    name: "QuickHR",
-    logo: { src: "/rivals/quickhr.png", w: 385, h: 113 },
-    plan: "Growth",
-    price: 10,
-    from: true,
-    features: ["Payroll with CPF, IRAS and MOM", "Leave", "Workforce management", "Advanced modules"],
-    ours: "growth",
-    picks: ["payroll", "leave", "attendance", "claims", "performance"],
-    source: "quickhr.co/sme/pricing",
-  },
-  {
-    key: "talenox",
-    name: "Talenox",
-    logo: { src: "/rivals/talenox.png", w: 292, h: 60 },
-    plan: "Suite",
-    price: 7,
-    printed: "S$7.63 with GST, billed yearly",
-    features: ["Payroll with CPF and IR8A", "Leave", "Claims", "Employee profiles"],
-    ours: "essentials",
-    picks: ["payroll", "leave", "claims"],
-    source: "talenox.com.sg/pricing",
-  },
-  {
-    key: "briohr",
-    name: "BrioHR",
-    logo: { src: "/rivals/briohr.svg", w: 166, h: 44 },
-    plan: "All-In-One",
-    price: 12,
-    from: true,
-    features: [
-      "Payroll",
-      "Time & attendance",
-      "Leave",
-      "Expense claims",
-      "Timesheets",
-      "Performance",
-      "Training",
-      "Documents",
-      "Recruitment",
-      "Onboarding",
-    ],
-    ours: "professional",
-    picks: "all",
-    source: "briohr.com/pricing",
-  },
-];
-
-/** How much less our matching package costs, as a whole percentage. */
-export function savingVs(r: Rival) {
-  return Math.round(((r.price - PACKAGE_BY_KEY[r.ours].price) / r.price) * 100);
-}
 export const TRIAL_SEATS = 30;
 
 /* ── The three products ──────────────────────────────────────────────── */
@@ -699,7 +622,7 @@ export const PRODUCTS: Product[] = [
     slug: "hrms",
     name: "Lead Mighty HRMS",
     short: "HRMS",
-    tagline: "HR that does the busywork for you.",
+    tagline: "HR that does the busywork for you",
     summary:
       "The whole employee record: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals. Choose a package for each group of people and pick the functions it carries.",
     seo: {
@@ -744,7 +667,7 @@ export const PRODUCTS: Product[] = [
     slug: "accounting",
     name: "Lead Mighty Accounting",
     short: "Accounting",
-    tagline: "Books that write themselves.",
+    tagline: "Books that write themselves",
     summary:
       "A double-entry general ledger with GST, bills, bank reconciliation and the reports your accountant asks for. Inside the HRMS, every pay run and approved claim posts itself. On its own, it's a complete ledger for a small company.",
     seo: {
@@ -819,7 +742,7 @@ export const PRODUCTS: Product[] = [
     slug: "help-desk",
     name: "Lead Mighty Help Desk",
     short: "Help Desk",
-    tagline: "Every customer, one inbox.",
+    tagline: "Every customer, one inbox",
     summary:
       "One inbox for every customer conversation, answered by your own team. Local phone numbers, SLAs, satisfaction surveys, a public help centre and AI-drafted replies. Pay for the people who answer, not the people who watch.",
     seo: {
@@ -888,7 +811,7 @@ export const PRODUCTS: Product[] = [
     slug: "business",
     name: "Lead Mighty Business",
     short: "Business",
-    tagline: "Every deal has a next step.",
+    tagline: "Every deal has a next step",
     summary:
       "A simple CRM for a small team: the companies and people you sell to, one deal pipeline, and a Today page that says what to do next. A won deal becomes a quote in Accounting and a project in Projects without re-keying. Pay for the people who sell, not the people who watch.",
     seo: {

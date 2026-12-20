@@ -28,7 +28,7 @@ export function WebsitesSection({ page = false }: { page?: boolean }) {
         <div className="lm-reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
           <div>
             <Heading className="lm-product-name">Websites</Heading>
-            <p className="lm-h3 mt-2 text-[1.2rem]">Made for your business, not from a template.</p>
+            <p className="lm-h3 mt-2 text-[1.2rem]">Made for your business, not from a template</p>
             <p className="mt-3 max-w-3xl text-[1rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
               We design and build your site, put it online, register the domain name and keep it running. When your
               menu, prices or opening hours change, send us a message and we update it.

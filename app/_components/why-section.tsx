@@ -1,28 +1,16 @@
 import { CustomWork } from "./custom-work";
 import { MixMatch } from "./mix-match";
-import { PriceCompare } from "./price-compare";
-import { FREE_MAN_DAYS, RIVALS, savingVs } from "./site-data";
-
-const BEST = Math.max(...RIVALS.map(savingVs));
+import { FREE_MAN_DAYS } from "./site-data";
 
 export function WhySection() {
   return (
     <section id="why" className="lm-section lm-rule">
       <div className="lm-container">
         <div className="lm-reveal max-w-3xl">
-          <h2 className="lm-h2">Pay less. Get it built your way. Use any function.</h2>
+          <h2 className="lm-h2">Get it built your way. Use any function</h2>
         </div>
 
-        {/* The price: rival by rival, plan for plan. */}
-        <article className="lm-why lm-reveal mt-12">
-          <p className="lm-label">Price</p>
-          <h3 className="lm-why-title mt-3">Up to {BEST}% less than Singapore&apos;s HR software.</h3>
-          <div className="mt-8">
-            <PriceCompare />
-          </div>
-        </article>
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <article className="lm-why lm-reveal flex flex-col">
             <p className="lm-label">Custom work</p>
             <h3 className="lm-why-title mt-3">Your first {FREE_MAN_DAYS} man-days of custom work are free.</h3>

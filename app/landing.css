@@ -1537,314 +1537,6 @@
   }
 
   /* The price comparison */
-  .lm-vs-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .lm-vs-tab {
-    position: relative;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.55rem 0.95rem;
-    border: 1px solid var(--line-2);
-    border-radius: 999px;
-    background: var(--panel);
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--ink-2);
-    transition: border-color 150ms, color 150ms;
-  }
-  .lm-vs-tab:hover {
-    border-color: var(--ink-2);
-  }
-  .lm-vs-tab[aria-selected="true"] {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-  .lm-vs-tab .lm-num {
-    font-size: 0.78rem;
-    color: var(--green);
-  }
-  .lm-vs-stage {
-    display: grid;
-    gap: 1rem;
-    margin-top: 1.25rem;
-  }
-  @media (min-width: 900px) {
-    .lm-vs-stage {
-      grid-template-columns: minmax(0, 1.25fr) 11.5rem minmax(0, 1fr);
-      gap: 1.25rem;
-    }
-  }
-  .lm-vs-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    border-radius: 16px;
-    padding: 1.25rem;
-  }
-  @keyframes lm-flash-in {
-    from {
-      opacity: 0;
-      transform: translateY(10px) scale(0.97);
-      filter: blur(4px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-      filter: none;
-    }
-  }
-  @keyframes lm-glare {
-    from {
-      transform: translateX(-100%);
-    }
-    to {
-      transform: translateX(100%);
-    }
-  }
-  @keyframes lm-settle {
-    from {
-      transform: scale(0.985);
-    }
-    50% {
-      transform: scale(1.012);
-    }
-    to {
-      transform: none;
-    }
-  }
-  .lm-vs-them {
-    overflow: hidden;
-    background: var(--paper);
-    border: 1px solid var(--line-2);
-  }
-  /* The flash: a sheen across their card as it comes round to the front. */
-  .lm-vs-them::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.9) 50%, transparent 70%);
-    transform: translateX(100%);
-    pointer-events: none;
-  }
-  .lm-vs-them[data-pos="front"]::after {
-    animation: lm-glare 900ms ease 450ms backwards;
-  }
-
-  /* The carousel: three cards on a ring, the front one facing ours. */
-  .lm-carousel {
-    display: grid;
-    perspective: 1400px;
-    perspective-origin: 50% 40%;
-  }
-  .lm-carousel > .lm-vs-card {
-    grid-area: 1 / 1;
-    justify-self: center;
-    width: min(86%, 23rem);
-    transition:
-      transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 850ms ease,
-      filter 850ms ease,
-      box-shadow 850ms ease;
-  }
-  .lm-carousel > [data-pos="front"] {
-    z-index: 2;
-    box-shadow: var(--shadow-lg);
-  }
-  .lm-carousel > [data-pos="prev"],
-  .lm-carousel > [data-pos="next"] {
-    z-index: 1;
-    opacity: 0.5;
-    filter: saturate(0.4);
-    cursor: pointer;
-  }
-  .lm-carousel > [data-pos="prev"] {
-    transform: translateX(-30%) translateZ(-240px) rotateY(34deg);
-  }
-  .lm-carousel > [data-pos="next"] {
-    transform: translateX(30%) translateZ(-240px) rotateY(-34deg);
-  }
-  .lm-carousel > [data-pos="prev"]:hover,
-  .lm-carousel > [data-pos="next"]:hover {
-    opacity: 0.75;
-  }
-  /* On a wide screen the side cards stand further out, so the ring reads. */
-  @media (min-width: 900px) {
-    .lm-carousel > .lm-vs-card {
-      width: min(76%, 22rem);
-    }
-    .lm-carousel > [data-pos="prev"] {
-      transform: translateX(-42%) translateZ(-240px) rotateY(34deg);
-    }
-    .lm-carousel > [data-pos="next"] {
-      transform: translateX(42%) translateZ(-240px) rotateY(-34deg);
-    }
-  }
-  @media (max-width: 899px) {
-    .lm-carousel {
-      overflow: clip;
-      padding-block: 0.25rem;
-    }
-  }
-  .lm-vs-us {
-    background: var(--panel);
-    border: 1.5px solid var(--blue);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--blue) 10%, transparent), var(--shadow-lg);
-    animation: lm-settle 650ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
-  }
-  .lm-vs-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.15rem;
-    letter-spacing: -0.02em;
-  }
-  .lm-vs-plan {
-    font-family: var(--font-body);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--muted);
-    border: 1px solid var(--line-2);
-    border-radius: 999px;
-    padding: 0.15rem 0.55rem;
-  }
-  .lm-vs-us .lm-vs-plan {
-    color: var(--blue);
-    border-color: color-mix(in oklab, var(--blue) 35%, white);
-  }
-  /* What each plan includes: two columns, an icon each */
-  .lm-vs-feats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem 0.75rem;
-    font-size: 0.8rem;
-    line-height: 1.3;
-    color: var(--ink-2);
-  }
-  .lm-vs-feats li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.4rem;
-  }
-  .lm-vs-feats svg {
-    margin-top: 0.05rem;
-    color: var(--muted);
-  }
-  .lm-vs-us .lm-vs-feats li {
-    color: var(--ink);
-  }
-  .lm-vs-us .lm-vs-feats svg {
-    color: var(--blue);
-  }
-
-  /* The gap between the prices: the saving, and the money rising out of it */
-  .lm-vs-gap {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 1.75rem 0.75rem;
-    text-align: center;
-    border-radius: 16px;
-    background: radial-gradient(ellipse at 50% 70%, color-mix(in oklab, var(--green) 12%, transparent), transparent 70%);
-  }
-  .lm-vs-gap > p {
-    position: relative;
-    z-index: 1;
-  }
-  @keyframes lm-pop-in {
-    from {
-      opacity: 0;
-      transform: scale(0.6) translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  .lm-vs-pct {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(3rem, 6vw, 4.25rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    font-variant-numeric: tabular-nums;
-    color: var(--green);
-    animation: lm-pop-in 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  /* A pill, so the notes rising behind it never cross the figure. */
-  .lm-vs-keep {
-    padding: 0.4rem 0.85rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    color: var(--ink-2);
-    background: color-mix(in oklab, var(--panel) 90%, transparent);
-    border: 1px solid color-mix(in oklab, var(--green) 25%, white);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-  }
-  .lm-vs-keep b {
-    font-family: var(--font-body);
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-    color: var(--green);
-  }
-  @keyframes lm-cash {
-    0% {
-      opacity: 0;
-      transform: translateY(0) rotate(var(--r));
-    }
-    15% {
-      opacity: 0.8;
-    }
-    55% {
-      opacity: 0.35;
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(-17rem) rotate(calc(var(--r) * -1));
-    }
-  }
-  .lm-cash {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .lm-cash svg {
-    position: absolute;
-    bottom: -1.5rem;
-    width: 2.4rem;
-    height: auto;
-    opacity: 0;
-    animation: lm-cash 3.2s ease-in infinite;
-    animation-play-state: paused;
-  }
-  [data-run="true"] .lm-cash svg {
-    animation-play-state: running;
-  }
-  .lm-cash rect {
-    fill: color-mix(in oklab, var(--green) 16%, white);
-    stroke: var(--green);
-    stroke-width: 1.5;
-  }
-  .lm-cash circle {
-    fill: none;
-    stroke: var(--green);
-    stroke-width: 1.2;
-  }
-  .lm-cash text {
-    font: 700 9px var(--font-body);
-    font-variant-numeric: tabular-nums;
-    fill: var(--green);
-  }
 
   /* Custom work: real builds, one after another, and the free days they use */
   .lm-cw-frame {
@@ -2386,19 +2078,19 @@
 
   /* ── Trust: a customer's result and who answers ───────────────────────── */
 
-  /* A standard the infrastructure is audited to: a tinted tile in that
-     standard's colour, its name set large. Sized to the tile, so the longest
-     name ("ISO 27001") fits five across and two across alike. */
+  /* A standard the infrastructure is audited to: a white card, the emblem
+     beside its name. The card's colour lives in --sc. */
   .lm-standard {
     --sc: var(--blue);
-    container-type: inline-size;
+    --sc-hi: color-mix(in oklab, var(--sc) 62%, #fff);
     display: flex;
-    flex-direction: column;
-    padding: 1rem 1.1rem 1.05rem;
-    border: 1px solid color-mix(in oklab, var(--sc) 22%, transparent);
-    border-radius: var(--radius);
-    background: color-mix(in oklab, var(--sc) 7%, var(--panel));
-    color: var(--sc);
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.4rem 1.6rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
   }
   .lm-standard[data-standard="iso27001"] {
     --sc: var(--green);
@@ -2406,42 +2098,83 @@
   .lm-standard[data-standard="pci"] {
     --sc: var(--amber);
   }
-  .lm-standard[data-standard="hipaa"] {
+  .lm-standard[data-standard="privacy"] {
     --sc: var(--rose);
   }
-  /* The EU's own pairing: navy, with a gold mark. */
-  .lm-standard[data-standard="gdpr"] {
-    --sc: var(--navy);
+  .lm-seal {
+    flex: none;
+    width: 6.25rem;
+    height: 6.25rem;
+    filter: drop-shadow(0 6px 10px color-mix(in oklab, var(--sc) 28%, transparent));
   }
-  .lm-standard[data-standard="gdpr"] .lm-standard-icon {
-    color: #d99a00;
+  .lm-seal-top {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 25px;
+    letter-spacing: -0.02em;
+    fill: #fff;
   }
-  .lm-standard-icon {
-    width: 1.35rem;
-    height: 1.35rem;
+  .lm-seal-bottom {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    fill: #fff;
   }
-  .lm-standard-mark {
-    margin-top: 1.4rem;
+  /* A provider that holds the standard: its own mark, then its name. */
+  .lm-holder {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .lm-standard-title {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    font-size: clamp(1.4rem, 17cqi, 2.2rem);
-    white-space: nowrap;
+    letter-spacing: -0.02em;
+    font-size: 1.3rem;
+    color: var(--ink);
   }
-  .lm-standard-what {
-    margin-top: 0.4rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: color-mix(in oklab, var(--sc) 78%, var(--panel));
+  @media (max-width: 639px) {
+    .lm-standard {
+      gap: 1rem;
+      padding: 1.1rem 1.15rem;
+    }
+    .lm-seal {
+      width: 4.75rem;
+      height: 4.75rem;
+    }
   }
 
-  .lm-trust-card {
-    margin: 0;
-    padding: 1.6rem 1.75rem;
-    background: var(--paper);
+  /* A question in the FAQ: a white card on the paper, raised while open. */
+  .lm-faq {
+    background: var(--panel);
     border: 1px solid var(--line);
     border-radius: var(--radius);
+    transition: border-color 160ms, box-shadow 160ms;
+  }
+  .lm-faq:hover,
+  .lm-faq[data-open="true"] {
+    border-color: var(--line-2);
+  }
+  .lm-faq[data-open="true"] {
+    box-shadow: var(--shadow);
+  }
+
+  /* A security fact's tick: blue on a blue wash, level with its first line. */
+  .lm-tick {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.05rem;
+    border-radius: 50%;
+    background: var(--wash);
+    color: var(--blue);
   }
 
   /* A numbered step: the order is the point. Not `.lm-step`: that is the

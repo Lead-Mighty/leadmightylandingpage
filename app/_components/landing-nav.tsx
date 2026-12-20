@@ -26,7 +26,7 @@ const PRODUCT_ITEMS: MenuItem[] = PRODUCTS.map((p) => ({
 const WEBSITE_ITEM: MenuItem = {
   href: "/websites",
   name: "Websites",
-  line: "Built, hosted and kept running.",
+  line: "Built, hosted and kept running",
   from: true,
   price: money(WEBSITE_PRICE),
   unit: "per site, per year",

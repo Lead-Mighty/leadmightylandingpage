@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className="lm-ink">
       <div className="lm-container py-14 md:py-20">
         <div className="flex flex-col gap-8 border-b pb-12 md:flex-row md:pb-16 md:items-end md:justify-between" style={{ borderColor: "var(--line)" }}>
-          <h2 className="lm-h2 max-w-xl">Start with one module. Add the rest when you need them.</h2>
+          <h2 className="lm-h2 max-w-xl">Start with one module. Add the rest when you need them</h2>
           <div className="flex flex-wrap gap-3">
             <a href={SIGN_UP} className="lm-btn lm-btn-primary">
               Get a free month <ArrowRight className="h-4 w-4" />

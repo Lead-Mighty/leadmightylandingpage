@@ -8,7 +8,8 @@ The public marketing site for **LeadMighty** — a standalone Next.js (App Route
 ## Stack
 
 Next.js 16 · React 19 · TypeScript · Tailwind CSS v4. No auth or database — a static
-marketing site. The contact form posts to `POST /api/lead`.
+marketing site. The contact form opens WhatsApp with the visitor's details typed in;
+nothing is posted or stored.
 
 ## Develop
 
@@ -21,13 +22,9 @@ Open http://localhost:3000.
 
 ## Contact form
 
-`app/api/lead/route.ts` validates submissions and, if `LEAD_WEBHOOK_URL` is set, forwards
-them there (Slack / Zapier / an email service); otherwise it logs them server-side. Set it
-in `.env.local`:
-
-```
-LEAD_WEBHOOK_URL=https://...
-```
+`app/_components/contact-section.tsx` turns the form into a WhatsApp message to the
+company line (`whatsappTo` in `site-data.ts`) and opens it. There is no endpoint and no
+environment variable.
 
 ## Theme
 
