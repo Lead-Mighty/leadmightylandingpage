@@ -16,7 +16,7 @@
 export const APP_URL = "https://hr.leadmighty.com";
 /**
  * Whether a visitor can register a company by themselves. Off since 2026-12:
- * companies are set up by Lead Mighty, so every "Get a free month" button
+ * companies are set up by Lead Mighty, so every "Get started" button
  * opens this site's contact form. Mirrors `lib/self-sign-up.ts` in the HRMS
  * repo, where /onboarding now redirects to its own contact form.
  */

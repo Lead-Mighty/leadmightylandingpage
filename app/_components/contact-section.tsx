@@ -45,7 +45,7 @@ const STEPS = [
 ];
 
 /**
- * Where every "Get a free month" button lands. Sending the form opens WhatsApp
+ * Where every "Get started" button lands. Sending the form opens WhatsApp
  * with the details typed in; nothing is stored. On the websites page it asks
  * about a website instead, with no steps.
  */

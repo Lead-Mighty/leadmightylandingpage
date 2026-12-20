@@ -293,7 +293,7 @@ export function PricingSection() {
                 </div>
 
                 <a href={SIGN_UP} className="lm-btn lm-btn-primary mt-3.5 w-full">
-                  Get a free month <ArrowRight className="h-4 w-4" />
+                  Get started <ArrowRight className="h-4 w-4" />
                 </a>
                 <p className="mt-2 text-center text-xs" style={{ color: "var(--muted)" }}>
                   {TRIAL_DAYS} days free for up to {TRIAL_SEATS} people. Billed yearly, in SGD.

@@ -12,7 +12,7 @@ export function SiteFooter() {
           <h2 className="lm-h2 max-w-xl">Start with one module. Add the rest when you need them</h2>
           <div className="flex flex-wrap gap-3">
             <a href={SIGN_UP} className="lm-btn lm-btn-primary">
-              Get a free month <ArrowRight className="h-4 w-4" />
+              Get started <ArrowRight className="h-4 w-4" />
             </a>
             <Link
               href="/#contact"
