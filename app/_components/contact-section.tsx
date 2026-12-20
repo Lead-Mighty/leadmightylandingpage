@@ -8,18 +8,30 @@ import { toast } from "sonner";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Loader2, Mail, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
-import { CONTACT, PRODUCTS, WEBSITE_ENQUIRY } from "./site-data";
+import { CONTACT, LEGAL, PRODUCTS, SETUP_DAYS, TRIAL_DAYS, TRIAL_SEATS, WEBSITE_ENQUIRY } from "./site-data";
 
 const schema = z.object({
   name: z.string().min(2, "Enter your name."),
   email: z.string().email("Enter a valid email address."),
   company: z.string().optional(),
   product: z.string().optional(),
+  people: z.string().optional(),
   message: z.string().min(10, "Add a sentence or two so we know where to start."),
 });
 type FormValues = z.infer<typeof schema>;
 
-export function ContactSection() {
+// What happens after a free-month request, in order.
+const STEPS = [
+  { name: "You ask", line: "With this form, or on WhatsApp." },
+  { name: "We set up your company", line: `Offices, leave policies and pay items, within ${SETUP_DAYS} working days.` },
+  { name: "You bring your staff list", line: "Drop in your spreadsheet, and AI maps the columns to employees, leave and payroll history." },
+];
+
+/**
+ * The free-month request every "Get a free month" button lands on. On the
+ * websites page it asks about a website instead, with no steps.
+ */
+export function ContactSection({ forWebsite = false }: { forWebsite?: boolean }) {
   const [done, setDone] = React.useState(false);
   // On a phone WhatsApp leads and the form waits behind a button; wider
   // screens always show it.
@@ -37,12 +49,14 @@ export function ContactSection() {
     register,
     handleSubmit,
     setValue,
+    watch,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { product: PRODUCTS[0].name },
+    defaultValues: { product: forWebsite ? WEBSITE_ENQUIRY : PRODUCTS[0].name },
   });
+  const website = watch("product") === WEBSITE_ENQUIRY;
 
   // Let product cards elsewhere on the page preselect a product here.
   React.useEffect(() => {
@@ -56,12 +70,15 @@ export function ContactSection() {
     return () => window.removeEventListener("lm-select-product", onSelect);
   }, [setValue]);
 
-  const onSubmit = async (values: FormValues) => {
+  const onSubmit = async ({ people, ...values }: FormValues) => {
+    // The head count travels in the message, so the lead's shape stays the
+    // same in both copies of the site.
+    const lead = { ...values, message: people ? `${people} people.\n\n${values.message}` : values.message };
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify(lead),
       });
       if (!res.ok) {
         const body = (await res.json().catch(() => null)) as { error?: string } | null;
@@ -69,7 +86,7 @@ export function ContactSection() {
       }
       setDone(true);
       reset();
-      toast.success("Message sent. We'll reply within one business day.");
+      toast.success(website ? "Message sent. We'll reply within one working day." : "Request sent. We'll reply within one working day.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong. Try again.");
     }
@@ -89,12 +106,36 @@ export function ContactSection() {
     <section id="contact" className="lm-section lm-rule">
       <div className="lm-container grid gap-12 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-20">
         <div>
-          <h2 className="lm-h2 mt-4">Tell us how you run things today.</h2>
-          <p className="lm-lead mt-5">
-            We&apos;ll tell you plainly which modules fit, help you move your data across, and set
-            up a demo if you want one.
-          </p>
-          <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="lm-wa mt-8">
+          {forWebsite ? (
+            <>
+              <h2 className="lm-h2 mt-4">Tell us about your business.</h2>
+              <p className="lm-lead mt-5">We&apos;ll reply within one working day with a quote.</p>
+            </>
+          ) : (
+            <>
+              <h2 className="lm-h2 mt-4">Get your free month.</h2>
+              <p className="lm-lead mt-5">
+                {TRIAL_DAYS} days, for up to {TRIAL_SEATS} people, set up by our team.{" "}
+                Tell us how you run HR today and we&apos;ll reply within one working day.
+              </p>
+              <ol className="mt-7 grid gap-4">
+                {STEPS.map((step, i) => (
+                  <li key={step.name} className="flex items-start gap-3.5">
+                    <span className="lm-step" aria-hidden>
+                      {i + 1}
+                    </span>
+                    <span>
+                      <span className="block font-semibold">{step.name}</span>
+                      <span className="mt-0.5 block text-[0.95rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                        {step.line}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          <a href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="lm-wa mt-8">
             <span className="lm-wa-icon">
               <WhatsAppIcon className="h-6 w-6" />
             </span>
@@ -149,13 +190,13 @@ export function ContactSection() {
           <Mail className="h-4 w-4" /> Prefer email? Send us a message
         </button>
 
-        <div id="lm-contact-form" className={cn("lm-card p-6 md:p-8", !formOpen && "max-md:hidden")}>
+        <div id="lm-contact-form" className={cn("lm-card p-6 md:p-8 lg:self-start", !formOpen && "max-md:hidden")}>
           {done ? (
             <div className="flex min-h-[22rem] flex-col items-center justify-center text-center">
               <CheckCircle2 className="h-9 w-9" style={{ color: "var(--blue)" }} />
-              <h3 className="lm-h3 mt-4">Message sent</h3>
+              <h3 className="lm-h3 mt-4">{website ? "Message sent" : "Request sent"}</h3>
               <p className="mt-2 max-w-sm text-sm" style={{ color: "var(--muted)" }}>
-                Someone from the team will reply within one business day.
+                We&apos;ll reply within one working day.
               </p>
               <button type="button" onClick={() => setDone(false)} className="lm-link mt-6 text-sm">
                 Send another message
@@ -175,48 +216,71 @@ export function ContactSection() {
                   {error(errors.email?.message)}
                 </div>
               </div>
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className={cn("grid gap-5", !website && "sm:grid-cols-2")}>
                 <div>
                   <label htmlFor="c-company" className={label}>
                     Company <span style={{ color: "var(--muted)", fontWeight: 400 }}>(optional)</span>
                   </label>
                   <input id="c-company" autoComplete="organization" className={field} style={fieldStyle} {...register("company")} />
                 </div>
-                <div>
-                  <label htmlFor="c-product" className={label}>Interested in</label>
-                  <select id="c-product" className={field} style={fieldStyle} {...register("product")}>
-                    {PRODUCTS.map((p) => (
-                      <option key={p.slug} value={p.name}>{p.name}</option>
-                    ))}
-                    <option value={WEBSITE_ENQUIRY}>{WEBSITE_ENQUIRY}</option>
-                    <option value="More than one product">More than one product</option>
-                    <option value="Enterprise">Enterprise</option>
-                  </select>
-                </div>
+                {!website && (
+                  <div>
+                    <label htmlFor="c-people" className={label}>
+                      How many people? <span style={{ color: "var(--muted)", fontWeight: 400 }}>(optional)</span>
+                    </label>
+                    <input id="c-people" type="number" inputMode="numeric" min={1} placeholder="25" className={field} style={fieldStyle} {...register("people")} />
+                  </div>
+                )}
               </div>
               <div>
-                <label htmlFor="c-message" className={label}>What do you need help with?</label>
+                <label htmlFor="c-product" className={label}>Start with</label>
+                <select id="c-product" className={field} style={fieldStyle} {...register("product")}>
+                  {PRODUCTS.map((p) => (
+                    <option key={p.slug} value={p.name}>{p.name}</option>
+                  ))}
+                  <option value={WEBSITE_ENQUIRY}>{WEBSITE_ENQUIRY}</option>
+                  <option value="More than one product">More than one product</option>
+                  <option value="Enterprise">Enterprise</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="c-message" className={label}>
+                  {website ? "Tell us about your business" : "How do you run HR today?"}
+                </label>
                 <textarea
                   id="c-message"
                   rows={5}
                   className={`${field} resize-none`}
                   style={fieldStyle}
-                  placeholder="We're 40 people, running leave and claims on spreadsheets and payroll through our accountant."
+                  placeholder={
+                    website
+                      ? "What you sell, and what the site should do: a menu, opening hours, a way to order."
+                      : "We're 40 people, running leave and claims on spreadsheets and payroll through our accountant."
+                  }
                   {...register("message")}
                 />
                 {error(errors.message?.message)}
               </div>
-              <button type="submit" disabled={isSubmitting} className="lm-btn lm-btn-primary w-full disabled:opacity-70 sm:w-auto sm:justify-self-start">
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Sending
-                  </>
-                ) : (
-                  <>
-                    Send message <ArrowRight className="h-4 w-4" />
-                  </>
-                )}
-              </button>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+                <button type="submit" disabled={isSubmitting} className="lm-btn lm-btn-primary w-full disabled:opacity-70 sm:w-auto">
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" /> Sending
+                    </>
+                  ) : (
+                    <>
+                      {website ? "Ask for a quote" : "Request my free month"} <ArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+                <p className="text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
+                  By sending this you agree to our{" "}
+                  <a href={LEGAL.privacy} className="underline hover:text-[color:var(--ink)]">
+                    privacy policy
+                  </a>
+                  .
+                </p>
+              </div>
             </form>
           )}
         </div>

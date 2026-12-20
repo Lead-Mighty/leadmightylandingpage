@@ -20,7 +20,7 @@ const MENU = PRODUCTS.map((p) => ({
 const LINKS = [
   { name: "Pricing", href: "/#pricing" },
   { name: "Why Lead Mighty", href: "/#why" },
-  { name: "Websites", href: "/#websites" },
+  { name: "Websites", href: "/websites" },
   { name: "FAQ", href: "/#faq" },
   { name: "Contact", href: "/#contact" },
 ];
@@ -105,7 +105,7 @@ export function LandingNav() {
               Log in
             </a>
             <a href={SIGN_UP} className="lm-btn lm-btn-primary lm-btn-sm hidden sm:inline-flex">
-              Start a free month
+              Get a free month
             </a>
             <button
               type="button"
@@ -244,7 +244,7 @@ export function LandingNav() {
             </ul>
             <div className="mt-4 grid gap-2">
               <a href={SIGN_UP} className="lm-btn lm-btn-primary w-full">
-                Start a free month
+                Get a free month
               </a>
               <a href={SIGN_IN} className="lm-btn lm-btn-ghost w-full">
                 Log in

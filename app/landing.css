@@ -803,10 +803,13 @@
 
   /* ── Nav ───────────────────────────────────────────────────────────────── */
 
+  /* -webkit- first, standard second, everywhere in this file: the other way
+     round, the CSS minifier keeps only the -webkit- line, which Chromium
+     ignores, and the bar turns see-through. */
   .lm-nav {
     background: color-mix(in oklab, var(--paper) 88%, transparent);
-    backdrop-filter: saturate(1.4) blur(12px);
     -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid transparent;
     transition: border-color 200ms;
   }
@@ -1013,8 +1016,8 @@
 
   .lm-ai-card {
     background: color-mix(in oklab, var(--panel) 92%, transparent);
-    backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     border: 1px solid var(--line-2);
     border-radius: 16px;
     padding: 0.9rem 1rem;
@@ -1861,8 +1864,8 @@
     color: var(--ink-2);
     background: color-mix(in oklab, var(--panel) 90%, transparent);
     border: 1px solid color-mix(in oklab, var(--green) 25%, white);
-    backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
   }
   .lm-vs-keep b {
     font-family: var(--font-body);
@@ -2361,8 +2364,8 @@
     gap: 0.625rem;
     padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom));
     background: color-mix(in oklab, var(--panel) 92%, transparent);
-    backdrop-filter: saturate(1.4) blur(12px);
     -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
     border-top: 1px solid var(--line);
     box-shadow: 0 -12px 30px -20px rgb(14 26 58 / 0.35);
     transform: translateY(110%);
@@ -2398,5 +2401,87 @@
     color: #fff;
     background: #25d366;
     box-shadow: 0 1px 2px rgb(14 26 58 / 0.15);
+  }
+
+
+  /* ── The rest of the suite: a tab per product ─────────────────────────── */
+
+  .lm-suite-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    min-height: 44px;
+    padding: 0.95rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-align: left;
+    transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
+  }
+  .lm-suite-tab:hover {
+    background: color-mix(in oklab, var(--panel) 60%, transparent);
+  }
+  /* The chosen tab: lifted, with its product's colour along the top. */
+  .lm-suite-tab[aria-selected="true"] {
+    background: var(--panel);
+    box-shadow: inset 0 3px 0 var(--pc), var(--shadow);
+  }
+  .lm-suite-tab:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .lm-suite-tab[data-product="accounting"] {
+    --pc: var(--green);
+  }
+  .lm-suite-tab[data-product="help-desk"] {
+    --pc: var(--amber);
+  }
+  .lm-suite-tab[data-product="business"] {
+    --pc: var(--rose);
+  }
+  .lm-suite-tab-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.4rem;
+    line-height: 1.15;
+    color: var(--pc);
+  }
+  /* A phone keeps the three tabs on one row: names only. */
+  @media (max-width: 767px) {
+    .lm-suite-tab {
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 0.4rem;
+    }
+    .lm-suite-tab-name {
+      font-size: 1rem;
+      text-align: center;
+    }
+  }
+
+  /* ── Trust: a customer's result and who answers ───────────────────────── */
+
+  .lm-trust-card {
+    margin: 0;
+    padding: 1.6rem 1.75rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  /* A numbered step: the order is the point. */
+  .lm-step {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 }

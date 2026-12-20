@@ -148,7 +148,7 @@ function software(p: Product) {
 }
 
 function websitesService() {
-  const url = siteUrl("/#websites");
+  const url = siteUrl("/websites");
   return {
     "@type": "Service",
     "@id": url,
@@ -188,6 +188,13 @@ export function homeJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [organization(), website(), ...PRODUCTS.map(software), websitesService(), faqPage()],
+  };
+}
+
+export function websitesJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organization(), websitesService()],
   };
 }
 

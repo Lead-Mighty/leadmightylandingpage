@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Logo } from "./brand";
-import { CONTACT, APP_URL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, money } from "./site-data";
+import { CONTACT, APP_URL, LEGAL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, money } from "./site-data";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 
 export function SiteFooter() {
@@ -12,7 +12,7 @@ export function SiteFooter() {
           <h2 className="lm-h2 max-w-xl">Start with one module. Add the rest when you need them.</h2>
           <div className="flex flex-wrap gap-3">
             <a href={SIGN_UP} className="lm-btn lm-btn-primary">
-              Start a free month <ArrowRight className="h-4 w-4" />
+              Get a free month <ArrowRight className="h-4 w-4" />
             </a>
             <Link
               href="/#contact"
@@ -46,7 +46,7 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <Link href="/#websites" className="hover:text-white">
+              <Link href="/websites" className="hover:text-white">
                 Websites
               </Link>
               <span className="lm-num ml-2 text-xs" style={{ color: "var(--muted)" }}>
@@ -72,9 +72,12 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 md:mt-16">
-          <p className="text-xs" style={{ color: "var(--muted)" }}>
-            © {new Date().getFullYear()} Lead Mighty. Prices in Singapore dollars.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs" style={{ color: "var(--muted)" }}>
+            <p>© {new Date().getFullYear()} Lead Mighty. Prices in Singapore dollars.</p>
+            <a href={LEGAL.privacy} className="hover:text-white">Privacy</a>
+            <a href={LEGAL.terms} className="hover:text-white">Terms</a>
+            <a href={LEGAL.security} className="hover:text-white">Security</a>
+          </div>
           <div className="flex gap-2">
             <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="lm-social-dark" aria-label="WhatsApp">
               <WhatsAppIcon className="h-[18px] w-[18px]" />

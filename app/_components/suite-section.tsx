@@ -73,7 +73,7 @@ export function SuiteSection() {
         {/* Not a fifth product: a service, priced by the year. */}
         <p className="mt-6 text-[0.95rem]" style={{ color: "var(--ink-2)" }}>
           Need a website too? We build and host them, from {money(WEBSITE_PRICE)} a year.{" "}
-          <Link href="#websites" className="lm-link whitespace-nowrap">
+          <Link href="/websites" className="lm-link whitespace-nowrap">
             See two we made <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         </p>

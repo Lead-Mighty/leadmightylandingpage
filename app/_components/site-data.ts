@@ -16,7 +16,7 @@
 export const APP_URL = "https://hr.leadmighty.com";
 /**
  * Whether a visitor can register a company by themselves. Off since 2026-12:
- * companies are set up by Lead Mighty, so every "Start a free month" button
+ * companies are set up by Lead Mighty, so every "Get a free month" button
  * opens this site's contact form. Mirrors `lib/self-sign-up.ts` in the HRMS
  * repo, where /onboarding now redirects to its own contact form.
  */
@@ -51,6 +51,68 @@ export const CONTACT = {
 };
 
 export type Shot = { src: string; w: number; h: number; alt: string };
+
+/**
+ * Who answers. The founder's own WhatsApp is on this card only; everywhere
+ * else the site gives the company line in CONTACT.
+ */
+export const FOUNDER = {
+  name: "Brian Yuk",
+  first: "Brian",
+  role: "Founder",
+  phone: "+65 8851 9871",
+  whatsapp: "https://wa.me/6588519871?text=" + encodeURIComponent("Hi Brian, I'd like to know more about Lead Mighty."),
+  photo: { src: "/team/brian-yuk.jpg", w: 480, h: 480, alt: "Brian Yuk" } as Shot,
+};
+
+/* ── Customers ───────────────────────────────────────────────────────── */
+
+// Named by the owner as customers, 2026-12-20. Some run the HRMS, some a
+// website we built; the strip says only that they work with us.
+export type Customer = {
+  name: string;
+  logo: Shot;
+  /** How the logo sits in the row: a wordmark, or a round or square badge. */
+  shape: "wordmark" | "round" | "square" | "tall";
+};
+
+export const CUSTOMERS: Customer[] = [
+  { name: "Wizlearn Technologies", shape: "wordmark", logo: { src: "/customers/wizlearn.png", w: 192, h: 50, alt: "Wizlearn Technologies" } },
+  { name: "Deye", shape: "wordmark", logo: { src: "/customers/deye.png", w: 600, h: 239, alt: "Deye" } },
+  { name: "Muscle Prep", shape: "round", logo: { src: "/customers/muscle-prep.jpg", w: 150, h: 150, alt: "Muscle Prep" } },
+  { name: "Huggie Buddies", shape: "tall", logo: { src: "/customers/huggie-buddies.png", w: 173, h: 263, alt: "Huggie Buddies" } },
+  { name: "Ministry of Spud", shape: "square", logo: { src: "/customers/ministry-of-spud.jpg", w: 320, h: 320, alt: "Ministry of Spud" } },
+];
+
+/** One customer's payroll, before and after, in the owner's figures. */
+export const PAYROLL_RESULT = {
+  customer: "Deye",
+  people: "100+",
+  hoursBefore: 12,
+  hoursAfter: 1,
+};
+
+/**
+ * What the security section says, each line taken from the HRMS's own
+ * /legal/security page. Change that page and this together.
+ */
+export const SECURITY_FACTS = [
+  { name: "A workspace of your own", line: "Your company's data is kept apart from every other customer's." },
+  { name: "Permissions on the server", line: "Roles decide who sees salaries and payslips, enforced on every request, not just hidden on screen." },
+  { name: "Encrypted", line: "In transit with TLS, and at rest with our cloud providers." },
+  { name: "Backed up", line: "Managed backups and redundancy, on providers with recognised security certifications." },
+  { name: "An audit trail", line: "Sensitive actions are logged: who did what, and when." },
+  { name: "Under the PDPA", line: "Personal data is handled in line with Singapore's Personal Data Protection Act." },
+  { name: "Need-to-know access for us", line: "Our own staff get access only when a support request needs it." },
+  { name: "Your own deployment", line: "On Enterprise, a single-tenant copy on your own database and domain." },
+];
+
+/** The legal pages live with the HRMS; both copies of the site link there. */
+export const LEGAL = {
+  privacy: `${APP_URL}/legal/privacy`,
+  terms: `${APP_URL}/legal/terms`,
+  security: `${APP_URL}/legal/security`,
+};
 
 /* ── HRMS modules: the rate card ─────────────────────────────────────── */
 
@@ -348,6 +410,8 @@ export const ACCOUNTING_PRICE = 49; // per company, per month
 export const AGENT_PRICE = 29; // per Help Desk agent, per month
 export const BUSINESS_PRICE = 29; // per Business user (seller), per month
 export const TRIAL_DAYS = 30;
+/** Working days from a free-month request to a company set up and ready. */
+export const SETUP_DAYS = 3;
 
 /** Custom development every customer gets once, free. */
 export const FREE_MAN_DAYS = 10;
@@ -358,8 +422,13 @@ export const FREE_MAN_DAYS = 10;
 // and make the changes the owner sends. One yearly price covers all of it;
 // a bigger site is quoted from there.
 export const WEBSITE_PRICE = 260; // per website, per year, from
-/** What the contact form's "Interested in" reads for a website. */
+/** What the contact form's "Start with" reads for a website. */
 export const WEBSITE_ENQUIRY = "A website";
+
+export const WEBSITES_SEO = {
+  title: "Website Design & Hosting for Singapore Businesses | Lead Mighty",
+  description: `We design, build and host your business website, register the domain and make your changes, from ${money(WEBSITE_PRICE)} a year, all included.`,
+};
 
 export type WebsiteInclude = "build" | "hosting" | "domain" | "changes";
 
@@ -548,6 +617,11 @@ export type Product = {
   hero: Shot;
   points: string[];
   features: Feature[];
+  /**
+   * The home page's tab for a product other than the HRMS: a shorter summary,
+   * what it does beside the rest of the suite, and a word under the price.
+   */
+  tab?: { brief: string; together: { label: string; text: string }; note: string };
 };
 
 const ACC = "/accounting/shots";
@@ -616,6 +690,12 @@ export const PRODUCTS: Product[] = [
     signUp: signUpFor("accounting"),
     hero: { src: `${ACC}/payables.png`, w: 2248, h: 1598, alt: "Bills to pay, with CPF and claims posted from the HRMS" },
     points: ["Payroll and claims post themselves", "GST returns from the ledger", "Xero integration included"],
+    tab: {
+      brief:
+        "A double-entry general ledger with GST, bills, bank reconciliation and the reports your accountant asks for. On its own, it's a complete ledger for a small company.",
+      together: { label: "With the HRMS", text: "every pay run and approved claim posts itself to the ledger." },
+      note: "Xero included.",
+    },
     features: [
       {
         id: "ledger",
@@ -685,6 +765,12 @@ export const PRODUCTS: Product[] = [
     signUp: signUpFor("desk"),
     hero: { src: `${DESK}/inbox.png`, w: 2410, h: 1582, alt: "A website chat open in the Help Desk inbox" },
     points: ["Phone, email and chat together", "Local phone numbers, bought in-app", "Supervisors and admins free"],
+    tab: {
+      brief:
+        "One inbox for every customer conversation, answered by your own team. Local phone numbers, SLAs, satisfaction surveys, a public help centre and AI-drafted replies.",
+      together: { label: "With the HRMS", text: "your agents sign in with the login they already have, on the same yearly bill." },
+      note: "Supervisors and admins free.",
+    },
     features: [
       {
         id: "inbox",
@@ -748,6 +834,12 @@ export const PRODUCTS: Product[] = [
     signUp: signUpFor("business"),
     hero: { src: `${BIZ}/board.png`, w: 2880, h: 1920, alt: "The deal board, one column per stage" },
     points: ["Companies, people and one pipeline", "A next step on every deal", "Managers and admins free"],
+    tab: {
+      brief:
+        "A simple CRM for a small team: the companies and people you sell to, one deal pipeline, and a Today page that says what to do next.",
+      together: { label: "With the suite", text: "a won deal becomes a quote in Accounting and a project in Projects, without re-keying." },
+      note: "Managers and admins free.",
+    },
     features: [
       {
         id: "today",
@@ -833,6 +925,14 @@ export const FAQS = [
   {
     q: "How is it billed?",
     a: "Yearly, in advance. Prices are shown per person per month so they're easy to compare, and a year's bill is twelve months of that. Accounting, Help Desk and Business go on the same yearly bill.",
+  },
+  {
+    q: "How do you keep our data safe?",
+    a: "Each company's data sits in its own workspace, encrypted in transit and at rest, with managed backups. Who can see salaries and payslips is enforced on the server, and sensitive actions are logged.",
+  },
+  {
+    q: "How long does switching take?",
+    a: `We set up your company within ${SETUP_DAYS} working days: offices, leave policies and pay items. You send your staff spreadsheet, and AI maps its columns to employees, leave and payroll history.`,
   },
   {
     q: "How are Help Desk calls charged?",

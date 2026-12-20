@@ -39,7 +39,7 @@ export function MobileDock() {
         <span>a person</span>
       </p>
       <a href={SIGN_UP} className="lm-btn lm-btn-primary min-w-0 flex-1">
-        Start a free month <ArrowRight className="h-4 w-4" />
+        Get a free month <ArrowRight className="h-4 w-4" />
       </a>
       <a
         href={CONTACT.whatsapp}

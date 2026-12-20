@@ -32,14 +32,14 @@ export function Hero() {
 
           <div id="hero-cta" className="mt-7 flex flex-wrap items-center gap-3 md:mt-9">
             <a href={SIGN_UP} className="lm-btn lm-btn-primary max-md:w-full max-md:py-3.5">
-              Start a free month <ArrowRight className="h-4 w-4" />
+              Get a free month <ArrowRight className="h-4 w-4" />
             </a>
             <Link href="#products" className="lm-btn lm-btn-ghost max-md:hidden">
               See the products
             </Link>
           </div>
           <p className="mt-3 text-sm max-md:text-center md:mt-4" style={{ color: "var(--muted)" }}>
-            {TRIAL_DAYS} days free, for up to {TRIAL_SEATS} people.
+            {TRIAL_DAYS} days free, for up to {TRIAL_SEATS} people. We set it up for you.
           </p>
         </div>
 

@@ -17,15 +17,17 @@ import {
 /**
  * Websites we build and look after: the pitch and its yearly price, what the
  * price covers in one row, then two sites we made. Sized so all of it fits
- * one laptop screen.
+ * one laptop screen. On its own page (`page`) it is the page's heading and
+ * clears the fixed nav.
  */
-export function WebsitesSection() {
+export function WebsitesSection({ page = false }: { page?: boolean }) {
+  const Heading = page ? "h1" : "h2";
   return (
-    <section id="websites" className="lm-section lm-rule md:pt-14">
+    <section id="websites" className={page ? "lm-section pt-28 md:pt-36" : "lm-section lm-rule md:pt-14"}>
       <div className="lm-container">
         <div className="lm-reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
           <div>
-            <h2 className="lm-product-name">Websites</h2>
+            <Heading className="lm-product-name">Websites</Heading>
             <p className="lm-h3 mt-2 text-[1.2rem]">Made for your business, not from a template.</p>
             <p className="mt-3 max-w-3xl text-[1rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
               We design and build your site, put it online, register the domain name and keep it running. When your
