@@ -1,13 +1,14 @@
-import { Check, ChevronsUpDown, Landmark, Lock, Plus, Star } from "lucide-react";
+import { Bell, Check, ChevronLeft, ChevronRight, ChevronsUpDown, Landmark, Lock, Plus, Sparkles, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /*
- * Two screens of the suite drawn rather than captured: the projects board and
- * bank reconciliation. In both, the AI's work lands inside the page (a task
- * arrives on the board, statement lines match one by one), which a still
- * screenshot can't show. Layout and wording follow the real pages
- * (features/projects, app/(app)/accounting/banking). Sizes are in em off a
- * container-relative root, so a screen scales with its frame like a picture.
+ * The hero's screens of the suite, drawn rather than captured: payroll, the
+ * leave calendar, my claims, the projects board and bank reconciliation. In
+ * each, the AI's work lands inside the page (CPF worked out row by row, the
+ * day off on the calendar, the claim from the receipt, a task on the board,
+ * statement lines matching), which a still screenshot can't show. Layout and
+ * wording follow the real pages. Sizes are in em off a container-relative
+ * root, so a screen scales with its frame like a picture.
  *
  * `t` is how far into the flash we are, in ms. Infinity draws it finished.
  */
@@ -21,8 +22,24 @@ const FACE_TONES = [
   ["#e0eef5", "#1d5f7a"],
 ];
 
-/** A person's initials in a tinted circle: the app's avatar when there's no photo. */
+/** People whose photo the site's screenshots already show, under the same names. */
+const PHOTOS: Record<string, string> = {
+  "Adrian Koh": "/faces/adrian-koh.webp",
+  "David Lee": "/faces/david-lee.webp",
+  "Farah Osman": "/faces/farah-osman.webp",
+  "Marcus Lim": "/faces/marcus-lim.webp",
+  "Nurul Huda": "/faces/nurul-huda.webp",
+  "Rachel Chua": "/faces/rachel-chua.webp",
+  "Serena Wong": "/faces/serena-wong.webp",
+};
+
+/** A person's photo, or their initials in a tinted circle as the app shows them without one. */
 export function Face({ name, className }: { name: string; className?: string }) {
+  const photo = PHOTOS[name];
+  if (photo) {
+    // A 52px face: a plain <img>, not worth the image pipeline.
+    return <img src={photo} alt="" width={52} height={52} className={cn("lm-face", className)} />;
+  }
   const initials = name
     .split(" ")
     .map((w) => w[0])
@@ -246,7 +263,7 @@ export function BankRecScreen({ t }: { t: number }) {
         </div>
 
         <div className="lm-br-table mt-[1em]">
-          <div className="lm-br-row lm-br-headrow">
+          <div className="lm-br-row lm-app-th">
             <span>Date</span>
             <span>Description</span>
             <span className="text-right">Amount</span>
@@ -277,6 +294,356 @@ export function BankRecScreen({ t }: { t: number }) {
               </div>
             );
           })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Payroll: the run, CPF worked out row by row ────────────────────────── */
+
+type PayRow = { name: string; role: string; basic: number; claims: number; ee: number; er: number };
+
+/** Employee CPF at 20% and employer at 17% of ordinary wages, capped at the $8,000 ceiling. */
+const PAY_ROWS: PayRow[] = [
+  { name: "Wei Lin Tan", role: "Marketing Executive", basic: 6200, claims: 222.2, ee: 1240, er: 1054 },
+  { name: "David Lee", role: "Chief Executive Officer", basic: 22000, claims: 0, ee: 1600, er: 1360 },
+  { name: "Serena Wong", role: "Finance Manager", basic: 8800, claims: 64.5, ee: 1600, er: 1360 },
+  { name: "Adrian Koh", role: "Head of Sales", basic: 13500, claims: 312.9, ee: 1600, er: 1360 },
+  { name: "Farah Osman", role: "HR Manager", basic: 8200, claims: 0, ee: 1600, er: 1360 },
+  { name: "Nurul Huda", role: "Engineering Manager", basic: 9500, claims: 0, ee: 1600, er: 1360 },
+  { name: "Marcus Lim", role: "Product Designer", basic: 5400, claims: 18.6, ee: 1080, er: 918 },
+  { name: "Rachel Chua", role: "Operations Lead", basic: 7600, claims: 0, ee: 1520, er: 1292 },
+];
+
+/** Claims join the run as the card lists them; CPF then works down the table. */
+const CLAIMS_IN_AT = 900;
+const CPF_FROM = 700;
+const CPF_STEP = 150;
+const PAYROLL_READY_AT = CPF_FROM + PAY_ROWS.length * CPF_STEP + 250;
+
+function Worked({ on, value }: { on: boolean; value: number }) {
+  return (
+    <span className="lm-num lm-pay-cell" data-on={on}>
+      {on ? amounts.format(value) : <i />}
+    </span>
+  );
+}
+
+export function PayrollScreen({ t }: { t: number }) {
+  const live = Number.isFinite(t);
+  const claimsIn = t >= CLAIMS_IN_AT;
+  const ready = t >= PAYROLL_READY_AT;
+  return (
+    <div className="lm-app" data-live={live} aria-hidden>
+      <div className="lm-app-in">
+        <div className="flex items-start gap-[1em]">
+          <div>
+            <p className="lm-app-h1">Run payroll — November 2026</p>
+            <p className="lm-app-sub">Period 2026-11 · 24 people</p>
+          </div>
+          <span className="lm-app-status ml-auto" data-ready={ready}>
+            {ready ? (
+              <>
+                <Check className="h-[1.1em] w-[1.1em]" /> Ready to approve
+              </>
+            ) : (
+              "Working out CPF…"
+            )}
+          </span>
+        </div>
+        <div className="lm-steps mt-[1em]">
+          <span data-on>
+            <b>1</b> Adjust payroll
+          </span>
+          <i />
+          <span>
+            <b>2</b> Payment &amp; submission
+          </span>
+        </div>
+        <div className="lm-pay-checks mt-[1em]">
+          <div className="mr-auto">
+            <p className="font-semibold">Validate payroll items</p>
+            <p className="lm-app-muted text-[0.85em]">Review items before you continue.</p>
+          </div>
+          <span className="lm-app-chip">
+            No-pay leave <small>auto-prorated</small>
+          </span>
+          <span className="lm-app-chip" data-done={claimsIn}>
+            {claimsIn ? (
+              <>
+                <Check className="h-[1em] w-[1em]" /> 4 claims added
+              </>
+            ) : (
+              <>
+                Claims <small>select</small>
+              </>
+            )}
+          </span>
+          <span className="lm-app-chip">
+            Overtime <small>none</small>
+          </span>
+        </div>
+        <div className="lm-app-table mt-[1em]">
+          <div className="lm-pay-row lm-app-th">
+            <span>Employee</span>
+            <span>Basic</span>
+            <span>Claims</span>
+            <span>CPF, employee</span>
+            <span>CPF, employer</span>
+            <span>Net pay</span>
+          </div>
+          {PAY_ROWS.map((r, i) => {
+            const worked = t >= CPF_FROM + i * CPF_STEP;
+            return (
+              <div key={r.name} className="lm-pay-row" data-hot={live && i === 0}>
+                <span className="flex min-w-0 items-center gap-[0.6em]">
+                  <Face name={r.name} className="text-[1.1em]" />
+                  <span className="min-w-0">
+                    <b className="block truncate font-semibold">{r.name}</b>
+                    <small className="block truncate">{r.role}</small>
+                  </span>
+                </span>
+                <span className="lm-num">{amounts.format(r.basic)}</span>
+                <span className="lm-num" data-pop={claimsIn && r.claims > 0}>
+                  {claimsIn && r.claims > 0 ? amounts.format(r.claims) : "—"}
+                </span>
+                <Worked on={worked} value={r.ee} />
+                <Worked on={worked} value={r.er} />
+                <Worked on={worked} value={r.basic - r.ee + r.claims} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Leave: the day off on the calendar, and in the approver's queue ─────── */
+
+const LEAVE_TONES = { Annual: "#3b82f6", Sick: "#ef4444", Childcare: "#22c55e", Unpaid: "#6b7280" };
+type LeaveType = keyof typeof LEAVE_TONES;
+
+/** December 2026, Monday first: 30 November to 3 January. */
+const DECEMBER = Array.from({ length: 35 }, (_, i) => {
+  const d = i - 1;
+  return d < 1 ? { day: 30, inMonth: false } : d > 31 ? { day: d - 31, inMonth: false } : { day: d, inMonth: true };
+});
+
+const span = (from: number, to: number, name: string, type: LeaveType) =>
+  Array.from({ length: to - from + 1 }, (_, i) => [from + i, name, type] as const);
+
+const ON_LEAVE = [
+  ...span(1, 2, "Marcus Lim", "Sick"),
+  ...span(7, 9, "Serena Wong", "Annual"),
+  ...span(10, 10, "Farah Osman", "Childcare"),
+  ...span(14, 18, "Adrian Koh", "Annual"),
+  ...span(15, 15, "Nurul Huda", "Unpaid"),
+  ...span(21, 24, "David Lee", "Annual"),
+  ...span(22, 24, "Rachel Chua", "Annual"),
+  ...span(28, 31, "Marcus Lim", "Annual"),
+];
+
+type Pending = { name: string; when: string; type: LeaveType };
+const PENDING: Pending[] = [
+  { name: "Adrian Koh", when: "14-12-2026 – 18-12-2026", type: "Annual" },
+  { name: "Nurul Huda", when: "15-12-2026", type: "Unpaid" },
+  { name: "David Lee", when: "21-12-2026 – 24-12-2026", type: "Annual" },
+  { name: "Rachel Chua", when: "22-12-2026 – 24-12-2026", type: "Annual" },
+];
+
+/** The leave asked for by voice: Friday the 11th. */
+const ASKED: Pending = { name: "Wei Lin Tan", when: "11-12-2026", type: "Annual" };
+const ASKED_DAY = 11;
+/** On the calendar as a draft once the form is filled; sent on the spoken yes. */
+const LEAVE_DRAFT_AT = 2900;
+const LEAVE_SENT_AT = 5700;
+
+function PendingRow({ p, className }: { p: Pending; className?: string }) {
+  return (
+    <div className={cn("lm-lv-row", className)}>
+      <Face name={p.name} />
+      <div className="min-w-0">
+        <b className="truncate">{p.name}</b>
+        <small className="lm-num truncate">{p.when}</small>
+        <small className="lm-lv-type">
+          <i style={{ background: LEAVE_TONES[p.type] }} />
+          {p.type} Leave
+        </small>
+      </div>
+    </div>
+  );
+}
+
+export function LeaveScreen({ t }: { t: number }) {
+  const state = t >= LEAVE_SENT_AT ? "sent" : t >= LEAVE_DRAFT_AT ? "draft" : "none";
+  return (
+    <div className="lm-app" data-live={Number.isFinite(t)} aria-hidden>
+      <div className="lm-app-in">
+        <p className="lm-app-muted text-[0.9em]">HR Space / Leave</p>
+        <div className="mt-[0.5em] flex items-center gap-[0.6em]">
+          <p className="lm-app-h2">Calendar Overview</p>
+          <span className="lm-app-chip ml-auto">2026</span>
+          <span className="lm-app-chip">Reports</span>
+          <span className="lm-app-chip">
+            <Bell className="h-[1em] w-[1em]" /> Nudge approvers
+          </span>
+        </div>
+        <div className="lm-lv mt-[1em]">
+          <div className="min-w-0">
+            <div className="flex items-center gap-[0.5em]">
+              <span className="lm-app-iconbtn">
+                <ChevronLeft className="h-[1em] w-[1em]" />
+              </span>
+              <span className="lm-app-iconbtn">
+                <ChevronRight className="h-[1em] w-[1em]" />
+              </span>
+              <b className="ml-[0.4em] text-[1.15em] font-semibold">December 2026</b>
+              <span className="lm-app-chip ml-auto">Today</span>
+            </div>
+            <div className="lm-cal mt-[0.7em]">
+              {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
+                <span key={d} className="lm-cal-head">
+                  {d}
+                </span>
+              ))}
+              {DECEMBER.map(({ day, inMonth }, i) => (
+                <div key={i} className="lm-cal-day" data-out={!inMonth}>
+                  <span className="lm-cal-num">
+                    {day}
+                    {inMonth && day === 25 && <em>Christmas Day</em>}
+                  </span>
+                  {inMonth && day === ASKED_DAY && (
+                    <span className="lm-cal-chip lm-cal-new" data-state={state} style={{ ["--lc" as string]: LEAVE_TONES.Annual }}>
+                      <i />
+                      {ASKED.name}
+                    </span>
+                  )}
+                  {inMonth &&
+                    ON_LEAVE.filter(([d]) => d === day).map(([, name, type]) => (
+                      <span key={name} className="lm-cal-chip" style={{ ["--lc" as string]: LEAVE_TONES[type] }}>
+                        <i />
+                        {name}
+                      </span>
+                    ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="lm-lv-panel">
+            <div className="lm-lv-tabs">
+              <span>Employees (110)</span>
+              <span data-on>Pending ({PENDING.length + (state === "sent" ? 1 : 0)})</span>
+            </div>
+            <p className="lm-lv-note">List of pending leave requests.</p>
+            <div className="lm-kb-slot" data-open={state === "sent"}>
+              <div>
+                <PendingRow p={ASKED} className="lm-fresh" />
+              </div>
+            </div>
+            {PENDING.map((p) => (
+              <PendingRow key={p.name} p={p} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Claims: the receipt's claim, waiting to be submitted ───────────────── */
+
+type Claim = { type: string; what: string; amount: number; date: string; status: "Draft" | "Approved" };
+
+/** November's submitted claims: the same $222.20 the payslip pays back. */
+const SUBMITTED: Claim[] = [
+  { type: "Transport", what: "Grab to a client meeting", amount: 18.6, date: "2026-11-24", status: "Approved" },
+  { type: "Meals", what: "Team lunch, Din Tai Fung", amount: 186.4, date: "2026-11-18", status: "Approved" },
+  { type: "Transport", what: "Parking at Suntec City", amount: 17.2, date: "2026-11-06", status: "Approved" },
+];
+const UNSENT: Claim[] = [{ type: "Phone", what: "StarHub mobile bill", amount: 42, date: "2026-11-15", status: "Draft" }];
+/** The claim the receipt card fills in; it joins the list once the card is done. */
+const FROM_RECEIPT: Claim = { type: "Meals", what: "Kopi & Co", amount: 48.2, date: "2026-11-27", status: "Draft" };
+const CLAIM_LANDS_AT = 2400;
+
+function ClaimRow({ c, ai = false, className }: { c: Claim; ai?: boolean; className?: string }) {
+  return (
+    <div className={cn("lm-cl-row", className)}>
+      <span className="min-w-0">
+        <b className="block font-semibold">{c.type}</b>
+        <small className="flex items-center truncate">
+          {c.what}
+          {ai && (
+            <span className="lm-ai-tag">
+              <Sparkles className="h-[1em] w-[1em]" /> Read from the receipt
+            </span>
+          )}
+        </small>
+      </span>
+      <span className="lm-num">SGD {amounts.format(c.amount)}</span>
+      <span className="lm-num lm-app-muted">{c.date}</span>
+      <span className="lm-cl-status" data-s={c.status}>
+        {c.status}
+      </span>
+      <span className="lm-cl-view">View</span>
+    </div>
+  );
+}
+
+const sum = (cs: Claim[]) => cs.reduce((a, c) => a + c.amount, 0);
+
+export function ClaimsScreen({ t }: { t: number }) {
+  const landed = t >= CLAIM_LANDS_AT;
+  const unsent = landed ? [FROM_RECEIPT, ...UNSENT] : UNSENT;
+  return (
+    <div className="lm-app" data-live={Number.isFinite(t)} aria-hidden>
+      <div className="lm-app-in">
+        <p className="lm-app-h1">My claims</p>
+        <p className="lm-app-sub">Submit expenses and track reimbursement.</p>
+        <div className="mt-[1em] flex items-center gap-[0.5em]">
+          <span className="lm-app-iconbtn">
+            <ChevronLeft className="h-[1em] w-[1em]" />
+          </span>
+          <b className="px-[0.8em] font-semibold">November 2026</b>
+          <span className="lm-app-iconbtn">
+            <ChevronRight className="h-[1em] w-[1em]" />
+          </span>
+          <span className="lm-app-btn ml-auto">
+            <Plus className="h-[1.1em] w-[1.1em]" /> Add
+          </span>
+        </div>
+        <div className="lm-app-table mt-[1em]">
+          <div className="lm-cl-row lm-app-th">
+            <span>Type</span>
+            <span>Amount</span>
+            <span>Date</span>
+            <span>Status</span>
+            <span className="text-right">Actions</span>
+          </div>
+          <div className="lm-cl-group">
+            <span>
+              Not yet submitted <span className="lm-app-muted font-normal">· {unsent.length} claims</span>
+            </span>
+            <span className="lm-num lm-app-muted font-normal">SGD {amounts.format(sum(unsent))}</span>
+          </div>
+          <div className="lm-kb-slot" data-open={landed}>
+            <div>
+              <ClaimRow c={FROM_RECEIPT} ai className="lm-fresh" />
+            </div>
+          </div>
+          {UNSENT.map((c) => (
+            <ClaimRow key={c.what} c={c} />
+          ))}
+          <div className="lm-cl-group">
+            <span>
+              November 2026 · Submission 1 <span className="lm-app-muted font-normal">· {SUBMITTED.length} claims</span>
+            </span>
+            <span className="lm-num lm-app-muted font-normal">SGD {amounts.format(sum(SUBMITTED))}</span>
+          </div>
+          {SUBMITTED.map((c) => (
+            <ClaimRow key={c.what} c={c} />
+          ))}
         </div>
       </div>
     </div>

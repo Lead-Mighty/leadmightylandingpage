@@ -1,13 +1,11 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { CalendarDays, Landmark, ListTodo, type LucideIcon, Receipt, Wallet } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LeaveVoiceDemo, PayrollDemo, ReceiptDemo, StatementDemo, VoiceTaskDemo } from "./ai-demos";
-import { BankRecScreen, TaskBoardScreen } from "./app-screens";
+import { BankRecScreen, ClaimsScreen, LeaveScreen, PayrollScreen, TaskBoardScreen } from "./app-screens";
 import { TalkingAvatar } from "./talking-avatar";
-import { HERO_SHOTS, type Shot } from "./site-data";
 import { useInView } from "./use-in-view";
 import { useReducedMotion } from "./use-reduced-motion";
 
@@ -17,16 +15,16 @@ type Flash = {
   Icon: LucideIcon;
   /** The address in the window bar. */
   url: string;
-  /** The real screen behind, or a drawn one whose AI work lands inside it. */
-  screen: Shot | React.ComponentType<{ t: number }>;
+  /** The page behind, drawn so the AI's work lands inside it. */
+  screen: React.ComponentType<{ t: number }>;
   /** What the card in front says it is; `ai` gives it the violet AI dot. */
   title: string;
   ai: boolean;
   Demo: React.ComponentType<{ t: number }>;
   /** What the assistant says, and when (ms into the flash). None: she sits this one out. */
   says?: { at: number; text: string }[];
-  /** Where the card sits over the screen, to keep the page's best part in view. */
-  card: "right" | "left" | "corner";
+  /** Where the card sits over the screen, to keep what changes on the page in view. */
+  card: "right" | "low" | "left" | "corner";
   /** How long the flash holds before the next one. */
   ms: number;
   accent: string;
@@ -40,12 +38,12 @@ const FLASHES: Flash[] = [
     label: "Payroll",
     Icon: Wallet,
     url: "hr.leadmighty.com/payroll",
-    screen: HERO_SHOTS.payroll,
+    screen: PayrollScreen,
     title: "Payroll · November 2026",
     ai: false,
     Demo: PayrollDemo,
     says: [{ at: 2500, text: "Good morning. November's payroll is ready for you to approve." }],
-    card: "right",
+    card: "low",
     ms: 6200,
     accent: HR,
   },
@@ -54,7 +52,7 @@ const FLASHES: Flash[] = [
     label: "Leave",
     Icon: CalendarDays,
     url: "hr.leadmighty.com/hr-space/leave",
-    screen: HERO_SHOTS.leave,
+    screen: LeaveScreen,
     title: "Leave by voice",
     ai: true,
     Demo: LeaveVoiceDemo,
@@ -70,13 +68,13 @@ const FLASHES: Flash[] = [
     key: "claims",
     label: "Claims",
     Icon: Receipt,
-    url: "hr.leadmighty.com/hr-space/claims",
-    screen: HERO_SHOTS.claims,
+    url: "hr.leadmighty.com/claims",
+    screen: ClaimsScreen,
     title: "Receipt scanning",
     ai: true,
     Demo: ReceiptDemo,
     says: [{ at: 3000, text: "Your claim's filled in from the receipt. Shall I submit it?" }],
-    card: "right",
+    card: "low",
     ms: 6800,
     accent: HR,
   },
@@ -113,8 +111,8 @@ const FLASHES: Flash[] = [
 const CHAR_MS = 28;
 
 /**
- * The hero's picture: one part of the suite at a time, the real screen behind
- * and the AI at work in front, then the next. Payroll, leave, claims, a task
+ * The hero's picture: one part of the suite at a time, its page behind and the
+ * AI at work in front, the page changing as the AI's work lands; then the next. Payroll, leave, claims, a task
  * made by voice and a bank statement matched; a rail under it says which is
  * playing and jumps to any of them. One clock drives it all, and it only runs
  * while the scene is on screen. On a phone the screens are too small to read,
@@ -201,33 +199,23 @@ export function HeroScene({
               const on = i === at;
               return (
                 <div key={x.key} className="lm-stage-layer" data-on={on} aria-hidden={!on}>
-                  {typeof x.screen === "function" ? (
-                    // Fresh for each showing; once it fades out, drawn finished.
-                    <x.screen key={on ? epoch : "rest"} t={on ? now : Infinity} />
-                  ) : (
-                    <Image
-                      src={x.screen.src}
-                      alt={x.screen.alt}
-                      fill
-                      sizes="(min-width: 1280px) 40rem, (min-width: 768px) 50vw, 1px"
-                      priority={i === 0}
-                      className="object-cover object-left-top"
-                    />
-                  )}
+                  {/* Fresh for each showing; once it fades out, drawn finished. */}
+                  <x.screen key={on ? epoch : "rest"} t={on ? now : Infinity} />
                 </div>
               );
             })}
           </div>
         </div>
 
-        {/* The AI at work. Leave's card sits left, clear of the faces on the
-            calendar's right; Accounting's takes the assistant's corner, clear
-            of the matches. */}
+        {/* The AI at work, placed clear of what changes on the page: low for
+            payroll and claims (the top rows change), left for leave (Friday
+            and the pending list), the corner for accounting (the matches). */}
         <div
           className={cn(
             "lm-float-card absolute max-md:inset-x-0 max-md:top-0",
             f.card === "right" && "md:top-[27%] md:right-[-2%] md:w-[58%]",
-            f.card === "left" && "md:top-[17%] md:left-[-3%] md:w-[54%]",
+            f.card === "low" && "md:bottom-[1%] md:right-[-2%] md:w-[48%]",
+            f.card === "left" && "md:top-[17%] md:left-[-4%] md:w-[48%]",
             f.card === "corner" && "md:bottom-[1%] md:left-0 md:w-[52%]",
           )}
         >

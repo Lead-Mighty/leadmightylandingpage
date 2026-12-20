@@ -1000,6 +1000,83 @@
 
     /* ── Hero ──────────────────────────────────────────────────────────────── */
 
+  /* Above the headline: what the suite is, ringed in the price's marker gold. */
+  .lm-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1.15rem;
+    border: 1.5px solid var(--marker);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: color-mix(in oklab, var(--marker) 14%, var(--panel));
+  }
+
+  /* "Watch video": the film in a pop-up over the dimmed page, about three
+     quarters of the screen; nearly the full width on a phone. */
+  dialog.lm-video {
+    width: min(94vw, calc(75vh * 16 / 9));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: transparent;
+  }
+  @media (min-width: 768px) {
+    dialog.lm-video {
+      width: min(75vw, calc(75vh * 16 / 9));
+    }
+  }
+  dialog.lm-video::backdrop {
+    background: rgb(14 26 58 / 0.72);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  dialog.lm-video[open] {
+    animation: lm-beat-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-video-box {
+    position: relative;
+  }
+  .lm-video-close {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.75rem);
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--panel);
+    transition: transform 150ms;
+  }
+  .lm-video-close:hover {
+    transform: scale(1.06);
+  }
+  .lm-video-close:focus-visible {
+    outline: 2px solid var(--marker);
+    outline-offset: 3px;
+  }
+  .lm-video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--navy);
+    box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.55);
+  }
+  .lm-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
   /* The starting price: brand blue, with a marker stroke that draws itself in. */
   .lm-dollar {
     position: relative;
@@ -1201,6 +1278,7 @@
     width: 2.1em;
     height: 2.1em;
     border-radius: 50%;
+    object-fit: cover;
     font-size: 0.78em;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -1466,6 +1544,395 @@
     }
   }
 
+  /* Shared by the drawn pages. */
+  .lm-app-h2 {
+    font-size: 1.6em;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .lm-app-iconbtn {
+    display: grid;
+    place-items: center;
+    width: 2.2em;
+    height: 2.2em;
+    border: 1px solid var(--line);
+    border-radius: 0.5em;
+    background: var(--panel);
+  }
+  .lm-app-chip small {
+    margin-left: 0.2em;
+    font-size: 0.88em;
+    color: var(--muted);
+  }
+  .lm-app-chip[data-done="true"] {
+    color: var(--green);
+    border-color: color-mix(in oklab, var(--green) 35%, var(--line));
+    background: color-mix(in oklab, var(--green) 8%, var(--panel));
+  }
+  .lm-app[data-live="true"] .lm-app-chip[data-done="true"] {
+    animation: lm-beat-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .lm-app-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.35em 0.8em;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--muted);
+    background: #eef1f6;
+    transition:
+      color 300ms,
+      background 300ms;
+  }
+  .lm-app-status[data-ready="true"] {
+    color: var(--green);
+    background: color-mix(in oklab, var(--green) 12%, var(--panel));
+  }
+  .lm-app-table {
+    border: 1px solid var(--line);
+    border-radius: 0.8em;
+    overflow: hidden;
+  }
+  /* A row that just arrived, tinted violet for a moment. */
+  .lm-app[data-live="true"] .lm-kb-slot[data-open="true"] .lm-fresh {
+    animation: lm-fresh 2600ms 300ms ease-out both;
+  }
+  @keyframes lm-fresh {
+    from {
+      background: color-mix(in oklab, var(--violet) 12%, var(--panel));
+    }
+    to {
+      background: var(--panel);
+    }
+  }
+
+  /* Payroll: the run's table, CPF filling in row by row. */
+  .lm-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8em;
+    font-size: 0.92em;
+    color: var(--muted);
+  }
+  .lm-steps span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+  .lm-steps b {
+    display: grid;
+    place-items: center;
+    width: 1.7em;
+    height: 1.7em;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    font-size: 0.9em;
+    font-weight: 600;
+  }
+  .lm-steps span[data-on] {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .lm-steps span[data-on] b {
+    color: #fff;
+    border-color: var(--blue);
+    background: var(--blue);
+  }
+  .lm-steps > i {
+    width: 6em;
+    height: 1px;
+    background: var(--line-2);
+  }
+  .lm-pay-checks {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.7em 0.9em;
+    border: 1px solid var(--line);
+    border-radius: 0.8em;
+    font-size: 0.92em;
+  }
+  .lm-pay-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(5, 6.4em);
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.5em 0.9em;
+    border-top: 1px solid var(--line);
+    font-size: 0.95em;
+    text-align: right;
+  }
+  .lm-pay-row > :first-child {
+    text-align: left;
+  }
+  .lm-pay-row small {
+    font-size: 0.8em;
+    color: var(--muted);
+  }
+  .lm-pay-row[data-hot="true"] {
+    background: color-mix(in oklab, var(--violet) 6%, var(--panel));
+    box-shadow: inset 0.22em 0 0 var(--violet);
+  }
+  .lm-pay-cell i {
+    display: inline-block;
+    width: 4.6em;
+    height: 0.65em;
+    border-radius: 0.3em;
+    background: linear-gradient(90deg, #eef1f6 0%, #dde3ee 50%, #eef1f6 100%);
+    background-size: 200% 100%;
+    animation: lm-shimmer 1.1s linear infinite;
+  }
+  @keyframes lm-shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  .lm-app[data-live="true"] .lm-pay-cell[data-on="true"],
+  .lm-app[data-live="true"] [data-pop="true"] {
+    animation: lm-cell-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes lm-cell-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+      color: var(--violet);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Leave: the month, and the approver's pending queue beside it. */
+  .lm-lv {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15em;
+    align-items: start;
+    gap: 1.1em;
+  }
+  .lm-cal {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    border-radius: 0.8em;
+    overflow: hidden;
+  }
+  .lm-cal-head {
+    padding: 0.45em 0;
+    text-align: center;
+    font-size: 0.85em;
+    color: var(--muted);
+    background: #f8f9fb;
+  }
+  .lm-cal-day {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+    min-width: 0;
+    min-height: 5.2em;
+    padding: 0.3em 0.3em 0.4em;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .lm-cal-day:nth-child(7n + 1) {
+    border-left: 0;
+  }
+  .lm-cal-num {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.3em;
+    font-size: 0.85em;
+  }
+  .lm-cal-day[data-out="true"] .lm-cal-num {
+    color: var(--muted-2);
+  }
+  .lm-cal-num em {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-style: normal;
+    font-size: 0.85em;
+    color: var(--rose);
+  }
+  .lm-cal-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.15em 0.35em;
+    border: 1px solid transparent;
+    border-radius: 0.35em;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.74em;
+    color: var(--ink-2);
+    background: color-mix(in oklab, var(--lc) 13%, var(--panel));
+  }
+  .lm-cal-chip i {
+    flex: none;
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background: var(--lc);
+  }
+  .lm-cal-new {
+    transition:
+      color 400ms,
+      background 400ms,
+      border-color 400ms;
+  }
+  .lm-cal-new[data-state="none"] {
+    visibility: hidden;
+  }
+  .lm-cal-new[data-state="draft"] {
+    border: 1px dashed var(--violet);
+    color: var(--violet);
+    background: color-mix(in oklab, var(--violet) 7%, var(--panel));
+  }
+  .lm-cal-new[data-state="draft"] i {
+    background: var(--violet);
+  }
+  .lm-app[data-live="true"] .lm-cal-new[data-state="draft"] {
+    animation: lm-beat-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .lm-app[data-live="true"] .lm-cal-new[data-state="sent"] {
+    animation: lm-chip-sent 1100ms ease-out both;
+  }
+  @keyframes lm-chip-sent {
+    from {
+      box-shadow: 0 0 0 0.3em color-mix(in oklab, var(--lc) 35%, transparent);
+    }
+    to {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  .lm-lv-panel {
+    border: 1px solid var(--line);
+    border-radius: 0.8em;
+    overflow: hidden;
+  }
+  .lm-lv-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.88em;
+  }
+  .lm-lv-tabs span {
+    padding: 0.6em 0;
+    color: var(--muted);
+  }
+  .lm-lv-tabs span[data-on] {
+    font-weight: 600;
+    color: var(--ink);
+    box-shadow: inset 0 -2px 0 var(--blue);
+  }
+  .lm-lv-note {
+    padding: 0.55em;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.78em;
+    color: var(--muted);
+  }
+  .lm-lv-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    padding: 0.6em 0.8em;
+    border-bottom: 1px solid var(--line);
+  }
+  .lm-lv-row .lm-face {
+    font-size: 1.15em;
+  }
+  .lm-lv-row b {
+    display: block;
+    font-size: 0.95em;
+    font-weight: 600;
+  }
+  .lm-lv-row small {
+    display: block;
+    font-size: 0.8em;
+    color: var(--muted);
+  }
+  .lm-lv-row .lm-lv-type {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    color: var(--ink-2);
+  }
+  .lm-lv-type i {
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+  }
+
+  /* My claims: grouped by submission, the newest claim on top. */
+  .lm-cl-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7.2em 7em 5.4em 3.4em;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.5em 1em 0.5em 2em;
+    border-top: 1px solid var(--line);
+    font-size: 0.95em;
+  }
+  .lm-cl-row small {
+    font-size: 0.8em;
+    color: var(--muted);
+  }
+  .lm-cl-row > :not(:first-child) {
+    white-space: nowrap;
+  }
+  .lm-cl-group {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.55em 1em;
+    border-top: 1px solid var(--line);
+    font-size: 0.92em;
+    font-weight: 600;
+    background: #f8f9fb;
+  }
+  .lm-cl-status {
+    justify-self: start;
+    padding: 0.15em 0.55em;
+    border-radius: 0.4em;
+    font-size: 0.8em;
+    font-weight: 600;
+  }
+  .lm-cl-status[data-s="Approved"] {
+    color: #fff;
+    background: var(--blue);
+  }
+  .lm-cl-status[data-s="Draft"] {
+    color: var(--ink-2);
+    background: #eef1f6;
+  }
+  .lm-cl-view {
+    justify-self: end;
+    padding: 0.3em 0.65em;
+    border-radius: 0.45em;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: #fff;
+    background: var(--blue);
+  }
+  .lm-ai-tag {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.25em;
+    margin-left: 0.6em;
+    padding: 0.05em 0.45em;
+    border-radius: 999px;
+    font-size: 0.92em;
+    font-weight: 600;
+    color: var(--violet);
+    background: color-mix(in oklab, var(--violet) 10%, var(--panel));
+  }
+
   /* Bank reconciliation: the summary, then the statement's lines. */
   .lm-br-sum {
     display: grid;
@@ -1515,12 +1982,16 @@
     font-size: 0.95em;
     transition: background 300ms;
   }
-  .lm-br-headrow {
+  /* A table's header row. Its cells are smaller, not the row, so its columns
+     (sized in em) line up with the rows under it. */
+  .lm-app-th {
     border-top: 0;
-    font-size: 0.82em;
+    background: #f8f9fb;
+  }
+  .lm-app-th > * {
+    font-size: 0.86em;
     font-weight: 600;
     color: var(--muted);
-    background: #f8f9fb;
   }
   .lm-br-row[data-state="now"] {
     background: color-mix(in oklab, var(--violet) 6%, var(--panel));

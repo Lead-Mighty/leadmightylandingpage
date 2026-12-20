@@ -144,14 +144,14 @@ export function ImportDemo() {
   );
 }
 
-/** One payslip of the run, worked out: the claim from the receipt rides along. */
+/** One payslip of the run, worked out, with the month's approved claims paid back. */
 export function PayrollDemo() {
   return (
     <div>
       <div className="flex items-center gap-2">
-        <Face name="Anisah Faradila" className="h-7 w-7 text-[10px]" />
+        <Face name="Wei Lin Tan" className="h-7 w-7 text-[10px]" />
         <div className="min-w-0">
-          <p className="text-xs font-semibold">Anisah Faradila</p>
+          <p className="text-xs font-semibold">Wei Lin Tan</p>
           <p className="text-[10px]" style={{ color: "var(--muted)" }}>
             Payslip · November 2026
           </p>
@@ -159,9 +159,9 @@ export function PayrollDemo() {
       </div>
       <div className="mt-2.5 grid gap-1">
         <Field i={0} start={500} label="Basic pay" value="$6,200.00" />
-        <Field i={1} start={500} label="Claims" value="+$48.20" />
+        <Field i={1} start={500} label="Claims" value="+$222.20" />
         <Field i={2} start={500} label="Employee CPF, 20%" value="−$1,240.00" />
-        <Field i={3} start={500} label="Net pay" value="$5,008.20" />
+        <Field i={3} start={500} label="Net pay" value="$5,182.20" />
       </div>
       <Badge delay={2200} ai={false}>
         CPF worked out for all 24 people

@@ -557,15 +557,8 @@ export const AI_FEATURES = [
   },
 ] as const;
 
-/**
- * The real screens behind the home hero's flashes. Projects and Accounting are
- * drawn instead (app-screens.tsx), because their AI work lands inside the page.
- */
-export const HERO_SHOTS = {
-  payroll: { src: `${HR}/payroll-run.png`, w: 2248, h: 1770, alt: "Running payroll in Lead Mighty HRMS" },
-  leave: { src: `${HR}/leave-calendar.png`, w: 2248, h: 2082, alt: "A month of leave across the company on one calendar" },
-  claims: { src: `${HR}/claims-admin.png`, w: 2248, h: 1550, alt: "Expense claims awaiting review" },
-} satisfies Record<string, Shot>;
+/** The film behind the hero's "Watch video", on the Lead Mighty channel. */
+export const HERO_VIDEO = { youtubeId: "IK_zUNxBHS0", title: "Mighty Systems For Your Business: Lead Mighty" };
 
 export type Product = {
   slug: "hrms" | "accounting" | "help-desk" | "business";
