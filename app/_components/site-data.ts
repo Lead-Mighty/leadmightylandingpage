@@ -68,10 +68,12 @@ export const FOUNDER = {
 /* ── Customers ───────────────────────────────────────────────────────── */
 
 // Named by the owner as customers, 2026-12-20. Some run the HRMS, some a
-// website we built; the strip says only that they work with us.
+// website we built; the strip says only that they work with us. The order is
+// the owner's.
 export type Customer = {
   name: string;
-  logo: Shot;
+  /** Absent when we hold no logo of theirs: the row sets the name in type. */
+  logo?: Shot;
   /** How the logo sits in the row: a wordmark, or a round or square badge. */
   shape: "wordmark" | "round" | "square" | "tall";
 };
@@ -79,9 +81,14 @@ export type Customer = {
 export const CUSTOMERS: Customer[] = [
   { name: "Wizlearn Technologies", shape: "wordmark", logo: { src: "/customers/wizlearn.png", w: 192, h: 50, alt: "Wizlearn Technologies" } },
   { name: "Deye", shape: "wordmark", logo: { src: "/customers/deye.png", w: 600, h: 239, alt: "Deye" } },
+  // Mark and name as wittis.pages.dev sets them in its header.
+  { name: "Wittis", shape: "wordmark", logo: { src: "/customers/wittis.png", w: 555, h: 112, alt: "Wittis" } },
+  // No logo found in public (pave.com.sg and pave.org.sg are other companies).
+  { name: "PAVE Education", shape: "wordmark" },
   { name: "Muscle Prep", shape: "round", logo: { src: "/customers/muscle-prep.jpg", w: 150, h: 150, alt: "Muscle Prep" } },
   { name: "Huggie Buddies", shape: "tall", logo: { src: "/customers/huggie-buddies.png", w: 173, h: 263, alt: "Huggie Buddies" } },
   { name: "Ministry of Spud", shape: "square", logo: { src: "/customers/ministry-of-spud.jpg", w: 320, h: 320, alt: "Ministry of Spud" } },
+  { name: "Manjapot", shape: "round", logo: { src: "/customers/manjapot.jpg", w: 320, h: 320, alt: "Manjapot" } },
 ];
 
 /** One customer's payroll, before and after, in the owner's figures. */

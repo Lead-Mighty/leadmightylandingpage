@@ -29,13 +29,17 @@ export function CustomersStrip() {
           <ul className="flex flex-wrap items-center gap-x-8 gap-y-5 md:gap-x-10 lg:flex-1 lg:justify-end">
             {CUSTOMERS.map((c) => (
               <li key={c.name}>
-                <Image
-                  src={c.logo.src}
-                  alt={c.logo.alt}
-                  width={c.logo.w}
-                  height={c.logo.h}
-                  className={`${LOGO_SIZE[c.shape]} w-auto`}
-                />
+                {c.logo ? (
+                  <Image
+                    src={c.logo.src}
+                    alt={c.logo.alt}
+                    width={c.logo.w}
+                    height={c.logo.h}
+                    className={`${LOGO_SIZE[c.shape]} w-auto`}
+                  />
+                ) : (
+                  <span className="lm-h3 whitespace-nowrap text-[1.2rem] md:text-[1.3rem]">{c.name}</span>
+                )}
               </li>
             ))}
             <li className="text-[0.95rem] font-medium" style={{ color: "var(--muted)" }}>
