@@ -14,23 +14,22 @@ import { LEGAL, SECURITY_FACTS } from "./site-data";
 
 type FactKey = (typeof SECURITY_FACTS)[number]["key"];
 
-/** Each safeguard's icon and colour: a firewall for isolation, a lock for encryption. */
-const FACT_ICONS: Record<FactKey, { Icon: LucideIcon; color: string }> = {
-  isolation: { Icon: BrickWallFire, color: "#c2410c" },
-  permissions: { Icon: KeyRound, color: "#a16207" },
-  encryption: { Icon: LockKeyhole, color: "var(--green)" },
-  backups: { Icon: DatabaseBackup, color: "var(--blue)" },
-  audit: { Icon: FileClock, color: "#4338ca" },
-  pdpa: { Icon: Scale, color: "#0e7490" },
-  staff: { Icon: Fingerprint, color: "var(--rose)" },
-  deployment: { Icon: ServerCog, color: "#334155" },
+/** Each safeguard's icon: a firewall for isolation, a lock for encryption. */
+const FACT_ICONS: Record<FactKey, LucideIcon> = {
+  isolation: BrickWallFire,
+  permissions: KeyRound,
+  encryption: LockKeyhole,
+  backups: DatabaseBackup,
+  audit: FileClock,
+  pdpa: Scale,
+  staff: Fingerprint,
+  deployment: ServerCog,
 };
 
 /**
  * The question a small company asks before handing over its data: is it safe?
- * Each line comes from the legal security page, with an icon in its own
- * colour, four across on a wide screen so the whole section fits one laptop
- * screen.
+ * Each line comes from the legal security page, with an icon apiece, four
+ * across on a wide screen so the whole section fits one laptop screen.
  */
 export function TrustSection() {
   return (
@@ -59,10 +58,10 @@ export function TrustSection() {
 }
 
 function FactIcon({ fact }: { fact: FactKey }) {
-  const { Icon, color } = FACT_ICONS[fact];
+  const Icon = FACT_ICONS[fact];
   return (
-    <span className="lm-fact-icon" style={{ ["--ic" as string]: color }} aria-hidden>
-      <Icon className="h-[1.3rem] w-[1.3rem]" strokeWidth={1.9} />
+    <span className="lm-fact-icon" aria-hidden>
+      <Icon className="h-[1.3rem] w-[1.3rem]" strokeWidth={1.75} />
     </span>
   );
 }
