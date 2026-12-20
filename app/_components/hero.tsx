@@ -9,15 +9,9 @@ export function Hero() {
     <section className="lm-hero relative overflow-hidden pt-[5.5rem] pb-14 md:pt-36 md:pb-28">
       <div className="lm-container grid items-center gap-8 md:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-8">
         <div className="lm-rise">
-          <Link href="#hrms" className="lm-news">
-            <span className="md:hidden">New: an AI assistant in the HRMS</span>
-            <span className="hidden md:inline">New: an AI assistant in Lead Mighty HRMS</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-
           {/* On a phone the headline is sized so "For Your Business" holds one
               line at any width: three lines, always broken in the same places. */}
-          <h1 className="lm-display mt-5 text-[clamp(2.1rem,calc(12vw_-_0.25rem),2.6rem)] md:mt-7 md:text-[clamp(2.6rem,4.95vw,4.5rem)]">
+          <h1 className="lm-display text-[clamp(2.1rem,calc(12vw_-_0.25rem),2.6rem)] md:text-[clamp(2.6rem,4.95vw,4.5rem)]">
             Mighty Systems <br className="md:hidden" />
             For Your Business{" "}
             <br></br>

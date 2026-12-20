@@ -73,7 +73,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
             {p.slug === "hrms" ? (
-              <HeroScene className="lg:max-w-none" />
+              <HeroScene className="lg:max-w-none" only={["payroll", "leave", "claims", "projects"]} />
             ) : (
               <ProductScene kind={p.slug} shot={p.hero} url={`hr.leadmighty.com/${path}`} className="lg:max-w-none" />
             )}

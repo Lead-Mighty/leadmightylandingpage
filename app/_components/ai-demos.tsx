@@ -1,4 +1,5 @@
 import { Check, FileSpreadsheet, Mic, Sparkles } from "lucide-react";
+import { BANK_LINES, Face, linesMatched } from "./app-screens";
 
 /*
  * Small animated re-enactments of the HRMS's AI features. They are drawn, not
@@ -8,9 +9,9 @@ import { Check, FileSpreadsheet, Mic, Sparkles } from "lucide-react";
  * remounts the card (give it a new `key`).
  */
 
-function Field({ label, value, i }: { label: string; value: string; i: number }) {
+function Field({ label, value, i, start = 900 }: { label: string; value: string; i: number; start?: number }) {
   return (
-    <div className="lm-ai-field" style={{ animationDelay: `${900 + i * 380}ms` }}>
+    <div className="lm-ai-field" style={{ animationDelay: `${start + i * 380}ms` }}>
       <span style={{ color: "var(--muted)" }}>{label}</span>
       <span className="font-medium" style={{ color: "var(--ink)" }}>
         {value}
@@ -19,10 +20,21 @@ function Field({ label, value, i }: { label: string; value: string; i: number })
   );
 }
 
-function Badge({ children, delay }: { children: React.ReactNode; delay: number }) {
+/** A note under a demo; only the AI's own work wears the sparkle. */
+function Badge({ children, delay, ai = true }: { children: React.ReactNode; delay: number; ai?: boolean }) {
   return (
-    <span className="lm-ai-badge" style={{ animationDelay: `${delay}ms` }}>
-      <Sparkles className="h-3 w-3" /> {children}
+    <span className="lm-ai-badge" style={{ animationDelay: `${delay}ms`, ...(ai ? null : { ["--badge" as string]: "var(--blue)" }) }}>
+      {ai ? <Sparkles className="h-3 w-3" /> : <Check className="h-3 w-3" />} {children}
+    </span>
+  );
+}
+
+function Wave({ bars = 18 }: { bars?: number }) {
+  return (
+    <span className="lm-wave" aria-hidden>
+      {Array.from({ length: bars }, (_, i) => (
+        <i key={i} style={{ animationDelay: `${(i * 97) % 600}ms` }} />
+      ))}
     </span>
   );
 }
@@ -70,11 +82,7 @@ export function VoiceTaskDemo() {
         <span className="lm-mic">
           <Mic className="h-3.5 w-3.5" />
         </span>
-        <span className="lm-wave" aria-hidden>
-          {Array.from({ length: 18 }, (_, i) => (
-            <i key={i} style={{ animationDelay: `${(i * 97) % 600}ms` }} />
-          ))}
-        </span>
+        <Wave />
       </div>
       <p className="lm-ai-quote mt-2.5 text-[11px] italic" style={{ color: "var(--ink-2)" }}>
         &ldquo;Remind Serena to send the November payslips by Friday.&rdquo;
@@ -132,6 +140,104 @@ export function ImportDemo() {
         </div>
       </div>
       <Badge delay={2600}>Columns mapped by AI</Badge>
+    </div>
+  );
+}
+
+/** One payslip of the run, worked out: the claim from the receipt rides along. */
+export function PayrollDemo() {
+  return (
+    <div>
+      <div className="flex items-center gap-2">
+        <Face name="Anisah Faradila" className="h-7 w-7 text-[10px]" />
+        <div className="min-w-0">
+          <p className="text-xs font-semibold">Anisah Faradila</p>
+          <p className="text-[10px]" style={{ color: "var(--muted)" }}>
+            Payslip · November 2026
+          </p>
+        </div>
+      </div>
+      <div className="mt-2.5 grid gap-1">
+        <Field i={0} start={500} label="Basic pay" value="$6,200.00" />
+        <Field i={1} start={500} label="Claims" value="+$48.20" />
+        <Field i={2} start={500} label="Employee CPF, 20%" value="−$1,240.00" />
+        <Field i={3} start={500} label="Net pay" value="$5,008.20" />
+      </div>
+      <Badge delay={2200} ai={false}>
+        CPF worked out for all 24 people
+      </Badge>
+    </div>
+  );
+}
+
+/** Leave asked for out loud: the form fills, it's read back, a spoken yes sends it. */
+export function LeaveVoiceDemo() {
+  return (
+    <div>
+      <div className="flex items-center gap-2.5">
+        <span className="lm-mic">
+          <Mic className="h-3.5 w-3.5" />
+        </span>
+        <Wave />
+      </div>
+      <p className="lm-ai-quote mt-2.5 text-[11px] italic" style={{ color: "var(--ink-2)" }}>
+        &ldquo;Take Friday the 11th off. Annual leave.&rdquo;
+      </p>
+      <div className="mt-2.5 grid gap-1">
+        <Field i={0} start={1700} label="Leave type" value="Annual leave" />
+        <Field i={1} start={1700} label="Date" value="Fri, 11 Dec 2026" />
+        <Field i={2} start={1700} label="Days" value="1" />
+        <Field i={3} start={1700} label="Balance after" value="11 days" />
+      </div>
+      <p className="lm-said" style={{ animationDelay: "5300ms" }}>
+        <Mic className="h-3 w-3" /> &ldquo;Yes.&rdquo;
+      </p>
+      <Badge delay={6100}>Submitted on your spoken yes</Badge>
+    </div>
+  );
+}
+
+const STATEMENT_COLUMNS = [
+  ["Transaction Date", "Date"],
+  ["Reference", "Description"],
+  ["Debit Amount", "Money out"],
+  ["Credit Amount", "Money in"],
+];
+
+/** A bank's own CSV, its columns read by AI; the lines then match on the page behind. */
+export function StatementDemo({ t }: { t: number }) {
+  const matched = linesMatched(t);
+  return (
+    <div>
+      <p className="flex items-center gap-2 text-xs font-semibold">
+        <FileSpreadsheet className="h-4 w-4" style={{ color: "var(--green)" }} />
+        DBS-November-2026.csv
+      </p>
+      <div className="mt-2.5 grid gap-1">
+        {STATEMENT_COLUMNS.map(([from, to], i) => (
+          <div key={from} className="lm-ai-field" style={{ animationDelay: `${400 + i * 300}ms` }}>
+            <span className="lm-num text-[10px]" style={{ color: "var(--muted)" }}>
+              {from}
+            </span>
+            <span className="flex items-center gap-1 font-medium" style={{ color: "var(--ink)" }}>
+              <span style={{ color: "var(--muted-2)" }}>→</span> {to}
+              <Check className="h-3 w-3" style={{ color: "var(--green)" }} />
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3">
+        <div className="flex justify-between text-[10px]" style={{ color: "var(--muted)" }}>
+          <span>Lines matched to the books</span>
+          <span className="lm-num">
+            {matched} of {BANK_LINES.length}
+          </span>
+        </div>
+        <div className="lm-bar lm-bar-live mt-1">
+          <i style={{ width: `${(matched / BANK_LINES.length) * 100}%` }} />
+        </div>
+      </div>
+      <Badge delay={1700}>Columns read by AI</Badge>
     </div>
   );
 }

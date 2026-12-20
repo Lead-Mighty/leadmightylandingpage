@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeftRight, ArrowRight } from "lucide-react";
 import { FEATURE_ICONS } from "./module-icons";
+import { BankRecScreen } from "./app-screens";
 import { Screen } from "./screen";
 import { PRODUCT_BY_SLUG, money } from "./site-data";
 
@@ -106,12 +107,28 @@ export function SuiteTabs() {
                   </Link>
                 </div>
               </div>
-              <Screen
-                className="max-md:hidden"
-                shot={p.hero}
-                url={`hr.leadmighty.com/${p.slug === "help-desk" ? "desk" : p.slug}`}
-                sizes="(min-width: 1024px) 55vw, 100vw"
-              />
+              {p.slug === "accounting" ? (
+                // Drawn, finished: the reconciliation the home hero plays.
+                <figure className="lm-screen max-md:hidden">
+                  <div className="lm-screen-bar" aria-hidden>
+                    <i />
+                    <i />
+                    <i />
+                    <span>hr.leadmighty.com/accounting/banking</span>
+                  </div>
+                  <div className="aspect-[4/3]">
+                    <BankRecScreen t={Infinity} />
+                  </div>
+                  <figcaption className="sr-only">A bank statement with every line matched to the books, ready to reconcile</figcaption>
+                </figure>
+              ) : (
+                <Screen
+                  className="max-md:hidden"
+                  shot={p.hero}
+                  url={`hr.leadmighty.com/${p.slug === "help-desk" ? "desk" : p.slug}`}
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                />
+              )}
             </div>
 
             <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 md:gap-x-10 md:gap-y-6 lg:grid-cols-3">

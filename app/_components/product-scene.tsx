@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { PhoneIncoming, RefreshCw, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BankRecScreen } from "./app-screens";
 import { useReducedMotion } from "./use-reduced-motion";
 import type { Shot } from "./site-data";
 
@@ -237,7 +238,13 @@ export function ProductScene({ kind, shot, url, className }: { kind: "accounting
           <i />
           <span>{url}</span>
         </div>
-        <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(min-width: 1024px) 40rem, 88vw" priority className="block h-auto w-full" />
+        {kind === "accounting" ? (
+          <div className="aspect-[4/3]">
+            <BankRecScreen t={Infinity} />
+          </div>
+        ) : (
+          <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(min-width: 1024px) 40rem, 88vw" priority className="block h-auto w-full" />
+        )}
       </div>
 
       <div className="lm-float-card absolute top-[28%] right-[-2%] hidden w-[56%] sm:block">

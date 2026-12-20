@@ -557,6 +557,16 @@ export const AI_FEATURES = [
   },
 ] as const;
 
+/**
+ * The real screens behind the home hero's flashes. Projects and Accounting are
+ * drawn instead (app-screens.tsx), because their AI work lands inside the page.
+ */
+export const HERO_SHOTS = {
+  payroll: { src: `${HR}/payroll-run.png`, w: 2248, h: 1770, alt: "Running payroll in Lead Mighty HRMS" },
+  leave: { src: `${HR}/leave-calendar.png`, w: 2248, h: 2082, alt: "A month of leave across the company on one calendar" },
+  claims: { src: `${HR}/claims-admin.png`, w: 2248, h: 1550, alt: "Expense claims awaiting review" },
+} satisfies Record<string, Shot>;
+
 export type Product = {
   slug: "hrms" | "accounting" | "help-desk" | "business";
   name: string;
@@ -647,7 +657,7 @@ export const PRODUCTS: Product[] = [
     price: { amount: ACCOUNTING_PRICE, unit: "per company, per month" },
     accent: "var(--green)",
     signUp: signUpFor("accounting"),
-    hero: { src: `${ACC}/payables.png`, w: 2248, h: 1598, alt: "Bills to pay, with CPF and claims posted from the HRMS" },
+    hero: { src: `${ACC}/chart.png`, w: 2248, h: 1598, alt: "Chart of accounts" },
     points: ["Payroll and claims post themselves", "GST returns from the ledger", "Xero integration included"],
     tab: {
       brief:

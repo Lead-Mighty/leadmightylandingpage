@@ -1000,27 +1000,6 @@
 
     /* ── Hero ──────────────────────────────────────────────────────────────── */
 
-  /* The news line above the headline: a link, with the AI's dot. */
-  .lm-news {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--ink-2);
-    transition: color 150ms;
-  }
-  .lm-news::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--violet);
-  }
-  .lm-news:hover {
-    color: var(--ink);
-  }
-
   /* The starting price: brand blue, with a marker stroke that draws itself in. */
   .lm-dollar {
     position: relative;
@@ -1102,6 +1081,485 @@
     box-shadow:
       0 1px 2px rgb(14 26 58 / 0.06),
       0 24px 50px -20px rgb(14 26 58 / 0.4);
+  }
+
+  /* The window's view: every flash's screen stacked, the current one shown. */
+  .lm-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--panel);
+  }
+  .lm-stage-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.02);
+    transform-origin: 0 0;
+    transition:
+      opacity 500ms ease,
+      transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-stage-layer[data-on="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .lm-url {
+    animation: lm-beat-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .lm-assistant {
+    transition: opacity 300ms;
+  }
+  .lm-assistant[data-away="true"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Under the scene: one segment per flash, the playing one filling up in its
+     product's colour. Each is a button that jumps there. */
+  .lm-rail {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .lm-rail-item {
+    padding: 0.35rem 0 0.15rem;
+    border-radius: 6px;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 150ms;
+  }
+  .lm-rail-item:hover,
+  .lm-rail-item[aria-pressed="true"] {
+    color: var(--ink);
+  }
+  .lm-rail-item:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+  .lm-rail-bar {
+    display: block;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .lm-rail-item[aria-pressed="true"] .lm-rail-bar {
+    background: color-mix(in oklab, var(--rc) 16%, var(--line));
+  }
+  .lm-rail-bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--rc, var(--blue));
+  }
+  .lm-rail-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.55rem;
+    white-space: nowrap;
+  }
+  .lm-rail-item[aria-pressed="true"] svg {
+    color: var(--rc);
+  }
+  /* A small phone sizes each segment to its word, so "Accounting" fits. */
+  @media (max-width: 639px) {
+    .lm-rail {
+      grid-template-columns: repeat(var(--n), auto);
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .lm-rail-item {
+      font-size: 0.75rem;
+    }
+  }
+
+  /* The person's own words back to the assistant, after the readback. */
+  .lm-said {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    width: fit-content;
+    margin: 0.55rem 0 0 auto;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px 999px 4px 999px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--violet);
+    animation: lm-beat-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* A person without a photo: initials on a tint. */
+  .lm-face {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.1em;
+    height: 2.1em;
+    border-radius: 50%;
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Drawn app screens (app-screens.tsx) ────────────────────────────────
+     The app's own layout, sized in em off the frame's width so the whole
+     page scales like a screenshot would. */
+
+  .lm-app {
+    container-type: inline-size;
+    height: 100%;
+    overflow: hidden;
+    background: var(--panel);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+  .lm-app-in {
+    font-size: 1.6cqw;
+    line-height: 1.35;
+    padding: 2.2em 2.4em;
+  }
+  .lm-app-h1 {
+    font-size: 2em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .lm-app-sub {
+    margin-top: 0.35em;
+    font-size: 1.05em;
+    color: var(--muted);
+  }
+  .lm-app-muted {
+    color: var(--muted);
+  }
+  .lm-app-mark {
+    display: grid;
+    place-items: center;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 0.7em;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: #7c3aed;
+    background: #f3e8ff;
+  }
+  .lm-app-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.4em 0.75em;
+    border: 1px solid var(--line);
+    border-radius: 0.55em;
+    font-size: 0.95em;
+    background: var(--panel);
+    box-shadow: 0 1px 1px rgb(14 26 58 / 0.04);
+  }
+  .lm-app-tabs {
+    display: inline-flex;
+    gap: 0.15em;
+    padding: 0.25em;
+    border-radius: 0.7em;
+    font-size: 0.95em;
+    background: #f1f3f8;
+  }
+  .lm-app-tabs > span {
+    padding: 0.35em 0.85em;
+    border-radius: 0.5em;
+    color: var(--ink-2);
+  }
+  .lm-app-tabs > span[data-on] {
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--panel);
+    box-shadow: 0 1px 2px rgb(14 26 58 / 0.08);
+  }
+  .lm-app-tabs b {
+    margin-left: 0.4em;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .lm-app-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.45em 0.9em;
+    border-radius: 0.55em;
+    white-space: nowrap;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: #fff;
+    background: var(--blue);
+    transition:
+      color 300ms,
+      background 300ms,
+      box-shadow 300ms;
+  }
+  .lm-app-btn[data-ready="false"] {
+    color: var(--muted-2);
+    background: #eef1f6;
+  }
+  .lm-app-btn[data-ready="true"] {
+    box-shadow: 0 0 0 0.3em color-mix(in oklab, var(--blue) 16%, transparent);
+  }
+  .lm-app-progress {
+    display: grid;
+    gap: 0.4em;
+    min-width: 11em;
+    font-size: 0.9em;
+    color: var(--muted);
+  }
+  .lm-app-progress b {
+    margin-left: 0.4em;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .lm-app-progress > i {
+    display: block;
+    height: 0.35em;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .lm-app-progress > i > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #a855f7;
+  }
+  .lm-faces {
+    display: inline-flex;
+  }
+  .lm-faces .lm-face {
+    box-shadow: 0 0 0 0.18em var(--panel);
+  }
+  .lm-faces .lm-face + .lm-face {
+    margin-left: -0.5em;
+  }
+
+  /* Projects board. Cards carry their own bottom margin (not a gap) so the
+     empty slot at the top of To do takes no room until the task arrives. */
+  .lm-kb {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.9em;
+  }
+  .lm-kb-col {
+    padding: 0.75em 0.75em 0.15em;
+    border-radius: 0.9em;
+    background: #f5f6f9;
+  }
+  .lm-kb-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    margin: 0.1em 0.2em 0.7em;
+    font-weight: 600;
+  }
+  .lm-kb-head i {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+  }
+  .lm-kb-head span {
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .lm-kb-card {
+    margin-bottom: 0.6em;
+    padding: 0.7em 0.8em;
+    border: 1px solid var(--line);
+    border-radius: 0.7em;
+    background: var(--panel);
+    box-shadow: 0 1px 2px rgb(14 26 58 / 0.05);
+  }
+  .lm-kb-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.15em 0.45em;
+    border-radius: 0.35em;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--lc);
+    background: color-mix(in oklab, var(--lc) 10%, var(--panel));
+  }
+  .lm-kb-label i {
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: var(--lc);
+  }
+  .lm-kb-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35em;
+    margin-top: 0.45em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .lm-kb-title[data-done="true"] {
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .lm-kb-tick {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+    margin-top: 0.05em;
+    color: var(--green);
+  }
+  .lm-kb-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    margin-top: 0.55em;
+    font-size: 0.82em;
+    color: var(--muted);
+  }
+  .lm-kb-key {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  .lm-kb-slot {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-kb-slot[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .lm-kb-slot > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .lm-kb-new {
+    opacity: 0;
+    transform: translateX(3em) rotate(2deg);
+    transition:
+      opacity 450ms 120ms,
+      transform 700ms 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-kb-slot[data-open="true"] .lm-kb-new {
+    opacity: 1;
+    transform: none;
+  }
+  .lm-app[data-live="true"] .lm-kb-slot[data-open="true"] .lm-kb-new {
+    animation: lm-kb-arrive 2600ms 300ms ease-out both;
+  }
+  @keyframes lm-kb-arrive {
+    from {
+      border-color: var(--violet);
+      background: color-mix(in oklab, var(--violet) 9%, var(--panel));
+    }
+    60% {
+      border-color: color-mix(in oklab, var(--violet) 55%, var(--line));
+    }
+    to {
+      border-color: var(--line);
+      background: var(--panel);
+    }
+  }
+
+  /* Bank reconciliation: the summary, then the statement's lines. */
+  .lm-br-sum {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.8fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1em;
+    padding: 0.9em 1.1em;
+    border: 1px solid var(--line);
+    border-radius: 0.8em;
+  }
+  .lm-br-sum > div {
+    display: grid;
+    gap: 0.15em;
+    min-width: 0;
+  }
+  .lm-br-sum > div > span {
+    font-size: 0.82em;
+    color: var(--muted);
+  }
+  .lm-br-sum > div > b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.2em;
+    font-weight: 600;
+    transition: color 300ms;
+  }
+  .lm-br-sum > div > b[data-zero="true"] {
+    color: var(--green);
+  }
+  .lm-br-sum > div > small {
+    font-size: 0.8em;
+    color: var(--muted);
+  }
+  .lm-br-table {
+    border: 1px solid var(--line);
+    border-radius: 0.8em;
+    overflow: hidden;
+  }
+  .lm-br-row {
+    display: grid;
+    grid-template-columns: 6.4em minmax(0, 1fr) 7.6em 14.5em;
+    align-items: center;
+    gap: 1em;
+    padding: 0.6em 1em;
+    border-top: 1px solid var(--line);
+    font-size: 0.95em;
+    transition: background 300ms;
+  }
+  .lm-br-headrow {
+    border-top: 0;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--muted);
+    background: #f8f9fb;
+  }
+  .lm-br-row[data-state="now"] {
+    background: color-mix(in oklab, var(--violet) 6%, var(--panel));
+  }
+  .lm-br-row [data-in="true"] {
+    color: var(--green);
+  }
+  .lm-br-match {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0.2em 0.6em;
+    border: 1px dashed var(--line-2);
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--muted-2);
+    transition:
+      color 300ms,
+      background 300ms,
+      border-color 300ms;
+  }
+  .lm-br-match[data-state="now"] {
+    border-style: solid;
+    border-color: color-mix(in oklab, var(--violet) 35%, transparent);
+    color: var(--violet);
+    background: color-mix(in oklab, var(--violet) 8%, var(--panel));
+  }
+  .lm-br-match[data-state="done"] {
+    border-style: solid;
+    border-color: transparent;
+    color: var(--green);
+    background: color-mix(in oklab, var(--green) 10%, var(--panel));
+  }
+  .lm-app[data-live="true"] .lm-br-match[data-state="done"] {
+    animation: lm-beat-in 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @keyframes lm-beat-in {
@@ -1324,6 +1782,12 @@
     to {
       width: 100%;
     }
+  }
+  /* A bar the page moves itself, as lines match. */
+  .lm-bar-live i {
+    animation: none;
+    background: var(--green);
+    transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .lm-ai-tile {
