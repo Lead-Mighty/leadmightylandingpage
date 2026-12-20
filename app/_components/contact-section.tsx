@@ -4,7 +4,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 import { CONTACT, LEGAL, PRODUCTS, SETUP_DAYS, TRIAL_DAYS, TRIAL_SEATS, WEBSITE_ENQUIRY, whatsappTo } from "./site-data";
@@ -37,11 +37,11 @@ function toMessage(v: FormValues, website: boolean) {
     .join("\n");
 }
 
-// What happens after someone gets in touch, in order.
+// What happens after someone gets in touch, in order: a line each.
 const STEPS = [
-  { name: "You message us", line: "Send this form to us on WhatsApp, or just say hi." },
-  { name: "We set up your company", line: `Offices, leave policies and pay items, within ${SETUP_DAYS} working days.` },
-  { name: "You bring your staff list", line: "Drop in your spreadsheet, and AI maps the columns to employees, leave and payroll history." },
+  "Message us on WhatsApp",
+  `Set up within ${SETUP_DAYS} working days`,
+  "Bring your staff list, AI maps it in",
 ];
 
 /**
@@ -112,38 +112,34 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
 
   return (
     <section id="contact" className="lm-section lm-rule">
-      <div className="lm-container grid gap-12 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-20">
+      <div className="lm-container grid gap-10 lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start lg:gap-16">
         <div>
           {forWebsite ? (
             <>
-              <h2 className="lm-h2 mt-4">Tell us about your business</h2>
-              <p className="lm-lead mt-5">We&apos;ll reply within one working day with a quote.</p>
+              <h2 className="lm-h2">Tell us about your business</h2>
+              <p className="lm-lead mt-3">We&apos;ll reply within one working day with a quote.</p>
             </>
           ) : (
             <>
-              <h2 className="lm-h2 mt-4">Get started</h2>
-              <p className="lm-lead mt-5">
-                Try Lead Mighty free for {TRIAL_DAYS} days, for up to {TRIAL_SEATS} people. We set it up for you, and
-                reply within one working day.
+              <h2 className="lm-h2">Get started</h2>
+              <p className="lm-lead mt-3">
+                Try Lead Mighty free for {TRIAL_DAYS} days, for up to {TRIAL_SEATS} people. We reply within a working day.
               </p>
-              <ol className="mt-7 grid gap-4">
+              <ol className="mt-6 grid gap-3">
                 {STEPS.map((step, i) => (
-                  <li key={step.name} className="flex items-start gap-3.5">
+                  <li key={step} className="flex items-center gap-3 text-[0.95rem]" style={{ color: "var(--ink-2)" }}>
                     <span className="lm-step-num" aria-hidden>
                       {i + 1}
                     </span>
-                    <span>
-                      <span className="block font-semibold">{step.name}</span>
-                      <span className="mt-0.5 block text-[0.95rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                        {step.line}
-                      </span>
-                    </span>
+                    {step}
                   </li>
                 ))}
               </ol>
             </>
           )}
-          <a href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="lm-wa mt-8">
+
+          {/* On a phone WhatsApp leads, and the form waits behind a button. */}
+          <a href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="lm-wa mt-7 md:hidden">
             <span className="lm-wa-icon">
               <WhatsAppIcon className="h-6 w-6" />
             </span>
@@ -157,22 +153,29 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
             <ArrowUpRight className="h-5 w-5 flex-none" style={{ color: "var(--muted)" }} />
           </a>
 
-          <ul className="mt-6 grid gap-3 text-sm font-medium">
+          <ul className="mt-7 grid gap-2.5 border-t pt-6 text-sm font-medium" style={{ borderColor: "var(--line-2)" }}>
+            <li className="max-md:hidden">
+              <a
+                href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 hover:text-[color:var(--blue)]"
+              >
+                <span style={{ color: "#25d366" }}>
+                  <WhatsAppIcon className="h-4 w-4" />
+                </span>
+                WhatsApp {CONTACT.phone}
+              </a>
+            </li>
             <li>
               <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2.5 hover:text-[color:var(--blue)]">
                 <Mail className="h-4 w-4" style={{ color: "var(--blue)" }} />
                 {CONTACT.email}
               </a>
             </li>
-            <li>
-              <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2.5 hover:text-[color:var(--blue)]">
-                <Phone className="h-4 w-4" style={{ color: "var(--blue)" }} />
-                {CONTACT.phone}
-              </a>
-            </li>
           </ul>
 
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          <div className="mt-4 flex flex-wrap gap-2">
             <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="lm-social" aria-label={`Instagram ${CONTACT.instagram.handle}`}>
               <InstagramIcon className="h-[18px] w-[18px]" />
               {CONTACT.instagram.handle}

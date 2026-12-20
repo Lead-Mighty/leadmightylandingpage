@@ -119,46 +119,37 @@ export const SECURITY_FACTS = [
 ];
 
 /**
- * The providers Lead Mighty runs on, with the certifications EACH OF THEM holds.
- * They are the providers', not ours, and the page says so beside them: never
- * show these as badges of our own. Each was checked on that provider's own
- * security page on PROVIDERS_CHECKED; `href` is that page.
+ * Lead Mighty sits inside Wizlearn Technologies' audits, so Wizlearn's
+ * certifications cover it (the owner's word, 2026-12-20; the page says
+ * "partnered with", the owner's choice). The badges
+ * are Wizlearn's, from its certifiers; the page says whose they are. If either
+ * lapses or its scope changes, take the card down.
  */
-export const PROVIDERS_CHECKED = "20 Dec 2026";
-export type ProviderKey = "convex" | "vercel" | "cloudflare" | "clerk";
-export const PROVIDERS: { key: ProviderKey; name: string; role: string; holds: string[]; href: string }[] = [
-  { key: "convex", name: "Convex", role: "Database", holds: ["SOC 2 Type II", "HIPAA", "GDPR"], href: "https://www.convex.dev/security" },
-  { key: "vercel", name: "Vercel", role: "App hosting", holds: ["SOC 2 Type II", "ISO 27001", "PCI DSS"], href: "https://vercel.com/security" },
+export const PARENT_COMPANY = "Wizlearn Technologies";
+export type Certification = {
+  key: "iso" | "soc2";
+  title: string;
+  badge: Shot;
+  /** A standard per line, its number in bold, or one line saying what it is. */
+  standards?: { code: string; what: string }[];
+  what?: string;
+};
+export const CERTIFICATIONS: Certification[] = [
   {
-    key: "cloudflare",
-    name: "Cloudflare",
-    role: "File storage",
-    holds: ["SOC 2 Type II", "ISO 27001", "PCI DSS"],
-    href: "https://www.cloudflare.com/trust-hub/compliance-resources/",
+    key: "iso",
+    title: "ISO/IEC certifications",
+    badge: { src: "/certs/iso.png", w: 360, h: 360, alt: "TÜV SÜD certification mark for ISO 27001, ISO 27017 and ISO 27018" },
+    standards: [
+      { code: "27001", what: "Information security management" },
+      { code: "27017", what: "Cloud security controls" },
+      { code: "27018", what: "Personal data protection in public clouds" },
+    ],
   },
-  { key: "clerk", name: "Clerk", role: "Sign-in", holds: ["SOC 2 Type II"], href: "https://clerk.com/security" },
-];
-
-/**
- * The standards those providers hold, a card each on the home page; which
- * provider holds which is in `PROVIDERS[].holds` and on /legal/security.
- * `seal` is the two lines on the card's emblem, which is drawn for this site
- * and is never a standards body's own mark (those are licensed to audited
- * companies only).
- */
-export type StandardKey = "soc2" | "iso27001";
-export const STANDARDS: { key: StandardKey; title: string; seal: [string, string]; what: string }[] = [
   {
     key: "soc2",
     title: "SOC 2 Type II",
-    seal: ["SOC 2", "TYPE II"],
-    what: "An independent auditor's report on security, availability and confidentiality controls.",
-  },
-  {
-    key: "iso27001",
-    title: "ISO/IEC 27001",
-    seal: ["ISO", "27001"],
-    what: "The international standard for managing information security.",
+    badge: { src: "/certs/soc.png", w: 336, h: 336, alt: "AICPA SOC 2 for Service Organizations logo" },
+    what: "Independent auditor's report on service organisation controls.",
   },
 ];
 

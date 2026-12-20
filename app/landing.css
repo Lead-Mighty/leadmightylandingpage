@@ -1479,56 +1479,48 @@
     background: rgb(255 255 255 / 0.08);
   }
 
-  /* ── Custom websites: the sites we built, in a row that swipes ───────────
-     Each card is a laptop-and-phone pair (.lm-site, below); the row snaps a
-     card to its left edge, the last card is "and more". Arrows step it on a
-     computer; a phone swipes. */
+  /* ── Custom websites: the sites we built, drifting past on a loop ────────
+     The track holds the sites twice and slides left by one copy (half its
+     width, plus half a gap), so the second copy lands where the first began
+     and the loop has no seam. It stops under the pointer, so a laptop can be
+     looked at; under reduced motion it stands still and scrolls by hand. */
 
-  .lm-sites {
+  @keyframes lm-marquee {
+    to {
+      transform: translateX(calc(-50% - 0.75rem));
+    }
+  }
+  .lm-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+  }
+  .lm-marquee-track {
     display: flex;
     gap: 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 0;
-    padding-bottom: 0.75rem;
-    scrollbar-width: none;
+    width: max-content;
+    animation: lm-marquee var(--marquee-time, 60s) linear infinite;
   }
-  .lm-sites::-webkit-scrollbar {
-    display: none;
+  .lm-marquee:hover .lm-marquee-track,
+  .lm-marquee:focus-within .lm-marquee-track {
+    animation-play-state: paused;
   }
-  .lm-sites > li {
+  .lm-marquee-track > li {
     flex: none;
-    width: min(30rem, 84%);
-    scroll-snap-align: start;
+    width: min(30rem, 80vw);
   }
-  .lm-sites > .lm-sites-more {
-    width: min(19rem, 70%);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 1.75rem;
-    border: 1px dashed var(--line-2);
-    border-radius: var(--radius);
-    background: var(--panel);
-  }
-  .lm-arrow {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 999px;
-    border: 1px solid var(--line-2);
-    background: var(--panel);
-    color: var(--ink);
-    transition: border-color 120ms, opacity 120ms;
-  }
-  .lm-arrow:hover:not(:disabled) {
-    border-color: var(--ink-2);
-  }
-  .lm-arrow:disabled {
-    opacity: 0.35;
-    cursor: default;
+  @media (prefers-reduced-motion: reduce) {
+    .lm-marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .lm-marquee-track {
+      animation: none;
+    }
+    .lm-marquee-track > [aria-hidden="true"] {
+      display: none;
+    }
   }
 
   /* ── Websites: the sites we built, each on a laptop and an iPhone ────────
@@ -1814,54 +1806,22 @@
 
   /* ── Trust: a customer's result and who answers ───────────────────────── */
 
-  /* A standard the infrastructure is audited to: a white card, the emblem
-     beside its name. The card's colour lives in --sc. */
+  /* A certification: a white card, its certifier's badge beside its name. */
   .lm-standard {
-    --sc: var(--blue);
-    --sc-hi: color-mix(in oklab, var(--sc) 62%, #fff);
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    padding: 1.4rem 1.6rem;
+    gap: 1.75rem;
+    padding: 1.6rem 1.75rem;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 18px;
     box-shadow: var(--shadow);
   }
-  .lm-standard[data-standard="iso27001"] {
-    --sc: var(--green);
-  }
-  .lm-seal {
+  .lm-badge {
     flex: none;
-    width: 6.25rem;
-    height: 6.25rem;
-    filter: drop-shadow(0 6px 10px color-mix(in oklab, var(--sc) 28%, transparent));
-  }
-  .lm-seal-top {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 25px;
-    letter-spacing: -0.02em;
-    fill: #fff;
-  }
-  .lm-seal-bottom {
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
-    fill: #fff;
-  }
-  /* A provider named in running text: its own mark, then its name. */
-  .lm-holder {
-    font-weight: 600;
-    color: var(--ink);
-    white-space: nowrap;
-  }
-  /* Sits on the text's baseline like a letter, so commas after it line up. */
-  .lm-holder svg {
-    display: inline-block;
-    margin-right: 0.3em;
-    vertical-align: -0.14em;
+    width: 8.5rem;
+    height: 8.5rem;
+    object-fit: contain;
   }
   .lm-standard-title {
     font-family: var(--font-display);
@@ -1875,9 +1835,9 @@
       gap: 1rem;
       padding: 1.1rem 1.15rem;
     }
-    .lm-seal {
-      width: 4.75rem;
-      height: 4.75rem;
+    .lm-badge {
+      width: 5.5rem;
+      height: 5.5rem;
     }
   }
 
@@ -1916,12 +1876,12 @@
     display: grid;
     place-items: center;
     flex: none;
-    width: 1.9rem;
-    height: 1.9rem;
+    width: 1.6rem;
+    height: 1.6rem;
     border-radius: 50%;
     background: var(--blue);
     color: #fff;
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
