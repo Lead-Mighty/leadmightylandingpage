@@ -134,6 +134,45 @@ export const SECURITY_FACTS = [
   { name: "Your own deployment", line: "On Enterprise, a single-tenant copy on your own database and domain." },
 ];
 
+/**
+ * The providers Lead Mighty runs on, with the certifications EACH OF THEM holds.
+ * They are the providers', not ours, and the page says so beside them: never
+ * show these as badges of our own. Each was checked on that provider's own
+ * security page on PROVIDERS_CHECKED; `href` is that page.
+ */
+export const PROVIDERS_CHECKED = "20 Dec 2026";
+export type ProviderKey = "convex" | "vercel" | "cloudflare" | "clerk";
+export const PROVIDERS: { key: ProviderKey; name: string; role: string; holds: string[]; href: string }[] = [
+  { key: "convex", name: "Convex", role: "Database", holds: ["SOC 2 Type II", "HIPAA", "GDPR"], href: "https://www.convex.dev/security" },
+  { key: "vercel", name: "Vercel", role: "App hosting", holds: ["SOC 2 Type II", "ISO 27001", "PCI DSS"], href: "https://vercel.com/security" },
+  {
+    key: "cloudflare",
+    name: "Cloudflare",
+    role: "File storage",
+    holds: ["SOC 2 Type II", "ISO 27001", "PCI DSS"],
+    href: "https://www.cloudflare.com/trust-hub/compliance-resources/",
+  },
+  { key: "clerk", name: "Clerk", role: "Sign-in", holds: ["SOC 2 Type II"], href: "https://clerk.com/security" },
+];
+
+/**
+ * The standards those providers hold, one tile each on the home page, with the
+ * providers that hold it named under it. `key` matches `PROVIDERS[].holds`.
+ */
+export type StandardKey = "soc2" | "iso27001" | "pci" | "hipaa" | "gdpr";
+export const STANDARDS: { key: StandardKey; holds: string; mark: string; what: string }[] = [
+  { key: "soc2", holds: "SOC 2 Type II", mark: "SOC 2", what: "Type II audit" },
+  { key: "iso27001", holds: "ISO 27001", mark: "ISO 27001", what: "Information security" },
+  { key: "pci", holds: "PCI DSS", mark: "PCI DSS", what: "Card data security" },
+  { key: "hipaa", holds: "HIPAA", mark: "HIPAA", what: "Health data" },
+  { key: "gdpr", holds: "GDPR", mark: "GDPR", what: "EU data protection" },
+];
+
+/** Who holds a standard, in PROVIDERS order. */
+export function holdersOf(holds: string) {
+  return PROVIDERS.filter((p) => p.holds.includes(holds)).map((p) => p.name);
+}
+
 /** The legal pages live with the HRMS; both copies of the site link there. */
 export const LEGAL = {
   privacy: `${APP_URL}/legal/privacy`,

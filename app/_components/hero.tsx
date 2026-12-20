@@ -34,7 +34,7 @@ export function Hero() {
             <a href={SIGN_UP} className="lm-btn lm-btn-primary max-md:w-full max-md:py-3.5">
               Get a free month <ArrowRight className="h-4 w-4" />
             </a>
-            <Link href="#products" className="lm-btn lm-btn-ghost max-md:hidden">
+            <Link href="#hrms" className="lm-btn lm-btn-ghost max-md:hidden">
               See the products
             </Link>
           </div>

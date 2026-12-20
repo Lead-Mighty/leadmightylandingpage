@@ -38,7 +38,7 @@ export function SuiteTabs() {
     <section id="suite" className="lm-section lm-rule">
       <div className="lm-container">
         <div className="lm-reveal max-w-2xl">
-          <h2 className="lm-h2">And three more, on the same login.</h2>
+          <h2 className="lm-h2">The rest of your business, on the same system.</h2>
           <p className="lm-lead mt-4">Each works on its own, and shares one login and one bill with the HRMS.</p>
         </div>
 

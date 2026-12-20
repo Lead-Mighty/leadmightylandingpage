@@ -121,7 +121,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
               <ol className="mt-7 grid gap-4">
                 {STEPS.map((step, i) => (
                   <li key={step.name} className="flex items-start gap-3.5">
-                    <span className="lm-step" aria-hidden>
+                    <span className="lm-step-num" aria-hidden>
                       {i + 1}
                     </span>
                     <span>

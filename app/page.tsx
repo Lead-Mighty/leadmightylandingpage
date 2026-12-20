@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LandingNav } from "./_components/landing-nav";
 import { Hero } from "./_components/hero";
-import { SuiteSection } from "./_components/suite-section";
+import { StandardsSection } from "./_components/standards-section";
 import { ModuleExplorer } from "./_components/module-explorer";
 import { CustomersStrip } from "./_components/customers-strip";
 import { SuiteTabs } from "./_components/suite-tabs";
@@ -31,7 +31,7 @@ export default function LandingPage() {
       <main>
         <Hero />
         <CustomersStrip />
-        <SuiteSection />
+        <StandardsSection />
         <ModuleExplorer />
         <SuiteTabs />
         <PricingSection />

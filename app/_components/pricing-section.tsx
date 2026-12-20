@@ -10,7 +10,6 @@ import {
   AGENT_PRICE,
   BUSINESS_PRICE,
   CORE,
-  FROM_PRICE,
   PACKAGES,
   PICKABLE,
   PICK_UNITS,
@@ -37,11 +36,6 @@ const PACKAGE_ICON: Record<PackageKey, React.ComponentType<{ className?: string 
 /** The icon each always-included module is drawn with. */
 const CORE_ICON = CORE_ICONS;
 
-/** "a, b and c". */
-function andList(items: string[]) {
-  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-}
-
 /** The headcount slider's reach; the box beside it takes any number. */
 const SLIDER_MAX = 300;
 
@@ -66,18 +60,8 @@ export function PricingSection() {
     <section id="pricing" className="lm-section lm-rule" style={{ background: "var(--panel)" }}>
       <div className="lm-container">
         <div className="max-w-4xl">
-          <h2 className="lm-display text-[clamp(2.6rem,5.6vw,4.4rem)]">
-            From {money(FROM_PRICE)} a person.
-            <br />
-            Pick the functions you need.
-          </h2>
-          <p className="lm-lead mt-5 max-w-2xl">
-            Three packages at {andList(PACKAGES.map((p) => money(p.price)))} per person a month, billed
-            yearly. Every one includes {andList(CORE.map((c) => c.name.toLowerCase()))}. Then pick{" "}
-            {PACKAGES.filter((p) => p.picks !== null).map((p) => p.picks).join(" or ")} more,
-            or take all {TOTAL_UNITS} functions with {PACKAGES.find((p) => p.picks === null)?.name}.
-            Projects & Tasks counts as two.
-          </p>
+          <h2 className="lm-h2">Pricing</h2>
+          <p className="lm-lead mt-4 max-w-2xl">Pick and choose your functions based on your company&apos;s needs.</p>
         </div>
 
         {/* Above the grid, not inside it, so the cards and the quote start level. */}

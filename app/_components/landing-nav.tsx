@@ -3,34 +3,69 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Globe, Menu, X, type LucideIcon } from "lucide-react";
 import { Logo } from "./brand";
-import { PRODUCTS, SIGN_IN, SIGN_UP, money } from "./site-data";
+import { PRODUCT_ICONS } from "./module-icons";
+import { PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, money } from "./site-data";
 
-// "Products" opens one panel with a column per product; each column lists that
-// product's features, linking to its section on the product page.
-const MENU = PRODUCTS.map((p) => ({
-  product: p,
-  links: p.features.map((f) => ({
-    label: f.kicker.split(" · ")[0],
-    href: `/products/${p.slug}#${f.id}`,
-  })),
+// "Products" opens a pocket rate card: a row per product, its line and its
+// price, the same card the home page prints, then websites under a rule.
+type MenuItem = { href: string; name: string; line: string; from?: boolean; price: string; unit: string; Icon: LucideIcon };
+
+const PRODUCT_ITEMS: MenuItem[] = PRODUCTS.map((p) => ({
+  href: `/products/${p.slug}`,
+  name: p.short,
+  line: p.tagline,
+  from: p.price.from,
+  price: money(p.price.amount),
+  unit: p.price.unit,
+  Icon: PRODUCT_ICONS[p.slug],
 }));
+
+// Not a fifth product: a service, priced by the year.
+const WEBSITE_ITEM: MenuItem = {
+  href: "/websites",
+  name: "Websites",
+  line: "Built, hosted and kept running.",
+  from: true,
+  price: money(WEBSITE_PRICE),
+  unit: "per site, per year",
+  Icon: Globe,
+};
 
 const LINKS = [
   { name: "Pricing", href: "/#pricing" },
   { name: "Why Lead Mighty", href: "/#why" },
-  { name: "Websites", href: "/websites" },
   { name: "FAQ", href: "/#faq" },
   { name: "Contact", href: "/#contact" },
 ];
+
+function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
+  const { Icon } = item;
+  return (
+    <Link href={item.href} className="lm-menu-row" onClick={onPick}>
+      <span className="lm-menu-icon" aria-hidden>
+        <Icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.75} />
+      </span>
+      <span className="flex min-w-0 items-end gap-2">
+        <span className="lm-menu-name">{item.name}</span>
+        <span className="lm-leader" aria-hidden />
+      </span>
+      <span className="lm-menu-price">
+        {item.from && <span className="lm-menu-from">from </span>}
+        {item.price}
+      </span>
+      <span className="lm-menu-line">{item.line}</span>
+      <span className="lm-menu-unit">{item.unit}</span>
+    </Link>
+  );
+}
 
 export function LandingNav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
   const [menu, setMenu] = React.useState(false);
   const [mobile, setMobile] = React.useState(false);
-  const [mobileProduct, setMobileProduct] = React.useState<string | null>(null);
   const closing = React.useRef<number | null>(null);
 
   React.useEffect(() => {
@@ -73,8 +108,12 @@ export function LandingNav() {
 
           <ul className="hidden items-center gap-1 lg:flex">
             <li
+              className="relative"
               onPointerEnter={(e) => e.pointerType === "mouse" && open()}
               onPointerLeave={(e) => e.pointerType === "mouse" && close()}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMenu(false);
+              }}
             >
               <button
                 type="button"
@@ -90,6 +129,28 @@ export function LandingNav() {
                   aria-hidden
                 />
               </button>
+
+              {/* ── Desktop: the products card ──────────────────────────── */}
+              <div id="lm-products-menu" className="lm-mega" data-open={menu} inert={!menu}>
+                <div className="lm-mega-card">
+                  <ul className="p-1.5">
+                    {PRODUCT_ITEMS.map((item) => (
+                      <li key={item.href}>
+                        <MenuRow item={item} onPick={() => setMenu(false)} />
+                      </li>
+                    ))}
+                    <li className="mt-1.5 border-t pt-1.5" style={{ borderColor: "var(--line)" }}>
+                      <MenuRow item={WEBSITE_ITEM} onPick={() => setMenu(false)} />
+                    </li>
+                  </ul>
+                  <div className="lm-mega-foot">
+                    <span>Use one product, or all four on the same login.</span>
+                    <Link href="/#pricing" className="lm-link" onClick={() => setMenu(false)}>
+                      See pricing <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </li>
             {LINKS.map((l) => (
               <li key={l.name}>
@@ -120,115 +181,29 @@ export function LandingNav() {
             </button>
           </div>
         </div>
-
-        {/* ── Desktop: the products panel ─────────────────────────────── */}
-        <div
-          id="lm-products-menu"
-          className="lm-mega hidden lg:block"
-          data-open={menu}
-          inert={!menu}
-          onPointerEnter={(e) => e.pointerType === "mouse" && open()}
-          onPointerLeave={(e) => e.pointerType === "mouse" && close()}
-          onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMenu(false);
-          }}
-        >
-          <div className="border-y" style={{ background: "var(--panel)", borderColor: "var(--line)", boxShadow: "var(--shadow-lg)" }}>
-            <div className="lm-container grid grid-cols-3 gap-10 py-9">
-              {MENU.map(({ product: p, links }) => (
-                <div key={p.slug}>
-                  <Link href={`/products/${p.slug}`} className="group block" onClick={() => setMenu(false)}>
-                    <span className="flex items-center gap-2">
-                      <span className="lm-dot" style={{ background: p.accent }} />
-                      <span className="lm-h3 text-[1.1rem] group-hover:text-[color:var(--blue)]">{p.name}</span>
-                    </span>
-                    <span className="mt-1.5 block text-sm" style={{ color: "var(--muted)" }}>
-                      {p.tagline}
-                    </span>
-                    <span className="lm-tag mt-3">
-                      {p.price.from && "from "}
-                      {money(p.price.amount)} {p.price.unit}
-                    </span>
-                  </Link>
-                  <ul className="mt-5 grid grid-cols-2 gap-x-4 border-t pt-4" style={{ borderColor: "var(--line)" }}>
-                    {links.map((l) => (
-                      <li key={l.href}>
-                        <Link href={l.href} className="lm-mega-item" onClick={() => setMenu(false)}>
-                          {l.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <div className="border-t" style={{ borderColor: "var(--line)", background: "var(--paper)" }}>
-              <div className="lm-container flex items-center justify-between py-3.5 text-sm">
-                <span style={{ color: "var(--muted)" }}>
-                  Use one product, or all four on the same login.
-                </span>
-                <Link href="/#pricing" className="lm-link" onClick={() => setMenu(false)}>
-                  See pricing <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
       </nav>
 
-      {/* ── Mobile: accordion per product ────────────────────────────────── */}
+      {/* ── Mobile: the same rows, then the page links ─────────────────────── */}
       <div id="lm-mobile-menu" className="lm-collapse lg:hidden" data-open={mobile} inert={!mobile}>
         <div>
           <div
             className="max-h-[calc(100vh-4rem)] overflow-y-auto border-b px-5 pb-6"
             style={{ background: "var(--panel)", borderColor: "var(--line)" }}
           >
-            <p className="lm-caption pt-5 pb-2">Products</p>
-            <ul>
-              {MENU.map(({ product: p, links }) => {
-                const isOpen = mobileProduct === p.slug;
-                return (
-                  <li key={p.slug} className="border-b" style={{ borderColor: "var(--line)" }}>
-                    <button
-                      type="button"
-                      className="flex w-full items-center justify-between py-3.5 text-left"
-                      aria-expanded={isOpen}
-                      onClick={() => setMobileProduct(isOpen ? null : p.slug)}
-                    >
-                      <span className="flex items-center gap-2.5 font-medium">
-                        <span className="lm-dot" style={{ background: p.accent }} />
-                        {p.name}
-                      </span>
-                      <ChevronDown
-                        className="h-4 w-4 transition-transform duration-200"
-                        style={{ transform: isOpen ? "rotate(180deg)" : "none", color: "var(--muted)" }}
-                        aria-hidden
-                      />
-                    </button>
-                    <div className="lm-collapse" data-open={isOpen} inert={!isOpen}>
-                      <div>
-                        <div className="pb-4 pl-5">
-                          <Link href={`/products/${p.slug}`} className="lm-link text-sm">
-                            Overview · {p.price.from && "from "}
-                            {money(p.price.amount)} {p.price.unit}
-                          </Link>
-                          <ul className="mt-2 grid grid-cols-2 gap-x-4">
-                            {links.map((l) => (
-                              <li key={l.href}>
-                                <Link href={l.href} className="lm-mega-item py-1.5">
-                                  {l.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
+            <p className="lm-caption pt-5 pb-1.5">Products</p>
+            <ul className="-mx-3">
+              {PRODUCT_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <MenuRow item={item} onPick={() => setMobile(false)} />
+                </li>
+              ))}
+              <li className="mx-3 mt-1 border-t pt-1" style={{ borderColor: "var(--line)" }}>
+                <div className="-mx-3">
+                  <MenuRow item={WEBSITE_ITEM} onPick={() => setMobile(false)} />
+                </div>
+              </li>
             </ul>
-            <ul className="mt-2">
+            <ul className="mt-3 border-t pt-1" style={{ borderColor: "var(--line)" }}>
               {LINKS.map((l) => (
                 <li key={l.name}>
                   <Link
