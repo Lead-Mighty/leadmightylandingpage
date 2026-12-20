@@ -1,6 +1,7 @@
+import React from "react";
 import { ArrowRight } from "lucide-react";
 import { ClerkMark, CloudflareMark, ConvexMark, VercelMark } from "./brand-icons";
-import { LEGAL, PROVIDERS, STANDARDS, holdersOf, type ProviderKey } from "./site-data";
+import { LEGAL, PROVIDERS, STANDARDS, type ProviderKey } from "./site-data";
 
 const MARKS: Record<ProviderKey, typeof ConvexMark> = {
   convex: ConvexMark,
@@ -12,20 +13,32 @@ const MARKS: Record<ProviderKey, typeof ConvexMark> = {
 /**
  * The standards the infrastructure is audited to, near the top of the page:
  * a card each, an emblem beside its name. They are the providers'
- * certifications, not ours, so the lead names the providers and every card
- * shows who holds it. The emblems are drawn here; the standards bodies' own
- * marks are licensed to audited companies only.
+ * certifications, not ours, so the lead names the providers, each with its own
+ * logo, and says the certifications are theirs. The emblems are drawn here;
+ * the standards bodies' own marks are licensed to audited companies only.
  */
 export function StandardsSection() {
-  const names = PROVIDERS.map((p) => p.name);
-  const runsOn = `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
   return (
     <section id="security" className="lm-rule py-14 md:py-16">
       <div className="lm-container">
         <div className="lm-reveal grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] md:items-end md:gap-12">
           <h2 className="lm-h2">Committed to security, data protection and compliance</h2>
-          <p className="text-[0.92rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
-            Lead Mighty runs on {runsOn}, each independently audited.{" "}
+          <p className="text-[0.95rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
+            Lead Mighty runs on{" "}
+            {PROVIDERS.map((p, i) => {
+              const Mark = MARKS[p.key];
+              const last = i === PROVIDERS.length - 1;
+              return (
+                <React.Fragment key={p.key}>
+                  {last ? " and " : i > 0 ? ", " : ""}
+                  <span className="lm-holder">
+                    <Mark className="h-[1em] w-[1em]" />
+                    {p.name}
+                  </span>
+                </React.Fragment>
+              );
+            })}
+            , which hold the certifications below.{" "}
             <a href={LEGAL.security} className="lm-link whitespace-nowrap">
               How we protect your data <ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </a>
@@ -41,22 +54,6 @@ export function StandardsSection() {
                 <p className="mt-1.5 text-[0.92rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
                   {s.what}
                 </p>
-                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <span className="text-[0.8rem] font-semibold" style={{ color: "var(--muted)" }}>
-                    Held by
-                  </span>
-                  <ul className="contents">
-                    {holdersOf(s.holds).map((p) => {
-                      const Mark = MARKS[p.key];
-                      return (
-                        <li key={p.key} className="lm-holder">
-                          <Mark className="h-[1.05rem] w-[1.05rem]" />
-                          {p.name}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
               </div>
             </li>
           ))}

@@ -140,47 +140,39 @@ export const PROVIDERS: { key: ProviderKey; name: string; role: string; holds: s
 ];
 
 /**
- * The standards those providers hold, a card each on the home page, naming the
- * providers that hold it. `holds` matches `PROVIDERS[].holds`; `seal` is the
- * two lines on the card's emblem, which is drawn for this site and is never a
- * standards body's own mark (those are licensed to audited companies only).
+ * The standards those providers hold, a card each on the home page; which
+ * provider holds which is in `PROVIDERS[].holds` and on /legal/security.
+ * `seal` is the two lines on the card's emblem, which is drawn for this site
+ * and is never a standards body's own mark (those are licensed to audited
+ * companies only).
  */
 export type StandardKey = "soc2" | "iso27001" | "pci" | "privacy";
-export const STANDARDS: { key: StandardKey; title: string; seal: [string, string]; what: string; holds: string[] }[] = [
+export const STANDARDS: { key: StandardKey; title: string; seal: [string, string]; what: string }[] = [
   {
     key: "soc2",
     title: "SOC 2 Type II",
     seal: ["SOC 2", "TYPE II"],
     what: "An independent auditor's report on security, availability and confidentiality controls.",
-    holds: ["SOC 2 Type II"],
   },
   {
     key: "iso27001",
     title: "ISO/IEC 27001",
     seal: ["ISO", "27001"],
     what: "The international standard for managing information security.",
-    holds: ["ISO 27001"],
   },
   {
     key: "pci",
     title: "PCI DSS",
     seal: ["PCI", "DSS"],
     what: "The card industry's standard for keeping payment data secure.",
-    holds: ["PCI DSS"],
   },
   {
     key: "privacy",
     title: "GDPR and HIPAA",
     seal: ["GDPR", "HIPAA"],
     what: "Europe's personal data law, and the US rules for health data.",
-    holds: ["GDPR", "HIPAA"],
   },
 ];
-
-/** The providers that hold any of `holds`, in PROVIDERS order. */
-export function holdersOf(holds: string[]) {
-  return PROVIDERS.filter((p) => p.holds.some((h) => holds.includes(h)));
-}
 
 /** The legal pages live with the HRMS; both copies of the site link there. */
 export const LEGAL = {
