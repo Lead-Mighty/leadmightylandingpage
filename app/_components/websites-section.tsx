@@ -16,8 +16,7 @@ import {
 
 /**
  * Websites we build and look after: the pitch and its yearly price, what the
- * price covers in one row, then two sites we made. Sized so all of it fits
- * one laptop screen. On its own page (`page`) it is the page's heading and
+ * price covers in one row, then the sites we made. On its own page (`page`) it is the page's heading and
  * clears the fixed nav.
  */
 export function WebsitesSection({ page = false }: { page?: boolean }) {
@@ -105,7 +104,7 @@ export function WebsitesSection({ page = false }: { page?: boolean }) {
  * it. Under the pointer the laptop scrolls the whole home page, top to bottom,
  * at a pace set by the page's length.
  */
-function SiteShowcase({ site }: { site: WebsiteExample }) {
+export function SiteShowcase({ site }: { site: WebsiteExample }) {
   return (
     <figure>
       <div className="lm-site" style={{ ["--scroll" as string]: `${Math.round(site.page.h / 550)}s` }}>

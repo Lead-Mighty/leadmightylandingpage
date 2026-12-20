@@ -146,7 +146,7 @@ export const PROVIDERS: { key: ProviderKey; name: string; role: string; holds: s
  * and is never a standards body's own mark (those are licensed to audited
  * companies only).
  */
-export type StandardKey = "soc2" | "iso27001" | "pci" | "privacy";
+export type StandardKey = "soc2" | "iso27001";
 export const STANDARDS: { key: StandardKey; title: string; seal: [string, string]; what: string }[] = [
   {
     key: "soc2",
@@ -159,18 +159,6 @@ export const STANDARDS: { key: StandardKey; title: string; seal: [string, string
     title: "ISO/IEC 27001",
     seal: ["ISO", "27001"],
     what: "The international standard for managing information security.",
-  },
-  {
-    key: "pci",
-    title: "PCI DSS",
-    seal: ["PCI", "DSS"],
-    what: "The card industry's standard for keeping payment data secure.",
-  },
-  {
-    key: "privacy",
-    title: "GDPR and HIPAA",
-    seal: ["GDPR", "HIPAA"],
-    what: "Europe's personal data law, and the US rules for health data.",
   },
 ];
 
@@ -480,8 +468,6 @@ export const TRIAL_DAYS = 30;
 /** Working days from a free-month request to a company set up and ready. */
 export const SETUP_DAYS = 3;
 
-/** Custom development every customer gets once, free. */
-export const FREE_MAN_DAYS = 10;
 
 /* ── Websites: built, hosted and kept up for the customer ────────────── */
 
@@ -515,11 +501,14 @@ export type WebsiteExample = {
   phone: Shot;
   /** The site's header colour, which a phone's status bar takes. */
   theme: string;
+  /** Shown in the home page's carousel, in this order. */
+  onHome?: boolean;
 };
 
 const WEB = "/websites";
 
-// Captures of the live sites, 2026-12-19.
+// Captures of the live sites: Muscle Prep and Ministry of Spud 2026-12-19,
+// the rest 2026-12-20. Shown without their addresses, at the owner's wish.
 export const WEBSITE_EXAMPLES: WebsiteExample[] = [
   {
     name: "Muscle Prep",
@@ -527,6 +516,39 @@ export const WEBSITE_EXAMPLES: WebsiteExample[] = [
     page: { src: `${WEB}/muscle-prep-page.jpg`, w: 1440, h: 6061, alt: "The Muscle Prep website, from its menu to its contact form" },
     phone: { src: `${WEB}/muscle-prep-phone.jpg`, w: 780, h: 1688, alt: "The Muscle Prep website on a phone" },
     theme: "#092819",
+    onHome: true,
+  },
+  {
+    name: "Manjapot",
+    line: "Pet cakes, cat boarding and a cat playground in Subang Jaya.",
+    page: { src: `${WEB}/manjapot-page.jpg`, w: 1440, h: 10513, alt: "The Manjapot website, from its pet cakes to its opening hours" },
+    phone: { src: `${WEB}/manjapot-phone.jpg`, w: 780, h: 1688, alt: "The Manjapot website on a phone" },
+    theme: "#3c4737",
+    onHome: true,
+  },
+  {
+    name: "Furever Love",
+    line: "Puppies, grooming and dental scaling in MacPherson.",
+    page: { src: `${WEB}/furever-love-page.jpg`, w: 1440, h: 9163, alt: "The Furever Love website, from its puppies to its shop hours" },
+    phone: { src: `${WEB}/furever-love-phone.jpg`, w: 780, h: 1688, alt: "The Furever Love website on a phone" },
+    theme: "#fbebec",
+    onHome: true,
+  },
+  {
+    name: "v slow sips",
+    line: "Iced matcha and houjicha lattes in Tampines.",
+    page: { src: `${WEB}/v-slow-sips-page.jpg`, w: 1440, h: 6470, alt: "The v slow sips website, from its menu to where to find it" },
+    phone: { src: `${WEB}/v-slow-sips-phone.jpg`, w: 780, h: 1688, alt: "The v slow sips website on a phone" },
+    theme: "#c6d8ec",
+    onHome: true,
+  },
+  {
+    name: "Wittis",
+    line: "Sourcing, registration and distribution from Hong Kong.",
+    page: { src: `${WEB}/wittis-page.jpg`, w: 1440, h: 6012, alt: "The Wittis Smart Technology website, from its services to its company record" },
+    phone: { src: `${WEB}/wittis-phone.jpg`, w: 780, h: 1688, alt: "The Wittis Smart Technology website on a phone" },
+    theme: "#fafbfd",
+    onHome: true,
   },
   {
     name: "Ministry of Spud",

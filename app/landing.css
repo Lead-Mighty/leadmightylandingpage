@@ -1479,323 +1479,59 @@
     background: rgb(255 255 255 / 0.08);
   }
 
-  /* ── Why Lead Mighty: three reasons, each shown moving ───────────────────
-     The price comparison flashes rival after rival in beside our matching
-     package while the difference rises as money; the custom-work screen
-     cycles through real builds and fills the free days; the mix-and-match
-     grid swaps picks in and out at the same price. Each runs only while on
-     screen and stops under the pointer; under reduced motion nothing loops
-     and the tabs still switch by hand. */
+  /* ── Custom websites: the sites we built, in a row that swipes ───────────
+     Each card is a laptop-and-phone pair (.lm-site, below); the row snaps a
+     card to its left edge, the last card is "and more". Arrows step it on a
+     computer; a phone swipes. */
 
-  .lm-why {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-    padding: 1.5rem;
-  }
-  @media (min-width: 768px) {
-    .lm-why {
-      padding: 2.25rem;
-    }
-  }
-  .lm-why-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.12;
-    font-size: clamp(1.4rem, 2.3vw, 1.8rem);
-    text-wrap: balance;
-  }
-  .lm-why-fig {
-    border-top: 1px solid var(--line);
-    padding-top: 1.25rem;
-  }
-
-  /* Self-running tabs: the active tab's bar filling up is the clock. */
-  @keyframes lm-progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-  .lm-vs-progress {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 2px;
-    background: var(--blue);
-    transform-origin: left;
-    animation: lm-progress 5.5s linear forwards;
-    animation-play-state: paused;
-  }
-  [data-run="true"] .lm-vs-progress {
-    animation-play-state: running;
-  }
-
-  /* The price comparison */
-
-  /* Custom work: real builds, one after another, and the free days they use */
-  .lm-cw-frame {
-    position: relative;
-    overflow: hidden;
-    background: var(--paper);
-  }
-  .lm-cw-shot {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top left;
-    opacity: 0;
-    transform: scale(1.05);
-    transition:
-      opacity 600ms ease,
-      transform 5s ease-out;
-  }
-  .lm-cw-shot[data-fit="contain"] {
-    object-fit: contain;
-    object-position: center;
-  }
-  .lm-cw-shot[data-on="true"] {
-    opacity: 1;
-    transform: scale(1);
-  }
-  .lm-cw-badge {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    padding: 0.45rem 0.75rem;
-    border-radius: 999px;
-    font: 600 0.8rem var(--font-body);
-    font-variant-numeric: tabular-nums;
-    color: #fff;
-    background: var(--navy);
-    box-shadow: var(--shadow-lg);
-    animation: lm-pop-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms backwards;
-  }
-  .lm-cw-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.1rem;
-    letter-spacing: -0.02em;
-    animation: lm-flash-in 450ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .lm-days {
-    display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 4px;
-  }
-  @keyframes lm-day {
-    from {
-      transform: scaleY(0.3);
-      background: var(--line);
-    }
-  }
-  .lm-days > i {
-    display: block;
-    height: 0.85rem;
-    border-radius: 4px;
-    background: var(--line);
-    transform-origin: bottom;
-  }
-  .lm-days > i[data-state="now"] {
-    background: var(--blue);
-    animation: lm-day 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
-    animation-delay: calc(var(--k) * 140ms + 250ms);
-  }
-  .lm-cw-tabs {
-    display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: 6px;
-  }
-  .lm-cw-tab {
-    position: relative;
-    height: 20px;
-  }
-  .lm-cw-tab::before,
-  .lm-cw .lm-vs-progress {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 8px;
-    height: 4px;
-    border-radius: 999px;
-  }
-  .lm-cw-tab::before {
-    background: var(--line);
-  }
-  .lm-cw-tab[aria-selected="true"]::before {
-    background: color-mix(in oklab, var(--blue) 22%, white);
-  }
-  .lm-cw .lm-vs-progress {
-    bottom: auto;
-    animation-duration: 4.5s;
-  }
-
-  /* Mix and match: one seat's functions in two columns, and a pointer */
-  .lm-mm {
-    position: relative;
-  }
-  .lm-mix-price {
-    text-align: right;
-    font: 600 1.05rem var(--font-body);
-    font-variant-numeric: tabular-nums;
-  }
-  .lm-mix-price small {
-    display: block;
-    font-size: 0.65rem;
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .lm-mix-log {
-    display: inline-block;
-    animation: lm-flash-in 450ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .lm-mix-log b {
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .lm-mm-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
-  }
-  .lm-mm-list li {
+  .lm-sites {
     display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.6rem 0.65rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    font-size: 0.86rem;
-    line-height: 1.25;
-    color: var(--ink-2);
-    transition:
-      background-color 200ms,
-      border-color 200ms,
-      color 200ms;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    padding-bottom: 0.75rem;
+    scrollbar-width: none;
   }
-  .lm-mm-list li > svg {
-    color: var(--muted);
+  .lm-sites::-webkit-scrollbar {
+    display: none;
   }
-  .lm-mm-list li[data-on="true"] {
-    color: var(--ink);
-    background: var(--wash);
-    border-color: color-mix(in oklab, var(--blue) 30%, white);
+  .lm-sites > li {
+    flex: none;
+    width: min(30rem, 84%);
+    scroll-snap-align: start;
   }
-  .lm-mm-list li[data-on="true"] > svg {
-    color: var(--blue);
+  .lm-sites > .lm-sites-more {
+    width: min(19rem, 70%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1.75rem;
+    border: 1px dashed var(--line-2);
+    border-radius: var(--radius);
+    background: var(--panel);
   }
-  /* The four every package carries: ticked, locked, quieter than the picks. */
-  .lm-mm-list li[data-core] {
-    background: var(--paper);
-    border-color: var(--line);
-    color: var(--ink-2);
-  }
-  .lm-mm-list li[data-core] > svg {
-    color: var(--ink-2);
-  }
-  .lm-mm-list [data-core] > .lm-mm-box {
-    background: var(--ink-2);
-    border-color: var(--ink-2);
-    animation: none;
-  }
-  .lm-mm-list small {
-    font-size: 0.72rem;
-    color: var(--muted);
-  }
-  @keyframes lm-tick-on {
-    0% {
-      transform: scale(0.4);
-    }
-    60% {
-      transform: scale(1.22);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-  .lm-mm-box {
+  .lm-arrow {
     display: grid;
     place-items: center;
-    flex: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 5px;
-    border: 1.5px solid var(--line-2);
-    background: var(--panel);
-    color: transparent;
-    transition:
-      background-color 150ms,
-      border-color 150ms,
-      color 150ms;
-  }
-  [data-on="true"] > .lm-mm-box {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #fff;
-    animation: lm-tick-on 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .lm-mm-cursor {
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 3;
-    width: 26px;
-    height: 26px;
-    opacity: 0;
-    pointer-events: none;
-    filter: drop-shadow(0 2px 3px rgb(14 26 58 / 0.3));
-    /* Moved with "translate", not "transform": the browser applies
-       "scale" before "transform", so a click would scale the whole offset
-       and throw the pointer diagonally. And it shrinks towards its tip, so
-       the tip stays on the box. */
-    transform-origin: 3px 2px;
-    transition:
-      translate 750ms cubic-bezier(0.45, 0, 0.2, 1),
-      opacity 300ms ease,
-      scale 140ms ease;
-  }
-  .lm-mm-cursor path {
-    fill: var(--navy);
-    stroke: #fff;
-    stroke-width: 1.5;
-    stroke-linejoin: round;
-  }
-  .lm-mm-cursor[data-show="true"] {
-    opacity: 1;
-  }
-  .lm-mm-cursor[data-press="true"] {
-    scale: 0.82;
-  }
-  @keyframes lm-ripple {
-    from {
-      opacity: 0.8;
-      transform: scale(0.4);
-    }
-    to {
-      opacity: 0;
-      transform: scale(1.5);
-    }
-  }
-  .lm-mm-ripple {
-    position: absolute;
-    width: 34px;
-    height: 34px;
-    margin: -17px 0 0 -17px;
+    width: 2.5rem;
+    height: 2.5rem;
     border-radius: 999px;
-    border: 2px solid var(--blue);
-    pointer-events: none;
-    animation: lm-ripple 600ms ease-out forwards;
+    border: 1px solid var(--line-2);
+    background: var(--panel);
+    color: var(--ink);
+    transition: border-color 120ms, opacity 120ms;
+  }
+  .lm-arrow:hover:not(:disabled) {
+    border-color: var(--ink-2);
+  }
+  .lm-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
 
-  /* ── Websites: two sites we built, each on a laptop and an iPhone ─────────
+  /* ── Websites: the sites we built, each on a laptop and an iPhone ────────
      The two devices are drawn, not photographed: a dark lid on a silver base,
      and a phone with a dark bezel and an island. Every size is in cqw of the
      pair (.lm-site), so the drawing scales as one at any width. Under a
@@ -2094,12 +1830,6 @@
   }
   .lm-standard[data-standard="iso27001"] {
     --sc: var(--green);
-  }
-  .lm-standard[data-standard="pci"] {
-    --sc: var(--amber);
-  }
-  .lm-standard[data-standard="privacy"] {
-    --sc: var(--rose);
   }
   .lm-seal {
     flex: none;

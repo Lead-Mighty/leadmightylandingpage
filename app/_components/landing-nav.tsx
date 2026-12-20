@@ -35,7 +35,7 @@ const WEBSITE_ITEM: MenuItem = {
 
 const LINKS = [
   { name: "Pricing", href: "/#pricing" },
-  { name: "Why Lead Mighty", href: "/#why" },
+  { name: "Websites", href: "/#websites" },
   { name: "FAQ", href: "/#faq" },
   { name: "Contact", href: "/#contact" },
 ];

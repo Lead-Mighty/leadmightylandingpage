@@ -57,7 +57,6 @@ export function SiteFooter() {
 
           <FooterCol title="Company">
             <li><Link href="/#pricing" className="hover:text-white">Pricing</Link></li>
-            <li><Link href="/#why" className="hover:text-white">Why Lead Mighty</Link></li>
             <li><Link href="/#faq" className="hover:text-white">FAQ</Link></li>
             <li><Link href="/#contact" className="hover:text-white">Contact</Link></li>
           </FooterCol>

@@ -39,7 +39,7 @@ export function SuiteTabs() {
       <div className="lm-container">
         <div className="lm-reveal max-w-2xl">
           <h2 className="lm-h2">The rest of your business, on the same system</h2>
-          <p className="lm-lead mt-4">Each works on its own, and shares one login and one bill with the HRMS.</p>
+          <p className="lm-lead mt-4">Every product runs on one integrated system, and your data syncs between them automatically.</p>
         </div>
 
         <div role="tablist" aria-label="Products" className="mt-8 grid grid-cols-3 gap-2 md:mt-10 md:gap-3">

@@ -7,7 +7,7 @@ import { CustomersStrip } from "./_components/customers-strip";
 import { SuiteTabs } from "./_components/suite-tabs";
 import { TrustSection } from "./_components/trust-section";
 import { PricingSection } from "./_components/pricing-section";
-import { WhySection } from "./_components/why-section";
+import { CustomWebsites } from "./_components/custom-websites";
 import { FaqSection } from "./_components/faq-section";
 import { ContactSection } from "./_components/contact-section";
 import { SiteFooter } from "./_components/site-footer";
@@ -35,7 +35,7 @@ export default function LandingPage() {
         <ModuleExplorer />
         <SuiteTabs />
         <PricingSection />
-        <WhySection />
+        <CustomWebsites />
         <TrustSection />
         <FaqSection />
         <ContactSection />
