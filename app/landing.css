@@ -1806,41 +1806,6 @@
 
   /* ── Trust: a customer's result and who answers ───────────────────────── */
 
-  /* A certification: a white card, its certifier's badge beside its name. */
-  .lm-standard {
-    display: flex;
-    align-items: center;
-    gap: 1.75rem;
-    padding: 1.6rem 1.75rem;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-  }
-  .lm-badge {
-    flex: none;
-    width: 8.5rem;
-    height: 8.5rem;
-    object-fit: contain;
-  }
-  .lm-standard-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    font-size: 1.3rem;
-    color: var(--ink);
-  }
-  @media (max-width: 639px) {
-    .lm-standard {
-      gap: 1rem;
-      padding: 1.1rem 1.15rem;
-    }
-    .lm-badge {
-      width: 5.5rem;
-      height: 5.5rem;
-    }
-  }
-
   /* A question in the FAQ: a white card on the paper, raised while open. */
   .lm-faq {
     background: var(--panel);
@@ -1856,17 +1821,17 @@
     box-shadow: var(--shadow);
   }
 
-  /* A security fact's tick: blue on a blue wash, level with its first line. */
-  .lm-tick {
+  /* A security fact's icon: its own colour (--ic) on a wash of it. */
+  .lm-fact-icon {
     display: grid;
     place-items: center;
     flex: none;
-    width: 1.35rem;
-    height: 1.35rem;
-    margin-top: 0.05rem;
-    border-radius: 50%;
-    background: var(--wash);
-    color: var(--blue);
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 12px;
+    color: var(--ic);
+    background: color-mix(in oklab, var(--ic) 11%, var(--panel));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ic) 20%, transparent);
   }
 
   /* A numbered step: the order is the point. Not `.lm-step`: that is the

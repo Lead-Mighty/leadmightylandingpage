@@ -108,50 +108,15 @@ export const COUNTRIES = [
  * /legal/security page. Change that page and this together.
  */
 export const SECURITY_FACTS = [
-  { name: "A workspace of your own", line: "Your company's data is kept apart from every other customer's." },
-  { name: "Permissions on the server", line: "Roles decide who sees salaries and payslips, enforced on every request, not just hidden on screen." },
-  { name: "Encrypted", line: "In transit with TLS, and at rest with our cloud providers." },
-  { name: "Backed up", line: "Managed backups and redundancy, on providers with recognised security certifications." },
-  { name: "An audit trail", line: "Sensitive actions are logged: who did what, and when." },
-  { name: "Under the PDPA", line: "Personal data is handled in line with Singapore's Personal Data Protection Act." },
-  { name: "Need-to-know access for us", line: "Our own staff get access only when a support request needs it." },
-  { name: "Your own deployment", line: "On Enterprise, a single-tenant copy on your own database and domain." },
-];
-
-/**
- * Lead Mighty sits inside Wizlearn Technologies' audits, so Wizlearn's
- * certifications cover it (the owner's word, 2026-12-20; the page says
- * "partnered with", the owner's choice). The badges
- * are Wizlearn's, from its certifiers; the page says whose they are. If either
- * lapses or its scope changes, take the card down.
- */
-export const PARENT_COMPANY = "Wizlearn Technologies";
-export type Certification = {
-  key: "iso" | "soc2";
-  title: string;
-  badge: Shot;
-  /** A standard per line, its number in bold, or one line saying what it is. */
-  standards?: { code: string; what: string }[];
-  what?: string;
-};
-export const CERTIFICATIONS: Certification[] = [
-  {
-    key: "iso",
-    title: "ISO/IEC certifications",
-    badge: { src: "/certs/iso.png", w: 360, h: 360, alt: "TÜV SÜD certification mark for ISO 27001, ISO 27017 and ISO 27018" },
-    standards: [
-      { code: "27001", what: "Information security management" },
-      { code: "27017", what: "Cloud security controls" },
-      { code: "27018", what: "Personal data protection in public clouds" },
-    ],
-  },
-  {
-    key: "soc2",
-    title: "SOC 2 Type II",
-    badge: { src: "/certs/soc.png", w: 336, h: 336, alt: "AICPA SOC 2 for Service Organizations logo" },
-    what: "Independent auditor's report on service organisation controls.",
-  },
-];
+  { key: "isolation", name: "A workspace of your own", line: "Your company's data is kept apart from every other customer's." },
+  { key: "permissions", name: "Permissions on the server", line: "Roles decide who sees salaries and payslips, enforced on every request, not just hidden on screen." },
+  { key: "encryption", name: "Encrypted", line: "In transit with TLS, and at rest with our cloud providers." },
+  { key: "backups", name: "Backed up", line: "Managed backups and redundancy, on providers with recognised security certifications." },
+  { key: "audit", name: "An audit trail", line: "Sensitive actions are logged: who did what, and when." },
+  { key: "pdpa", name: "Under the PDPA", line: "Personal data is handled in line with Singapore's Personal Data Protection Act." },
+  { key: "staff", name: "Need-to-know access for us", line: "Our own staff get access only when a support request needs it." },
+  { key: "deployment", name: "Your own deployment", line: "On Enterprise, a single-tenant copy on your own database and domain." },
+] as const;
 
 /** The legal pages live with the HRMS; both copies of the site link there. */
 export const LEGAL = {
