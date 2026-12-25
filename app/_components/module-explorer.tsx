@@ -1,39 +1,75 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AiStrip } from "./ai-strip";
-import { MODULE_ICONS } from "./module-icons";
-import { ShotPair } from "./shot-pair";
-import { FROM_PRICE, MODULES, money, type ModuleKey } from "./site-data";
+import { CORE_ICONS, MODULE_ICONS } from "./module-icons";
+import { Screen } from "./screen";
+import { CORE, FROM_PRICE, MODULES, PRODUCT_BY_SLUG, SIGN_UP, money, type ModuleKey, type Shot } from "./site-data";
+
+type FnKey = ModuleKey | "people";
+
+type HrFunction = {
+  key: FnKey;
+  name: string;
+  line: string;
+  body: string;
+  entails: readonly string[];
+  shot: Shot;
+  appShot: Shot;
+};
+
+const PEOPLE = PRODUCT_BY_SLUG.hrms.features.find((f) => f.id === "people")!;
 
 /**
- * The HRMS, one module at a time. Each tab carries its real price, because the
- * price IS the module's unit here: you are choosing what to buy, not browsing.
+ * Every HRMS function that has screens to show: employee management (in every
+ * package) and the nine a package picks from. The pricing section is where
+ * they are chosen; here each one opens to its screens.
+ */
+const FUNCTIONS: HrFunction[] = [
+  {
+    key: "people",
+    name: CORE[0].name,
+    line: PEOPLE.title,
+    body: PEOPLE.body,
+    entails: CORE[0].entails,
+    shot: PEOPLE.shot!,
+    appShot: PEOPLE.appShot!,
+  },
+  ...MODULES.map((m) => ({ key: m.key, name: m.name, line: m.line, body: m.body, entails: m.entails, shot: m.shot, appShot: m.appShot })),
+];
+
+const ICONS = { ...MODULE_ICONS, people: CORE_ICONS.employees };
+
+/**
+ * Each function's colour: its tile is a wash of it, its icon the colour
+ * itself. Spread so no two neighbours, across or down the five-wide grid,
+ * share one.
+ */
+const TONES: Record<FnKey, string> = {
+  people: "#0e7490",
+  leave: "#6d4aff",
+  claims: "#b4570e",
+  payment_requests: "#0b7a5c",
+  attendance: "#1e56e8",
+  payroll: "#b8235a",
+  timesheets: "#1e56e8",
+  projects: "#6d4aff",
+  performance: "#b4570e",
+  facilities: "#0b7a5c",
+};
+
+const tone = (key: FnKey) => ({ "--tone": TONES[key] }) as React.CSSProperties;
+
+/**
+ * The HRMS as a grid of its functions, each a coloured tile. A tile opens the
+ * function almost full screen: its admin and employee screens, what it
+ * includes, and a way to start.
  */
 export function ModuleExplorer() {
-  const [active, setActive] = React.useState<ModuleKey>("payroll");
-  const m = MODULES.find((x) => x.key === active)!;
-  const list = React.useRef<HTMLDivElement>(null);
-
-  // On a phone the tabs are one scrolling row: keep the selected one in view
-  // by moving the row itself, never the page.
-  React.useEffect(() => {
-    const row = list.current;
-    const tab = row?.querySelector<HTMLElement>(`#tab-${active}`);
-    if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
-    row.scrollTo({ left: tab.offsetLeft - row.clientWidth / 2 + tab.offsetWidth / 2, behavior: "smooth" });
-  }, [active]);
-
-  const onKey = (e: React.KeyboardEvent, i: number) => {
-    const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
-    if (!d) return;
-    e.preventDefault();
-    const next = MODULES[(i + d + MODULES.length) % MODULES.length];
-    setActive(next.key);
-    document.getElementById(`tab-${next.key}`)?.focus();
-  };
+  const [open, setOpen] = React.useState<number | null>(null);
 
   return (
     <section id="hrms" className="lm-section lm-rule">
@@ -54,62 +90,152 @@ export function ModuleExplorer() {
 
         <AiStrip />
 
-        <div className="mt-14 grid gap-6 md:mt-20 md:gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
-          <div
-            ref={list}
-            role="tablist"
-            aria-label="HRMS modules"
-            aria-orientation="vertical"
-            className="relative -mx-1 flex gap-1 overflow-x-auto px-1 pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
-          >
-            {MODULES.map((mod, i) => {
-              const Icon = MODULE_ICONS[mod.key];
-              return (
-              <button
-                key={mod.key}
-                id={`tab-${mod.key}`}
-                role="tab"
-                type="button"
-                aria-selected={mod.key === active}
-                aria-controls="module-panel"
-                tabIndex={mod.key === active ? 0 : -1}
-                className="lm-tab shrink-0 lg:shrink"
-                onClick={() => setActive(mod.key)}
-                onKeyDown={(e) => onKey(e, i)}
-              >
-                <Icon className="lm-mod-icon" aria-hidden />
-                <span className="whitespace-nowrap">{mod.name}</span>
-              </button>
-              );
-            })}
-          </div>
+        <ul className="lm-fn-grid lm-reveal mt-14 md:mt-20" aria-label="HRMS functions">
+          {FUNCTIONS.map((f, i) => {
+            const Icon = ICONS[f.key];
+            return (
+              <li key={f.key}>
+                <button type="button" className="lm-fn" style={tone(f.key)} aria-haspopup="dialog" onClick={() => setOpen(i)}>
+                  <span className="lm-fn-tile" aria-hidden>
+                    <Icon />
+                  </span>
+                  <span className="lm-fn-name">{f.name}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="lm-reveal mt-8 text-center text-sm" style={{ color: "var(--muted)" }}>
+          Open a function to see its screens and what it includes.
+        </p>
+      </div>
 
-          <div id="module-panel" role="tabpanel" aria-labelledby={`tab-${m.key}`} className="min-w-0">
-            <div className="grid gap-x-8 gap-y-4 md:grid-cols-[minmax(0,1fr)_13.5rem]">
-              <div>
-                <h3 className="lm-h3 text-[1.15rem]">{m.line}</h3>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                  {m.body}
-                </p>
-              </div>
-              <div>
-                <ul className="grid gap-1.5">
-                  {m.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2 text-sm" style={{ color: "var(--ink-2)" }}>
-                      <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--blue)" }} />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <Link href={`/products/hrms#${m.key}`} className="lm-link mt-3 text-sm">
-                  More on {m.name} <ArrowRight className="h-3.5 w-3.5" />
+      <FunctionDialog index={open} onIndex={setOpen} />
+    </section>
+  );
+}
+
+/**
+ * One function, almost full screen: a native <dialog> opened with
+ * showModal(), so Esc and a click on the backdrop close it. The arrows (and
+ * the arrow keys) step through the functions without closing.
+ */
+function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i: number | null) => void }) {
+  const dialog = React.useRef<HTMLDialogElement | null>(null);
+  const body = React.useRef<HTMLDivElement | null>(null);
+  const f = index === null ? null : FUNCTIONS[index];
+
+  React.useEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    if (f && !el.open) el.showModal();
+    if (!f && el.open) el.close();
+    document.documentElement.style.overflow = f ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [f]);
+
+  // A new function starts at the top of its screens.
+  React.useEffect(() => {
+    body.current?.scrollTo({ top: 0 });
+  }, [index]);
+
+  const step = (d: number) => {
+    if (index === null) return;
+    onIndex((index + d + FUNCTIONS.length) % FUNCTIONS.length);
+  };
+  const prev = index === null ? null : FUNCTIONS[(index - 1 + FUNCTIONS.length) % FUNCTIONS.length];
+  const next = index === null ? null : FUNCTIONS[(index + 1) % FUNCTIONS.length];
+  const Icon = f ? ICONS[f.key] : null;
+
+  return (
+    <dialog
+      ref={dialog}
+      className="lm-fn-dialog"
+      aria-labelledby="fn-title"
+      onClose={() => onIndex(null)}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onIndex(null);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          step(e.key === "ArrowLeft" ? -1 : 1);
+        }
+      }}
+    >
+      {f && Icon && prev && next && (
+        <div className="lm-fn-sheet" style={tone(f.key)}>
+          <header className="lm-fn-head">
+            <span className="lm-fn-tile lm-fn-tile-sm" aria-hidden>
+              <Icon />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 id="fn-title" className="lm-h3 text-[1.2rem] md:text-[1.35rem]">
+                {f.name}
+              </h2>
+              <p className="mt-0.5 truncate text-sm" style={{ color: "var(--ink-2)" }}>
+                {f.line}
+              </p>
+            </div>
+            <div className="flex flex-none items-center gap-1">
+              <button type="button" className="lm-fn-iconbtn" aria-label={`Previous: ${prev.name}`} onClick={() => step(-1)}>
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <span className="lm-num w-12 text-center text-sm max-sm:hidden" style={{ color: "var(--muted)" }}>
+                {index! + 1} / {FUNCTIONS.length}
+              </span>
+              <button type="button" className="lm-fn-iconbtn" aria-label={`Next: ${next.name}`} onClick={() => step(1)}>
+                <ChevronRight className="h-5 w-5" />
+              </button>
+              <button type="button" className="lm-fn-iconbtn ml-1" aria-label="Close" onClick={() => onIndex(null)}>
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+          </header>
+
+          <div ref={body} className="lm-fn-body">
+            <div className="grid min-w-0 content-start gap-3">
+              <p className="lm-caption">Admin</p>
+              <Screen
+                key={f.key}
+                shot={f.shot}
+                url={`hr.leadmighty.com/${f.key.replace("_", "-")}`}
+                sizes="(min-width: 1024px) 52rem, 100vw"
+                priority
+              />
+              <p className="lm-caption mt-5">Employee</p>
+              <figure className="lm-fn-app">
+                <Image src={f.appShot.src} alt={f.appShot.alt} width={f.appShot.w} height={f.appShot.h} sizes="(min-width: 640px) 28rem, 100vw" className="block h-auto w-full" />
+              </figure>
+            </div>
+
+            <aside className="lm-fn-aside">
+              <p className="text-[0.98rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                {f.body}
+              </p>
+              <h3 className="mt-6 text-sm font-semibold">What it includes</h3>
+              <ul className="mt-3 grid gap-2">
+                {f.entails.map((e) => (
+                  <li key={e} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
+                    <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--tone)" }} />
+                    {e}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a href={SIGN_UP} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
+                  Get started <ArrowRight className="h-4 w-4" />
+                </a>
+                <Link href={`/products/hrms#${f.key}`} className="lm-link text-sm">
+                  More on {f.name} <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-            </div>
-            <ShotPair key={m.key} admin={m.shot} app={m.appShot} url={`hr.leadmighty.com/${m.key.replace("_", "-")}`} className="mt-6 max-md:hidden" />
+            </aside>
           </div>
         </div>
-      </div>
-    </section>
+      )}
+    </dialog>
   );
 }
