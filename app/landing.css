@@ -3029,15 +3029,22 @@
     }
   }
 
-  /* The contact section's left card: a photo filling it, and the heading and
-     steps in white over a navy fade at its foot. As tall as the form and the
-     links beside it from 1024px; a portrait card, capped, below that. */
+  /* The contact section: one card from 1024px. The photo card runs down the
+     left, a tenth wider than it was, and the form and the ways to reach us
+     share the right, so nothing floats in a gap between them. Below that,
+     one column: card, WhatsApp, links, then the form. */
+  .lm-contact-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  /* The left card: the photo on top, fading into navy, and the heading and
+     steps in white below it, so the words never sit across a face. */
   .lm-contact-intro {
     position: relative;
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
     min-height: 34rem;
     max-width: 28rem;
     overflow: hidden;
@@ -3045,34 +3052,101 @@
     background: var(--navy);
     box-shadow: var(--shadow-lg);
   }
-  .lm-contact-intro::after {
+  .lm-contact-photo {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 15rem;
+  }
+  .lm-contact-photo::after {
     content: "";
     position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: linear-gradient(
-      to bottom,
-      rgb(14 26 58 / 0) 28%,
-      rgb(14 26 58 / 0.6) 52%,
-      rgb(14 26 58 / 0.94) 100%
-    );
+    inset: auto 0 0;
+    height: 45%;
+    background: linear-gradient(to bottom, rgb(14 26 58 / 0), var(--navy));
   }
   .lm-contact-intro-text {
     position: relative;
     z-index: 1;
-    padding: 1.75rem;
+    margin-top: -1.5rem;
+    padding: 0 1.75rem 1.75rem;
     color: rgb(255 255 255 / 0.86);
   }
   .lm-contact-intro-text .lm-h2 {
     color: #fff;
   }
+
+  /* The ways to reach us: one chip each, all alike. */
+  .lm-contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .lm-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    background: var(--panel);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: color 150ms, border-color 150ms;
+  }
+  .lm-contact-link:hover {
+    color: var(--ink);
+    border-color: var(--ink-2);
+  }
+  .lm-contact-link svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+  /* Instagram and TikTok: the icon alone, named for screen readers. */
+  .lm-contact-icon {
+    width: 2.25rem;
+    padding: 0;
+    justify-content: center;
+  }
+
   @media (min-width: 1024px) {
-    .lm-contact-intro {
+    .lm-contact-grid {
+      grid-template-columns: 25.25rem minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      gap: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--panel);
+      box-shadow: var(--shadow-lg);
+    }
+    .lm-contact-grid > .lm-contact-intro {
+      grid-column: 1;
+      grid-row: 1 / span 2;
       min-height: 0;
       max-width: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .lm-contact-grid > .lm-contact-form {
+      grid-column: 2;
+      grid-row: 1;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .lm-contact-grid > .lm-contact-links {
+      grid-column: 2;
+      grid-row: 2;
+      margin-inline: 2rem;
+      padding: 1rem 0 1.75rem;
+      border-top: 1px solid var(--line);
     }
     .lm-contact-intro-text {
-      padding: 2rem;
+      padding: 0 2rem 2rem;
     }
   }
 

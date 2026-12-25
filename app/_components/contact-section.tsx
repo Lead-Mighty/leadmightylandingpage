@@ -113,19 +113,22 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
 
   return (
     <section id="contact" className="lm-section lm-rule">
-      {/* From 1024px: the photo card on the left runs the full height of the
-          form and the links under it, so the two sides start and end level.
-          Below that, one column: card, WhatsApp, links, then the form. */}
-      <div className="lm-container grid gap-6 lg:grid-cols-[23rem_minmax(0,1fr)] lg:grid-rows-[1fr_auto] lg:gap-x-12 lg:gap-y-5">
-        <div className="lm-contact-intro lg:row-span-2">
-          {/* A stock photo (public/people/CREDITS.md): never named or captioned. */}
-          <Image
-            src="/people/support-headset.jpg"
-            alt="A smiling support agent wearing a headset"
-            fill
-            sizes="(min-width: 1024px) 23rem, 28rem"
-            className="object-cover object-[18%_15%]"
-          />
+      {/* From 1024px one card: the photo card down the left, the form and the
+          ways to reach us on the right. Below that, one column: card,
+          WhatsApp, links, then the form. */}
+      <div className="lm-container">
+        <div className="lm-contact-grid">
+        <div className="lm-contact-intro">
+          <div className="lm-contact-photo">
+            {/* A stock photo (public/people/CREDITS.md): never named or captioned. */}
+            <Image
+              src="/people/support-agent.jpg"
+              alt="A smiling support agent wearing a headset"
+              fill
+              sizes="(min-width: 1024px) 25.25rem, 28rem"
+              className="object-cover object-[50%_30%]"
+            />
+          </div>
           <div className="lm-contact-intro-text">
             {forWebsite ? (
               <>
@@ -168,32 +171,28 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
           <ArrowUpRight className="h-5 w-5 flex-none" style={{ color: "var(--muted)" }} />
         </a>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm font-medium lg:col-start-2 lg:row-start-2">
+        <div className="lm-contact-links">
           <a
             href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 hover:text-[color:var(--blue)] max-md:hidden"
+            className="lm-contact-link max-md:hidden"
           >
-            <span style={{ color: "#25d366" }}>
-              <WhatsAppIcon className="h-4 w-4" />
+            <span className="contents" style={{ color: "#25d366" }}>
+              <WhatsAppIcon />
             </span>
-            WhatsApp {CONTACT.phone}
+            {CONTACT.phone}
           </a>
-          <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2.5 hover:text-[color:var(--blue)]">
-            <Mail className="h-4 w-4" style={{ color: "var(--blue)" }} />
+          <a href={`mailto:${CONTACT.email}`} className="lm-contact-link">
+            <Mail style={{ color: "var(--blue)" }} />
             {CONTACT.email}
           </a>
-          <div className="flex flex-wrap gap-2 lg:ml-auto">
-            <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="lm-social" aria-label={`Instagram ${CONTACT.instagram.handle}`}>
-              <InstagramIcon className="h-[18px] w-[18px]" />
-              {CONTACT.instagram.handle}
-            </a>
-            <a href={CONTACT.tiktok.url} target="_blank" rel="noopener noreferrer" className="lm-social" aria-label={`TikTok ${CONTACT.tiktok.handle}`}>
-              <TikTokIcon className="h-[18px] w-[18px]" />
-              {CONTACT.tiktok.handle}
-            </a>
-          </div>
+          <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="lm-contact-link lm-contact-icon sm:ml-auto" aria-label={`Instagram ${CONTACT.instagram.handle}`}>
+            <InstagramIcon />
+          </a>
+          <a href={CONTACT.tiktok.url} target="_blank" rel="noopener noreferrer" className="lm-contact-link lm-contact-icon" aria-label={`TikTok ${CONTACT.tiktok.handle}`}>
+            <TikTokIcon />
+          </a>
         </div>
 
         <button
@@ -210,7 +209,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
           <MessageCircle className="h-4 w-4" /> Or fill in a short form first
         </button>
 
-        <div id="lm-contact-form" className={cn("lm-card p-6 md:p-8 lg:col-start-2 lg:row-start-1", !formOpen && "max-md:hidden")}>
+        <div id="lm-contact-form" className={cn("lm-card lm-contact-form p-6 md:p-8", !formOpen && "max-md:hidden")}>
           {sent ? (
             <div className="flex min-h-[20rem] flex-col items-center justify-center text-center">
               <span className="lm-wa-icon">
@@ -297,6 +296,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
               </div>
             </form>
           )}
+        </div>
         </div>
       </div>
     </section>

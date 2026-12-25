@@ -9,4 +9,4 @@ anything), saved at 1800 px wide.
 | File                | Where                                 | Source                                |
 | ------------------- | ------------------------------------- | ------------------------------------- |
 | `team-notebook.jpg` | Security section (home)               | https://www.pexels.com/photo/7963841/ |
-| `support-headset.jpg` | Contact section ("Get started" card) | https://www.pexels.com/photo/7681579/ |
+| `support-agent.jpg` | Contact section ("Get started" card) | https://www.pexels.com/photo/7709255/ |
