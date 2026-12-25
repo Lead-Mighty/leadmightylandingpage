@@ -115,6 +115,16 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
     <section id="contact" className="lm-section lm-rule">
       <div className="lm-container grid gap-10 lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start lg:gap-16">
         <div>
+          {/* A stock photo (public/people/CREDITS.md): never named or captioned. */}
+          <figure className="lm-photo mb-9 aspect-[16/10] max-w-md lg:mb-10 lg:max-w-none">
+            <Image
+              src="/people/team-binder.jpg"
+              alt="Two smiling colleagues, one holding a blue binder"
+              fill
+              sizes="(min-width: 1024px) 21rem, 100vw"
+              className="object-cover object-[center_12%]"
+            />
+          </figure>
           {forWebsite ? (
             <>
               <h2 className="lm-h2">Tell us about your business</h2>
@@ -202,26 +212,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
           <MessageCircle className="h-4 w-4" /> Or fill in a short form first
         </button>
 
-        <div
-          id="lm-contact-form"
-          className={cn(
-            "lm-card overflow-hidden md:grid md:grid-cols-[minmax(0,0.45fr)_minmax(0,1fr)] lg:max-xl:block lg:self-start",
-            !formOpen && "max-md:hidden",
-          )}
-        >
-          {/* Someone to talk to, beside the form on a tablet and from 1280px;
-              between those the form needs the width. A stock photo
-              (public/people/CREDITS.md): never named or captioned. */}
-          <div className="relative max-md:hidden lg:max-xl:hidden">
-            <Image
-              src="/people/support-headset.jpg"
-              alt="A smiling support agent wearing a headset"
-              fill
-              sizes="16rem"
-              className="object-cover object-[18%_center]"
-            />
-          </div>
-          <div className="p-6 md:p-8">
+        <div id="lm-contact-form" className={cn("lm-card p-6 md:p-8 lg:self-center", !formOpen && "max-md:hidden")}>
           {sent ? (
             <div className="flex min-h-[20rem] flex-col items-center justify-center text-center">
               <span className="lm-wa-icon">
@@ -255,7 +246,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
                   <input id="c-company" autoComplete="organization" className={field} style={fieldStyle} {...register("company")} />
                 </div>
               </div>
-              <div className={cn("grid gap-5", !website && "sm:grid-cols-2")}>
+              <div className={cn("grid gap-5", !website && "sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]")}>
                 {!website && (
                   <div>
                     <label htmlFor="c-people" className={label}>
@@ -308,7 +299,6 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
               </div>
             </form>
           )}
-          </div>
         </div>
       </div>
     </section>

@@ -6,7 +6,7 @@ Both are from Pexels under the Pexels licence (free for commercial use, no
 attribution required; it forbids implying that the people pictured endorse
 anything), saved at 1800 px wide.
 
-| File                  | Where                         | Source                                 |
-| --------------------- | ----------------------------- | -------------------------------------- |
-| `team-notebook.jpg`   | Security section (home)       | https://www.pexels.com/photo/7963841/  |
-| `support-headset.jpg` | Contact form ("Get started")  | https://www.pexels.com/photo/7681579/  |
+| File                | Where                                 | Source                                |
+| ------------------- | ------------------------------------- | ------------------------------------- |
+| `team-notebook.jpg` | Security section (home)               | https://www.pexels.com/photo/7963841/ |
+| `team-binder.jpg`   | Contact section, above "Get started"  | https://www.pexels.com/photo/8101491/ |
