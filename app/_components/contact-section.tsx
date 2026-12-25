@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -201,7 +202,26 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
           <MessageCircle className="h-4 w-4" /> Or fill in a short form first
         </button>
 
-        <div id="lm-contact-form" className={cn("lm-card p-6 md:p-8 lg:self-start", !formOpen && "max-md:hidden")}>
+        <div
+          id="lm-contact-form"
+          className={cn(
+            "lm-card overflow-hidden md:grid md:grid-cols-[minmax(0,0.45fr)_minmax(0,1fr)] lg:max-xl:block lg:self-start",
+            !formOpen && "max-md:hidden",
+          )}
+        >
+          {/* Someone to talk to, beside the form on a tablet and from 1280px;
+              between those the form needs the width. A stock photo
+              (public/people/CREDITS.md): never named or captioned. */}
+          <div className="relative max-md:hidden lg:max-xl:hidden">
+            <Image
+              src="/people/support-headset.jpg"
+              alt="A smiling support agent wearing a headset"
+              fill
+              sizes="16rem"
+              className="object-cover object-[18%_center]"
+            />
+          </div>
+          <div className="p-6 md:p-8">
           {sent ? (
             <div className="flex min-h-[20rem] flex-col items-center justify-center text-center">
               <span className="lm-wa-icon">
@@ -235,7 +255,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
                   <input id="c-company" autoComplete="organization" className={field} style={fieldStyle} {...register("company")} />
                 </div>
               </div>
-              <div className={cn("grid gap-5", !website && "sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]")}>
+              <div className={cn("grid gap-5", !website && "sm:grid-cols-2")}>
                 {!website && (
                   <div>
                     <label htmlFor="c-people" className={label}>
@@ -288,6 +308,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
               </div>
             </form>
           )}
+          </div>
         </div>
       </div>
     </section>

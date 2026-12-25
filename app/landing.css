@@ -2819,6 +2819,32 @@
     border: 1px solid var(--line);
   }
 
+  /* A photo of people at work: rounded, with a block of the blue wash set
+     behind it, down and to the left. Stock photos (public/people). */
+  .lm-photo {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+  }
+  .lm-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0.75rem 0.75rem -0.75rem -0.75rem;
+    z-index: -1;
+    border-radius: 22px;
+    background: var(--wash);
+  }
+  .lm-photo img {
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+  }
+  @media (min-width: 1024px) {
+    .lm-photo::before {
+      inset: 1.5rem 1.5rem -1.5rem -1.5rem;
+      border-radius: 26px;
+    }
+  }
+
   /* A numbered step: the order is the point. Not `.lm-step`: that is the
      quote's quantity stepper, and taking its name turns every stepper into a
      blue dot. */
