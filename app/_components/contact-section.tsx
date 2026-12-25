@@ -113,80 +113,78 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
 
   return (
     <section id="contact" className="lm-section lm-rule">
-      <div className="lm-container grid gap-10 lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start lg:gap-16">
-        <div>
+      {/* From 1024px: the photo card on the left runs the full height of the
+          form and the links under it, so the two sides start and end level.
+          Below that, one column: card, WhatsApp, links, then the form. */}
+      <div className="lm-container grid gap-6 lg:grid-cols-[23rem_minmax(0,1fr)] lg:grid-rows-[1fr_auto] lg:gap-x-12 lg:gap-y-5">
+        <div className="lm-contact-intro lg:row-span-2">
           {/* A stock photo (public/people/CREDITS.md): never named or captioned. */}
-          <figure className="lm-photo mb-9 aspect-[16/10] max-w-md lg:mb-10 lg:max-w-none">
-            <Image
-              src="/people/team-binder.jpg"
-              alt="Two smiling colleagues, one holding a blue binder"
-              fill
-              sizes="(min-width: 1024px) 21rem, 100vw"
-              className="object-cover object-[center_12%]"
-            />
-          </figure>
-          {forWebsite ? (
-            <>
-              <h2 className="lm-h2">Tell us about your business</h2>
-              <p className="lm-lead mt-3">We&apos;ll reply within one working day with a quote.</p>
-            </>
-          ) : (
-            <>
-              <h2 className="lm-h2">Get started</h2>
-              <p className="lm-lead mt-3">
-                Try Lead Mighty free for {TRIAL_DAYS} days, for up to {TRIAL_SEATS} people. We reply within a working day.
-              </p>
-              <ol className="mt-6 grid gap-3">
-                {STEPS.map((step, i) => (
-                  <li key={step} className="flex items-center gap-3 text-[0.95rem]" style={{ color: "var(--ink-2)" }}>
-                    <span className="lm-step-num" aria-hidden>
-                      {i + 1}
-                    </span>
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            </>
-          )}
+          <Image
+            src="/people/support-headset.jpg"
+            alt="A smiling support agent wearing a headset"
+            fill
+            sizes="(min-width: 1024px) 23rem, 28rem"
+            className="object-cover object-[18%_15%]"
+          />
+          <div className="lm-contact-intro-text">
+            {forWebsite ? (
+              <>
+                <h2 className="lm-h2">Tell us about your business</h2>
+                <p className="mt-3 leading-relaxed">We&apos;ll reply within one working day with a quote.</p>
+              </>
+            ) : (
+              <>
+                <h2 className="lm-h2">Get started</h2>
+                <p className="mt-3 leading-relaxed">
+                  Try Lead Mighty free for {TRIAL_DAYS} days, for up to {TRIAL_SEATS} people. We reply within a working day.
+                </p>
+                <ol className="mt-5 grid gap-2.5">
+                  {STEPS.map((step, i) => (
+                    <li key={step} className="flex items-center gap-3 text-[0.95rem]">
+                      <span className="lm-step-num" aria-hidden>
+                        {i + 1}
+                      </span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </div>
+        </div>
 
-          {/* On a phone WhatsApp leads, and the form waits behind a button. */}
-          <a href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="lm-wa mt-7 md:hidden">
-            <span className="lm-wa-icon">
-              <WhatsAppIcon className="h-6 w-6" />
+        {/* On a phone WhatsApp leads, and the form waits behind a button. */}
+        <a href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="lm-wa md:hidden">
+          <span className="lm-wa-icon">
+            <WhatsAppIcon className="h-6 w-6" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[0.95rem] font-semibold">Chat with us on WhatsApp</span>
+            <span className="mt-0.5 flex items-center gap-1.5 text-sm" style={{ color: "var(--ink-2)" }}>
+              <span className="lm-dot lm-pulse" style={{ background: "#25d366" }} />
+              {CONTACT.phone}
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[0.95rem] font-semibold">Chat with us on WhatsApp</span>
-              <span className="mt-0.5 flex items-center gap-1.5 text-sm" style={{ color: "var(--ink-2)" }}>
-                <span className="lm-dot lm-pulse" style={{ background: "#25d366" }} />
-                {CONTACT.phone}
-              </span>
+          </span>
+          <ArrowUpRight className="h-5 w-5 flex-none" style={{ color: "var(--muted)" }} />
+        </a>
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm font-medium lg:col-start-2 lg:row-start-2">
+          <a
+            href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 hover:text-[color:var(--blue)] max-md:hidden"
+          >
+            <span style={{ color: "#25d366" }}>
+              <WhatsAppIcon className="h-4 w-4" />
             </span>
-            <ArrowUpRight className="h-5 w-5 flex-none" style={{ color: "var(--muted)" }} />
+            WhatsApp {CONTACT.phone}
           </a>
-
-          <ul className="mt-7 grid gap-2.5 border-t pt-6 text-sm font-medium" style={{ borderColor: "var(--line-2)" }}>
-            <li className="max-md:hidden">
-              <a
-                href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 hover:text-[color:var(--blue)]"
-              >
-                <span style={{ color: "#25d366" }}>
-                  <WhatsAppIcon className="h-4 w-4" />
-                </span>
-                WhatsApp {CONTACT.phone}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2.5 hover:text-[color:var(--blue)]">
-                <Mail className="h-4 w-4" style={{ color: "var(--blue)" }} />
-                {CONTACT.email}
-              </a>
-            </li>
-          </ul>
-
-          <div className="mt-4 flex flex-wrap gap-2">
+          <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2.5 hover:text-[color:var(--blue)]">
+            <Mail className="h-4 w-4" style={{ color: "var(--blue)" }} />
+            {CONTACT.email}
+          </a>
+          <div className="flex flex-wrap gap-2 lg:ml-auto">
             <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="lm-social" aria-label={`Instagram ${CONTACT.instagram.handle}`}>
               <InstagramIcon className="h-[18px] w-[18px]" />
               {CONTACT.instagram.handle}
@@ -200,7 +198,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
 
         <button
           type="button"
-          className="lm-btn lm-btn-ghost -mt-4 w-full whitespace-normal text-center md:hidden"
+          className="lm-btn lm-btn-ghost w-full whitespace-normal text-center md:hidden"
           aria-expanded={formOpen}
           aria-controls="lm-contact-form"
           hidden={formOpen}
@@ -212,7 +210,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
           <MessageCircle className="h-4 w-4" /> Or fill in a short form first
         </button>
 
-        <div id="lm-contact-form" className={cn("lm-card p-6 md:p-8 lg:self-center", !formOpen && "max-md:hidden")}>
+        <div id="lm-contact-form" className={cn("lm-card p-6 md:p-8 lg:col-start-2 lg:row-start-1", !formOpen && "max-md:hidden")}>
           {sent ? (
             <div className="flex min-h-[20rem] flex-col items-center justify-center text-center">
               <span className="lm-wa-icon">
