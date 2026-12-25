@@ -81,8 +81,8 @@ export function ModuleExplorer() {
             </h2>
           </div>
           <div className="lg:border-l lg:pb-3 lg:pl-12" style={{ borderColor: "var(--line-2)" }}>
-            <p className="lm-h2 text-[clamp(1.7rem,3.4vw,2.55rem)]">AI-powered HR management system</p>
-            <p className="lm-lead mt-3 max-w-xl">
+            <p className="lm-h2 text-[clamp(1.53rem,3.06vw,2.3rem)]">AI-powered HR management system</p>
+            <p className="lm-lead mt-3 max-w-xl text-[0.97rem]">
               Pick the functions you need, from {money(FROM_PRICE)} a person, and let the AI do the typing.
             </p>
           </div>

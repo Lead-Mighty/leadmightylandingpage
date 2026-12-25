@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Sparkles } from "lucide-react";
 import { ImportDemo, ReceiptDemo, VoiceTaskDemo } from "./ai-demos";
 import { SwipeRow } from "./swipe-row";
 import { TalkingAvatar } from "./talking-avatar";
@@ -11,7 +10,10 @@ import { useReducedMotion } from "./use-reduced-motion";
 const DEMOS = { receipt: ReceiptDemo, "voice-task": VoiceTaskDemo, import: ImportDemo } as const;
 const LOOP_MS = 7000;
 
-/** The HRMS's AI, one card per feature, each replaying while it's on screen. */
+/**
+ * The HRMS's AI, one card per feature, each replaying while it's on screen.
+ * Names only: the demo says what each one does.
+ */
 export function AiStrip() {
   const reduced = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
@@ -33,11 +35,8 @@ export function AiStrip() {
   }, [seen, reduced]);
 
   return (
-    <div ref={ref} className="mt-10 md:mt-14">
-      <p className="lm-caption flex items-center gap-2" style={{ color: "var(--violet)" }}>
-        <Sparkles className="h-3.5 w-3.5" /> AI, built into the HRMS
-      </p>
-      <SwipeRow as="ul" label="AI features" className="mt-5 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-4">
+    <div ref={ref} className="mt-8 md:mt-10">
+      <SwipeRow as="ul" label="AI features" className="md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-4">
         {AI_FEATURES.map((f, i) => {
           const Demo = f.key === "assistant" ? null : DEMOS[f.key];
           return (
@@ -53,12 +52,7 @@ export function AiStrip() {
                   <AssistantDemo on={seen} />
                 )}
               </div>
-              <div className="p-5 pt-4">
-                <h3 className="text-[1.05rem] font-semibold">{f.name}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                  {f.line}
-                </p>
-              </div>
+              <h3 className="px-4 py-3 text-[0.95rem] font-semibold">{f.name}</h3>
             </li>
           );
         })}
