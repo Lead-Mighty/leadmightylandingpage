@@ -7,7 +7,7 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AiStrip } from "./ai-strip";
 import { CORE_ICONS, MODULE_ICONS } from "./module-icons";
 import { Screen } from "./screen";
-import { CORE, FROM_PRICE, MODULES, PRODUCT_BY_SLUG, SIGN_UP, money, type ModuleKey, type Shot } from "./site-data";
+import { CORE, MODULES, PRODUCT_BY_SLUG, SIGN_UP, type ModuleKey, type Shot } from "./site-data";
 
 type FnKey = ModuleKey | "people";
 
@@ -83,7 +83,7 @@ export function ModuleExplorer() {
           <div className="lg:border-l lg:pb-3 lg:pl-12" style={{ borderColor: "var(--line-2)" }}>
             <p className="lm-h2 text-[clamp(1.53rem,3.06vw,2.3rem)]">AI-powered HR management system</p>
             <p className="lm-lead mt-3 max-w-xl text-[0.97rem]">
-              Pick the functions you need, from {money(FROM_PRICE)} a person, and let the AI do the typing.
+              Snap a receipt, drop in a staff list or just say it out loud, and the AI fills in the rest.
             </p>
           </div>
         </div>

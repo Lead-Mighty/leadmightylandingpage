@@ -414,44 +414,10 @@
     outline: none;
   }
 
-  /* ── Packages: how many modules, as slots ──────────────────────────────── */
-
-  /* A pricing step's heading. Numbered because the steps are an order: the
-     package, then the headcount, then which modules. */
-  .lm-q-head {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    font-size: 1.2rem;
-    color: var(--ink);
-  }
-  .lm-q-n {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 1.6rem;
-    height: 1.6rem;
-    border-radius: 50%;
-    border: 1.5px solid var(--line-2);
-    font-family: var(--font-body);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-
-  /* Every package — and Enterprise below them — wears the one brand blue. The
-     packages differ by what they hold, not by colour. */
-  .lm-pkg,
-  .lm-ent {
-    --tier: var(--blue);
-  }
+  /* ── Pricing: the packages as a folder ─────────────────────────────────── */
 
   /* A label inside the pricing section: plain sentence-case sans, so the
-     cards read as a price list rather than a terminal. */
+     panel reads as a price list rather than a terminal. */
   .lm-plabel {
     font-family: var(--font-body);
     font-size: 0.8rem;
@@ -459,109 +425,207 @@
     color: var(--muted);
   }
 
-  .lm-pkg {
+  /* One tab per package, and Enterprise, standing on the panel's top edge.
+     The chosen one is the panel's white, a step taller, with the brand blue
+     along its top, and its foot hides the panel's border so tab and panel are
+     one surface. The rest sit lower and grey, like folders behind it. */
+  .lm-ftabs {
     position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.25rem;
+    margin-bottom: -1px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .lm-ftabs::-webkit-scrollbar {
+    display: none;
+  }
+  .lm-ftab {
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
-    padding: 1.05rem 1rem 0.9rem;
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--panel);
-    box-shadow: var(--shadow);
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding: 0.5rem 0.5rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 12px 12px 0 0;
+    background: #eceff5;
+    color: var(--ink-2);
+    text-align: left;
     cursor: pointer;
-    transition: border-color 150ms, background-color 150ms, box-shadow 150ms;
+    transition: background-color 120ms, color 120ms;
   }
-  /* A blue bar along the top edge of the chosen package only. */
-  .lm-pkg[data-on="true"]::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 4px;
-    /* The card no longer clips (the ⓘ tooltips must escape it), so the bar
-       carries the card's top corners itself. */
-    border-radius: calc(var(--radius) - 1.5px) calc(var(--radius) - 1.5px) 0 0;
-    background: var(--tier);
+  .lm-ftab:hover {
+    background: #e5e9f1;
   }
-  /* The package's mark beside its name. */
-  .lm-pkg-icon {
-    display: grid;
-    place-items: center;
+  .lm-ftab[aria-selected="true"] {
+    padding-top: 0.75rem;
+    background: var(--panel);
+    border-bottom-color: var(--panel);
+    color: var(--ink);
+    box-shadow: inset 0 3px 0 var(--blue);
+    cursor: default;
+  }
+  .lm-ftab:focus-visible {
+    outline-offset: -3px;
+  }
+  .lm-ftab-name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .lm-ftab-icon {
+    display: none;
     flex: none;
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 9px;
-    color: #fff;
-    background: var(--tier);
-    box-shadow: 0 2px 6px color-mix(in oklab, var(--tier) 30%, transparent);
-  }
-  .lm-pkg:hover {
-    border-color: var(--line-2);
-  }
-  .lm-pkg[data-on="true"] {
-    border-color: color-mix(in oklab, var(--tier) 70%, var(--panel));
-    background: color-mix(in oklab, var(--tier) 4%, var(--panel));
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--tier) 14%, transparent), var(--shadow);
-  }
-  .lm-pkg:has(input:focus-visible) {
-    outline: 2px solid var(--tier);
-    outline-offset: 3px;
-  }
-  .lm-pkg-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    /* Scales down on a narrow card, so "Professional" stays inside it. */
-    font-size: clamp(1.05rem, 1.55vw, 1.3rem);
-    line-height: 1.1;
-    color: var(--tier);
-  }
-  /* "7 functions" under a package's name. */
-  .lm-pkg-size {
-    font-size: 0.82rem;
-    font-weight: 500;
+    width: 1rem;
+    height: 1rem;
     color: var(--muted);
   }
+  .lm-ftab[aria-selected="true"] .lm-ftab-icon {
+    color: var(--blue);
+  }
+  .lm-ftab-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+  }
+  .lm-ftab-price .lm-total {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .lm-ftab-unit {
+    display: none;
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  /* From a tablet up the tabs share the width evenly and carry an icon and
+     the price's unit; a phone keeps just the name and the figure. */
+  @media (min-width: 768px) {
+    .lm-ftabs {
+      gap: 0.375rem;
+    }
+    .lm-ftab {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 13.25rem;
+      padding: 0.65rem 1rem 0.75rem;
+    }
+    .lm-ftab[aria-selected="true"] {
+      padding-top: 0.9rem;
+    }
+    .lm-ftab-name {
+      font-size: 0.95rem;
+    }
+    .lm-ftab-icon {
+      display: block;
+    }
+    .lm-ftab-price .lm-total {
+      font-size: 1.5rem;
+    }
+    .lm-ftab-unit {
+      display: inline;
+    }
+  }
 
-  /* The checklist inside a package: one line per module, no descriptions
-     (they're on hover), so three packages fit side by side. */
-  .lm-pkg-list {
-    margin-top: 0.85rem;
-    padding-top: 0.75rem;
+  /* What the tabs switch. Square at the top-left, where the first tab grows
+     out of it. */
+  .lm-fpanel {
+    --tier: var(--blue);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0 16px 16px 16px;
+    padding: 1.1rem 1rem 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 768px) {
+    .lm-fpanel {
+      padding: 1.4rem 1.5rem 1.5rem;
+    }
+  }
+  .lm-fpanel-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .lm-fpanel-rule {
+    margin-top: 1.1rem;
+    padding-top: 1rem;
     border-top: 1px solid var(--line);
   }
+  .lm-fpanel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    column-gap: 1rem;
+    row-gap: 0.125rem;
+    margin-top: 0.35rem;
+  }
+
+  /* The picks as slots: a taken one is its function's icon, plain; a free
+     one is a dashed outline. */
+  .lm-slots-count {
+    color: var(--muted);
+  }
+  .lm-slots-count[data-full="true"] {
+    color: var(--ink);
+  }
+  .lm-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .lm-slots > i {
+    display: grid;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 8px;
+    color: var(--ink-2);
+  }
+  .lm-slots > i svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    stroke-width: 1.75;
+  }
+  .lm-slots > i[data-state="open"] {
+    border: 1.5px dashed var(--muted-2);
+  }
+
   .lm-pkg-row {
     gap: 0.5rem;
-    padding: 0.3rem 0.35rem;
+    padding: 0.35rem 0.35rem;
     margin-inline: -0.35rem;
     width: calc(100% + 0.7rem);
-    font-size: 0.86rem;
+    font-size: 0.875rem;
   }
   .lm-pkg-row > .lm-mod-icon {
-    width: 0.95rem;
-    height: 0.95rem;
+    width: 1rem;
+    height: 1rem;
   }
-  .lm-pkg [aria-checked="true"] > .lm-tick {
-    background: var(--tier);
-    border-color: var(--tier);
-  }
-  /* The four modules every package carries: ticked, locked, not a choice —
-     so they read as part of the package rather than as rows to click. */
-  .lm-pkg-core {
-    padding-bottom: 0.35rem;
-    border-bottom: 1px dashed var(--line-2);
-  }
-  .lm-pkg-core .lm-pkg-row {
+  /* The four every package carries: ticked, locked, not a choice — so they
+     read as part of the package rather than as rows to click. */
+  .lm-core-row {
     cursor: default;
     color: var(--ink);
   }
-  .lm-pkg-core .lm-mod-icon {
+  .lm-core-row:hover {
+    background: transparent;
+  }
+  .lm-core-row .lm-mod-icon {
     color: var(--tier);
   }
   .lm-core-tick {
     flex: none;
     width: 0.95rem;
     height: 0.95rem;
-    color: var(--tier);
+    color: var(--blue);
   }
 
   /* A module row and its ⓘ, side by side. Names print in full and wrap. */
@@ -578,22 +642,10 @@
     margin-inline: -0.35rem 0;
     line-height: 1.25;
   }
-  .lm-pick-weight {
-    flex: none;
-    font-family: var(--font-body);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.05rem 0.3rem;
-    border-radius: 4px;
-    color: var(--tier);
-    background: color-mix(in oklab, var(--tier) 12%, var(--panel));
-  }
 
   /* ⓘ: what a module carries, on hover or keyboard focus. */
   /* Static, so the tooltip spans the whole ROW rather than hanging off the
-     icon — anchored to an icon at the card's right edge, it ran off the page
-     on the leftmost card. */
+     icon — anchored to an icon at the panel's right edge, it ran off the page. */
   .lm-info {
     position: static;
     flex: none;
@@ -648,6 +700,12 @@
     font-weight: 600;
     color: var(--ink);
   }
+  .lm-info-note {
+    display: block;
+    margin: -0.15rem 0 0.35rem;
+    font-weight: 600;
+    color: var(--blue-deep);
+  }
   .lm-info-tip ul {
     display: grid;
     gap: 0.2rem;
@@ -656,78 +714,6 @@
   }
   .lm-info-tip li::marker {
     color: var(--tier);
-  }
-
-  /* What this package comes to at the headcount below. */
-  .lm-pkg-foot {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-top: auto;
-    padding-top: 0.7rem;
-    border-top: 1px dashed var(--line-2);
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-  .lm-pkg-list + .lm-pkg-foot {
-    margin-top: 0.7rem;
-  }
-  .lm-pkg-foot .lm-tally {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  /* One slot per module: the package's colour for each it has, a tint of it
-     for each it can still take. Choosing a package fills them left to right. */
-  .lm-meter {
-    display: flex;
-    gap: 3px;
-    margin-top: 0.8rem;
-  }
-  .lm-meter > i {
-    flex: 1;
-    height: 6px;
-    border-radius: 2px;
-    background: var(--line);
-    transition: background-color 220ms;
-    transition-delay: calc(var(--i, 0) * 35ms);
-  }
-  .lm-meter > i[data-state="on"] {
-    background: var(--tier);
-  }
-  .lm-meter > i[data-state="open"] {
-    background: color-mix(in oklab, var(--tier) 22%, var(--panel));
-  }
-  .lm-pkg:not([data-on="true"]) .lm-meter > i[data-state="on"] {
-    opacity: 0.55;
-  }
-
-  /* Enterprise: one strip under the packages, the same card language laid
-     on its side. */
-  .lm-ent {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    padding: 1rem;
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--panel);
-    box-shadow: var(--shadow);
-  }
-  @media (min-width: 640px) {
-    .lm-ent {
-      flex-direction: row;
-      align-items: center;
-      gap: 1.25rem;
-    }
-  }
-
-  /* A phone shows only the chosen package's checklist; the others fold to
-     their name, price and total. */
-  @media (max-width: 639px) {
-    .lm-pkg:not([data-on="true"]) .lm-pkg-list {
-      display: none;
-    }
   }
 
   /* A module that can't be ticked: the package is full. Faded, but still
