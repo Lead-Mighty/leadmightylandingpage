@@ -71,6 +71,9 @@ export type Customer = {
 
 export const CUSTOMERS: Customer[] = [
   { name: "Wizlearn Technologies", shape: "wordmark", logo: { src: "/customers/wizlearn.png", w: 192, h: 50, alt: "Wizlearn Technologies" } },
+  // Drawn for this strip, 2026-12-26: Wizlearn's sister company has no logo
+  // in public (asknlearn.com no longer resolves). Its name, set in Lexend.
+  { name: "ASKnLearn", shape: "wordmark", logo: { src: "/customers/asknlearn.png", w: 352, h: 112, alt: "ASKnLearn" } },
   { name: "Deye", shape: "wordmark", logo: { src: "/customers/deye.png", w: 600, h: 239, alt: "Deye" } },
   // Mark and name as wittis.pages.dev sets them in its header.
   { name: "Wittis", shape: "wordmark", logo: { src: "/customers/wittis.png", w: 555, h: 112, alt: "Wittis" } },
@@ -558,7 +561,7 @@ export const AI_FEATURES = [
 ] as const;
 
 /** The film behind the hero's "Watch video", on the Lead Mighty channel. */
-export const HERO_VIDEO = { youtubeId: "IK_zUNxBHS0", title: "Mighty Systems For Your Business: Lead Mighty" };
+export const HERO_VIDEO = { youtubeId: "SvSvl6hawPk", title: "Mighty Systems For Your Business | Lead Mighty" };
 
 export type Product = {
   slug: "hrms" | "accounting" | "help-desk" | "business";

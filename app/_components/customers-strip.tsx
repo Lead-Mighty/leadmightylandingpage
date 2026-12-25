@@ -17,7 +17,8 @@ const LOGO_SIZE: Record<Customer["shape"], string> = {
 /**
  * Right under the hero: who already works with us, then the facts above.
  * The heading and its flags sit on their own line so the logos get the full
- * width: one row from 1024px up, wrapping from the left below that.
+ * width: one row from 1280px up (nine logos overflow 1024px), wrapping from
+ * the left below that.
  * The row is a sample of customers, not the list, so it ends "and more".
  */
 export function CustomersStrip() {
@@ -45,7 +46,7 @@ export function CustomersStrip() {
             ))}
           </ul>
         </div>
-        <ul className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5 md:gap-x-10 lg:flex-nowrap lg:justify-between lg:gap-x-4">
+        <ul className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5 md:gap-x-10 xl:flex-nowrap xl:justify-between xl:gap-x-4">
           {CUSTOMERS.map((c) => (
             <li key={c.name} className="flex-none">
               <Image
