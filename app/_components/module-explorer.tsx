@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AiStrip } from "./ai-strip";
+import { SceneView } from "./function-story";
+import { STORIES } from "./function-stories";
 import { CORE_ICONS, MODULE_ICONS } from "./module-icons";
 import { Screen } from "./screen";
 import { CORE, MODULES, PRODUCT_BY_SLUG, SIGN_UP, type ModuleKey, type Shot } from "./site-data";
@@ -203,45 +205,79 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
             </div>
           </header>
 
-          <div ref={body} className="lm-fn-body">
-            <div className="grid min-w-0 content-start gap-3">
-              <p className="lm-caption">Admin</p>
-              <Screen
-                key={f.key}
-                shot={f.shot}
-                url={`hr.leadmighty.com/${f.key.replace("_", "-")}`}
-                sizes="(min-width: 1024px) 52rem, 100vw"
-                priority
-              />
-              <p className="lm-caption mt-5">Employee</p>
-              <figure className="lm-fn-app">
-                <Image src={f.appShot.src} alt={f.appShot.alt} width={f.appShot.w} height={f.appShot.h} sizes="(min-width: 640px) 28rem, 100vw" className="block h-auto w-full" />
-              </figure>
-            </div>
-
-            <aside className="lm-fn-aside">
-              <p className="text-[0.98rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                {f.body}
-              </p>
-              <h3 className="mt-6 text-sm font-semibold">What it includes</h3>
-              <ul className="mt-3 grid gap-2">
-                {f.entails.map((e) => (
-                  <li key={e} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
-                    <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--tone)" }} />
-                    {e}
-                  </li>
+          {STORIES[f.key] ? (
+            <div ref={body} className="lm-fn-body lm-fn-body-story">
+              <div className="lm-story">
+                {STORIES[f.key]!.map((scene, i) => (
+                  <SceneView key={`${f.key}-${i}`} scene={scene} index={i} total={STORIES[f.key]!.length} root={body} />
                 ))}
-              </ul>
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <a href={SIGN_UP} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
-                  Get started <ArrowRight className="h-4 w-4" />
-                </a>
-                <Link href={`/products/hrms#${f.key}`} className="lm-link text-sm">
-                  More on {f.name} <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
               </div>
-            </aside>
-          </div>
+              <div className="lm-story-end mt-16">
+                <div>
+                  <h3 className="lm-h3 text-[1.1rem]">What {f.name} includes</h3>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                    {f.body}
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <a href={SIGN_UP} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
+                      Get started <ArrowRight className="h-4 w-4" />
+                    </a>
+                    <Link href={`/products/hrms#${f.key}`} className="lm-link text-sm">
+                      More on {f.name} <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+                <ul className="grid content-start gap-2">
+                  {f.entails.map((e) => (
+                    <li key={e} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
+                      <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--tone)" }} />
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : (
+            <div ref={body} className="lm-fn-body">
+              <div className="grid min-w-0 content-start gap-3">
+                <p className="lm-caption">Admin</p>
+                <Screen
+                  key={f.key}
+                  shot={f.shot}
+                  url={`hr.leadmighty.com/${f.key.replace("_", "-")}`}
+                  sizes="(min-width: 1024px) 52rem, 100vw"
+                  priority
+                />
+                <p className="lm-caption mt-5">Employee</p>
+                <figure className="lm-fn-app">
+                  <Image src={f.appShot.src} alt={f.appShot.alt} width={f.appShot.w} height={f.appShot.h} sizes="(min-width: 640px) 28rem, 100vw" className="block h-auto w-full" />
+                </figure>
+              </div>
+
+              <aside className="lm-fn-aside">
+                <p className="text-[0.98rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                  {f.body}
+                </p>
+                <h3 className="mt-6 text-sm font-semibold">What it includes</h3>
+                <ul className="mt-3 grid gap-2">
+                  {f.entails.map((e) => (
+                    <li key={e} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
+                      <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--tone)" }} />
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <a href={SIGN_UP} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
+                    Get started <ArrowRight className="h-4 w-4" />
+                  </a>
+                  <Link href={`/products/hrms#${f.key}`} className="lm-link text-sm">
+                    More on {f.name} <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </aside>
+            </div>
+          )}
         </div>
       )}
     </dialog>

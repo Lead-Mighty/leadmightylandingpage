@@ -1,0 +1,1057 @@
+{
+  "attendance-hr-today": {
+    "src": "/leadmightyHR/stories/attendance-hr-today.607be6eb.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "clockedIn": {
+        "x": 7.1,
+        "y": 43.5,
+        "w": 4.8,
+        "h": 2.1
+      },
+      "notIn": {
+        "x": 20.1,
+        "y": 62.4,
+        "w": 2.2,
+        "h": 2
+      },
+      "block": {
+        "x": 27.3,
+        "y": 76.1,
+        "w": 7.7,
+        "h": 1.5
+      },
+      "adjust": {
+        "x": 84.4,
+        "y": 21.2,
+        "w": 13.6,
+        "h": 4.3
+      }
+    }
+  },
+  "attendance-phone-clocked": {
+    "src": "/leadmightyHR/stories/attendance-phone-clocked.ba236af8.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "status": {
+        "x": 10.5,
+        "y": 4.1,
+        "w": 25.8,
+        "h": 3.3
+      },
+      "worked": {
+        "x": 13.8,
+        "y": 28.3,
+        "w": 32.9,
+        "h": 2
+      },
+      "clockOut": {
+        "x": 10.5,
+        "y": 36.9,
+        "w": 79,
+        "h": 5
+      },
+      "where": {
+        "x": 10.5,
+        "y": 61.8,
+        "w": 79,
+        "h": 3
+      }
+    }
+  },
+  "attendance-phone-in": {
+    "src": "/leadmightyHR/stories/attendance-phone-in.05d8b04d.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "clockIn": {
+        "x": 10.5,
+        "y": 36.9,
+        "w": 79,
+        "h": 5
+      }
+    }
+  },
+  "attendance-phone-out": {
+    "src": "/leadmightyHR/stories/attendance-phone-out.4171101d.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "clockOut": {
+        "x": 10.5,
+        "y": 36.9,
+        "w": 79,
+        "h": 5
+      },
+      "worked": {
+        "x": 13.8,
+        "y": 28.3,
+        "w": 32.9,
+        "h": 2
+      }
+    }
+  },
+  "attendance-phone-out-done": {
+    "src": "/leadmightyHR/stories/attendance-phone-out-done.48fca000.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "worked": {
+        "x": 13.8,
+        "y": 28.3,
+        "w": 32.9,
+        "h": 2
+      },
+      "sessions": {
+        "x": 53.2,
+        "y": 28.3,
+        "w": 32.9,
+        "h": 2
+      },
+      "where": {
+        "x": 10.5,
+        "y": 61.8,
+        "w": 79,
+        "h": 3
+      }
+    }
+  },
+  "claims-approvals": {
+    "src": "/leadmightyHR/stories/claims-approvals.6c453dd2.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "row": {
+        "x": 10.3,
+        "y": 42.3,
+        "w": 5.4,
+        "h": 2.7
+      }
+    }
+  },
+  "claims-batch": {
+    "src": "/leadmightyHR/stories/claims-batch.ac614e42.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "approveAll": {
+        "x": 86.2,
+        "y": 36.1,
+        "w": 10.4,
+        "h": 4.8
+      },
+      "flag": {
+        "x": 4.9,
+        "y": 28.5,
+        "w": 1.7,
+        "h": 2.7
+      }
+    }
+  },
+  "claims-finance": {
+    "src": "/leadmightyHR/stories/claims-finance.96e2d095.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "markPaid": {
+        "x": 84.4,
+        "y": 47,
+        "w": 7.1,
+        "h": 3.7
+      },
+      "export": {
+        "x": 90.5,
+        "y": 26.5,
+        "w": 7.7,
+        "h": 4.8
+      }
+    }
+  },
+  "claims-phone-ai": {
+    "src": "/leadmightyHR/stories/claims-phone-ai.479929ac.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "filled": {
+        "x": 26.7,
+        "y": 18,
+        "w": 42.6,
+        "h": 2.5
+      },
+      "type": {
+        "x": 10.5,
+        "y": 56.1,
+        "w": 79,
+        "h": 1.8
+      },
+      "limit": {
+        "x": 13.6,
+        "y": 88.8,
+        "w": 43.3,
+        "h": 2.5
+      },
+      "dateField": {
+        "x": 10.5,
+        "y": 33.4,
+        "w": 79,
+        "h": 4.5
+      },
+      "typeField": {
+        "x": 10.5,
+        "y": 58.9,
+        "w": 24.8,
+        "h": 4.5
+      },
+      "descField": {
+        "x": 10.5,
+        "y": 68.1,
+        "w": 79,
+        "h": 4.5
+      }
+    }
+  },
+  "claims-phone-form": {
+    "src": "/leadmightyHR/stories/claims-phone-form.68cd6517.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "upload": {
+        "x": 37.5,
+        "y": 23,
+        "w": 23.3,
+        "h": 4
+      },
+      "batch": {
+        "x": 10.5,
+        "y": 39.9,
+        "w": 79,
+        "h": 1.8
+      },
+      "currency": {
+        "x": 10.5,
+        "y": 83.9,
+        "w": 69.3,
+        "h": 2.5
+      }
+    }
+  },
+  "doc-invoice": {
+    "src": "/leadmightyHR/stories/doc-invoice.71479174.png",
+    "w": 524,
+    "h": 436,
+    "marks": {
+      "payee": {
+        "x": 6.1,
+        "y": 6.9,
+        "w": 45.2,
+        "h": 5.7
+      },
+      "number": {
+        "x": 51,
+        "y": 24.3,
+        "w": 42.9,
+        "h": 8.6
+      },
+      "date": {
+        "x": 51,
+        "y": 34.3,
+        "w": 42.9,
+        "h": 8.6
+      },
+      "item": {
+        "x": 6.1,
+        "y": 53.9,
+        "w": 87.8,
+        "h": 8.7
+      },
+      "total": {
+        "x": 51.9,
+        "y": 77.8,
+        "w": 42,
+        "h": 7.8
+      }
+    }
+  },
+  "doc-receipt": {
+    "src": "/leadmightyHR/stories/doc-receipt.cc4fcd0c.png",
+    "w": 480,
+    "h": 492,
+    "marks": {
+      "merchant": {
+        "x": 6.3,
+        "y": 6.9,
+        "w": 87.5,
+        "h": 6.8
+      },
+      "gst": {
+        "x": 30.5,
+        "y": 23.2,
+        "w": 39,
+        "h": 3.1
+      },
+      "date": {
+        "x": 6.3,
+        "y": 32.7,
+        "w": 87.5,
+        "h": 4.4
+      },
+      "tax": {
+        "x": 6.3,
+        "y": 66.2,
+        "w": 87.5,
+        "h": 4.4
+      },
+      "total": {
+        "x": 6.3,
+        "y": 76.6,
+        "w": 87.5,
+        "h": 5.6
+      }
+    }
+  },
+  "doc-staff": {
+    "src": "/leadmightyHR/stories/doc-staff.958581bf.png",
+    "w": 760,
+    "h": 240,
+    "marks": {
+      "col0": {
+        "x": 0.1,
+        "y": 22.4,
+        "w": 12.3,
+        "h": 11.1
+      },
+      "col1": {
+        "x": 12.3,
+        "y": 22.4,
+        "w": 15,
+        "h": 11.1
+      },
+      "col2": {
+        "x": 27.3,
+        "y": 22.4,
+        "w": 14.3,
+        "h": 11.1
+      },
+      "col3": {
+        "x": 41.6,
+        "y": 22.4,
+        "w": 23.5,
+        "h": 11.1
+      },
+      "col4": {
+        "x": 65.1,
+        "y": 22.4,
+        "w": 12,
+        "h": 11.1
+      },
+      "col5": {
+        "x": 77,
+        "y": 22.4,
+        "w": 7.4,
+        "h": 11.1
+      },
+      "col6": {
+        "x": 84.5,
+        "y": 22.4,
+        "w": 15.5,
+        "h": 11.1
+      }
+    }
+  },
+  "fac-phone-cards": {
+    "src": "/leadmightyHR/stories/fac-phone-cards.27b40e3b.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "jasmine": {
+        "x": 12.3,
+        "y": 143.3,
+        "w": 75.4,
+        "h": 3
+      }
+    }
+  },
+  "fac-phone-slots": {
+    "src": "/leadmightyHR/stories/fac-phone-slots.12143309.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "pick": {
+        "x": 9.5,
+        "y": 63.4,
+        "w": 19.7,
+        "h": 2.8
+      },
+      "rules": {
+        "x": 15.6,
+        "y": 51.6,
+        "w": 74.9,
+        "h": 4.5
+      }
+    }
+  },
+  "fac-schedule": {
+    "src": "/leadmightyHR/stories/fac-schedule.c401c99c.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "pending": {
+        "x": 65.2,
+        "y": 41.9,
+        "w": 12,
+        "h": 2.3
+      },
+      "mine": {
+        "x": 71.9,
+        "y": 48.9,
+        "w": 8.6,
+        "h": 2.3
+      },
+      "add": {
+        "x": 86.8,
+        "y": 2.4,
+        "w": 11.2,
+        "h": 4.8
+      }
+    }
+  },
+  "leave-approvals": {
+    "src": "/leadmightyHR/stories/leave-approvals.7f1d8c42.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "review": {
+        "x": 91,
+        "y": 38.6,
+        "w": 5.9,
+        "h": 4.3
+      }
+    }
+  },
+  "leave-calendar": {
+    "src": "/leadmightyHR/stories/leave-calendar.4e374f12.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "holiday": {
+        "x": 64.8,
+        "y": 51.8,
+        "w": 4.8,
+        "h": 1.9
+      },
+      "chip": {
+        "x": 26.5,
+        "y": 80.3,
+        "w": 5.7,
+        "h": 2.1
+      }
+    }
+  },
+  "leave-phone-form": {
+    "src": "/leadmightyHR/stories/leave-phone-form.04698bc2.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "holidays": {
+        "x": 10.5,
+        "y": 22,
+        "w": 79,
+        "h": 5
+      },
+      "attach": {
+        "x": 10.5,
+        "y": 60.3,
+        "w": 57,
+        "h": 4
+      },
+      "submit": {
+        "x": 10.5,
+        "y": 71.3,
+        "w": 79,
+        "h": 4.5
+      }
+    }
+  },
+  "leave-phone-home": {
+    "src": "/leadmightyHR/stories/leave-phone-home.aafa49a4.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "apply": {
+        "x": 4.1,
+        "y": 23,
+        "w": 91.8,
+        "h": 4.5
+      }
+    }
+  },
+  "leave-review": {
+    "src": "/leadmightyHR/stories/leave-review.de0817ce.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "approve": {
+        "x": 54.1,
+        "y": 65.2,
+        "w": 8.6,
+        "h": 4.8
+      },
+      "modify": {
+        "x": 54.1,
+        "y": 16.5,
+        "w": 11.1,
+        "h": 4.3
+      },
+      "justification": {
+        "x": 54.1,
+        "y": 60.4,
+        "w": 10,
+        "h": 2.7
+      }
+    }
+  },
+  "payroll-editor": {
+    "src": "/leadmightyHR/stories/payroll-editor.4362ac75.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "insert": {
+        "x": 2.1,
+        "y": 16.9,
+        "w": 15.3,
+        "h": 2.2
+      },
+      "field": {
+        "x": 26.7,
+        "y": 28,
+        "w": 9.9,
+        "h": 2.2
+      },
+      "defaults": {
+        "x": 79.6,
+        "y": 40,
+        "w": 10,
+        "h": 2.2
+      }
+    }
+  },
+  "payroll-home": {
+    "src": "/leadmightyHR/stories/payroll-home.b6b3b6c5.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "run": {
+        "x": 36.5,
+        "y": 55.7,
+        "w": 29.1,
+        "h": 17.9
+      }
+    }
+  },
+  "payroll-password": {
+    "src": "/leadmightyHR/stories/payroll-password.e7483df1.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "parts": {
+        "x": 28.8,
+        "y": 50,
+        "w": 17.7,
+        "h": 3.7
+      },
+      "fallback": {
+        "x": 7.5,
+        "y": 65.5,
+        "w": 32,
+        "h": 1.9
+      },
+      "pdf": {
+        "x": 9.7,
+        "y": 82.3,
+        "w": 52.2,
+        "h": 2.7
+      }
+    }
+  },
+  "payroll-phone-payslips": {
+    "src": "/leadmightyHR/stories/payroll-phone-payslips.0f369a60.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "july": {
+        "x": 20.8,
+        "y": 32.4,
+        "w": 63.6,
+        "h": 3
+      },
+      "forms": {
+        "x": 50.8,
+        "y": 1.5,
+        "w": 20.3,
+        "h": 4
+      }
+    }
+  },
+  "payroll-reports": {
+    "src": "/leadmightyHR/stories/payroll-reports.a478fa95.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "advice": {
+        "x": 4,
+        "y": 8,
+        "w": 58.8,
+        "h": 2.7
+      },
+      "export": {
+        "x": 88.6,
+        "y": 22,
+        "w": 8.9,
+        "h": 4.3
+      }
+    }
+  },
+  "payroll-run": {
+    "src": "/leadmightyHR/stories/payroll-run.ee6d4963.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "progress": {
+        "x": 46.4,
+        "y": 52.5,
+        "w": 18.4,
+        "h": 4.8
+      },
+      "download": {
+        "x": 6.1,
+        "y": 48.1,
+        "w": 41.3,
+        "h": 2.7
+      }
+    }
+  },
+  "payroll-templates": {
+    "src": "/leadmightyHR/stories/payroll-templates.05645a32.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "design": {
+        "x": 22.8,
+        "y": 58.7,
+        "w": 7.5,
+        "h": 4.3
+      }
+    }
+  },
+  "people-directory": {
+    "src": "/leadmightyHR/stories/people-directory.ec523a9d.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "grid": {
+        "x": 34.4,
+        "y": 40.7,
+        "w": 4.5,
+        "h": 2.1
+      },
+      "export": {
+        "x": 73,
+        "y": 32,
+        "w": 8.9,
+        "h": 4.3
+      }
+    }
+  },
+  "people-import": {
+    "src": "/leadmightyHR/stories/people-import.815f6968.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "map": {
+        "x": 82.1,
+        "y": 72.5,
+        "w": 12.4,
+        "h": 4.8
+      }
+    }
+  },
+  "people-mapped": {
+    "src": "/leadmightyHR/stories/people-mapped.7bf7b1ca.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "yours": {
+        "x": 6.2,
+        "y": 6.9,
+        "w": 37.7,
+        "h": 4.3
+      },
+      "dateFormat": {
+        "x": 44.8,
+        "y": 50.9,
+        "w": 4,
+        "h": 3.2
+      },
+      "cost": {
+        "x": 4,
+        "y": 77.6,
+        "w": 94,
+        "h": 2.1
+      },
+      "to0": {
+        "x": 44.8,
+        "y": 12.3,
+        "w": 47.4,
+        "h": 4.3
+      },
+      "to1": {
+        "x": 44.8,
+        "y": 20.7,
+        "w": 47.4,
+        "h": 4.3
+      },
+      "to2": {
+        "x": 44.8,
+        "y": 29.1,
+        "w": 47.4,
+        "h": 4.3
+      },
+      "to3": {
+        "x": 44.8,
+        "y": 37.5,
+        "w": 47.4,
+        "h": 4.3
+      },
+      "to4": {
+        "x": 44.8,
+        "y": 45.9,
+        "w": 47.4,
+        "h": 4.3
+      },
+      "to5": {
+        "x": 44.8,
+        "y": 56.4,
+        "w": 47.4,
+        "h": 4.3
+      },
+      "to6": {
+        "x": 44.8,
+        "y": 64.8,
+        "w": 47.4,
+        "h": 4.3
+      }
+    }
+  },
+  "people-phone-profile": {
+    "src": "/leadmightyHR/stories/people-phone-profile.77e78786.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "edit": {
+        "x": 10.5,
+        "y": 32.4,
+        "w": 19.2,
+        "h": 4.5
+      },
+      "docs": {
+        "x": 6.4,
+        "y": 64.9,
+        "w": 87.2,
+        "h": 4.5
+      }
+    }
+  },
+  "perf-cycles": {
+    "src": "/leadmightyHR/stories/perf-cycles.a26c817d.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "forms": {
+        "x": 33.5,
+        "y": 44.1,
+        "w": 9.9,
+        "h": 2.1
+      },
+      "released": {
+        "x": 79,
+        "y": 44.1,
+        "w": 10,
+        "h": 2.1
+      }
+    }
+  },
+  "perf-phone": {
+    "src": "/leadmightyHR/stories/perf-phone.767907f0.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "rating": {
+        "x": 34.9,
+        "y": 35.3,
+        "w": 26.4,
+        "h": 2.5
+      },
+      "delivery": {
+        "x": 34.9,
+        "y": 50,
+        "w": 13.8,
+        "h": 2.5
+      }
+    }
+  },
+  "pr-finance": {
+    "src": "/leadmightyHR/stories/pr-finance.47325069.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "markPaid": {
+        "x": 89.8,
+        "y": 45.9,
+        "w": 7.1,
+        "h": 3.7
+      },
+      "export": {
+        "x": 90.8,
+        "y": 19.1,
+        "w": 7.2,
+        "h": 4.3
+      }
+    }
+  },
+  "pr-phone-ai": {
+    "src": "/leadmightyHR/stories/pr-phone-ai.0a31fb10.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "filled": {
+        "x": 26.7,
+        "y": 20.5,
+        "w": 47.9,
+        "h": 2.5
+      },
+      "dateField": {
+        "x": 10.5,
+        "y": 35.9,
+        "w": 79,
+        "h": 4.5
+      },
+      "purposeField": {
+        "x": 10.5,
+        "y": 45.1,
+        "w": 79,
+        "h": 8.3
+      },
+      "amountField": {
+        "x": 10.5,
+        "y": 68.4,
+        "w": 47.2,
+        "h": 4.5
+      },
+      "currency": {
+        "x": 60.8,
+        "y": 65.6,
+        "w": 28.7,
+        "h": 1.8
+      }
+    }
+  },
+  "pr-phone-form": {
+    "src": "/leadmightyHR/stories/pr-phone-form.c241e525.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "upload": {
+        "x": 37.5,
+        "y": 25.5,
+        "w": 23.3,
+        "h": 4
+      }
+    }
+  },
+  "projects-board": {
+    "src": "/leadmightyHR/stories/projects-board.d356236a.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "sprint": {
+        "x": 46.3,
+        "y": 51.2,
+        "w": 8.6,
+        "h": 2.5
+      },
+      "progress": {
+        "x": 84.7,
+        "y": 5.3,
+        "w": 4.1,
+        "h": 2.1
+      },
+      "add": {
+        "x": 89.6,
+        "y": 12.3,
+        "w": 8.4,
+        "h": 4.3
+      }
+    }
+  },
+  "tasks-by-person": {
+    "src": "/leadmightyHR/stories/tasks-by-person.56ba1733.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "report": {
+        "x": 13.8,
+        "y": 39.2,
+        "w": 7.7,
+        "h": 4.3
+      }
+    }
+  },
+  "tasks-laptop-list": {
+    "src": "/leadmightyHR/stories/tasks-laptop-list.7567b5aa.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "task": {
+        "x": 5.1,
+        "y": 51.7,
+        "w": 24.9,
+        "h": 8.1
+      }
+    }
+  },
+  "tasks-laptop-task": {
+    "src": "/leadmightyHR/stories/tasks-laptop-task.d460ee74.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "turn": {
+        "x": 9.4,
+        "y": 23.8,
+        "w": 7.5,
+        "h": 2.1
+      },
+      "log": {
+        "x": 3.8,
+        "y": 14.9,
+        "w": 8.4,
+        "h": 4.8
+      },
+      "attach": {
+        "x": 3.8,
+        "y": 56,
+        "w": 10.3,
+        "h": 2.2
+      }
+    }
+  },
+  "tasks-phone-list": {
+    "src": "/leadmightyHR/stories/tasks-phone-list.513cd4c7.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "task": {
+        "x": 18.4,
+        "y": 51.4,
+        "w": 36.8,
+        "h": 2.5
+      }
+    }
+  },
+  "tasks-phone-task": {
+    "src": "/leadmightyHR/stories/tasks-phone-task.7bb90697.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "log": {
+        "x": 8.5,
+        "y": 13.5,
+        "w": 25.8,
+        "h": 4
+      },
+      "attach": {
+        "x": 8.5,
+        "y": 37,
+        "w": 31.7,
+        "h": 2.1
+      }
+    }
+  },
+  "tasks-report": {
+    "src": "/leadmightyHR/stories/tasks-report.d33c4992.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "countries": {
+        "x": 21.6,
+        "y": 12.3,
+        "w": 11.5,
+        "h": 4.5
+      },
+      "ontime": {
+        "x": 71.7,
+        "y": 57.1,
+        "w": 7.3,
+        "h": 7.6
+      },
+      "export": {
+        "x": 87.6,
+        "y": 46.2,
+        "w": 10.4,
+        "h": 4.3
+      }
+    }
+  },
+  "ts-phone-log": {
+    "src": "/leadmightyHR/stories/ts-phone-log.f9953826.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "task": {
+        "x": 14.9,
+        "y": 46.3,
+        "w": 70.3,
+        "h": 4.9
+      },
+      "activity": {
+        "x": 14.9,
+        "y": 65.6,
+        "w": 70.3,
+        "h": 4.9
+      }
+    }
+  },
+  "ts-phone-week": {
+    "src": "/leadmightyHR/stories/ts-phone-week.7bcc941c.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "log": {
+        "x": 70.7,
+        "y": 1.1,
+        "w": 25.2,
+        "h": 4
+      }
+    }
+  },
+  "ts-week": {
+    "src": "/leadmightyHR/stories/ts-week.5850e435.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "holiday": {
+        "x": 4.4,
+        "y": 51.9,
+        "w": 6.8,
+        "h": 2.1
+      },
+      "todo": {
+        "x": 4.9,
+        "y": 40.1,
+        "w": 10.2,
+        "h": 2
+      }
+    }
+  }
+}

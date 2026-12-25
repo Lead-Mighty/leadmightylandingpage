@@ -1164,6 +1164,695 @@
     }
   }
 
+  /* ── A function's story: scenes on a phone or a laptop ───────────────── */
+
+  /* The pop-up's body when the function has a story: one column. */
+  .lm-fn-body.lm-fn-body-story {
+    display: block;
+    padding-top: 2.25rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .lm-story {
+    display: grid;
+    gap: 4.5rem;
+    max-width: 62rem;
+    margin: 0 auto;
+    padding-top: 0.5rem;
+  }
+  .lm-story-scene {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+  }
+  .lm-story-scene-head {
+    max-width: 36rem;
+    text-align: center;
+  }
+  .lm-story-scene-who {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--tone);
+  }
+  .lm-story-scene-title {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .lm-story-scene-stage {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .lm-story-scene[data-device="laptop"] .lm-story-scene-stage > * {
+    width: min(100%, 52rem);
+  }
+  /* A laptop with the same moment on the phone beside it. */
+  .lm-story-scene .lm-story-scene-stage[data-pair] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 3.5rem;
+  }
+  .lm-story-scene .lm-story-scene-stage[data-pair] > .lm-story-laptop {
+    width: 100%;
+  }
+  .lm-story-scene .lm-story-scene-stage[data-pair] > .lm-story-phone {
+    width: 13rem;
+  }
+
+  /* The capture and everything drawn on it: positions are percent of it,
+     and the notes reach out by its width (cqw). */
+  .lm-shot {
+    position: relative;
+    width: 100%;
+    container-type: inline-size;
+  }
+  .lm-shot-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .lm-shot-after {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 480ms ease;
+  }
+  .lm-shot-after[data-on] {
+    opacity: 1;
+  }
+  /* AI at work. The picker, the dim behind it and the document sit in a
+     layer clipped to the screen (the notes beside it must not be). */
+  .lm-story-ai {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+    background: rgb(12 15 23 / 0);
+    transition: background 300ms;
+  }
+  .lm-story-phone-screen .lm-story-ai {
+    border-radius: 0 0 2.35rem 2.35rem;
+  }
+  .lm-story-scene:is([data-phase="sheet"], [data-phase="choose"], [data-phase="read"]) .lm-story-ai {
+    background: rgb(12 15 23 / 0.38);
+  }
+
+  /* The phone's photos: a sheet that slides up, the document among them. */
+  .lm-story-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.75rem 0.7rem 1.6rem;
+    border-radius: 1.1rem 1.1rem 0 0;
+    background: #fff;
+    box-shadow: 0 -12px 30px -12px rgb(12 15 23 / 0.4);
+    transform: translateY(105%);
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-story-scene:is([data-phase="sheet"], [data-phase="choose"]) .lm-story-sheet {
+    transform: none;
+  }
+  .lm-story-sheet-head {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0c0f17;
+  }
+  .lm-story-sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .lm-story-sheet-tile {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: visible;
+    border-radius: 3px;
+    background: linear-gradient(150deg, var(--a), var(--b));
+  }
+  .lm-story-sheet-tile[data-tint="1"] { --a: #dbe5f5; --b: #a9bde3; }
+  .lm-story-sheet-tile[data-tint="2"] { --a: #f4e4d2; --b: #ddb58f; }
+  .lm-story-sheet-tile[data-tint="3"] { --a: #dfeadf; --b: #a9c9ac; }
+  .lm-story-sheet-tile[data-tint="4"] { --a: #ebe3f6; --b: #c2afe3; }
+  .lm-story-sheet-tile[data-tint="5"] { --a: #f5efdf; --b: #dccb9f; }
+  .lm-story-sheet-tile[data-doc] {
+    background: #f4f4f1;
+    box-shadow: inset 0 0 0 1px rgb(12 15 23 / 0.08);
+  }
+  .lm-story-sheet-tile[data-doc] img {
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    object-fit: cover;
+    object-position: top;
+  }
+  .lm-story-scene[data-phase="choose"] .lm-story-sheet-tile[data-doc] {
+    animation: lm-story-picked 950ms forwards;
+  }
+  @keyframes lm-story-picked {
+    0%, 62% { box-shadow: inset 0 0 0 1px rgb(12 15 23 / 0.08); }
+    72%, 100% { box-shadow: 0 0 0 2.5px var(--tone); }
+  }
+  .lm-story-sheet-finger {
+    position: absolute;
+    left: 38%;
+    top: 40%;
+    width: 2.3rem;
+    height: 2.3rem;
+    color: #0e1a3a;
+    fill: #fff;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 4px 8px rgb(14 26 58 / 0.35));
+    opacity: 0;
+  }
+  .lm-story-scene[data-phase="choose"] .lm-story-sheet-finger {
+    animation: lm-story-choose 950ms forwards;
+  }
+  @keyframes lm-story-choose {
+    0% { opacity: 0; transform: translate(3rem, 3.5rem); }
+    55% { opacity: 1; transform: none; }
+    68% { opacity: 1; transform: scale(0.86); }
+    82%, 100% { opacity: 1; transform: none; }
+  }
+
+  /* The document, held up to be read: the line sweeps down it and each part
+     it reads lights up as the line passes. */
+  .lm-story-doc {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
+    gap: 0.6rem;
+    padding: 0 9%;
+  }
+  .lm-story-laptop .lm-story-doc {
+    padding: 0 16%;
+  }
+  .lm-story-doc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #6d4aff, #9b7bff);
+    box-shadow: 0 6px 16px -6px rgb(109 74 255 / 0.7);
+    opacity: 0;
+    transition: opacity 250ms;
+  }
+  .lm-story-doc-page {
+    position: relative;
+    width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 18px 40px -12px rgb(12 15 23 / 0.55);
+    opacity: 0;
+    transform: translateY(12%) scale(0.92);
+    transition:
+      opacity 300ms,
+      transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-story-doc-page img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+  }
+  .lm-story-scene[data-phase="read"] .lm-story-doc-chip {
+    opacity: 1;
+  }
+  .lm-story-scene[data-phase="read"] .lm-story-doc-page {
+    opacity: 1;
+    transform: rotate(-1.5deg);
+  }
+  /* Read: it flies up into the form it fills. */
+  .lm-story-scene[data-phase="fill"] .lm-story-doc-page {
+    opacity: 0;
+    transform: translateY(-55%) scale(0.35);
+    transition-duration: 450ms;
+  }
+  .lm-story-read {
+    position: absolute;
+    border-radius: 3px;
+    background: rgb(139 108 255 / 0.16);
+    box-shadow: 0 0 0 1.5px rgb(139 108 255 / 0.75);
+    opacity: 0;
+  }
+  .lm-story-scene[data-phase="read"] .lm-story-read {
+    animation: lm-story-read 300ms var(--d) forwards;
+  }
+  @keyframes lm-story-read {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: none; }
+  }
+  .lm-story-scan {
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    top: 0;
+    height: 0;
+    opacity: 0;
+  }
+  .lm-story-scan::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #8b6cff 20%, #c4b5ff 50%, #8b6cff 80%, transparent);
+    box-shadow:
+      0 0 14px 4px rgb(139 108 255 / 0.55),
+      0 -30px 40px -10px rgb(139 108 255 / 0.18);
+  }
+  .lm-story-scene[data-phase="read"] .lm-story-scan {
+    animation: lm-story-scan 1700ms 350ms cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  }
+  @keyframes lm-story-scan {
+    0% { top: 0; opacity: 1; }
+    92% { top: 100%; opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  /* The fields it filled, written in one after another: a white cover over
+     each value draws back left to right while the field glows. */
+  .lm-story-fill {
+    position: absolute;
+    z-index: 2;
+    display: none;
+    border-radius: 5px;
+  }
+  .lm-story-fill i {
+    position: absolute;
+    inset: 2px;
+    border-radius: 4px;
+    background: #fff;
+  }
+  .lm-story-scene[data-phase="fill"] .lm-story-fill {
+    display: block;
+    animation: lm-story-fill-glow 900ms calc(480ms + var(--i) * 450ms) both;
+  }
+  .lm-story-scene[data-phase="fill"] .lm-story-fill i {
+    animation: lm-story-fill-wipe 420ms calc(480ms + var(--i) * 450ms) forwards;
+  }
+  @keyframes lm-story-fill-wipe {
+    from { clip-path: inset(0 0 0 0); }
+    to { clip-path: inset(0 0 0 100%); }
+  }
+  @keyframes lm-story-fill-glow {
+    0% { box-shadow: 0 0 0 0 rgb(139 108 255 / 0); }
+    30% { box-shadow: 0 0 0 2px rgb(139 108 255 / 0.9), 0 0 16px 2px rgb(139 108 255 / 0.45); }
+    100% { box-shadow: 0 0 0 0 rgb(139 108 255 / 0); }
+  }
+
+  /* The phone: a black bezel, a status bar with the island, the capture. */
+  .lm-story-phone {
+    width: 17.5rem;
+    padding: 0.7rem;
+    border-radius: 3rem;
+    background: #0c0f17;
+    box-shadow:
+      inset 0 0 0 2px #2a2f3b,
+      0 40px 80px -30px rgb(14 26 58 / 0.55),
+      0 18px 30px -18px rgb(14 26 58 / 0.4);
+  }
+  .lm-story-phone-screen {
+    border-radius: 2.35rem;
+    background: #fff;
+  }
+  .lm-story-phone-screen .lm-shot-img {
+    border-radius: 0 0 2.35rem 2.35rem;
+  }
+  .lm-story-phone-status {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 2.1rem;
+    /* In proportion, so a smaller phone keeps the clock clear of the island. */
+    padding: 0 8.5% 0 10%;
+    border-radius: 2.35rem 2.35rem 0 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #0c0f17;
+    background: #fff;
+  }
+  .lm-story-phone-island {
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 34%;
+    height: 1.35rem;
+    border-radius: 999px;
+    background: #0c0f17;
+    transform: translateX(-50%);
+  }
+  .lm-story-phone-icons {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .lm-story-phone-icons i {
+    width: 3px;
+    border-radius: 1px;
+    background: #0c0f17;
+  }
+  .lm-story-phone-icons i:nth-child(1) { height: 5px; }
+  .lm-story-phone-icons i:nth-child(2) { height: 7px; }
+  .lm-story-phone-icons i:nth-child(3) {
+    width: 16px;
+    height: 8px;
+    margin-left: 4px;
+    border-radius: 2px;
+    background: none;
+    box-shadow: inset 0 0 0 1.5px #0c0f17, inset -6px 0 0 1.5px #0c0f17;
+  }
+
+  /* The laptop: lid and camera around the screen, a base under it. */
+  .lm-story-laptop-lid {
+    position: relative;
+    padding: 1.6% 1.6% 2.2%;
+    border-radius: 1rem 1rem 0.35rem 0.35rem;
+    background: #0f1422;
+    box-shadow: inset 0 0 0 2px #262c3b;
+  }
+  .lm-story-laptop-lid .lm-shot-img {
+    border-radius: 3px;
+  }
+  .lm-story-laptop-cam {
+    position: absolute;
+    top: 0.6%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2c3446;
+    transform: translateX(-50%);
+  }
+  .lm-story-laptop-base {
+    position: relative;
+    width: 112%;
+    height: 0.95rem;
+    margin-left: -6%;
+    border-radius: 0 0 1.2rem 1.2rem;
+    background: linear-gradient(to bottom, #dfe3ea, #b6bdc9 70%, #9aa2b0);
+    box-shadow: 0 30px 50px -24px rgb(14 26 58 / 0.55);
+  }
+  .lm-story-laptop-base::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 16%;
+    height: 0.35rem;
+    border-radius: 0 0 0.6rem 0.6rem;
+    background: #a5acb9;
+    transform: translateX(-50%);
+  }
+
+  /* The press: a finger (or cursor) glides in, presses, and lifts away. */
+  .lm-tap {
+    position: absolute;
+    z-index: 3;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .lm-tap-finger,
+  .lm-tap-cursor {
+    position: absolute;
+    color: #0e1a3a;
+    fill: #fff;
+    filter: drop-shadow(0 4px 8px rgb(14 26 58 / 0.35));
+    opacity: 0;
+    transition:
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 300ms;
+  }
+  .lm-tap-finger {
+    left: -0.62rem;
+    top: -0.2rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    stroke-width: 1.5;
+    transform: translate(3.5rem, 4.5rem);
+  }
+  .lm-tap-cursor {
+    left: -0.2rem;
+    top: -0.15rem;
+    width: 1.7rem;
+    height: 1.7rem;
+    stroke-width: 1.5;
+    transform: translate(5rem, 3rem);
+  }
+  .lm-story-scene[data-phase="finger"] .lm-tap-finger,
+  .lm-story-scene[data-phase="finger"] .lm-tap-cursor {
+    opacity: 1;
+    transform: none;
+  }
+  .lm-story-scene[data-phase="press"] .lm-tap-finger,
+  .lm-story-scene[data-phase="press"] .lm-tap-cursor {
+    opacity: 1;
+    transform: scale(0.86);
+    transition-duration: 160ms;
+  }
+  .lm-story-scene[data-phase="after"] .lm-tap-finger,
+  .lm-story-scene[data-phase="after"] .lm-tap-cursor {
+    opacity: 0;
+    transform: translate(1rem, 1.5rem);
+  }
+  .lm-tap-ripple {
+    position: absolute;
+    left: -1.4rem;
+    top: -1.4rem;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--tone) 30%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--tone) 60%, transparent);
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  .lm-story-scene[data-phase="press"] .lm-tap-ripple {
+    animation: lm-tap-ripple 620ms ease-out;
+  }
+  @keyframes lm-tap-ripple {
+    0% { opacity: 0.9; transform: scale(0.3); }
+    100% { opacity: 0; transform: scale(1.6); }
+  }
+  .lm-tap-label {
+    position: absolute;
+    left: 1.6rem;
+    top: 1.9rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--navy);
+    opacity: 0;
+    transition: opacity 250ms;
+  }
+  .lm-story-scene[data-phase="finger"] .lm-tap-label,
+  .lm-story-scene[data-phase="press"] .lm-tap-label {
+    opacity: 1;
+  }
+
+  /* Notes: a numbered dot on the thing, a line out, and a label. On the
+     phone the label reaches past the bezel; on the laptop it sits close. */
+  .lm-note {
+    position: absolute;
+    z-index: 2;
+    width: 0;
+    height: 0;
+  }
+  /* The dot sits just outside the thing, not on its words. */
+  .lm-note[data-side="left"] {
+    transform: translateX(-0.85rem);
+  }
+  .lm-note[data-side="right"] {
+    transform: translateX(0.85rem);
+  }
+  .lm-note-dot {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--tone);
+    box-shadow: 0 0 0 3px #fff, 0 4px 12px -2px rgb(14 26 58 / 0.4);
+  }
+  .lm-note .lm-note-dot {
+    position: absolute;
+    left: -0.675rem;
+    top: -0.675rem;
+    transform: scale(0);
+    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .lm-note[data-on] .lm-note-dot {
+    transform: scale(1);
+  }
+  .lm-note-line {
+    position: absolute;
+    top: 0;
+    height: 1.5px;
+    background: var(--tone);
+    transform: scaleX(0);
+    transition: transform 360ms 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-note-label {
+    position: absolute;
+    top: 0;
+    width: max-content;
+    max-width: 13.5rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid color-mix(in oklab, var(--tone) 35%, var(--line));
+    box-shadow: 0 12px 28px -14px rgb(14 26 58 / 0.45);
+    opacity: 0;
+    transform: translateY(-50%) translateY(6px);
+    transition:
+      opacity 300ms 260ms,
+      transform 360ms 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lm-note[data-on] .lm-note-line {
+    transform: scaleX(1);
+  }
+  .lm-note[data-on] .lm-note-label {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+  .lm-note[data-side="right"] .lm-note-line {
+    left: 0.7rem;
+    transform-origin: left;
+  }
+  .lm-note[data-side="left"] .lm-note-line {
+    right: 0.7rem;
+    transform-origin: right;
+  }
+  /* Laptop: a short reach, the label over the screen. */
+  .lm-note[data-side="right"] .lm-note-line { width: 1.6rem; }
+  .lm-note[data-side="left"] .lm-note-line { width: 1.6rem; }
+  .lm-note[data-side="right"] .lm-note-label { left: 2.3rem; }
+  .lm-note[data-side="left"] .lm-note-label { right: 2.3rem; }
+  /* Phone: the line runs to just past the bezel, the label outside it. */
+  .lm-story-phone .lm-note[data-side="right"] .lm-note-line {
+    width: calc((100 - var(--ax)) * 1cqw + 1.4rem);
+  }
+  .lm-story-phone .lm-note[data-side="left"] .lm-note-line {
+    width: calc(var(--ax) * 1cqw + 1.4rem);
+  }
+  .lm-story-phone .lm-note[data-side="right"] .lm-note-label {
+    left: calc((100 - var(--ax)) * 1cqw + 2.2rem);
+  }
+  .lm-story-phone .lm-note[data-side="left"] .lm-note-label {
+    right: calc(var(--ax) * 1cqw + 2.2rem);
+  }
+
+  .lm-story-scene-list {
+    display: none;
+    width: 100%;
+    max-width: 30rem;
+    gap: 0.6rem;
+  }
+  .lm-story-scene-list li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    opacity: 0.35;
+    transition: opacity 300ms;
+  }
+  .lm-story-scene-list li[data-on] {
+    opacity: 1;
+  }
+  .lm-story-scene-replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    border: 1px solid var(--line-2);
+    background: var(--panel);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+  .lm-story-scene-replay[data-on] {
+    opacity: 1;
+  }
+  .lm-story-scene-replay:hover {
+    color: var(--ink);
+  }
+
+  /* Narrow: numbered dots on the screen, the words listed underneath. */
+  @media (max-width: 767px) {
+    .lm-story { gap: 3.5rem; }
+    .lm-story-phone { width: 15rem; }
+    .lm-story-scene .lm-story-scene-stage[data-pair] {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 2rem;
+    }
+    .lm-story-scene .lm-story-scene-stage[data-pair] > .lm-story-phone {
+      width: 11rem;
+    }
+    .lm-note-line,
+    .lm-note-label {
+      display: none;
+    }
+    .lm-story-scene-list {
+      display: grid;
+    }
+  }
+
+  /* What it includes, and a way to start: the story's last card. */
+  .lm-story-end {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 1.75rem;
+    border-radius: 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 768px) {
+    .lm-story-end {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding: 2rem 2.25rem;
+    }
+  }
+
     /* ── Hero ──────────────────────────────────────────────────────────────── */
 
   /* The home hero: a soft blue band under the white nav, so the page opens
