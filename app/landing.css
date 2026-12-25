@@ -2531,6 +2531,63 @@
   .lm-product-name-xl {
     font-size: clamp(2.43rem, 7.15vw, 5.2rem);
   }
+  /* The HRMS section's header: the name, the line beside it, and from 1024px
+     a small photo of the system in someone's day, with one thing it did. */
+  .lm-hrms-head {
+    display: grid;
+    gap: 1rem 3rem;
+  }
+  .lm-hrms-hero {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .lm-hrms-head {
+      grid-template-columns: auto minmax(0, 1fr) 19rem;
+      align-items: center;
+    }
+    .lm-hrms-hero {
+      display: block;
+      position: relative;
+      margin: 0 0.75rem 1rem 0;
+    }
+  }
+  .lm-hrms-photo {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+  }
+  .lm-hrms-chip {
+    position: absolute;
+    right: -0.75rem;
+    bottom: -1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem 0.4rem 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .lm-hrms-chip-icon {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--violet) 14%, var(--panel));
+    color: var(--violet);
+  }
+  .lm-hrms-chip-icon svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
   /* In a half-width column: sized so "Accounting" never clips. */
   .lm-product-name-lg {
     font-size: clamp(2.4rem, 5.1vw, 4.45rem);
