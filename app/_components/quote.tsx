@@ -46,6 +46,7 @@ const FILL_ORDER: ModuleKey[] = [
   "performance",
   "payment_requests",
   "timesheets",
+  "facilities",
 ];
 
 /** The picks a set of modules takes — Projects & Tasks counts as two. */

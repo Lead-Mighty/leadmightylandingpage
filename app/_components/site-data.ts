@@ -71,9 +71,9 @@ export type Customer = {
 
 export const CUSTOMERS: Customer[] = [
   { name: "Wizlearn Technologies", shape: "wordmark", logo: { src: "/customers/wizlearn.png", w: 192, h: 50, alt: "Wizlearn Technologies" } },
-  // Drawn for this strip, 2026-12-26: Wizlearn's sister company has no logo
-  // in public (asknlearn.com no longer resolves). Its name, set in Lexend.
-  { name: "ASKnLearn", shape: "wordmark", logo: { src: "/customers/asknlearn.png", w: 352, h: 112, alt: "ASKnLearn" } },
+  // Their own master file (anlLogo_1Color_TM_RGB.svg, from the Wayback copy of
+  // lms.asknlearn.com: asknlearn.com no longer resolves), rendered 112px high.
+  { name: "ASKnLearn", shape: "wordmark", logo: { src: "/customers/asknlearn.png", w: 602, h: 112, alt: "ASKnLearn" } },
   { name: "Deye", shape: "wordmark", logo: { src: "/customers/deye.png", w: 600, h: 239, alt: "Deye" } },
   // Mark and name as wittis.pages.dev sets them in its header.
   { name: "Wittis", shape: "wordmark", logo: { src: "/customers/wittis.png", w: 555, h: 112, alt: "Wittis" } },
@@ -138,7 +138,8 @@ export type ModuleKey =
   | "payroll"
   | "timesheets"
   | "projects"
-  | "performance";
+  | "performance"
+  | "facilities";
 
 export type HrModule = {
   key: ModuleKey;
@@ -273,6 +274,20 @@ export const MODULES: HrModule[] = [
     ],
     shot: { src: `${HR}/performance-cycles.png`, w: 2248, h: 1550, alt: "Annual appraisal cycle progress" },
     appShot: { src: `${HR}/app-performance.png`, w: 1830, h: 1200, alt: "An employee's own performance view" },
+  },
+  {
+    key: "facilities",
+    name: "Facility Booking",
+    entails: ["Rooms, study rooms and shared items on one schedule", "Hours, limits and who may book, per facility", "Approval for the rooms that need it", "QR door signs, check-in and no-shows released", "Calendar invites and repeat bookings", "Usage, no-show and cost reports"],
+    line: "Rooms, shared items, approvals and check-in.",
+    body: "Meeting rooms, study rooms, the training room and the company van on one schedule. People see what is free and book it; you set the hours, who may book, which rooms need approval, and whether a room nobody checks in to is given back.",
+    bullets: [
+      "Every room and shared item on one day's schedule",
+      "Approval and QR check-in, room by room",
+      "Reports on hours used, no-shows and cost",
+    ],
+    shot: { src: `${HR}/facilities-schedule.png`, w: 2600, h: 1806, alt: "A day's bookings across every room" },
+    appShot: { src: `${HR}/app-facilities.png`, w: 864, h: 1199, alt: "Booking a room" },
   },
 ];
 
@@ -561,7 +576,7 @@ export const AI_FEATURES = [
 ] as const;
 
 /** The film behind the hero's "Watch video", on the Lead Mighty channel. */
-export const HERO_VIDEO = { youtubeId: "SvSvl6hawPk", title: "Mighty Systems For Your Business | Lead Mighty" };
+export const HERO_VIDEO = { youtubeId: "KWhyi3bq3RY", title: "Mighty Systems For Your Business | Lead Mighty" };
 
 export type Product = {
   slug: "hrms" | "accounting" | "help-desk" | "business";
@@ -600,7 +615,7 @@ export const PRODUCTS: Product[] = [
     short: "HRMS",
     tagline: "HR that does the busywork for you",
     summary:
-      "The whole employee record: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals. Choose a package for each group of people and pick the functions it carries.",
+      "The whole employee record: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals, plus room booking. Choose a package for each group of people and pick the functions it carries.",
     seo: {
       title: "HR & Payroll Software in Singapore, CPF & IR8A | Lead Mighty",
       description: `Singapore HRMS with CPF payroll and IR8A, leave, expense claims, attendance, timesheets and appraisals, plus an AI assistant. From ${money(FROM_PRICE)} a person a month.`,

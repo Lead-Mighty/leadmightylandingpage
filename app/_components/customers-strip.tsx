@@ -1,10 +1,5 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
 import { COUNTRIES, CUSTOMERS, type Customer } from "./site-data";
-
-// What a payroll buyer checks before reading on. Each is a shipped feature or
-// a promise the legal pages already make.
-const FACTS = ["CPF on every pay run", "IR8A filed to IRAS from the app", "Data handled under the PDPA", "Set up by our team"];
 
 // Sized so a wordmark and a badge look the same weight side by side.
 const LOGO_SIZE: Record<Customer["shape"], string> = {
@@ -15,7 +10,7 @@ const LOGO_SIZE: Record<Customer["shape"], string> = {
 };
 
 /**
- * Right under the hero: who already works with us, then the facts above.
+ * Right under the hero: who already works with us.
  * The heading and its flags sit on their own line so the logos get the full
  * width: one row from 1280px up (nine logos overflow 1024px), wrapping from
  * the left below that.
@@ -61,17 +56,6 @@ export function CustomersStrip() {
           <li className="flex-none text-[0.95rem] font-medium" style={{ color: "var(--muted)" }}>
             and more
           </li>
-        </ul>
-        <ul
-          className="mt-7 flex flex-wrap gap-x-10 gap-y-3 border-t pt-5 text-[0.95rem]"
-          style={{ borderColor: "var(--line)", color: "var(--ink-2)" }}
-        >
-          {FACTS.map((f) => (
-            <li key={f} className="flex items-center gap-2.5">
-              <Check className="h-4 w-4 flex-none" style={{ color: "var(--blue)" }} aria-hidden />
-              {f}
-            </li>
-          ))}
         </ul>
       </div>
     </section>

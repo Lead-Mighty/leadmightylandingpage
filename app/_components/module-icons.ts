@@ -6,6 +6,7 @@ import {
   BriefcaseBusiness,
   Calculator,
   CalendarDays,
+  DoorOpen,
   Clock,
   FileText,
   FolderOpen,
@@ -54,6 +55,7 @@ export const MODULE_ICONS: Record<ModuleKey, LucideIcon> = {
   timesheets: Timer,
   projects: SquareKanban,
   performance: Target,
+  facilities: DoorOpen,
 };
 
 /** The four functions every package includes. */

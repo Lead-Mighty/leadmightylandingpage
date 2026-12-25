@@ -33,7 +33,7 @@ export function Hero() {
             <a href={SIGN_UP} className="lm-btn lm-btn-primary max-md:flex-1 max-md:py-3.5">
               Get started <ArrowRight className="h-4 w-4" />
             </a>
-            <VideoButton video={HERO_VIDEO} className="max-md:flex-1 max-md:py-3.5" />
+            <VideoButton video={HERO_VIDEO} autoOpen className="max-md:flex-1 max-md:py-3.5" />
           </div>
           <p className="lm-hero-note mt-3 text-sm max-md:text-center md:mt-4">
             {TRIAL_DAYS} days free, for up to {TRIAL_SEATS} people. We set it up for you.
