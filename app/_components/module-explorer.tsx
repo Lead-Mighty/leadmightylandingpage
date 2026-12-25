@@ -61,6 +61,14 @@ const TONES: Record<FnKey, string> = {
   facilities: "#0b7a5c",
 };
 
+/** The header's hero: what an employee sees when they sign in. */
+const HOME_SHOT: Shot = {
+  src: "/leadmightyHR/shots/home-dashboard.png",
+  w: 2880,
+  h: 1620,
+  alt: "The HRMS home page: the week's timesheet, projects, tasks, leave and claims at a glance, beside a team calendar",
+};
+
 const tone = (key: FnKey) => ({ "--tone": TONES[key] }) as React.CSSProperties;
 
 /**
@@ -79,31 +87,13 @@ export function ModuleExplorer() {
             <h2 className="lm-product-name lm-product-name-xl" data-product="hrms">
               HRMS
             </h2>
+            <p className="lm-hrms-sub">
+              <strong>AI-powered HR management system</strong>
+              Leave, claims, payroll and attendance in one place, with an AI that fills in the forms.
+            </p>
           </div>
-          <div className="lg:border-l lg:py-2 lg:pl-12" style={{ borderColor: "var(--line-2)" }}>
-            <p className="lm-h2 text-[clamp(1.53rem,3.06vw,2.3rem)]">AI-powered HR management system</p>
-          </div>
-          {/* The system in someone's day. A stock photo (public/people/CREDITS.md):
-              never named or captioned. */}
-          <figure className="lm-hrms-hero">
-            <div className="lm-hrms-photo">
-              <Image
-                src="/people/phone-at-work.jpg"
-                alt="A smiling woman on a phone call in a bright office, holding an open folder"
-                fill
-                sizes="19rem"
-                className="object-cover object-[30%_40%]"
-              />
-            </div>
-            <span className="lm-hrms-chip" aria-hidden>
-              <span className="lm-hrms-chip-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3" />
-                </svg>
-              </span>
-              Leave applied by voice
-            </span>
-          </figure>
+          {/* The product itself: an employee's home page. */}
+          <Screen shot={HOME_SHOT} className="lm-hrms-hero" sizes="(min-width: 1024px) 42rem, 100vw" />
         </div>
 
         <AiStrip />
