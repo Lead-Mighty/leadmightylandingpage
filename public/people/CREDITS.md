@@ -10,3 +10,4 @@ anything), saved at 1800 px wide.
 | ------------------- | ------------------------------------- | ------------------------------------- |
 | `team-notebook.jpg` | Security section (home)               | https://www.pexels.com/photo/7963841/ |
 | `support-agent.jpg` | Contact section ("Get started" card) | https://www.pexels.com/photo/7709255/ |
+| `team-talk.jpg`     | "Here for you" section (home)         | https://www.pexels.com/photo/7651545/ |
