@@ -2443,6 +2443,18 @@
     transform-origin: center;
     animation: lm-wave 600ms ease-in-out 4 alternate both;
   }
+  /* Small and steady, beside "Listening". */
+  .lm-wave-sm {
+    gap: 2px;
+    height: 10px;
+  }
+  .lm-wave-sm i {
+    width: 2px;
+    animation-iteration-count: infinite;
+  }
+  .lm-wave-sm i:nth-child(2) { animation-delay: 150ms; }
+  .lm-wave-sm i:nth-child(3) { animation-delay: 300ms; }
+  .lm-wave-sm i:nth-child(4) { animation-delay: 450ms; }
   @keyframes lm-wave {
     from {
       transform: scaleY(0.2);

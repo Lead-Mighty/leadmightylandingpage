@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Check } from "lucide-react";
 import { ImportDemo, ReceiptDemo, VoiceTaskDemo } from "./ai-demos";
 import { SwipeRow } from "./swipe-row";
 import { TalkingAvatar } from "./talking-avatar";
@@ -61,31 +62,101 @@ export function AiStrip() {
   );
 }
 
+// The assistant applying leave: you ask, she reads it back, you say yes, and
+// it's filed. The read-back and the spoken yes are how the real one works
+// before it writes anything.
+const TALK = [
+  { from: "you", text: "Apply annual leave for next Friday" },
+  { from: "her", text: "Annual leave on Fri 9 Jan, 1 day. Shall I submit it?" },
+  { from: "you", text: "Yes, submit" },
+  { from: "done", text: "Leave applied" },
+] as const;
+const TALK_AT = [300, 2100, 4300, 5300];
+const TALK_LOOP = 9000;
+
 function AssistantDemo({ on }: { on: boolean }) {
   const reduced = useReducedMotion();
-  const [talking, setTalking] = React.useState(false);
+  const [step, setStep] = React.useState(0);
 
-  // Talk, pause, talk: a conversation rather than a loop.
   React.useEffect(() => {
-    if (!on || reduced) return;
-    let t: ReturnType<typeof setTimeout>;
-    const cycle = (speak: boolean) => {
-      setTalking(speak);
-      t = setTimeout(() => cycle(!speak), speak ? 2600 : 1400);
+    if (!on) return;
+    if (reduced) {
+      setStep(TALK.length);
+      return;
+    }
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const round = () => {
+      setStep(0);
+      TALK_AT.forEach((ms, i) => timers.push(setTimeout(() => setStep(i + 1), ms)));
+      timers.push(setTimeout(round, TALK_LOOP));
     };
-    cycle(true);
-    return () => clearTimeout(t);
+    round();
+    return () => timers.forEach(clearTimeout);
   }, [on, reduced]);
 
+  const listening = step === 0 || step === 1 || step === 3;
+  const talking = step === 2;
+  // The latest three lines: the first question gives way to the result.
+  const said = TALK.slice(0, step).map((m, i) => ({ ...m, i })).slice(-3);
+
   return (
-    <div className="flex w-full flex-col items-center">
-      <div className="relative">
-        <TalkingAvatar talking={talking} className="h-24 w-24" />
-        <span className="lm-ring" data-on={talking} aria-hidden />
+    <div className="flex h-full w-full flex-col">
+      <div className="flex items-center gap-2.5">
+        <div className="relative flex-none">
+          <TalkingAvatar talking={talking} className="h-11 w-11" />
+          <span className="lm-ring" data-on={talking} aria-hidden />
+        </div>
+        <div className="min-w-0">
+          <p className="text-[13px] font-semibold" style={{ color: "var(--ink)" }}>
+            Assistant
+          </p>
+          <p className="flex items-center gap-1.5 text-[11px]" style={{ color: "var(--muted)" }}>
+            {step >= TALK.length ? (
+              "Done"
+            ) : listening ? (
+              <>
+                <span className="lm-wave lm-wave-sm" aria-hidden>
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                Listening
+              </>
+            ) : (
+              "Speaking"
+            )}
+          </p>
+        </div>
       </div>
-      <p className="mt-3 rounded-full px-3 py-1 text-[11px]" style={{ background: "var(--panel)", color: "var(--ink-2)", border: "1px solid var(--line)" }}>
-        {talking ? "“You have 3 claims to approve.”" : "“What needs my approval?”"}
-      </p>
+      {/* The newest at the bottom. */}
+      <div className="mt-2.5 flex min-h-0 flex-1 flex-col justify-end gap-1.5 overflow-hidden">
+        {said.map((m) =>
+          m.from === "done" ? (
+            <div key={m.i} className="lm-beat flex items-center gap-2 rounded-xl px-3 py-2 text-[12px]" style={{ background: "var(--panel)", border: "1px solid var(--line)" }}>
+              <span className="grid h-5 w-5 flex-none place-items-center rounded-full text-white" style={{ background: "var(--green)" }}>
+                <Check className="h-3 w-3" strokeWidth={3} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold" style={{ color: "var(--ink)" }}>{m.text}</span>
+                <span className="block text-[11px]" style={{ color: "var(--muted)" }}>Annual leave · Fri 9 Jan · sent to Rachel</span>
+              </span>
+            </div>
+          ) : (
+            <p
+              key={m.i}
+              className="lm-beat max-w-[85%] rounded-2xl px-3 py-1.5 text-[12px] leading-snug"
+              style={
+                m.from === "you"
+                  ? { alignSelf: "flex-end", background: "var(--violet)", color: "#fff", borderBottomRightRadius: 6 }
+                  : { alignSelf: "flex-start", background: "var(--panel)", color: "var(--ink)", border: "1px solid var(--line)", borderBottomLeftRadius: 6 }
+              }
+            >
+              {m.from === "you" ? `“${m.text}”` : m.text}
+            </p>
+          ),
+        )}
+      </div>
     </div>
   );
 }
