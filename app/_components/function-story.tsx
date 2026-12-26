@@ -63,6 +63,9 @@ type Phase = "idle" | "finger" | "press" | "sheet" | "choose" | "read" | "fill" 
 /**
  * Plays a scene once it is mostly in view of the scrolling dialog body, and
  * again each time it comes back into view (or the replay button is pressed).
+ * It resets only once wholly out of view: resetting below the play threshold
+ * flipped a half-visible scene back to its first screen and replayed it as the
+ * reader scrolled across the line, which read as a flicker.
  */
 function useScene(scene: Scene, root: React.RefObject<HTMLElement | null>) {
   const ref = React.useRef<HTMLElement | null>(null);
@@ -75,7 +78,13 @@ function useScene(scene: Scene, root: React.RefObject<HTMLElement | null>) {
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { root: root.current, threshold: 0.45 });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.intersectionRatio >= 0.45) setInView(true);
+        else if (!e.isIntersecting) setInView(false);
+      },
+      { root: root.current, threshold: [0, 0.45] },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, [root]);

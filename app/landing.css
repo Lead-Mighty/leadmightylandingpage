@@ -789,13 +789,12 @@
 
   /* ── Nav ───────────────────────────────────────────────────────────────── */
 
-  /* -webkit- first, standard second, everywhere in this file: the other way
-     round, the CSS minifier keeps only the -webkit- line, which Chromium
-     ignores, and the bar turns see-through. */
+  /* Solid, not frosted: a backdrop blur is redrawn every frame while the
+     hero's animations pass under it, and Chrome flickers doing it.
+     Where a blur stays in this file: -webkit- first, standard second, or the
+     CSS minifier keeps only the -webkit- line, which Chromium ignores. */
   .lm-nav {
-    background: color-mix(in oklab, var(--panel) 96%, transparent);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
-    backdrop-filter: saturate(1.4) blur(12px);
+    background: var(--panel);
     border-bottom: 1px solid transparent;
     transition: border-color 200ms;
   }
@@ -1083,10 +1082,10 @@
       box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.55);
     }
   }
+  /* No blur behind the pop-ups (see .lm-nav): the page keeps animating
+     under them. A shade darker does the blur's job of pushing it back. */
   dialog.lm-fn-dialog::backdrop {
-    background: rgb(14 26 58 / 0.72);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
+    background: rgb(14 26 58 / 0.78);
   }
   dialog.lm-fn-dialog[open] {
     animation: lm-beat-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -1909,9 +1908,7 @@
     }
   }
   dialog.lm-video::backdrop {
-    background: rgb(14 26 58 / 0.72);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
+    background: rgb(14 26 58 / 0.78);
   }
   dialog.lm-video[open] {
     animation: lm-beat-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -3624,9 +3621,7 @@
     align-items: center;
     gap: 0.625rem;
     padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom));
-    background: color-mix(in oklab, var(--panel) 92%, transparent);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
-    backdrop-filter: saturate(1.4) blur(12px);
+    background: var(--panel);
     border-top: 1px solid var(--line);
     box-shadow: 0 -12px 30px -20px rgb(14 26 58 / 0.35);
     transform: translateY(110%);
