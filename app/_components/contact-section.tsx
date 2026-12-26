@@ -122,11 +122,11 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
           <div className="lm-contact-photo">
             {/* A stock photo (public/people/CREDITS.md): never named or captioned. */}
             <Image
-              src="/people/support-agent.jpg"
-              alt="A smiling support agent wearing a headset"
+              src="/people/team-laptop.jpg"
+              alt="Two colleagues smiling over a laptop in a bright office"
               fill
               sizes="(min-width: 1024px) 25.25rem, 28rem"
-              className="object-cover object-[50%_30%]"
+              className="object-cover object-[52%_25%]"
             />
           </div>
           <div className="lm-contact-intro-text">

@@ -3,18 +3,18 @@ import { COUNTRIES, CUSTOMERS, type Customer } from "./site-data";
 
 // Sized so a wordmark and a badge look the same weight side by side.
 const LOGO_SIZE: Record<Customer["shape"], string> = {
-  wordmark: "h-7 md:h-8",
-  round: "h-11 rounded-full md:h-12",
-  square: "h-11 rounded-[10px] md:h-12",
-  tall: "h-12 md:h-14",
+  wordmark: "h-10 md:h-12",
+  round: "h-16 rounded-full md:h-[4.5rem]",
+  square: "h-16 rounded-xl md:h-[4.5rem]",
+  tall: "h-[4.5rem] md:h-20",
 };
 
 /**
  * Right under the hero: who already works with us.
- * The heading and its flags sit on their own line so the logos get the full
- * width: one row from 1280px up (nine logos overflow 1024px), wrapping from
- * the left below that.
- * The row is a sample of customers, not the list, so it ends "and more".
+ * The heading and its flags sit on their own line; the logos drift past
+ * under it on a slow loop (.lm-marquee), large enough that one pass of the
+ * nine is wider than a laptop screen, so the loop is not seen to repeat.
+ * Under reduced motion they stand still and wrap.
  */
 export function CustomersStrip() {
   return (
@@ -41,22 +41,22 @@ export function CustomersStrip() {
             ))}
           </ul>
         </div>
-        <ul className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5 md:gap-x-10 xl:flex-nowrap xl:justify-between xl:gap-x-4">
-          {CUSTOMERS.map((c) => (
-            <li key={c.name} className="flex-none">
-              <Image
-                src={c.logo.src}
-                alt={c.logo.alt}
-                width={c.logo.w}
-                height={c.logo.h}
-                className={`${LOGO_SIZE[c.shape]} w-auto`}
-              />
-            </li>
-          ))}
-          <li className="flex-none text-[0.95rem] font-medium" style={{ color: "var(--muted)" }}>
-            and more
-          </li>
-        </ul>
+        <div className="lm-marquee lm-marquee-logos mt-8">
+          <ul className="lm-marquee-track" aria-label="Customers" style={{ ["--marquee-time" as string]: `${CUSTOMERS.length * 8}s` }}>
+            {[...CUSTOMERS, ...CUSTOMERS].map((c, i) => (
+              // The second copy is only there to close the loop.
+              <li key={`${c.name}-${i}`} aria-hidden={i >= CUSTOMERS.length || undefined}>
+                <Image
+                  src={c.logo.src}
+                  alt={i >= CUSTOMERS.length ? "" : c.logo.alt}
+                  width={c.logo.w}
+                  height={c.logo.h}
+                  className={`${LOGO_SIZE[c.shape]} w-auto`}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
