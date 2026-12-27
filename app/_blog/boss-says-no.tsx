@@ -61,11 +61,12 @@ export function BossSaysNo() {
         Most arguments at work are about dates. The rest are about who gets to decide them. We went through MOM’s pages and sorted eight common ones, and it should be useful from either
         side of the desk.
       </p>
+      <h2>Eight requests, and who decides</h2>
       <Wide>
         <ul className="lm-post-cases">
           {CASES.map((c) => (
             <li key={c.ask}>
-              <h2>“{c.ask}”</h2>
+              <h3>“{c.ask}”</h3>
               <p className="lm-post-verdict" data-verdict={c.verdict}>
                 {c.word}
               </p>

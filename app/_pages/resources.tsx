@@ -1,28 +1,22 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import "../pages.css";
 import { CpfCalculator } from "../_components/cpf-calculator";
 import { LandingNav } from "../_components/landing-nav";
 import { LeaveCalculator } from "../_components/leave-calculator";
 import { Crumbs, DataTable, MorePages, PageFaq, PageSection, Source } from "../_components/page-parts";
 import { PayslipMaker } from "../_components/payslip-maker";
+import { ProductOffer } from "../_components/product-offer";
 import { JsonLd, guideJsonLd, hubJsonLd, toolJsonLd, type Faq } from "../_components/seo";
 import { SiteFooter } from "../_components/site-footer";
-import { FROM_PRICE, SIGN_UP, TRIAL_DAYS, money } from "../_components/site-data";
-import { RESOURCES, RESOURCES_HUB, RESOURCE_LIST, SOLUTIONS, TONES, type ResourceKey, type SitePage } from "../_components/site-pages";
+import { RESOURCES, RESOURCES_HUB, RESOURCE_LIST, type ResourceKey, type SitePage } from "../_components/site-pages";
 import { OFFICIAL } from "../_components/solution-content";
 import { AGE_BANDS, CPF_RATES } from "../_lib/cpf";
 import { minimumDays } from "../_lib/leave";
+import { MorePosts } from "./blog";
 
 /* The free tools, the guide and the page that lists them. English only. */
-
-const RESOURCE_TONES: Record<ResourceKey, string> = {
-  cpf: TONES.attendance,
-  leave: TONES.leave,
-  payslip: TONES.payroll,
-  ir8a: TONES.facilities,
-};
 
 const HUB_CRUMBS = [
   { name: "Home", path: "/" },
@@ -30,24 +24,25 @@ const HUB_CRUMBS = [
 ];
 
 function Shell({
-  tone,
   data,
   trail,
   h1,
   lead,
+  note,
   opening,
   children,
 }: {
-  tone: string;
   data: object;
   trail: { name: string; path: string }[];
   h1: string;
   lead: React.ReactNode;
+  /** A line under the lead: what it costs, and where the rules come from. */
+  note?: string;
   opening?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <div className="lm-pg" style={{ "--tone": tone } as React.CSSProperties}>
+    <div className="lm-pg">
       <JsonLd data={data} />
       <LandingNav />
       <main>
@@ -56,7 +51,8 @@ function Shell({
             <Crumbs trail={trail} />
             <div className="lm-pg-tool-head">
               <h1 className="lm-display">{h1}</h1>
-              <div className="lm-lead mt-4 max-w-2xl">{lead}</div>
+              <div className="lm-lead mt-3 max-w-2xl">{lead}</div>
+              {note && <p className="lm-pg-tool-note">{note}</p>}
             </div>
             {opening}
           </div>
@@ -69,24 +65,11 @@ function Shell({
 }
 
 /** The step from a tool to the product that does it every month. */
-function NextStep({ title, body, page }: { title: string; body: string; page: SitePage }) {
+function NextStep(props: React.ComponentProps<typeof ProductOffer>) {
   return (
-    <section className="lm-rule py-16 md:py-20" style={{ background: "var(--panel)" }}>
+    <section className="lm-rule py-16 md:py-24" style={{ background: "var(--panel)" }}>
       <div className="lm-container">
-        <div className="lm-pg-next">
-          <div>
-            <h2 className="lm-h2 text-[clamp(1.7rem,3vw,2.3rem)]">{title}</h2>
-            <p className="lm-lead mt-3 max-w-xl">{body}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href={page.path} className="lm-btn lm-btn-primary">
-              See {page.name.toLowerCase()} <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a href={SIGN_UP} className="lm-btn lm-btn-ghost">
-              Get started
-            </a>
-          </div>
-        </div>
+        <ProductOffer {...props} />
       </div>
     </section>
   );
@@ -134,11 +117,11 @@ function CpfPage() {
   const [y27, y26] = [CPF_RATES[2027], CPF_RATES[2026]];
   return (
     <Shell
-      tone={RESOURCE_TONES.cpf}
       data={toolJsonLd(page, CPF_FAQS)}
       trail={[...HUB_CRUMBS, page]}
       h1="CPF contribution calculator for 2027"
       lead="Type in a monthly salary to see what the employee pays, what the employer pays, and how the CPF Board's rounding gets there."
+      note="Free, with no sign-up. On the CPF Board's rates for 2026 and 2027."
       opening={<CpfCalculator />}
     >
       <PageSection
@@ -220,8 +203,8 @@ function CpfPage() {
       <PageFaq title="Questions about CPF" faqs={CPF_FAQS} />
       <NextStep
         title="Doing this for everyone, every month?"
-        body={`Lead Mighty works out CPF for each person as you run payroll, and makes the file for CPF EZPay. From ${money(FROM_PRICE)} per person a month, free for the first ${TRIAL_DAYS} days.`}
-        page={SOLUTIONS.payroll}
+        body="Lead Mighty works out CPF for each person as you run payroll, and makes the file for CPF EZPay."
+        product="payroll"
       />
       <MorePages title="More free tools" pages={others("cpf")} />
     </Shell>
@@ -261,11 +244,11 @@ function LeavePage() {
   const page = RESOURCES.leave;
   return (
     <Shell
-      tone={RESOURCE_TONES.leave}
       data={toolJsonLd(page, LEAVE_FAQS)}
       trail={[...HUB_CRUMBS, page]}
       h1="Annual leave calculator for Singapore"
       lead="For someone who joined or is leaving part-way through a year. Enter two dates to see the leave they have earned, counted the way MOM counts it."
+      note="Free, with no sign-up. Counted by MOM's rule for completed months."
       opening={<LeaveCalculator />}
     >
       <PageSection
@@ -303,7 +286,7 @@ function LeavePage() {
       <NextStep
         title="Let the balances keep themselves"
         body="Lead Mighty pro-rates joiners and leavers, moves people up with their years of service, and leaves public holidays out of every application."
-        page={SOLUTIONS.leave}
+        product="leave"
       />
       <MorePages title="More free tools" pages={others("leave")} />
     </Shell>
@@ -354,11 +337,11 @@ function PayslipPage() {
   const page = RESOURCES.payslip;
   return (
     <Shell
-      tone={RESOURCE_TONES.payslip}
       data={toolJsonLd(page, PAYSLIP_FAQS)}
       trail={[...HUB_CRUMBS, page]}
       h1="Itemised payslip template for Singapore"
       lead="Type over the example, then print it or save it as a PDF. Every item MOM requires is on the page, and CPF works itself out."
+      note="Free, with no sign-up. What you type stays in your browser."
       opening={<PayslipMaker />}
     >
       <PageSection
@@ -385,7 +368,7 @@ function PayslipPage() {
       <NextStep
         title="Stop typing payslips"
         body="Lead Mighty writes them from the pay run, in your own design, and staff open them on the phone behind a password."
-        page={SOLUTIONS.payroll}
+        product="payroll"
       />
       <MorePages title="More free tools" pages={others("payslip")} />
     </Shell>
@@ -479,11 +462,11 @@ function Ir8aPage() {
   const page = RESOURCES.ir8a;
   return (
     <Shell
-      tone={RESOURCE_TONES.ir8a}
       data={guideJsonLd(page, IR8A_FAQS, "2026-12-28", "2026-12-28")}
       trail={[...HUB_CRUMBS, page]}
       h1="How to submit IR8A to IRAS"
       lead="IR8A tells IRAS what each employee earned in the year. For 2026 income it is due by 1 March 2027. Here is who has to send it, and how."
+      note="Updated 28 December 2026"
       opening={
         <ol className="lm-pg-dates lm-pg-dates-hero">
           <li>
@@ -556,7 +539,7 @@ function Ir8aPage() {
       <NextStep
         title="Send it from your payroll"
         body="Lead Mighty fills in IR8A and its appendices from the year's payslips, checks them for what IRAS would refuse, and submits them when you sign in with Corppass."
-        page={SOLUTIONS.payroll}
+        product="payroll"
       />
       <MorePages title="More free tools" pages={others("ir8a")} />
     </Shell>
@@ -567,85 +550,31 @@ export const RESOURCE_PAGES: Record<ResourceKey, React.ComponentType> = { cpf: C
 
 /* ── The hub ─────────────────────────────────────────────────────────── */
 
-const HUB: { key: ResourceKey; blurb: string; go: string; art: React.ReactNode }[] = [
-  {
-    key: "cpf",
-    blurb: "Type in a salary and see both shares, the split between accounts, and the working.",
-    go: "Work out CPF",
-    art: (
-      <span className="lm-pg-art-cpf">
-        <i data-part="net">$4,000 take-home</i>
-        <i data-part="ee">$1,000</i>
-        <i data-part="er">$850</i>
-      </span>
-    ),
-  },
-  {
-    key: "leave",
-    blurb: "Two dates in, days of leave out, counted by completed months.",
-    go: "Work out leave",
-    art: (
-      <span className="lm-pg-art-leave">
-        {Array.from({ length: 12 }, (_, i) => (
-          <i key={i} data-done={i < 9 || undefined} />
-        ))}
-      </span>
-    ),
-  },
-  {
-    key: "payslip",
-    blurb: "Fill it in on the page and print it, or keep the Excel file.",
-    go: "Make a payslip",
-    art: (
-      <span className="lm-pg-art-slip">
-        <i>
-          Basic salary <b>$2,400.00</b>
-        </i>
-        <i>
-          Employee CPF <b>−$480.00</b>
-        </i>
-        <i>
-          Net salary <b>$1,920.00</b>
-        </i>
-      </span>
-    ),
-  },
-  {
-    key: "ir8a",
-    blurb: "Who has to send it, which appendix goes with it, and the two ways to submit.",
-    go: "Read the guide",
-    art: (
-      <span className="lm-pg-art-date">
-        <b>1</b> March
-      </span>
-    ),
-  },
+const HUB: { key: ResourceKey; blurb: string }[] = [
+  { key: "cpf", blurb: "Type in a salary and see both shares, the split between accounts, and the working." },
+  { key: "leave", blurb: "Two dates in, days of leave out, counted by completed months." },
+  { key: "payslip", blurb: "Fill it in on the page and print it, or keep the Excel file." },
+  { key: "ir8a", blurb: "Who has to send it, which appendix goes with it, and the two ways to submit." },
 ];
 
 export function ResourcesHub() {
   return (
     <Shell
-      tone={TONES.attendance}
       data={hubJsonLd(RESOURCE_LIST)}
       trail={HUB_CRUMBS}
       h1="Free HR and payroll tools for Singapore employers"
       lead="For the sums and forms that come round every month and every March. There's nothing to sign up for, and what you type stays in your browser."
       opening={
         <ul className="lm-pg-hub">
-          {HUB.map(({ key, blurb, go, art }) => (
-            <li key={key} style={{ "--tone": RESOURCE_TONES[key] } as React.CSSProperties}>
+          {HUB.map(({ key, blurb }, i) => (
+            <li key={key}>
               <Link href={RESOURCES[key].path}>
-                <span className="lm-pg-art" aria-hidden>
-                  {art}
+                <span className="lm-pg-hub-shot">
+                  <Image src={`/tools/${key}.png`} alt="" width={1400} height={824} priority={i < 2} sizes="(min-width: 768px) 36rem, 100vw" />
                 </span>
-                <span className="lm-pg-hub-text">
-                  <span className="lm-h3 block text-[1.35rem]">{RESOURCES[key].name}</span>
-                  <span className="mt-1.5 block text-[0.95rem]" style={{ color: "var(--ink-2)" }}>
-                    {blurb}
-                  </span>
-                  <span className="lm-link mt-4 text-[0.95rem]">
-                    {go} <ArrowRight className="h-4 w-4" />
-                  </span>
+                <h2 className="lm-h3">{RESOURCES[key].name}</h2>
+                <span className="mt-1.5 block" style={{ color: "var(--ink-2)" }}>
+                  {blurb}
                 </span>
               </Link>
             </li>
@@ -653,11 +582,10 @@ export function ResourcesHub() {
         </ul>
       }
     >
-      <NextStep
-        title="Or let the software do it"
-        body={`Payroll, leave, attendance and claims in one place, from ${money(FROM_PRICE)} per person a month. We set it up for you, and the first ${TRIAL_DAYS} days are free.`}
-        page={SOLUTIONS.payroll}
-      />
+      <NextStep title="Or let the software do it" body="Payroll, leave, attendance and claims in one place. We set it up for you." product="payroll" />
+      <div className="lm-post-white lm-rule">
+        <MorePosts title="From the blog" />
+      </div>
     </Shell>
   );
 }

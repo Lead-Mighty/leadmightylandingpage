@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Field } from "./cpf-calculator";
+import { Field, Results } from "./cpf-calculator";
+import { SOLUTIONS } from "./site-pages";
 import { annualLeave, minimumDays } from "../_lib/leave";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -23,7 +24,7 @@ export function LeaveCalculator() {
   const first = start ? Number(start.slice(5, 7)) - 1 : 0;
 
   return (
-    <div className="lm-pg-tool lm-pg-calc">
+    <div className="lm-pg-calc">
       <form className="lm-pg-calc-in" onSubmit={(e) => e.preventDefault()}>
         <Field label="First day of work">
           <input type="date" className="lm-pg-input" value={start} max={end} onChange={(e) => setStart(e.target.value)} />
@@ -39,62 +40,79 @@ export function LeaveCalculator() {
         </Field>
       </form>
 
-      <div className="lm-pg-calc-out" aria-live="polite">
+      <Results
+        label="Annual leave earned"
+        answer={
+          r ? (
+            <>
+              {r.days} <small>{r.days === 1 ? "day" : "days"}</small>
+            </>
+          ) : (
+            "–"
+          )
+        }
+        lines={
+          r
+            ? [
+                ["Year of service", ordinal(r.serviceYear)],
+                ["Completed months", String(r.months)],
+                ["Leave for a full year", plural(r.entitlement, "day")],
+                ...(used > 0
+                  ? ([[used > r.days ? "Taken but not yet earned" : "Left after leave taken", plural(Number(trim(Math.abs(r.days - used))), "day")]] as [string, string][])
+                  : []),
+              ]
+            : []
+        }
+        ask="Counting this for a team? Lead Mighty keeps every balance up to date, joiners and leavers included."
+        page={SOLUTIONS.leave}
+      />
+
+      <div className="lm-pg-calc-more">
         {!r ? (
           <p className="lm-lead">Enter a first day, and a date after it to count up to.</p>
         ) : (
           <>
-            <div className="lm-pg-leave-top">
-              <p className="lm-pg-leave-big">
-                <span className="lm-total">{r.days}</span>
-                <span>
-                  {r.days === 1 ? "day" : "days"} of annual leave
-                  <small>in the {ordinal(r.serviceYear)} year of service</small>
-                </span>
+            <div>
+              <h2>{plural(r.months, "completed month")} of twelve</h2>
+              <ol className="lm-pg-months" aria-label={`${plural(r.months, "completed month")} of twelve`}>
+                {Array.from({ length: 12 }, (_, i) => (
+                  <li key={i} data-done={i < r.months || undefined} style={{ "--i": i } as React.CSSProperties}>
+                    <span>{MONTHS[(first + i) % 12]}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
+                A month that isn’t complete doesn’t count.
               </p>
-              {used > 0 && (
-                <p className="lm-pg-leave-left">
-                  <span className="lm-total">{trim(r.days - used)}</span> left after {plural(used, "day")} taken
+            </div>
+            <div>
+              <h2>How it was worked out</h2>
+              <div className="lm-pg-sum">
+                {r.eligible ? (
+                  <>
+                    <span>
+                      <b>{r.months}</b> ÷ 12 months
+                    </span>
+                    <i>×</i>
+                    <span>
+                      <b>{trim(r.entitlement)}</b> days a year
+                    </span>
+                    <i>=</i>
+                    <span>
+                      <b>{trim(r.exact)}</b>
+                      {Number.isInteger(Math.round(r.exact * 100) / 100) ? "" : `, rounded to ${r.days}`}
+                    </span>
+                  </>
+                ) : (
+                  <span>Annual leave under the Employment Act starts after three months of service. This is {plural(r.totalMonths, "completed month")}.</span>
+                )}
+              </div>
+              {companyDays !== undefined && companyDays < r.entitlement && (
+                <p className="mt-3 text-sm font-medium" style={{ color: "var(--rose)" }}>
+                  {companyDays} {companyDays === 1 ? "day" : "days"} is below MOM’s minimum for this year of service, so the minimum of {r.entitlement} is used.
                 </p>
               )}
             </div>
-
-            <ol className="lm-pg-months" aria-label={`${plural(r.months, "completed month")} of twelve`}>
-              {Array.from({ length: 12 }, (_, i) => (
-                <li key={i} data-done={i < r.months || undefined} style={{ "--i": i } as React.CSSProperties}>
-                  <span>{MONTHS[(first + i) % 12]}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
-              {`${plural(r.months, "completed month")} of twelve. A month that isn’t complete doesn’t count.`}
-            </p>
-
-            <div className="lm-pg-sum">
-              {r.eligible ? (
-                <>
-                  <span>
-                    <b>{r.months}</b> ÷ 12 months
-                  </span>
-                  <i>×</i>
-                  <span>
-                    <b>{trim(r.entitlement)}</b> days a year
-                  </span>
-                  <i>=</i>
-                  <span>
-                    <b>{trim(r.exact)}</b>
-                    {Number.isInteger(Math.round(r.exact * 100) / 100) ? "" : `, rounded to ${r.days}`}
-                  </span>
-                </>
-              ) : (
-                <span>Annual leave under the Employment Act starts after three months of service. This is {plural(r.totalMonths, "completed month")}.</span>
-              )}
-            </div>
-            {companyDays !== undefined && companyDays < r.entitlement && (
-              <p className="mt-3 text-sm font-medium" style={{ color: "var(--rose)" }}>
-                {companyDays} {companyDays === 1 ? "day" : "days"} is below MOM’s minimum for this year of service, so the minimum of {r.entitlement} is used.
-              </p>
-            )}
           </>
         )}
       </div>

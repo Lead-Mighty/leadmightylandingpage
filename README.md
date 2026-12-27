@@ -53,9 +53,22 @@ Open http://localhost:3000.
 ## Blog and free tools
 
 To add a post, write its body in `app/_blog/`, list it in `bodies.tsx`, and
-describe it in `posts.ts`. The index, the sitemap and the structured data
-follow. Read every rule and figure from the official page and list that page in
-`sources`. Don't invent customers, staff or stories.
+describe it in `posts.ts`, the newest first: it is the large one on the index.
+The index, the sitemap and the structured data follow. Read every rule and
+figure from the official page and list that page in `sources`. Don't invent
+customers, staff or stories.
+
+Every post opens with a photo, which is also its card and its link preview. Put
+it in `public/blog/`, 3:2 and 1800 px wide, with its source and licence in
+`CREDITS.md` there. Use a real place in Singapore where there is one, and no
+photo twice. `Picture` (`parts.tsx`) puts one inside a post. The contents list
+beside the text and the reading time come from the body's `<h2>`s and words
+(`outline.tsx`), so a body is a plain function without hooks; anything
+interactive is its own component.
+
+The cards on `/resources` are photographs of the tools. When one changes how it
+looks, run `node scripts/capture-tools.mjs http://localhost:3000` with this site
+running.
 
 The sums live in `app/_lib/` (CPF, leave, overtime, notice). When a rate or a
 public holiday changes, change it there, then run:
@@ -66,7 +79,8 @@ node scripts/build-payslip-template.mjs                         # rebuilds the E
 ```
 
 Both use the HRMS repo beside this one: the first to compare the two CPF
-calculations, the second for its `exceljs`.
+calculations, the second for its `exceljs`. So does `capture-tools.mjs`, for its
+Playwright.
 
 ## Contact form
 

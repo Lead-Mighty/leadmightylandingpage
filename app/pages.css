@@ -23,26 +23,7 @@
 
   .lm-pg-hero {
     padding: 6.5rem 0 3.5rem;
-    background: linear-gradient(170deg, color-mix(in oklab, var(--tone) 11%, white) 0%, var(--tone-wash) 55%, #f8f9fc 100%);
-  }
-  .lm-pg-hero-grid {
-    display: grid;
-    gap: 2.75rem;
-  }
-  .lm-pg-hero-grid > * {
-    min-width: 0;
-  }
-  /* White here: the usual wash would vanish into the hero's own. */
-  .lm-pg-hero .lm-fn-tile {
-    width: 4.25rem;
-    height: 4.25rem;
-    border-radius: 20px;
-    background: #fff;
-    box-shadow: 0 14px 26px -16px color-mix(in oklab, var(--tone) 80%, transparent);
-  }
-  .lm-pg-hero .lm-fn-tile svg {
-    width: 1.9rem;
-    height: 1.9rem;
+    background: var(--wash);
   }
   .lm-pg-hero h1 {
     font-size: clamp(2.3rem, 4.9vw, 3.7rem);
@@ -50,13 +31,6 @@
   @media (min-width: 768px) {
     .lm-pg-hero {
       padding: 7.5rem 0 5rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .lm-pg-hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 33rem);
-      align-items: center;
-      gap: 4rem;
     }
   }
 
@@ -89,10 +63,8 @@
     padding: 1.25rem;
     border-radius: 20px;
     background: var(--panel);
-    border: 1px solid var(--tone-line);
-    box-shadow:
-      0 2px 4px rgb(14 26 58 / 0.04),
-      0 36px 70px -38px color-mix(in oklab, var(--tone) 55%, rgb(14 26 58 / 0.6));
+    border: 1px solid var(--line-2);
+    box-shadow: var(--shadow);
   }
   @media (min-width: 640px) {
     .lm-pg-tool {
@@ -694,125 +666,6 @@
     color: rgb(255 255 255 / 0.9);
   }
 
-  /* ── The receipt ───────────────────────────────────────────────────────── */
-
-  .lm-pg-claim {
-    display: grid;
-    gap: 1.5rem;
-    margin-top: 1.35rem;
-  }
-  @media (min-width: 560px) {
-    .lm-pg-claim {
-      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
-      align-items: start;
-    }
-  }
-  .lm-pg-receipt {
-    --tooth: 8px;
-    position: relative;
-    overflow: hidden;
-    padding: 1.25rem 1.1rem 1.6rem;
-    font-size: 0.86rem;
-    background: #fbfaf7;
-    filter: drop-shadow(0 0 0.6px rgb(14 26 58 / 0.6)) drop-shadow(0 12px 16px rgb(14 26 58 / 0.14));
-    /* Torn off the roll: a row of teeth along the bottom. */
-    mask:
-      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
-      conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
-    transform: rotate(-1.4deg);
-  }
-  .lm-pg-receipt ul {
-    margin-top: 1rem;
-    padding: 0.75rem 0;
-    border-block: 1px dashed var(--line-2);
-  }
-  .lm-pg-receipt li,
-  .lm-pg-receipt-total {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.16rem 0;
-  }
-  .lm-pg-receipt-total {
-    margin-top: 0.6rem;
-    font-size: 1rem;
-    font-weight: 700;
-  }
-  .lm-pg-scan {
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 3.2rem;
-    background: linear-gradient(to top, rgb(109 74 255 / 0.28), transparent);
-    border-bottom: 2px solid var(--violet);
-    opacity: 0;
-    animation: lm-pg-scan 1300ms 250ms cubic-bezier(0.4, 0, 0.3, 1) both;
-  }
-  @keyframes lm-pg-scan {
-    0% { transform: translateY(-100%); opacity: 1; }
-    88% { opacity: 1; }
-    100% { transform: translateY(15rem); opacity: 0; }
-  }
-  .lm-pg-ai {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: #5636d6;
-  }
-  .lm-pg-form dl {
-    margin-top: 0.5rem;
-  }
-  .lm-pg-form dl > div {
-    padding: 0.42rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .lm-pg-form dt {
-    font-size: 0.76rem;
-    color: var(--muted);
-  }
-  .lm-pg-form dd {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    animation: lm-pg-write 420ms calc(600ms + var(--i) * 190ms) cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .lm-pg-form dd svg {
-    flex: none;
-    color: var(--green);
-  }
-  @keyframes lm-pg-write {
-    from { opacity: 0; clip-path: inset(0 100% 0 0); }
-    to { opacity: 1; clip-path: inset(0 0 0 0); }
-  }
-  .lm-pg-limit {
-    margin-top: 0.9rem;
-    font-size: 0.82rem;
-    color: var(--ink-2);
-  }
-  .lm-pg-meter {
-    display: block;
-    height: 7px;
-    margin-bottom: 0.45rem;
-    border-radius: 999px;
-    overflow: hidden;
-    background: var(--line);
-  }
-  .lm-pg-meter i {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: var(--tone);
-    animation: lm-pg-grow 700ms 1500ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes lm-pg-grow {
-    from { width: 0; }
-  }
-
   /* The laptop's base is wider than its lid, and a scene's cursor glides in
      from outside it: neither may widen the page on a phone. */
   .lm-pg > main {
@@ -1066,124 +919,127 @@
     }
   }
 
-  /* ── Tools: the calculator is the page's opening ───────────────────────── */
+  /* ── Tools: a white page that opens on the calculator ──────────────────── */
 
   .lm-pg-hero-tool {
-    padding-bottom: 4rem;
+    padding: 6.25rem 0 4rem;
+    background: #fff;
   }
   .lm-pg-tool-head {
-    margin: 1.6rem 0 2.2rem;
+    margin: 1.4rem 0 2rem;
   }
   .lm-pg-hero-tool h1 {
     max-width: 48rem;
-    font-size: clamp(2.2rem, 4.4vw, 3.3rem);
+    font-size: clamp(2.1rem, 4vw, 3rem);
+  }
+  .lm-pg-tool-note {
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
+    color: var(--muted);
   }
   @media (min-width: 768px) {
+    .lm-pg-hero-tool {
+      padding: 7rem 0 5.5rem;
+    }
     .lm-pg-tool-head {
-      margin: 1.8rem 0 2.6rem;
+      margin: 1.6rem 0 2.5rem;
     }
   }
 
+  /* The figures to type on white, the answer on navy beside them, and the
+     working under the figures. On a phone the answer comes second. */
   .lm-pg-calc {
-    padding: 0;
+    display: grid;
     overflow: hidden;
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    background: #fff;
+  }
+  .lm-pg-calc > * {
+    min-width: 0;
+    padding: 1.5rem 1.25rem;
   }
   .lm-pg-calc-in {
     display: grid;
     align-content: start;
-    gap: 1.25rem;
-    padding: 1.5rem 1.25rem;
-    background: var(--tone-wash);
+    align-items: end;
+    gap: 1.35rem 1.5rem;
   }
   .lm-pg-calc-in .lm-pg-seg {
-    background: color-mix(in oklab, var(--tone) 14%, white);
+    justify-self: start;
+    background: var(--paper);
   }
-  .lm-pg-calc-in .lm-pg-seg button {
-    flex: 1;
+  .lm-pg-calc :is(.lm-pg-input, .lm-pg-select) {
+    height: 3.1rem;
+    font-size: 1.05rem;
+  }
+  .lm-pg-calc :is(.lm-pg-input, .lm-pg-select):focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -1px;
   }
   .lm-pg-calc-out {
-    min-width: 0;
-    padding: 1.5rem 1.25rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    background: var(--navy);
   }
-  @media (min-width: 640px) {
-    .lm-pg-calc-in,
-    .lm-pg-calc-out {
-      padding: 2rem;
-    }
-  }
-  @media (min-width: 960px) {
-    .lm-pg-calc {
-      display: grid;
-      grid-template-columns: 21rem minmax(0, 1fr);
-    }
-    .lm-pg-calc-out {
-      padding: 2.25rem 2.5rem 2.5rem;
-    }
-  }
-
-  .lm-pg-answers {
-    display: grid;
-    gap: 1rem 2rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .lm-pg-answers p {
-    font-size: 0.9rem;
+  .lm-pg-calc-out > p:first-child {
     font-weight: 500;
-    color: var(--ink-2);
+    color: rgb(255 255 255 / 0.78);
   }
-  .lm-pg-answers .lm-total {
+  .lm-pg-calc-out .lm-total {
     display: block;
-    margin-top: 0.15rem;
-    font-size: clamp(1.7rem, 3.6vw, 2.35rem);
-    line-height: 1.05;
-    color: var(--ink);
+    margin-top: 0.3rem;
+    font-size: clamp(2.7rem, 9vw, 3.5rem);
+    line-height: 1;
+    color: #fff;
   }
-  .lm-pg-answers [data-main] {
-    grid-column: 1 / -1;
-  }
-  .lm-pg-answers [data-main] .lm-total {
-    color: var(--tone-ink);
-  }
-  @media (min-width: 640px) {
-    .lm-pg-answers {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .lm-pg-answers [data-main] {
-      grid-column: auto;
-    }
-  }
-  .lm-pg-split-lg {
-    height: 2.6rem;
-    margin-top: 1.75rem;
-  }
-  .lm-pg-split-lg span {
-    border-radius: 5px;
-    transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .lm-pg-split-lg span:first-child {
-    border-radius: 12px 5px 5px 12px;
-  }
-  .lm-pg-split-lg span:last-child {
-    border-radius: 5px 12px 12px 5px;
-  }
-  .lm-pg-calc .lm-pg-legend {
-    font-size: 0.875rem;
-  }
-  .lm-pg-legend b {
+  .lm-pg-calc-out .lm-total small {
+    font-size: 1.35rem;
     font-weight: 600;
-    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .lm-pg-calc-out dl {
+    margin: 1.5rem 0 1.75rem;
+  }
+  .lm-pg-calc-out dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+    color: rgb(255 255 255 / 0.78);
+  }
+  .lm-pg-calc-out dd {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+  .lm-pg-calc-ask {
+    display: grid;
+    justify-items: start;
+    gap: 0.9rem;
+    margin-top: auto;
+    padding-top: 1.35rem;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.78);
+  }
+  .lm-pg-calc-ask .lm-btn {
+    color: var(--navy);
+    background: #fff;
   }
   .lm-pg-calc-more {
     display: grid;
     gap: 1.75rem 3rem;
-    margin-top: 1.9rem;
-    padding-top: 1.6rem;
-    border-top: 1px solid var(--line);
   }
-  @media (min-width: 720px) {
-    .lm-pg-calc-more {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .lm-pg-calc-more h2 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .lm-pg-calc-more .lm-pg-lines {
+    margin-top: 0.4rem;
   }
   .lm-pg-working {
     display: grid;
@@ -1193,47 +1049,49 @@
     line-height: 1.5;
     color: var(--ink-2);
   }
+  @media (min-width: 640px) {
+    .lm-pg-calc > * {
+      padding: 2rem;
+    }
+    .lm-pg-calc-in {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lm-pg-calc-in .lm-pg-seg {
+      grid-column: 1 / -1;
+    }
+    .lm-pg-calc-more[data-two] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1000px) {
+    .lm-pg-calc {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      grid-template-rows: auto 1fr;
+    }
+    .lm-pg-calc > * {
+      padding: 2.25rem 2.5rem;
+    }
+    .lm-pg-calc-out {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      padding-inline: 2.25rem;
+    }
+    .lm-pg-calc-more {
+      grid-column: 1;
+      grid-row: 2;
+      align-content: start;
+      margin-inline: 2.5rem;
+      padding-inline: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
 
   /* Leave: the service year as twelve months, filling up. */
-  .lm-pg-leave-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-  }
-  .lm-pg-leave-big {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-size: 1.15rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-  .lm-pg-leave-big .lm-total {
-    font-size: clamp(4.5rem, 11vw, 7rem);
-    line-height: 0.85;
-    color: var(--tone);
-  }
-  .lm-pg-leave-big small {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--muted);
-  }
-  .lm-pg-leave-left {
-    font-size: 0.95rem;
-    color: var(--ink-2);
-  }
-  .lm-pg-leave-left .lm-total {
-    font-size: 1.5rem;
-    color: var(--ink);
-  }
   .lm-pg-months {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 5px;
-    margin-top: 1.9rem;
+    margin-top: 0.9rem;
   }
   @media (min-width: 640px) {
     .lm-pg-months {
@@ -1277,9 +1135,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.35rem 0.8rem;
-    margin-top: 1.5rem;
-    padding-top: 1.3rem;
-    border-top: 1px solid var(--line);
+    margin-top: 0.4rem;
     color: var(--ink-2);
   }
   .lm-pg-sum b {
@@ -1353,29 +1209,83 @@
     }
   }
 
-  .lm-pg-next {
+  /* The software that does it, at the end of a tool or a post. */
+  .lm-pg-offer {
     display: grid;
-    gap: 1.75rem;
+    gap: 2rem;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--wash);
+  }
+  .lm-pg-offer > div:first-child {
+    padding: 2rem 1.5rem 0;
+  }
+  .lm-pg-offer h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.13;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .lm-pg-offer p {
+    margin-top: 0.85rem;
+    color: var(--ink-2);
+  }
+  /* The screen runs off the card's corner, as if the window went on. */
+  .lm-pg-offer-screen {
+    min-width: 0;
+    height: 14rem;
+    margin-left: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    border-width: 1px 0 0 1px;
+    border-radius: 14px 0 0 0;
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .lm-pg-offer-screen img {
+    width: auto;
+    max-width: none;
+    height: 20rem;
   }
   @media (min-width: 900px) {
-    .lm-pg-next {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
+    .lm-pg-offer {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       gap: 3rem;
     }
+    .lm-pg-offer > div:first-child {
+      padding: 3.25rem 0 3.25rem 3.25rem;
+    }
+    .lm-pg-offer-screen {
+      height: auto;
+      margin: 3.25rem 0 0;
+    }
+    .lm-pg-offer-screen img {
+      position: relative;
+      height: 26rem;
+      margin-bottom: -26rem;
+    }
   }
-
   /* ── The payslip, typed onto the paper ─────────────────────────────────── */
 
   .lm-pg-maker {
     display: grid;
     gap: 2rem;
+    border-radius: 16px;
+    background: var(--paper);
+  }
+  @media (min-width: 640px) {
+    .lm-pg-maker {
+      padding: 2rem;
+    }
   }
   @media (min-width: 1024px) {
     .lm-pg-maker {
-      grid-template-columns: minmax(0, 1fr) 18.5rem;
+      grid-template-columns: minmax(0, 1fr) 18rem;
       align-items: start;
-      gap: 3rem;
+      gap: 2.5rem;
+      padding: 2.5rem;
     }
     .lm-pg-maker-side {
       position: sticky;
@@ -1390,7 +1300,7 @@
     border-radius: 6px;
     background: #fff;
     border: 1px solid var(--line-2);
-    box-shadow: 0 30px 60px -34px color-mix(in oklab, var(--tone) 50%, rgb(14 26 58 / 0.6));
+    box-shadow: var(--shadow);
   }
   @media (min-width: 640px) {
     .lm-pg-sheet {
@@ -1624,37 +1534,21 @@
     max-width: 54rem;
   }
   .lm-pg-steps > li {
-    position: relative;
     display: grid;
-    grid-template-columns: 2.75rem minmax(0, 1fr);
-    gap: 1rem;
-    padding-bottom: 2.4rem;
-  }
-  .lm-pg-steps > li:last-child {
-    padding-bottom: 0;
-  }
-  .lm-pg-steps > li:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    left: 1.375rem;
-    top: 3.1rem;
-    bottom: 0.4rem;
-    width: 2px;
-    margin-left: -1px;
-    background: var(--tone-line);
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--line-2);
   }
   .lm-pg-steps > li > .lm-total {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    font-size: 1.15rem;
-    color: var(--tone-ink);
-    background: color-mix(in oklab, var(--tone) 12%, white);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    color: var(--blue);
   }
-  .lm-pg-steps h3 {
-    padding-top: 0.55rem;
+  @media (min-width: 640px) {
+    .lm-pg-steps > li {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
   }
   .lm-pg-prose {
     margin-top: 0.5rem;
@@ -1673,124 +1567,44 @@
     color: var(--ink);
   }
 
-  /* ── The hub: each tool with a piece of itself ─────────────────────────── */
+  /* ── The hub: each tool as it looks (scripts/capture-tools.mjs) ────────── */
 
   .lm-pg-hub {
     display: grid;
-    gap: 1.25rem;
-  }
-  .lm-pg-hub > li {
-    --tone-wash: color-mix(in oklab, var(--tone) 8%, white);
-    --tone-line: color-mix(in oklab, var(--tone) 22%, var(--line));
+    gap: 2.5rem 2.25rem;
   }
   .lm-pg-hub a {
-    display: grid;
-    height: 100%;
-    grid-template-rows: 11rem 1fr;
-    border-radius: 20px;
+    display: block;
+  }
+  .lm-pg-hub-shot {
+    display: block;
+    aspect-ratio: 17 / 10;
     overflow: hidden;
-    background: #fff;
-    border: 1px solid var(--tone-line);
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: var(--paper);
+    transition: border-color 140ms;
   }
-  .lm-pg-hub a:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 26px 44px -30px color-mix(in oklab, var(--tone) 80%, transparent);
-  }
-  .lm-pg-hub-text {
-    padding: 1.4rem 1.5rem 1.6rem;
-  }
-  .lm-pg-art {
-    display: grid;
-    place-items: center;
-    padding: 1.25rem 1.5rem;
-    background: var(--tone-wash);
-  }
-  .lm-pg-art i {
-    font-style: normal;
-  }
-  .lm-pg-art-cpf {
-    display: flex;
-    gap: 4px;
+  .lm-pg-hub-shot img {
     width: 100%;
-    max-width: 30rem;
-    height: 3.6rem;
-    font-size: 0.85rem;
-    font-weight: 700;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
   }
-  .lm-pg-art-cpf i {
-    display: grid;
-    place-items: center;
-    flex: 850;
-    border-radius: 6px;
-    color: #fff;
-    background: var(--part);
+  .lm-pg-hub a:hover .lm-pg-hub-shot {
+    border-color: var(--blue);
   }
-  .lm-pg-art-cpf i:first-child {
-    flex: 4000;
-    border-radius: 14px 6px 6px 14px;
+  .lm-pg-hub h2 {
+    margin-top: 1.15rem;
+    font-size: 1.4rem;
   }
-  .lm-pg-art-cpf i:nth-child(2) {
-    flex: 1000;
-    color: var(--navy);
-  }
-  .lm-pg-art-cpf i:last-child {
-    border-radius: 6px 14px 14px 6px;
-  }
-  .lm-pg-art-leave {
-    display: grid;
-    grid-template-columns: repeat(6, 2.5rem);
-    gap: 6px;
-  }
-  .lm-pg-art-leave i {
-    height: 2.5rem;
-    border-radius: 9px;
-    border: 1.5px dashed color-mix(in oklab, var(--tone) 40%, white);
-  }
-  .lm-pg-art-leave i[data-done] {
-    border: 0;
-    background: var(--tone);
-  }
-  .lm-pg-art-slip {
-    display: grid;
-    gap: 0.3rem;
-    width: 100%;
-    max-width: 19rem;
-    padding: 1rem 1.2rem;
-    font-size: 0.88rem;
-    background: #fff;
-    box-shadow: 0 14px 26px -18px rgb(14 26 58 / 0.5);
-  }
-  .lm-pg-art-slip i {
-    display: flex;
-    justify-content: space-between;
-  }
-  .lm-pg-art-slip b {
-    font-weight: 600;
-  }
-  .lm-pg-art-slip i:last-child {
-    margin-top: 0.2rem;
-    padding-top: 0.45rem;
-    border-top: 1.5px solid var(--ink);
-    font-weight: 700;
-  }
-  .lm-pg-art-date {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    font-family: var(--font-display);
-    font-size: 2.4rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--tone);
-  }
-  .lm-pg-art-date b {
-    font-size: 6rem;
-    line-height: 1;
+  .lm-pg-hub a:hover h2 {
+    color: var(--blue);
   }
   @media (min-width: 768px) {
     .lm-pg-hub {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3.5rem 2.5rem;
     }
   }
 
@@ -1819,6 +1633,8 @@
     }
     .lm-pg-maker {
       display: block;
+      padding: 0;
+      background: none;
     }
     .lm-pg-sheet {
       padding: 0;
@@ -1849,6 +1665,7 @@
 
   .lm-help {
     padding: 0.4rem 1.25rem;
+    box-shadow: none;
   }
   .lm-help > li {
     display: grid;
@@ -2002,15 +1819,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .lm-pg-scan {
-      display: none;
-    }
-    .lm-pg-form dd,
-    .lm-pg-meter i {
-      animation: none;
-    }
-    .lm-pg-months li::before,
-    .lm-pg-split-lg span {
+    .lm-pg-months li::before {
       transition: none;
     }
   }

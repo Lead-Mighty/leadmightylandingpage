@@ -1,6 +1,6 @@
 import React from "react";
 import { DataTable } from "../_components/page-parts";
-import { A, Sum, Wide } from "./parts";
+import { A, Picture, Sum, Wide } from "./parts";
 
 export function SaturdayHoliday() {
   return (
@@ -47,6 +47,7 @@ export function SaturdayHoliday() {
 
       <h2>When the week isn’t Monday to Friday</h2>
       <p>Shops, clinics and kitchens have it harder. What someone gets depends on what that date was in their own week.</p>
+      <Picture src="/blog/hawker-centre.jpg" alt="A busy hawker centre in Singapore at mealtime" w={1800} h={1200} caption="Somebody’s Saturday is somebody else’s busiest shift" />
       <Wide>
         <DataTable
           caption="What an employee gets when a public holiday falls on different days of their week"

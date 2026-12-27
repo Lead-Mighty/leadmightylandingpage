@@ -1,28 +1,45 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import "../pages.css";
+import "../solution-hero.css";
 import { DayStrip } from "../_components/day-strip";
 import { HolidayBridge } from "../_components/holiday-bridge";
 import { LandingNav } from "../_components/landing-nav";
-import { MODULE_ICONS } from "../_components/module-icons";
 import { Crumbs, DataTable, MorePages, PageFaq, PageSection, PriceExample, RuleTable, Source } from "../_components/page-parts";
 import { PayslipLive } from "../_components/payslip-live";
-import { ReceiptReader } from "../_components/receipt-reader";
 import { SceneList } from "../_components/scene-list";
 import { JsonLd, sitePageMetadata, solutionJsonLd } from "../_components/seo";
 import { SiteFooter } from "../_components/site-footer";
 import { Screen } from "../_components/screen";
+import { AttendanceHero } from "../_components/solution-hero/attendance-hero";
+import { ClaimsHero } from "../_components/solution-hero/claims-hero";
+import { LeaveHero } from "../_components/solution-hero/leave-hero";
+import { PayrollHero } from "../_components/solution-hero/payroll-hero";
 import { FROM_PRICE, MODULE_BY_KEY, SIGN_UP, money } from "../_components/site-data";
 import { SOLUTIONS, TONES, type SolutionKey } from "../_components/site-pages";
 import { OFFICIAL, SOLUTION_CONTENT } from "../_components/solution-content";
 import { BRIDGES, leaveRun } from "../_lib/leave";
 
-/** What each page opens with: a piece of the work itself, to try. */
+/** What each page opens with: the function's own screens, playing its story. */
 const OPENING: Record<SolutionKey, React.ComponentType> = {
-  payroll: PayslipLive,
-  attendance: DayStrip,
-  leave: HolidayBridge,
-  claims: ReceiptReader,
+  payroll: PayrollHero,
+  attendance: AttendanceHero,
+  leave: LeaveHero,
+  claims: ClaimsHero,
+};
+
+/** A piece of the work to try by hand, further down. Leave's calendar sits in its long weekends. */
+const TRY: Partial<Record<SolutionKey, { title: string; intro: string; Tool: React.ComponentType }>> = {
+  payroll: {
+    title: "Try a salary",
+    intro: "Move the salary or change the age. The payslip, the CPF and the levy follow at the 2027 rates.",
+    Tool: PayslipLive,
+  },
+  attendance: {
+    title: "Try a late start, or a long day",
+    intro: "Move either end of Friday. The hours, the lateness and the overtime pay are worked out from the two times.",
+    Tool: DayStrip,
+  },
 };
 
 export function solutionMetadata(key: SolutionKey): Metadata {
@@ -33,8 +50,8 @@ export function solutionMetadata(key: SolutionKey): Metadata {
 export function SolutionPage({ fn }: { fn: SolutionKey }) {
   const page = SOLUTIONS[fn];
   const c = SOLUTION_CONTENT[fn];
-  const Icon = MODULE_ICONS[fn];
   const Opening = OPENING[fn];
+  const tryIt = TRY[fn];
   return (
     <div className="lm-pg" style={{ "--tone": TONES[fn] } as React.CSSProperties}>
       <JsonLd data={solutionJsonLd(page, c.faqs, c.features)} />
@@ -43,19 +60,16 @@ export function SolutionPage({ fn }: { fn: SolutionKey }) {
         <section className="lm-pg-hero">
           <div className="lm-container">
             <Crumbs trail={[{ name: "Home", path: "/" }, { name: "HRMS", path: "/products/hrms" }, page]} />
-            <div className="lm-pg-hero-grid mt-8">
-              <div className="lm-rise">
-                <span className="lm-fn-tile" aria-hidden>
-                  <Icon />
-                </span>
-                <h1 className="lm-display mt-6">{c.h1}</h1>
-                <p className="lm-lead mt-5 max-w-xl">{c.lead}</p>
-                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="lm-sh-grid">
+              <div className="lm-sh-words lm-rise">
+                <h1 className="lm-display">{c.h1}</h1>
+                <p className="lm-lead">{c.lead}</p>
+                <div className="lm-sh-cta">
                   <a href={SIGN_UP} className="lm-btn lm-btn-primary">
                     Get started <ArrowRight className="h-4 w-4" />
                   </a>
-                  <p className="flex items-baseline gap-1.5 text-sm" style={{ color: "var(--ink-2)" }}>
-                    From <span className="lm-total text-[1.6rem] leading-none" style={{ color: "var(--ink)" }}>{money(FROM_PRICE)}</span> per person, per month
+                  <p>
+                    From <b>{money(FROM_PRICE)}</b> per person, per month
                   </p>
                 </div>
               </div>
@@ -69,10 +83,15 @@ export function SolutionPage({ fn }: { fn: SolutionKey }) {
           <SceneList fn={fn} only={c.scenes} />
         </PageSection>
 
+        {tryIt && (
+          <Beside title={tryIt.title} intro={<p>{tryIt.intro}</p>}>
+            <tryIt.Tool />
+          </Beside>
+        )}
         {fn === "payroll" && <PayrollDates />}
         {fn === "leave" && <LongWeekends />}
 
-        <PageSection title={c.rulesTitle} white={fn !== "payroll" && fn !== "leave"}>
+        <PageSection title={c.rulesTitle} white={fn === "payroll" || fn === "claims"}>
           <RuleTable heads={c.rulesHeads} rules={c.rules} />
         </PageSection>
 
@@ -85,6 +104,24 @@ export function SolutionPage({ fn }: { fn: SolutionKey }) {
       </main>
       <SiteFooter />
     </div>
+  );
+}
+
+/** A section with its words on the left and something to use on the right. */
+function Beside({ title, intro, children, after }: { title: string; intro: React.ReactNode; children: React.ReactNode; after?: React.ReactNode }) {
+  return (
+    <section className="lm-section lm-rule" style={{ background: "var(--panel)" }}>
+      <div className="lm-container">
+        <div className="lm-sh-beside">
+          <div>
+            <h2 className="lm-h2">{title}</h2>
+            <div className="lm-lead mt-4">{intro}</div>
+          </div>
+          {children}
+        </div>
+        {after}
+      </div>
+    </section>
   );
 }
 
@@ -125,7 +162,7 @@ function PayrollDates() {
     { when: "1 March", what: "Last year's earnings go to IRAS, for employers in the Auto-Inclusion Scheme.", source: OFFICIAL.ais },
   ];
   return (
-    <PageSection title="The dates payroll can't miss" white>
+    <PageSection title="The dates payroll can't miss">
       <ol className="lm-pg-dates">
         {dates.map((d) => (
           <li key={d.when}>
@@ -157,27 +194,32 @@ const BRIDGE_DAYS: Record<string, string> = {
 /** 2027's long weekends, and the leave that stretches the others. */
 function LongWeekends() {
   return (
-    <PageSection
-      white
+    <Beside
       title="Singapore's long weekends in 2027"
       intro={
-        <p>
-          Five come free on a Monday to Friday week. Labour Day and Christmas Day fall on a Saturday.{" "}
-          <Source href={OFFICIAL.holidays.href}>{OFFICIAL.holidays.name}</Source>
-        </p>
+        <>
+          <p>
+            Five come free on a Monday to Friday week. Labour Day and Christmas Day fall on a Saturday.{" "}
+            <Source href={OFFICIAL.holidays.href}>{OFFICIAL.holidays.name}</Source>
+          </p>
+          <p className="mt-4">Pick two days on the calendar to see what the leave costs and how long the break is.</p>
+        </>
+      }
+      after={
+        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          <DataTable caption="Long weekends in Singapore in 2027" head={["Holiday", "Date", "Days off"]} rows={LONG_WEEKENDS} />
+          <DataTable
+            caption="Leave to take beside a public holiday in 2027"
+            head={["With a little leave", "Apply for", "Days off"]}
+            rows={BRIDGES.map((b) => {
+              const run = leaveRun(b.from, b.to);
+              return [b.name, `${BRIDGE_DAYS[b.name]} (${run.used} ${run.used === 1 ? "day" : "days"})`, `${run.off} in a row`];
+            })}
+          />
+        </div>
       }
     >
-      <div className="grid gap-8 lg:grid-cols-2">
-        <DataTable caption="Long weekends in Singapore in 2027" head={["Holiday", "Date", "Days off"]} rows={LONG_WEEKENDS} />
-        <DataTable
-          caption="Leave to take beside a public holiday in 2027"
-          head={["With a little leave", "Apply for", "Days off"]}
-          rows={BRIDGES.map((b) => {
-            const run = leaveRun(b.from, b.to);
-            return [b.name, `${BRIDGE_DAYS[b.name]} (${run.used} ${run.used === 1 ? "day" : "days"})`, `${run.off} in a row`];
-          })}
-        />
-      </div>
-    </PageSection>
+      <HolidayBridge />
+    </Beside>
   );
 }

@@ -7,8 +7,8 @@ import { NoticePeriod } from "./notice-period";
 import { SaturdayHoliday } from "./saturday-holiday";
 import { ThirteenthMonth } from "./thirteenth-month";
 
-/** Each post's text, by slug; what surrounds it is in posts.ts. */
-export const BODIES: Record<string, React.ComponentType> = {
+/** Each post's text, by slug; what surrounds it is in posts.ts. Plain functions, so the page can read their headings (outline.tsx): no hooks in a body itself. */
+export const BODIES: Record<string, () => React.ReactNode> = {
   "long-weekends-2027-singapore": LongWeekends,
   "public-holiday-on-saturday-singapore": SaturdayHoliday,
   "is-13th-month-bonus-compulsory-singapore": ThirteenthMonth,

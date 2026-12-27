@@ -3,11 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Globe, Menu, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, ChevronDown, CirclePlay, Globe, LifeBuoy, Menu, MessageCircleQuestion, Newspaper, X, type LucideIcon } from "lucide-react";
 import { Logo } from "./brand";
 import { PRODUCT_ICONS } from "./module-icons";
-import { PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE } from "./site-data";
-import { BLOG, RESOURCES_HUB } from "./site-pages";
+import { APP_URL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE } from "./site-data";
+import { BLOG } from "./site-pages";
 import { LanguageSwitch } from "./language-switch";
 import { useT } from "../_i18n/client";
 
@@ -36,14 +36,19 @@ const WEBSITE_ITEM: MenuItem = {
   Icon: Globe,
 };
 
-const LINKS: { name: string; href: string; wide?: boolean }[] = [
-  { name: "Pricing", href: "/#pricing" },
-  { name: "Websites", href: "/#websites" },
-  { name: "FAQ", href: "/#faq" },
-  { name: "Contact", href: "/#contact" },
+// "Resources" holds what a visitor reads or watches. The free tools are not in
+// the bar (the owner's call, December 2026): the footer, the blog and search
+// lead to them.
+type ResourceItem = { href: string; name: string; line: string; Icon: LucideIcon; english?: boolean; app?: boolean };
+
+const RESOURCE_ITEMS: ResourceItem[] = [
+  { href: BLOG.path, name: BLOG.name, line: "Questions about leave, pay and CPF", Icon: Newspaper, english: true },
+  { href: `${APP_URL}/guides`, name: "Video guides", line: "Short videos for each task", Icon: CirclePlay, app: true },
+  { href: "/support", name: "Support", line: "How to reach us when you need help", Icon: LifeBuoy },
+  { href: "/#faq", name: "FAQ", line: "Prices, setup and your data", Icon: MessageCircleQuestion },
 ];
-/** English only: the tools and the blog are about Singapore's rules. `wide`: the bar has no room for them under 75rem; the footer has them too. */
-const ENGLISH_LINKS = [...LINKS.slice(0, 2), ...[RESOURCES_HUB, BLOG].map((p) => ({ name: p.name, href: p.path, wide: true })), ...LINKS.slice(2)];
+
+type MenuKey = "products" | "resources";
 
 function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
   const { t, rich, lp, price } = useT();
@@ -68,18 +73,116 @@ function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
   );
 }
 
+function ResourceRow({ item, onPick }: { item: ResourceItem; onPick: () => void }) {
+  const { t, lp } = useT();
+  const { Icon } = item;
+  const body = (
+    <>
+      <span className="lm-menu-icon" aria-hidden>
+        <Icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.75} />
+      </span>
+      <span className="lm-menu-name">{t(item.name)}</span>
+      <span className="lm-menu-line">{t(item.line)}</span>
+    </>
+  );
+  return item.app ? (
+    <a href={item.href} className="lm-menu-row lm-menu-row-plain">
+      {body}
+    </a>
+  ) : (
+    <Link href={lp(item.href)} className="lm-menu-row lm-menu-row-plain" onClick={onPick}>
+      {body}
+    </Link>
+  );
+}
+
+/** A button in the bar with its card under it. Opens on hover or on a click. */
+function BarMenu({
+  id,
+  name,
+  open,
+  setOpen,
+  width,
+  children,
+}: {
+  id: MenuKey;
+  name: string;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  width: string;
+  children: React.ReactNode;
+}) {
+  // A short wait both ways: the pointer can cross the bar without opening a
+  // menu, and leave the card for a moment without losing it.
+  const timer = React.useRef<number | undefined>(undefined);
+  const later = (next: boolean, after: number) => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen(next), after);
+  };
+  React.useEffect(() => () => window.clearTimeout(timer.current), []);
+  return (
+    <li
+      className="relative"
+      onPointerEnter={(e) => e.pointerType === "mouse" && later(true, 90)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && later(false, 140)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        className="lm-nav-link"
+        aria-expanded={open}
+        aria-controls={`lm-menu-${id}`}
+        onClick={() => {
+          window.clearTimeout(timer.current);
+          setOpen(!open);
+        }}
+      >
+        {name}
+        <ChevronDown
+          className="h-3.5 w-3.5 transition-transform duration-200"
+          style={{ transform: open ? "rotate(180deg)" : "none" }}
+          aria-hidden
+        />
+      </button>
+      <div id={`lm-menu-${id}`} className="lm-mega" style={{ width }} data-open={open} inert={!open}>
+        <div className="lm-mega-card">{children}</div>
+      </div>
+    </li>
+  );
+}
+
+/** A group in the phone menu, folded until it is pressed. */
+function FoldGroup({ id, name, open, onToggle, children }: { id: MenuKey; name: string; open: boolean; onToggle: () => void; children: React.ReactNode }) {
+  return (
+    <li>
+      <button type="button" className="lm-nav-fold" aria-expanded={open} aria-controls={`lm-fold-${id}`} onClick={onToggle}>
+        {name}
+        <ChevronDown className="h-4 w-4 transition-transform duration-200" style={{ transform: open ? "rotate(180deg)" : "none" }} aria-hidden />
+      </button>
+      <div id={`lm-fold-${id}`} className="lm-collapse" data-open={open} inert={!open}>
+        <div>
+          <ul className="-mx-3 pb-3">{children}</ul>
+        </div>
+      </div>
+    </li>
+  );
+}
+
 export function LandingNav() {
   const { t, lp, locale } = useT();
-  const links = locale === "en" ? ENGLISH_LINKS : LINKS;
   const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
-  const [menu, setMenu] = React.useState(false);
+  const [menu, setMenu] = React.useState<MenuKey | null>(null);
   const [mobile, setMobile] = React.useState(false);
-  const closing = React.useRef<number | null>(null);
+  const [fold, setFold] = React.useState<MenuKey | null>(null);
+  const resources = RESOURCE_ITEMS.filter((r) => locale === "en" || !r.english);
 
   React.useEffect(() => {
-    setMenu(false);
+    setMenu(null);
     setMobile(false);
+    setFold(null);
   }, [pathname]);
 
   React.useEffect(() => {
@@ -89,93 +192,71 @@ export function LandingNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const open = () => {
-    if (closing.current) window.clearTimeout(closing.current);
-    setMenu(true);
-  };
-  const close = (after = 120) => {
-    if (closing.current) window.clearTimeout(closing.current);
-    closing.current = window.setTimeout(() => setMenu(false), after);
-  };
+  const only = (key: MenuKey) => (open: boolean) => setMenu((now) => (open ? key : now === key ? null : now));
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <nav
         className="lm-nav relative"
-        data-scrolled={scrolled || menu || mobile}
+        data-scrolled={scrolled || menu !== null || mobile}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
-            setMenu(false);
+            setMenu(null);
             setMobile(false);
           }
         }}
       >
-        <div className="lm-container flex h-16 items-center justify-between gap-6">
+        <div className="lm-container flex h-[4.25rem] items-center">
           <Link href={lp("/")} aria-label={t("Lead Mighty home")} className="flex shrink-0 items-center">
             <Logo className="h-[30px]" />
           </Link>
 
-          <ul className="hidden items-center gap-1 lg:flex">
-            <li
-              className="relative"
-              onPointerEnter={(e) => e.pointerType === "mouse" && open()}
-              onPointerLeave={(e) => e.pointerType === "mouse" && close()}
-              onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMenu(false);
-              }}
-            >
-              <button
-                type="button"
-                className="lm-nav-link"
-                aria-expanded={menu}
-                aria-controls="lm-products-menu"
-                onClick={() => (menu ? setMenu(false) : open())}
-              >
-                {t("Products")}
-                <ChevronDown
-                  className="h-3.5 w-3.5 transition-transform duration-200"
-                  style={{ transform: menu ? "rotate(180deg)" : "none" }}
-                  aria-hidden
-                />
-              </button>
-
-              {/* ── Desktop: the products card ──────────────────────────── */}
-              <div id="lm-products-menu" className="lm-mega" data-open={menu} inert={!menu}>
-                <div className="lm-mega-card">
-                  <ul className="p-1.5">
-                    {PRODUCT_ITEMS.map((item) => (
-                      <li key={item.href}>
-                        <MenuRow item={item} onPick={() => setMenu(false)} />
-                      </li>
-                    ))}
-                    <li className="mt-1.5 border-t pt-1.5" style={{ borderColor: "var(--line)" }}>
-                      <MenuRow item={WEBSITE_ITEM} onPick={() => setMenu(false)} />
-                    </li>
-                  </ul>
-                  <div className="lm-mega-foot">
-                    <span>{t("Use one product, or all four on the same login.")}</span>
-                    <Link href={lp("/#pricing")} className="lm-link" onClick={() => setMenu(false)}>
-                      {t("See pricing")} <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </li>
-            {links.map((l) => (
-              <li key={l.name} className={l.wide ? "hidden min-[75rem]:block" : undefined}>
-                <Link href={lp(l.href)} className="lm-nav-link">
-                  {t(l.name)}
+          <ul className="ml-10 hidden items-center gap-2 lg:flex xl:ml-14">
+            <BarMenu id="products" name={t("Products")} open={menu === "products"} setOpen={only("products")} width="30rem">
+              <ul className="p-1.5">
+                {PRODUCT_ITEMS.map((item) => (
+                  <li key={item.href}>
+                    <MenuRow item={item} onPick={() => setMenu(null)} />
+                  </li>
+                ))}
+                <li className="mt-1.5 border-t pt-1.5" style={{ borderColor: "var(--line)" }}>
+                  <MenuRow item={WEBSITE_ITEM} onPick={() => setMenu(null)} />
+                </li>
+              </ul>
+              <div className="lm-mega-foot">
+                <span>{t("Use one product, or all four on the same login.")}</span>
+                <Link href={lp("/#pricing")} className="lm-link" onClick={() => setMenu(null)}>
+                  {t("See pricing")} <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-              </li>
-            ))}
+              </div>
+            </BarMenu>
+            <li>
+              <Link href={lp("/#pricing")} className="lm-nav-link">
+                {t("Pricing")}
+              </Link>
+            </li>
+            <BarMenu id="resources" name={t("Resources")} open={menu === "resources"} setOpen={only("resources")} width="21rem">
+              <ul className="p-1.5">
+                {resources.map((item) => (
+                  <li key={item.href}>
+                    <ResourceRow item={item} onPick={() => setMenu(null)} />
+                  </li>
+                ))}
+              </ul>
+            </BarMenu>
+            <li>
+              <Link href={lp("/#contact")} className="lm-nav-link">
+                {t("Contact")}
+              </Link>
+            </li>
           </ul>
 
-          <div className="flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-2">
             <LanguageSwitch className="lm-nav-link hidden sm:inline-flex" />
             <a href={SIGN_IN} className="lm-nav-link hidden sm:inline-flex">
               {t("Log in")}
             </a>
-            <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary lm-btn-sm hidden sm:inline-flex">
+            <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary lm-btn-sm ml-2 hidden sm:inline-flex">
               {t("Get started")}
             </a>
             <button
@@ -193,49 +274,48 @@ export function LandingNav() {
         </div>
       </nav>
 
-      {/* ── Mobile: the same rows, then the page links ─────────────────────── */}
+      {/* ── Phone and tablet: the same four entries, the two menus folded ──── */}
       <div id="lm-mobile-menu" className="lm-collapse lg:hidden" data-open={mobile} inert={!mobile}>
         <div>
           <div
-            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-b px-5 pb-6"
+            className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-b px-5 pt-1 pb-6"
             style={{ background: "var(--panel)", borderColor: "var(--line)" }}
           >
-            <p className="lm-caption pt-5 pb-1.5">{t("Products")}</p>
-            <ul className="-mx-3">
-              {PRODUCT_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <MenuRow item={item} onPick={() => setMobile(false)} />
-                </li>
-              ))}
-              <li className="mx-3 mt-1 border-t pt-1" style={{ borderColor: "var(--line)" }}>
-                <div className="-mx-3">
-                  <MenuRow item={WEBSITE_ITEM} onPick={() => setMobile(false)} />
-                </div>
-              </li>
-            </ul>
-            <ul className="mt-3 border-t pt-1" style={{ borderColor: "var(--line)" }}>
-              {links.map((l) => (
-                <li key={l.name}>
-                  <Link
-                    href={lp(l.href)}
-                    onClick={() => setMobile(false)}
-                    className="block py-3 font-medium"
-                    style={{ color: "var(--ink)" }}
-                  >
-                    {t(l.name)}
-                  </Link>
-                </li>
-              ))}
+            <ul className="lm-nav-folds">
+              <FoldGroup id="products" name={t("Products")} open={fold === "products"} onToggle={() => setFold(fold === "products" ? null : "products")}>
+                {[...PRODUCT_ITEMS, WEBSITE_ITEM].map((item) => (
+                  <li key={item.href}>
+                    <MenuRow item={item} onPick={() => setMobile(false)} />
+                  </li>
+                ))}
+              </FoldGroup>
               <li>
-                <LanguageSwitch className="py-3 font-medium" />
+                <Link href={lp("/#pricing")} onClick={() => setMobile(false)} className="lm-nav-fold">
+                  {t("Pricing")}
+                </Link>
+              </li>
+              <FoldGroup id="resources" name={t("Resources")} open={fold === "resources"} onToggle={() => setFold(fold === "resources" ? null : "resources")}>
+                {resources.map((item) => (
+                  <li key={item.href}>
+                    <ResourceRow item={item} onPick={() => setMobile(false)} />
+                  </li>
+                ))}
+              </FoldGroup>
+              <li>
+                <Link href={lp("/#contact")} onClick={() => setMobile(false)} className="lm-nav-fold">
+                  {t("Contact")}
+                </Link>
+              </li>
+              <li>
+                <LanguageSwitch className="lm-nav-fold" showIcon={false} />
               </li>
             </ul>
-            <div className="mt-4 grid gap-2">
-              <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary w-full">
-                {t("Get started")}
-              </a>
+            <div className="mt-5 grid grid-cols-2 gap-2">
               <a href={SIGN_IN} className="lm-btn lm-btn-ghost w-full">
                 {t("Log in")}
+              </a>
+              <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary w-full">
+                {t("Get started")}
               </a>
             </div>
           </div>

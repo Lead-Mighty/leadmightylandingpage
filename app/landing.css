@@ -158,6 +158,15 @@
     white-space: nowrap;
     transition: background-color 150ms, border-color 150ms, color 150ms, transform 150ms;
   }
+  /* A long label ("Try Accounting free for 30 days") folds on a small phone
+     instead of widening the page. */
+  @media (max-width: 479px) {
+    .lm-btn {
+      max-width: 100%;
+      line-height: 1.15;
+      white-space: normal;
+    }
+  }
   .lm-btn:active {
     transform: translateY(1px);
   }
@@ -805,18 +814,13 @@
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    padding: 0.5rem 0.75rem;
+    gap: 0.35rem;
+    padding: 0.55rem 0.85rem;
     border-radius: 8px;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     font-weight: 500;
     color: var(--ink-2);
     transition: color 120ms, background-color 120ms;
-  }
-  @media (min-width: 1024px) and (max-width: 1120px) {
-    .lm-nav-link {
-      padding-inline: 0.55rem;
-    }
   }
   .lm-nav-link:hover,
   .lm-nav-link[aria-expanded="true"] {
@@ -824,13 +828,28 @@
     background: color-mix(in oklab, var(--ink) 5%, transparent);
   }
 
-  /* The products card hangs under its button; the top padding is the bridge
+  /* A row of the phone menu: a link, or a group that folds open. */
+  .lm-nav-folds > li + li {
+    border-top: 1px solid var(--line);
+  }
+  .lm-nav-fold {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 3.4rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--ink);
+  }
+
+  /* A menu card hangs under its button; the top padding is the bridge
      the pointer crosses from one to the other without closing it. */
   .lm-mega {
     position: absolute;
     top: 100%;
     left: -0.5rem;
-    width: 30rem;
     padding-top: 0.65rem;
     opacity: 0;
     transform: translateY(-4px);
@@ -872,6 +891,9 @@
     padding: 0.55rem 0.75rem;
     border-radius: 10px;
     transition: background-color 120ms;
+  }
+  .lm-menu-row-plain {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
   }
   .lm-menu-row:hover {
     background: var(--paper);
@@ -962,23 +984,38 @@
   /* ── HRMS functions: coloured tiles that open almost full screen ─────── */
 
   /* On a phone, two columns of rows (tile beside its name); from 640px, five
-     across with the name under a big tile. Each button sets --tone. */
+     across with the name under a big tile. Each button sets --tone.
+     A row needs about 9.75rem for its longest word ("Performance"). Below that,
+     on a small phone or with the phone's text size turned up, the name goes
+     under the tile: the row measures itself, not the screen, and in rem. */
   .lm-fn-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 0.65rem;
+  }
+  .lm-fn-grid > * {
+    min-width: 0;
+    container-type: inline-size;
   }
   .lm-fn {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: 0.6rem;
     width: 100%;
-    padding: 0.55rem;
+    height: 100%;
+    padding: 0.5rem;
     border-radius: 16px;
     text-align: left;
     background: var(--panel);
     border: 1px solid var(--line);
     cursor: pointer;
+  }
+  @container (max-width: 9.74rem) {
+    .lm-fn {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.7rem;
+    }
   }
   .lm-fn:focus-visible {
     outline: 2px solid var(--blue);
@@ -988,9 +1025,9 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 14px;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 12px;
     color: var(--tone);
     background: color-mix(in oklab, var(--tone) 12%, white);
     box-shadow:
@@ -1001,11 +1038,13 @@
       box-shadow 180ms;
   }
   .lm-fn-tile svg {
-    width: 1.45rem;
-    height: 1.45rem;
+    width: 1.2rem;
+    height: 1.2rem;
     stroke-width: 1.9;
   }
   .lm-fn-name {
+    min-width: 0;
+    overflow-wrap: break-word;
     font-size: 0.92rem;
     font-weight: 600;
     line-height: 1.25;
@@ -1018,6 +1057,7 @@
     }
     .lm-fn {
       flex-direction: column;
+      align-items: center;
       gap: 0.9rem;
       padding: 0.5rem 0.25rem;
       text-align: center;
@@ -3714,10 +3754,10 @@
     .lm-suite-tab {
       align-items: center;
       justify-content: center;
-      padding: 0.7rem 0.4rem;
+      padding: 0.7rem 0.25rem;
     }
     .lm-suite-tab-name {
-      font-size: 1rem;
+      font-size: clamp(0.875rem, 4.5vw, 1rem);
       text-align: center;
     }
   }

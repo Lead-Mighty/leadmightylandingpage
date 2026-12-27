@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Source } from "../_components/page-parts";
 
@@ -9,8 +10,8 @@ export type Answer = [question: string, answer: string];
 /** The post's answers before its explanation: a question, a dotted line, the answer. */
 export function AnswerSlip({ lines }: { lines: Answer[] }) {
   return (
-    <div className="lm-pg-tool lm-post-slip">
-      <h2 className="lm-h3 text-[1.15rem]">The short answer</h2>
+    <div className="lm-post-slip">
+      <p className="lm-post-slip-title">The short answer</p>
       <dl>
         {lines.map(([q, a]) => (
           <div key={q}>
@@ -27,6 +28,16 @@ export function AnswerSlip({ lines }: { lines: Answer[] }) {
 /** Something wider than the text column: a table or a tool. */
 export function Wide({ children }: { children: React.ReactNode }) {
   return <div className="lm-post-wide">{children}</div>;
+}
+
+/** A picture inside a post: a photo (public/blog/CREDITS.md), or a screen of our own software. */
+export function Picture({ src, alt, w, h, caption, screen = false }: { src: string; alt: string; w: number; h: number; caption: string; screen?: boolean }) {
+  return (
+    <figure className="lm-post-picture" data-screen={screen || undefined}>
+      <Image src={src} alt={alt} width={w} height={h} sizes="(min-width: 1024px) 44rem, 100vw" className="h-auto w-full" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
 }
 
 /** A sum worked line by line. */

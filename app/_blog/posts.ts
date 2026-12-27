@@ -8,7 +8,8 @@ import type { Answer } from "./parts";
  * it here; the index, the sitemap and the structured data follow.
  *
  * Every rule and figure is read from the official page in `sources`. No made-up
- * customers, staff or stories: a joke is fine, an invented case is not.
+ * customers, staff or stories: a joke is fine, an invented case is not. Each
+ * post opens with a photo: a real place in Singapore where there is one.
  */
 
 export type Post = SitePage & {
@@ -19,8 +20,10 @@ export type Post = SitePage & {
   /** YYYY-MM-DD. Move `updated` when the text changes, not when the code does. */
   published: string;
   updated: string;
-  tone: string;
-  /** The first one is also the post's line on the index. */
+  /** What it is about, in a word or two. */
+  topic: "Leave" | "Pay" | "CPF" | "Leaving a job";
+  /** At the top of the post, on its card and in link previews. Licences: public/blog/CREDITS.md. */
+  photo: { src: string; alt: string; caption?: string; credit?: { name: string; href: string } };
   answers: Answer[];
   sources: { name: string; href: string }[];
   /** The product page and the free tool to offer at the end. */
@@ -82,7 +85,8 @@ export const POSTS: Post[] = [
     slug: "long-weekends-2027-singapore",
     title: "Long weekends in 2027, and the three days in May to book first",
     intro: "Every public holiday, and where ten days of leave turn into 27 days off.",
-    tone: "#6d4aff",
+    topic: "Leave",
+    photo: { src: "/blog/long-weekends.jpg", alt: "Travellers pushing a luggage trolley through a departure hall at Changi Airport", caption: "Changi Airport" },
     seo: {
       title: "Long Weekends 2027 Singapore: Best Days to Take Leave | Lead Mighty",
       shareTitle: "Long weekends in 2027, and the three days in May to book first",
@@ -103,7 +107,13 @@ export const POSTS: Post[] = [
     slug: "public-holiday-on-saturday-singapore",
     title: "The public holiday is on a Saturday. What do your staff get?",
     intro: "It happens three times in 2027, and Chinese New Year is the one people miss.",
-    tone: "#1e56e8",
+    topic: "Leave",
+    photo: {
+      src: "/blog/chinatown.jpg",
+      alt: "Lanterns and Chinese New Year figures outside a temple in Chinatown, Singapore",
+      caption: "Chinatown at Chinese New Year",
+      credit: { name: "Jakub Hałun, CC BY 4.0", href: "https://commons.wikimedia.org/w/index.php?curid=146458925" },
+    },
     seo: {
       title: "Public Holiday on a Saturday in Singapore: Off in Lieu or Pay? | Lead Mighty",
       shareTitle: "The public holiday is on a Saturday. What do your staff get?",
@@ -124,7 +134,8 @@ export const POSTS: Post[] = [
     slug: "is-13th-month-bonus-compulsory-singapore",
     title: "Is the 13th month bonus compulsory in Singapore?",
     intro: "What AWS is, when you owe it, and how much of it arrives after CPF.",
-    tone: "#b8235a",
+    topic: "Pay",
+    photo: { src: "/blog/bonus.jpg", alt: "Five hands holding red packets together in a circle" },
     seo: {
       title: "Is AWS (13th Month Bonus) Compulsory in Singapore? | Lead Mighty",
       shareTitle: "Is the 13th month bonus compulsory in Singapore?",
@@ -145,7 +156,8 @@ export const POSTS: Post[] = [
     slug: "allowances-subject-to-cpf-singapore",
     title: "Which allowances need CPF? Transport, meals, phones and ang bao",
     intro: "One question that sorts most of them, and a list to look up the rest.",
-    tone: "#b4570e",
+    topic: "CPF",
+    photo: { src: "/blog/receipts.jpg", alt: "Someone sorting receipts on a desk beside a calculator" },
     seo: {
       title: "Is Transport, Meal or Phone Allowance Subject to CPF? | Lead Mighty",
       shareTitle: "Which allowances need CPF? Transport, meals, phones and ang bao",
@@ -166,7 +178,8 @@ export const POSTS: Post[] = [
     slug: "notice-period-singapore",
     title: "How to count a notice period and get the last day right",
     intro: "With a counter, the difference between taking leave and trading it, and when the last salary is due.",
-    tone: "#0e7490",
+    topic: "Leaving a job",
+    photo: { src: "/blog/handshake.jpg", alt: "Two colleagues shaking hands in an office" },
     seo: {
       title: "Notice Period in Singapore: Count the Last Day | Lead Mighty",
       shareTitle: "How to count a notice period and get the last day right",
@@ -187,7 +200,8 @@ export const POSTS: Post[] = [
     slug: "can-employer-reject-leave-mc-resignation",
     title: "Can the boss say no? Leave, MCs, resignations and five more",
     intro: "Eight things people ask for at work, and who gets the last word on each.",
-    tone: "#0b7a5c",
+    topic: "Leave",
+    photo: { src: "/blog/two-colleagues.jpg", alt: "A colleague standing at a desk, talking to a man at his laptop" },
     seo: {
       title: "Can an Employer Reject Leave, an MC or a Resignation? | Lead Mighty",
       shareTitle: "Can the boss say no? Leave, MCs, resignations and five more",
@@ -208,7 +222,8 @@ export const POSTS: Post[] = [
     slug: "how-to-do-payroll-in-singapore",
     title: "How to do payroll in Singapore for your first employee",
     intro: "By hand, once, from someone who sells software for it.",
-    tone: "#b8235a",
+    topic: "Pay",
+    photo: { src: "/blog/cafe-owner.jpg", alt: "A woman in an apron working on a laptop at a café counter" },
     seo: {
       title: "How to Do Payroll in Singapore for 1 or 2 Employees | Lead Mighty",
       shareTitle: "How to do payroll in Singapore for your first employee",

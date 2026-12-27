@@ -83,6 +83,7 @@ export function marketingMetadata({
   path,
   locale,
   englishOnly = false,
+  image,
 }: {
   title: string;
   shareTitle?: string;
@@ -91,9 +92,11 @@ export function marketingMetadata({
   locale: Locale;
   /** The page has no copy in another language, so it names no alternate. */
   englishOnly?: boolean;
+  /** The page's own picture in link previews, instead of the share card. */
+  image?: { src: string; alt: string };
 }): Metadata {
   const url = siteUrl(localePath(locale, path));
-  const images = [shareImage(locale)];
+  const images = [image ? { url: siteUrl(image.src), alt: image.alt } : shareImage(locale)];
   return {
     // Absolute: the title already ends with the brand.
     title: { absolute: title },
@@ -271,8 +274,8 @@ export function productJsonLd(p: Product, locale: Locale) {
 
 /* ── The English-only pages (site-pages.ts) ──────────────────────────── */
 
-export function sitePageMetadata(page: SitePage): Metadata {
-  return marketingMetadata({ ...page.seo, path: page.path, locale: "en", englishOnly: true });
+export function sitePageMetadata(page: SitePage & { photo?: { src: string; alt: string } }): Metadata {
+  return marketingMetadata({ ...page.seo, path: page.path, locale: "en", englishOnly: true, image: page.photo });
 }
 
 export type Faq = { q: string; a: string };
@@ -408,7 +411,7 @@ export function postJsonLd(post: Post) {
         headline: post.title,
         description: post.seo.description,
         mainEntityOfPage: url,
-        image: SHARE_IMAGE.url,
+        image: siteUrl(post.photo.src),
         datePublished: post.published,
         dateModified: post.updated,
         inLanguage: "en-SG",
@@ -432,7 +435,7 @@ export function blogJsonLd(posts: Post[]) {
         name: "Lead Mighty blog",
         description: BLOG.seo.description,
         publisher: { "@id": ORG_ID },
-        blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: siteUrl(p.path), datePublished: p.published })),
+        blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: siteUrl(p.path), image: siteUrl(p.photo.src), datePublished: p.published })),
       },
       crumbs([BLOG]),
     ],

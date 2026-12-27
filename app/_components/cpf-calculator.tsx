@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
-import { Line } from "./payslip-live";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { SOLUTIONS, type SitePage } from "./site-pages";
 import { OW_CEILING, cpfFor, dollars, splitFor, type AgeBand, type CpfStatus, type CpfYear, type SplitAge } from "../_lib/cpf";
 
 const AGES: { key: SplitAge; label: string }[] = [
@@ -41,11 +43,10 @@ export function CpfCalculator() {
   const pay = s + b;
   const net = pay - cpf.employee;
   const cost = pay + cpf.employer;
-  const pct = (n: number, of: number) => `${of ? (n / of) * 100 : 0}%`;
   const second = band(age) === "55" ? "Special Account" : "Retirement Account";
 
   return (
-    <div className="lm-pg-tool lm-pg-calc">
+    <div className="lm-pg-calc">
       <form className="lm-pg-calc-in" onSubmit={(e) => e.preventDefault()}>
         <div className="lm-pg-seg" role="group" aria-label="Which year's rates">
           {([2027, 2026] as const).map((y) => (
@@ -80,53 +81,68 @@ export function CpfCalculator() {
         </Field>
       </form>
 
-      <div className="lm-pg-calc-out" aria-live="polite">
-        <div className="lm-pg-answers">
-          <p>
-            Employee pays
-            <span className="lm-total">{dollars(cpf.employee)}</span>
-          </p>
-          <p>
-            Employer pays
-            <span className="lm-total">{dollars(cpf.employer)}</span>
-          </p>
-          <p data-main>
-            CPF for the month
-            <span className="lm-total">{dollars(cpf.total)}</span>
-          </p>
-        </div>
+      <Results
+        label="CPF for the month"
+        answer={dollars(cpf.total)}
+        lines={[
+          ["Employee pays", dollars(cpf.employee)],
+          ["Employer pays", dollars(cpf.employer)],
+          ["Take-home pay", dollars(net)],
+          ["What the month costs you", dollars(cost)],
+        ]}
+        ask="Paying more than one person? Lead Mighty works this out for everyone, and makes the file for CPF EZPay."
+        page={SOLUTIONS.payroll}
+      />
 
-        <div className="lm-pg-split lm-pg-split-lg" aria-hidden>
-          <span style={{ width: pct(net, cost) }} data-part="net" />
-          <span style={{ width: pct(cpf.employee, cost) }} data-part="ee" />
-          <span style={{ width: pct(cpf.employer, cost) }} data-part="er" />
+      <div className="lm-pg-calc-more" data-two>
+        <div>
+          <h2>How it was worked out</h2>
+          <Working s={s} b={b} cpf={cpf} />
         </div>
-        <ul className="lm-pg-legend">
-          <li data-part="net">
-            Take-home <b className="lm-num">{dollars(net)}</b>
-          </li>
-          <li data-part="ee">
-            Employee CPF <b className="lm-num">{dollars(cpf.employee)}</b>
-          </li>
-          <li data-part="er">
-            Employer CPF <b className="lm-num">{dollars(cpf.employer)}</b>
-          </li>
-        </ul>
+        <div>
+          <h2>Where the {dollars(cpf.total)} goes</h2>
+          <dl className="lm-pg-lines">
+            {(
+              [
+                ["Ordinary Account", split.oa],
+                [second, split.second],
+                ["MediSave Account", split.ma],
+              ] as const
+            ).map(([name, amount]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <span className="lm-leader" aria-hidden />
+                <dd className="lm-num">{dollars(amount)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-        <div className="lm-pg-calc-more">
-          <div>
-            <h3 className="lm-caption">How it was worked out</h3>
-            <Working s={s} b={b} cpf={cpf} />
-          </div>
-          <div>
-            <h3 className="lm-caption">Where the {dollars(cpf.total)} goes</h3>
-            <dl className="lm-pg-lines mt-2">
-              <Line label="Ordinary Account" value={dollars(split.oa)} />
-              <Line label={second} value={dollars(split.second)} />
-              <Line label="MediSave Account" value={dollars(split.ma)} />
-            </dl>
-          </div>
-        </div>
+/** The answer on navy, the figures behind it, and who can keep working it out. */
+export function Results({ label, answer, lines, ask, page }: { label: string; answer: React.ReactNode; lines: [string, string][]; ask: string; page: SitePage }) {
+  return (
+    <div className="lm-pg-calc-out">
+      <p>{label}</p>
+      <div aria-live="polite">
+        <span className="lm-total">{answer}</span>
+        <dl>
+          {lines.map(([name, value]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div className="lm-pg-calc-ask">
+        <p>{ask}</p>
+        <Link href={page.path} className="lm-btn lm-btn-sm">
+          See {page.name.toLowerCase()} <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
       </div>
     </div>
   );

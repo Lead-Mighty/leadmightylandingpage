@@ -2,7 +2,7 @@ import React from "react";
 import { HolidayBridge } from "../_components/holiday-bridge";
 import { DataTable } from "../_components/page-parts";
 import { BRIDGES, leaveRun } from "../_lib/leave";
-import { A, Wide } from "./parts";
+import { A, Picture, Wide } from "./parts";
 
 const D = new Intl.DateTimeFormat("en-SG", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 const date = (iso: string) => D.format(new Date(`${iso}T00:00:00Z`)).replace(",", "");
@@ -48,7 +48,8 @@ export function LongWeekends() {
                   {r.off} days off for {r.used}
                 </b>
                 <br />
-                {date(r.from)} to {date(r.to)}
+                {/* None of the four crosses into another month, so it is said once. */}
+                {date(r.from).replace(/ [A-Za-z]+$/, "")} to {date(r.to)}
               </span>,
             ];
           })}
@@ -96,6 +97,14 @@ export function LongWeekends() {
           <b>Say when you’ll answer.</b> “Let me check” is how somebody ends up holding a non-refundable ticket to Osaka.
         </li>
       </ul>
+      <Picture
+        screen
+        src="/blog/team-calendar.png"
+        alt="A month's calendar with each person's leave marked on the days they are away"
+        w={1482}
+        h={975}
+        caption="The team calendar in Lead Mighty, with sample staff"
+      />
       <p>
         A shared spreadsheet can do all of that. So can <A to="/leave-management-system">our leave system</A>, which shows who’s away and leaves public holidays out of the count by
         itself. It won’t break the news to the person who applied second. That part is still yours.

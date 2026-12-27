@@ -74,7 +74,6 @@ export function AllowanceList() {
         {rows.map(([name, cpf]) => (
           <li key={name}>
             <span>{name}</span>
-            <span className="lm-leader" aria-hidden />
             <b data-cpf={cpf || undefined}>{cpf ? "CPF" : "No CPF"}</b>
           </li>
         ))}

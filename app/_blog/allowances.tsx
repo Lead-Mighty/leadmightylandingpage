@@ -1,6 +1,6 @@
 import React from "react";
 import { AllowanceList } from "./allowance-list";
-import { A, Wide } from "./parts";
+import { A, Picture, Wide } from "./parts";
 
 export function Allowances() {
   return (
@@ -21,6 +21,8 @@ export function Allowances() {
       <p>
         So $150 a month for transport needs CPF. The $14.80 taxi to see a client on Tuesday, with the receipt, doesn’t. The same person can have both on one payslip.
       </p>
+
+      <Picture src="/blog/bishan-mrt.jpg" alt="Commuters on the platform at Bishan MRT station" w={1800} h={1125} caption="Bishan station. A fixed amount each month for this needs CPF" />
 
       <h2>Look yours up</h2>
       <p>These are the ones people ask about most, from the CPF Board’s list. We’ve left out the pagers.</p>
