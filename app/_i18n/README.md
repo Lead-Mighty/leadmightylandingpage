@@ -45,9 +45,10 @@ Adding or changing English copy: add or change its entry in the matching
 On a Chinese page the company is **領先**, never "Lead Mighty" (the owner's
 decision, 2026-12-27). Products are 領先 HRMS, 領先會計, 領先客服中心,
 領先商務; the page title ends "| 領先". The logo is the same mark with 領先
-beside it: `public/brand/lead-mighty-zh.svg` and `-white.svg`, drawn from
-Noto Sans HK Bold by `scripts/brand-zh/build.py`, which `Logo` picks on
-Chinese pages. The Chinese share card is `public/og/leadmighty-zh.png`
+beside it: `public/brand/lead-mighty-zh.svg` and `-white.svg`, which `Logo`
+picks on Chinese pages. They are the brand's master Chinese lockup (the HRMS
+repo's `design/logo-kit/svg/lm-zh-horizontal*.svg`) re-framed to match the
+English logo by `scripts/brand-zh/build.mjs`; change the kit, then re-run it. The Chinese share card is `public/og/leadmighty-zh.png`
 (`scripts/og-card-zh`). Web addresses and the email address stay as they are.
 
 ## Style

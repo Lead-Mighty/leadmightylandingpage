@@ -10,7 +10,8 @@ import { useT } from "../_i18n/client";
 // at about 1.3x its cap height.
 // In Chinese the company is 領先 (the owner's name for it, 2026-12-27): the
 // same mark with 領先 beside it, on the same baseline and at the same height
-// (lead-mighty-zh*.svg, drawn by scripts/brand-zh/build.py).
+// (lead-mighty-zh*.svg: the logo kit's lm-zh-horizontal in this frame,
+// scripts/brand-zh/build.mjs).
 
 /** "Lead Mighty" with the mark — nav and anywhere the company signs its name. */
 export function Logo({ className, white = false }: { className?: string; white?: boolean }) {
@@ -21,7 +22,7 @@ export function Logo({ className, white = false }: { className?: string; white?:
     <Image
       src={`/brand/${name}${white ? "-white" : ""}.svg`}
       alt={zh ? "領先" : "Lead Mighty"}
-      width={zh ? 352 : 776}
+      width={zh ? 332 : 776}
       height={132}
       priority
       unoptimized
