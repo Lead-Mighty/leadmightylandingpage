@@ -17,9 +17,8 @@ import type { Post } from "../_blog/posts";
  * What search engines and link previews read: the head of each marketing page
  * and its structured data. Nothing here is drawn on the page.
  *
- * Every URL is absolute on SITE_ORIGIN, never relative, because the HRMS
- * serves a copy of these pages from its own host and that copy must still
- * point at www.leadmighty.com (see SITE_ORIGIN).
+ * Every URL is absolute on SITE_ORIGIN, never relative, so the copy at
+ * leadmightylandingpage.vercel.app still points at www.leadmighty.com.
  *
  * Each page exists in English and, for Hong Kong, in Traditional Chinese
  * with Hong Kong dollar prices (/hk). Each copy is its own canonical and names the other as its alternate (hreflang),

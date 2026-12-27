@@ -76,4 +76,30 @@ export const SECTIONS: Dictionary = {
   /* ── swipe-row.tsx: its label, in the English ai-strip passes ── */
   "Show {n} of {count}": "顯示第 {n} 項，共 {count} 項",
   "AI features": "AI 功能",
+
+  /* ── support-section.tsx, and the page's head (_pages/support.tsx) ── */
+  "Support | Lead Mighty": "支援 | 領先",
+  "Lead Mighty support": "領先支援",
+  "Get help with Lead Mighty HRMS, Accounting, Help Desk or Business: who to email, how to reach us on WhatsApp, and video guides for common tasks.":
+    "使用領先 HRMS、會計、客服中心或商務時需要協助？這裡列出電郵、WhatsApp 聯絡方式，以及常用功能的教學影片。",
+  "How can we help?": "有甚麼可以幫到你？",
+  "Find the line that fits, and where to take it.": "找出符合你情況的一項，便知道該聯絡誰。",
+  "You can't sign in, or something isn't working": "無法登入，或系統出現問題",
+  "Tell us what you were doing, with a screenshot if you can. Someone who works on the product replies within one business day.":
+    "請告訴我們你當時正在做甚麼，如可以請附上截圖。負責產品的同事會在一個工作天內回覆。",
+  "It's about your own leave, payslip or claim": "關於你自己的假期、糧單或報銷",
+  "Your company keeps those records, so its HR team can check and correct them.": "這些記錄由你的公司管理，公司的人力資源團隊可以查核及更正。",
+  "Ask your HR team": "請向公司的人力資源團隊查詢",
+  "You want to see how something is done": "想看看某項功能如何使用",
+  "Short videos for employees, managers and HR, one task each.": "為員工、主管及人力資源人員而設的短片，每條講解一項工作（英語旁白）。",
+  "You're setting up, or moving from another system": "正在設定系統，或從其他系統轉用",
+  "Tell us what you use today and how many people you have.": "告訴我們你現時使用甚麼系統，以及公司有多少人。",
+  "You've found a security problem": "發現保安漏洞",
+  "Send us the steps to reproduce it, and give us reasonable time to fix it before you share it.": "請把重現問題的步驟傳送給我們，並在公開之前給我們合理時間修正。",
+  "You have a question about your personal data": "對你的個人資料有疑問",
+  "Including how to see it, correct it or have it deleted.": "包括如何查閱、更正或刪除個人資料。",
+  "Quick answers": "快速解答",
+  "Prices are on the {pricing} card, and how we protect your data is on the {security} page.": "價錢請看{pricing}，我們如何保護你的資料請看{security}（英文）。",
+  pricing: "價格一覽",
+  security: "保安頁面",
 };

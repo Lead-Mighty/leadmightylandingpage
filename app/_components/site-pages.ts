@@ -1,12 +1,11 @@
-import type { ModuleKey } from "./site-data";
+import { LEGAL, type ModuleKey } from "./site-data";
 
 /*
  * The pages that answer one search each: a page per HRMS function people look
- * for by name, and the free tools and guides. English only: they are about
- * Singapore's CPF, MOM and IRAS rules, so there is no /hk copy, the language
- * switch goes to the Hong Kong home page, and the sitemap lists them once.
- *
- * Only this repo serves them; the HRMS links and redirects here.
+ * for by name, the free tools and guides, and the blog. English only: they are
+ * about Singapore's CPF, MOM and IRAS rules. The legal documents are English
+ * only too. None has a /hk copy, so the language switch goes to the Hong Kong
+ * home page, and the sitemap lists each once.
  */
 
 export type SitePage = {
@@ -139,13 +138,50 @@ export const BLOG: SitePage = {
   },
 };
 
+/** The legal documents (_legal/, drawn by _pages/legal.tsx). */
+export type LegalKey = keyof typeof LEGAL;
+
+export const LEGAL_PAGES: Record<LegalKey, SitePage> = {
+  privacy: {
+    path: LEGAL.privacy,
+    name: "Privacy Policy",
+    line: "What we collect, why, and your rights",
+    seo: {
+      title: "Privacy Policy | Lead Mighty",
+      shareTitle: "Lead Mighty privacy policy",
+      description: "How LeadMighty collects, uses, protects and shares personal data across its products.",
+    },
+  },
+  terms: {
+    path: LEGAL.terms,
+    name: "Terms of Service",
+    line: "The agreement between us and your company",
+    seo: {
+      title: "Terms of Service | Lead Mighty",
+      shareTitle: "Lead Mighty terms of service",
+      description: "The terms that govern your use of LeadMighty products, including LeadMightyHR.",
+    },
+  },
+  security: {
+    path: LEGAL.security,
+    name: "Security",
+    line: "How your data is isolated, encrypted and backed up",
+    seo: {
+      title: "Security | Lead Mighty",
+      shareTitle: "Security at Lead Mighty",
+      description: "How LeadMighty protects your organisation's data: isolation, encryption, access control and operational practices.",
+    },
+  },
+};
+
+export const LEGAL_LIST = Object.values(LEGAL_PAGES);
 export const SOLUTION_LIST = Object.values(SOLUTIONS);
 export const RESOURCE_LIST = Object.values(RESOURCES);
 
-/** The English-only pages, for the sitemap, which adds the posts itself (_blog/posts.ts). */
+/** The English-only pages, for the sitemap, which adds the posts (_blog/posts.ts) and the legal pages itself. */
 export const ENGLISH_PAGES: SitePage[] = [...SOLUTION_LIST, RESOURCES_HUB, ...RESOURCE_LIST, BLOG];
 
-const ENGLISH_PATHS = new Set(ENGLISH_PAGES.map((p) => p.path));
+const ENGLISH_PATHS = new Set([...ENGLISH_PAGES, ...LEGAL_LIST].map((p) => p.path));
 
 /** Whether a path (without its locale prefix) exists in English only. */
 export function isEnglishOnly(path: string) {

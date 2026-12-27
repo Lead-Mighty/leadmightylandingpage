@@ -10,10 +10,21 @@ The public marketing site for **LeadMighty** — a standalone Next.js (App Route
 - `/resources` — free tools: CPF calculator, annual leave calculator, payslip
   template, IR8A guide
 - `/blog` and `/blog/[slug]` — questions about pay and leave in Singapore
+- `/support` — where a customer takes a question; "Help" on the apps' sign-in
+  pages leads here
+- `/legal/privacy`, `/legal/terms`, `/legal/security` — for every product; the
+  text is in `app/_legal/`. Move a document's `updated` date only when its
+  wording changes
 
-The last three groups are English only, because they are about Singapore's
-rules. `app/_components/site-pages.ts` lists every page with its title and
-description; the sitemap, the structured data and the footer read from it.
+The function pages, the tools and the blog are English only, because they are
+about Singapore's rules, and so are the legal pages.
+`app/_components/site-pages.ts` lists each with its title and description; the
+sitemap, the structured data and the footer read from it.
+
+This is the only marketing site. hr.leadmighty.com is the app: its old
+marketing, support and legal addresses redirect here (`next.config.ts` in the
+HRMS repo), so keep these paths. The app's sign-in pages and the LMS link to
+`/support` and `/legal/*`.
 
 Every other page is also in Traditional Chinese for Hong Kong, with HK$ prices, under
 `/hk` (`/hk/products/hrms`, …), where the company is 領先 and the

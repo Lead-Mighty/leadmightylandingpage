@@ -1,17 +1,15 @@
 import type { MetadataRoute } from "next";
 import { PRODUCTS } from "./_components/site-data";
 import { languageAlternates, siteUrl } from "./_components/seo";
-import { ENGLISH_PAGES } from "./_components/site-pages";
+import { ENGLISH_PAGES, LEGAL_LIST } from "./_components/site-pages";
 import { POSTS } from "./_blog/posts";
 import { LOCALES, localePath } from "./_i18n/core";
 
 /**
  * Every page of the site, in each language: English at the root, Traditional
  * Chinese under /hk, each entry naming the other as its alternate, then the
- * pages that exist in English only (site-pages.ts) and the blog's posts. The
- * HRMS serves a copy of the English pages at hr.leadmighty.com that names this
- * host as canonical, and lists its own pages (/guides, /support, /legal) in
- * its own sitemap.
+ * pages that exist in English only (site-pages.ts), the blog's posts and the
+ * legal pages. The HRMS lists its video guides in a sitemap of its own.
  *
  * No `lastModified`: the build time isn't when a page changed, and Google
  * stops reading the field for a site whose dates it finds unreliable.
@@ -21,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", changeFrequency: "weekly", priority: 1 },
     ...PRODUCTS.map((p) => ({ path: `/products/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     { path: "/websites", changeFrequency: "monthly", priority: 0.6 },
+    { path: "/support", changeFrequency: "monthly", priority: 0.5 },
   ];
   return [
     ...LOCALES.flatMap((locale) =>
@@ -31,5 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })),
     ),
     ...[...ENGLISH_PAGES, ...POSTS].map(({ path }) => ({ url: siteUrl(path), changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...LEGAL_LIST.map(({ path }) => ({ url: siteUrl(path), changeFrequency: "yearly" as const, priority: 0.3 })),
   ];
 }

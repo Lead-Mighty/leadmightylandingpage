@@ -18,7 +18,7 @@ export const APP_URL = "https://hr.leadmighty.com";
  * Whether a visitor can register a company by themselves. Off since 2026-12:
  * companies are set up by Lead Mighty, so every "Get started" button
  * opens this site's contact form. Mirrors `lib/self-sign-up.ts` in the HRMS
- * repo, where /onboarding now redirects to its own contact form.
+ * repo, where /onboarding redirects to the contact form here.
  */
 const SELF_SIGN_UP: boolean = false;
 export const SIGN_UP = SELF_SIGN_UP ? `${APP_URL}/onboarding` : "/#contact";
@@ -29,12 +29,9 @@ export function signUpFor(product: "accounting" | "desk" | "business") {
 export const SIGN_IN = `${APP_URL}/sign-in`;
 
 /**
- * Where search engines file the marketing pages. The home page and the product
- * pages are served twice — by the leadmightylandingpage repo at
- * www.leadmighty.com and by the HRMS at hr.leadmighty.com — and both copies
- * name this host as canonical, so the two never compete as duplicates. Pages
- * only the HRMS serves (/guides, /support, /legal) are canonical on their own
- * host. Same value in both repos.
+ * Where the site is served, and the host every page names as canonical. The
+ * HRMS at hr.leadmighty.com is the app only: its old copies of these pages
+ * redirect here (its next.config.ts). Same value in both repos.
  */
 export const SITE_ORIGIN = "https://www.leadmighty.com";
 
@@ -108,8 +105,8 @@ export const COUNTRIES = [
 ];
 
 /**
- * What the security section says, each line taken from the HRMS's own
- * /legal/security page. Change that page and this together.
+ * What the security section says, each line taken from the security page
+ * (_legal/security.ts). Change the two together.
  */
 export const SECURITY_FACTS = [
   { key: "isolation", name: "A workspace of your own", line: "Your company's data is kept apart from every other customer's." },
@@ -122,11 +119,11 @@ export const SECURITY_FACTS = [
   { key: "deployment", name: "Your own deployment", line: "On Enterprise, a single-tenant copy on your own database and domain." },
 ] as const;
 
-/** The legal pages live with the HRMS; both copies of the site link there. */
+/** The legal pages, in English only, so a link to one never takes the locale's prefix. */
 export const LEGAL = {
-  privacy: `${APP_URL}/legal/privacy`,
-  terms: `${APP_URL}/legal/terms`,
-  security: `${APP_URL}/legal/security`,
+  privacy: "/legal/privacy",
+  terms: "/legal/terms",
+  security: "/legal/security",
 };
 
 /* ── HRMS modules: the rate card ─────────────────────────────────────── */
@@ -881,12 +878,18 @@ export const HOME_SEO = {
   description: `HR and CPF payroll software for Singapore SMEs, from ${money(FROM_PRICE)} a person a month, plus accounting with GST, a help desk and a CRM. We build and host websites too.`,
 };
 
+export const SUPPORT_SEO = {
+  title: "Support | Lead Mighty",
+  description: "Get help with Lead Mighty HRMS, Accounting, Help Desk or Business: who to email, how to reach us on WhatsApp, and video guides for common tasks.",
+};
+
 /* ── FAQ ─────────────────────────────────────────────────────────────── */
 
 // Here rather than in faq-section.tsx: that is a client component, and the
 // home page's structured data (seo.tsx) repeats these word for word on the
 // server. Search engines want the two to match.
-export const FAQS = [
+// `support` marks the ones a customer asks, for the support page.
+export const FAQS: { q: string; a: string; support?: true }[] = [
   {
     q: "What counts as a person?",
     a: "Anyone you put on a package. Each person costs their package's price a month, billed yearly, so 25 people on Essentials is $125 a month, or $1,500 a year. Former employees and people with no modules cost nothing.",
@@ -904,18 +907,22 @@ export const FAQS = [
     a: `${TRIAL_DAYS} days with the modules you pick, for up to ${TRIAL_SEATS} people. After that, you pay for the package each person is on.`,
   },
   {
+    support: true,
     q: "How is it billed?",
     a: "Yearly, in advance. Prices are shown per person per month so they're easy to compare, and a year's bill is twelve months of that. Accounting, Help Desk and Business go on the same yearly bill.",
   },
   {
+    support: true,
     q: "How do you keep our data safe?",
     a: "Each company's data sits in its own workspace, encrypted in transit and at rest, with managed backups. Who can see salaries and payslips is enforced on the server, and sensitive actions are logged.",
   },
   {
+    support: true,
     q: "How long does switching take?",
     a: `We set up your company within ${SETUP_DAYS} working days: offices, leave policies and pay items. You send your staff spreadsheet, and AI maps its columns to employees, leave and payroll history.`,
   },
   {
+    support: true,
     q: "How are Help Desk calls charged?",
     a: "The agent licence covers the inbox, email, chat and the softphone. Phone minutes and numbers are drawn from prepaid credit at the per-minute rates listed in the app.",
   },
@@ -924,6 +931,7 @@ export const FAQS = [
     a: "We design and build it, host it, register and renew the domain name, and make the changes you send us through the year: new prices, photos, opening hours. You don't need any of our software to get one. A site with more pages or more to do costs more, so tell us about yours and we'll quote it.",
   },
   {
+    support: true,
     q: "We already use Xero. Can we keep it?",
     a: "Yes. The Xero integration is included with Accounting, so you can push finalised records into Xero, or move your books over to Lead Mighty when you're ready.",
   },

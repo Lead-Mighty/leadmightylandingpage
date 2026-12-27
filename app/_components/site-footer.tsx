@@ -99,7 +99,7 @@ export function SiteFooter() {
           <FooterCol title={t("Customers")} className="col-span-2 md:col-span-1">
             <li><a href={SIGN_IN} className="hover:text-white">{t("Log in")}</a></li>
             <li><a href={`${APP_URL}/guides`} className="hover:text-white">{t("Video guides")}</a></li>
-            <li><a href={`${APP_URL}/support`} className="hover:text-white">{t("Support")}</a></li>
+            <li><Link href={lp("/support")} className="hover:text-white">{t("Support")}</Link></li>
             <li><a href={`mailto:${CONTACT.email}`} className="hover:text-white">{CONTACT.email}</a></li>
             <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp {CONTACT.phone}</a></li>
           </FooterCol>

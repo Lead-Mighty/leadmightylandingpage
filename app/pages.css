@@ -1,6 +1,7 @@
 /* The English-only pages: one per HRMS function people search for, the free
-   tools and the guide (_components/site-pages.ts). The same "rate card" as the
-   rest of the site; every class here starts lm-pg-. A page sets --tone, its
+   tools, the guide and the legal documents (_components/site-pages.ts), and
+   the support page, which has a Chinese copy. The same "rate card" as the
+   rest of the site; every class here starts lm-pg-, lm-help or lm-doc. A page sets --tone, its
    function's colour, on its root. */
 
 @layer components {
@@ -1841,6 +1842,162 @@
     }
     .lm-pg-ink::-webkit-calendar-picker-indicator {
       display: none;
+    }
+  }
+
+  /* ── Support: what brings you here, and where to take it ───────────────── */
+
+  .lm-help {
+    padding: 0.4rem 1.25rem;
+  }
+  .lm-help > li {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.25rem 0;
+  }
+  .lm-help > li + li {
+    border-top: 1px solid var(--line);
+  }
+  .lm-help h2 {
+    font-size: 1.075rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .lm-help p {
+    margin-top: 0.3rem;
+    max-width: 34rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .lm-help .lm-leader {
+    display: none;
+  }
+  .lm-help .lm-link {
+    justify-self: start;
+    padding: 0.25rem 0;
+    overflow-wrap: anywhere;
+  }
+  .lm-help-ask {
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  @media (min-width: 860px) {
+    .lm-help {
+      padding: 0.6rem 2rem;
+    }
+    .lm-help > li {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      padding: 1.4rem 0;
+    }
+    /* One width for the questions, so the leaders start on one line. */
+    .lm-help > li > div {
+      flex: 0 1 34rem;
+    }
+    /* Beside the question, not under its explanation. */
+    .lm-help .lm-leader {
+      display: block;
+      align-self: baseline;
+      margin-bottom: 0;
+    }
+    .lm-help .lm-link,
+    .lm-help-ask {
+      flex: none;
+      padding: 0;
+    }
+  }
+
+  /* ── Legal documents ───────────────────────────────────────────────────── */
+
+  .lm-pg-hero-doc {
+    padding-bottom: 3rem;
+  }
+  .lm-doc {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 3rem 5rem;
+  }
+  .lm-doc-toc {
+    height: fit-content;
+  }
+  .lm-doc-toc ol {
+    margin-top: 0.6rem;
+  }
+  .lm-doc-toc a {
+    display: block;
+    padding: 0.35rem 0;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+  .lm-doc-toc a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .lm-doc-toc .lm-num {
+    display: inline-block;
+    min-width: 1.4rem;
+    color: var(--muted);
+  }
+  .lm-doc-body {
+    max-width: 44rem;
+    font-size: 1.03rem;
+    line-height: 1.75;
+    color: var(--ink-2);
+  }
+  .lm-doc-body section {
+    scroll-margin-top: 6rem;
+  }
+  .lm-doc-body section + section {
+    margin-top: 3rem;
+  }
+  .lm-doc-body h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .lm-doc-body h3 {
+    margin-top: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .lm-doc-body p,
+  .lm-doc-body ul {
+    margin-top: 0.9rem;
+  }
+  .lm-doc-body ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+  .lm-doc-body li::marker {
+    color: var(--blue);
+  }
+  .lm-doc-body a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .lm-doc-body .lm-doc-end {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 900px) {
+    .lm-doc {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 4.5rem;
+      padding-block: 4.5rem 7rem;
+    }
+    .lm-doc-toc {
+      position: sticky;
+      top: 6.5rem;
     }
   }
 
