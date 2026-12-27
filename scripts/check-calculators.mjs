@@ -69,6 +69,32 @@ assert.deepEqual([bridges.reduce((n, r) => n + r.used, 0), bridges.reduce((n, r)
 const january = Array.from({ length: 31 }, (_, i) => leave.isoDay(2027, 1, i + 1)).filter((d) => leave.weekday(d) < 5);
 assert.deepEqual([january.length, january.filter((d) => d >= "2027-01-18").length], [21, 10]);
 
+/* ── What payroll software costs: the totals the vendors' own calculators and
+      toggles showed on 28 December 2026, and the figures the blog prints ── */
+const { VENDORS, compare } = await import("../app/_lib/payroll-prices.ts");
+const price = (name, people, ...extras) => VENDORS.find((v) => v.name === name).quote(people, extras)?.monthly ?? null;
+const all = ["leave", "claims", "attendance"];
+for (const [people, ...totals] of [
+  [1, 3.82, 3.82, 3.82, 7.63],
+  [3, 11.45, 15.26, 19.08, 30.52],
+  [5, 19.08, 26.71, 34.34, 53.41],
+  [10, 38.15, 53.41, 68.67, 106.82],
+  [50, 190.75, 267.05, 343.35, 534.1],
+  [200, 763, 1068.2, 1373.4, 2136.4],
+])
+  totals.forEach((total, i) => assert.ok(Math.abs(price("Payboy", people, ...all.slice(0, i)) - total) < 0.011, `Payboy ${people} ${i}`));
+assert.deepEqual([price("SimplePay", 3), price("SimplePay", 10), price("SimplePay", 30)], [12, 40, 115]);
+assert.deepEqual([price("Talenox", 5), price("Talenox", 5, "leave"), price("Talenox", 2)], [21.8, 38.15, 21.8]);
+assert.deepEqual([price("Swingvy", 10, ...all) * 12, price("BrioHR", 10, ...all) * 12, price("HReasily", 10, ...all) * 12, price("Lead Mighty", 10, ...all) * 12], [1326, 840, 720, 840]);
+assert.deepEqual(
+  compare(10, ["leave", "claims"]).priced.map((r) => [r.vendor.name, r.quote.monthly]),
+  [["Singroll", 25], ["SimplePay", 40], ["Lead Mighty", 50], ["HReasily", 60], ["Payboy", 68.67], ["BrioHR", 70], ["Talenox", 76.3], ["Swingvy", 85], ["Employment Hero", 120]],
+);
+assert.deepEqual(["Payboy", "SimplePay", "HReasily", "Talenox", "Lead Mighty", "Singroll"].map((n) => price(n, 5)), [19.08, 20, 21.5, 21.8, 25, 25]);
+assert.equal(price("Singroll", 4), 0);
+for (let n = 3; n <= 200; n++) assert.ok(price("SimplePay", n, "leave") < price("Lead Mighty", n, "leave") && price("HReasily", n, "leave") < price("Lead Mighty", n, "leave"), `${n} people`);
+console.log("Payroll prices: the blog's figures hold");
+
 /* ── CPF against exact arithmetic, and the HRMS against the same ── */
 
 // Rates in tenths of a percent and wages in cents, so nothing is ever a

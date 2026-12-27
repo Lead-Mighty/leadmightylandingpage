@@ -58,7 +58,7 @@ export function Sum({ title, lines, total }: { title: string; lines: Answer[]; t
   );
 }
 
-export function Sources({ items }: { items: { name: string; href: string }[] }) {
+export function Sources({ items, note }: { items: { name: string; href: string }[]; note?: string }) {
   return (
     <aside className="lm-post-sources">
       <h2>Where this comes from</h2>
@@ -69,7 +69,7 @@ export function Sources({ items }: { items: { name: string; href: string }[] }) 
           </li>
         ))}
       </ul>
-      <p>Read in December 2026. This is general information. For a dispute or an unusual contract, ask MOM or a lawyer.</p>
+      <p>{note ?? "Read in December 2026. This is general information. For a dispute or an unusual contract, ask MOM or a lawyer."}</p>
     </aside>
   );
 }

@@ -174,7 +174,7 @@ export function BlogPost({ slug }: { slug: string }) {
                 <Contents headings={headings} />
               </details>
               {body}
-              <Sources items={post.sources} />
+              <Sources items={post.sources} note={post.sourcesNote} />
             </div>
             <aside className="lm-post-side">
               <nav aria-label="In this article">

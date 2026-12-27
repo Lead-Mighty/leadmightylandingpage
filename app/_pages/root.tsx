@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Inter, Schibsted_Grotesk } from "next/font/google";
-import { Toaster } from "sonner";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import "../landing.css";
 import { HOME_SEO, SITE_ORIGIN } from "../_components/site-data";
 import { siteMetadataDefaults } from "../_components/seo";
+import { WhatsAppClicks } from "../_components/whatsapp-clicks";
 import { HTML_LANG, type Locale } from "../_i18n/core";
 import { LocaleProvider } from "../_i18n/client";
 import { dictionaryFor, getT, picturesFor } from "../_i18n/server";
@@ -48,14 +49,16 @@ export function rootMetadata(locale: Locale): Metadata {
  * root layout so `<html lang>` is right on both.
  */
 export function RootDocument({ locale, children }: { locale: Locale; children: React.ReactNode }) {
-  const { t } = getT(locale);
   return (
     <html lang={HTML_LANG[locale]}>
       <body className={`${fontDisplay.variable} ${fontBody.variable}`}>
         <LocaleProvider locale={locale} dict={dictionaryFor(locale)} pictures={picturesFor(locale)}>
           <div className="lm-root">{children}</div>
         </LocaleProvider>
-        <Toaster position="top-center" containerAriaLabel={t("Notifications")} />
+        {/* Page views and WhatsApp clicks, with no cookie: turned on in the
+            Vercel project, Analytics tab. */}
+        <Analytics />
+        <WhatsAppClicks />
       </body>
     </html>
   );

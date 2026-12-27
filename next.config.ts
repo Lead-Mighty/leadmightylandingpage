@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   // Each language has its own root layout (app/(en), app/hk), so a URL
   // that matches neither gets app/global-not-found.tsx.
   experimental: { globalNotFound: true },
+  // AVIF is smaller than WebP; a browser that can't read it gets WebP.
+  images: { formats: ["image/avif", "image/webp"] },
   // The same site at leadmightylandingpage.vercel.app (and on localhost) is a
   // duplicate of www.leadmighty.com, and Vercel marks only PREVIEW deployments
   // `noindex`. Next anchors the pattern and matches it against the hostname

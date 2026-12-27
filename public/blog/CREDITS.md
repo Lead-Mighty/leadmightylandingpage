@@ -25,3 +25,6 @@ From Wikimedia Commons, under CC BY 4.0. The credit under the photo is required:
 
 Our own software, with made-up people: `team-calendar.png`, `my-leave.png`,
 `pay-run.png` and `claims-list.png`, cut from the screenshots in `public/leadmightyHR/shots`.
+
+Drawn by us, no licence needed (`scripts/draw-slips.mjs`): `price-lists.png`,
+`free-tag.png` and `grant-slip.png`, for the posts about software.

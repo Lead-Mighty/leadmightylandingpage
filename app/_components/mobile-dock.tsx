@@ -47,6 +47,7 @@ export function MobileDock() {
         href={whatsappTo(t("Hi Lead Mighty, I'd like to know more about your software."))}
         target="_blank"
         rel="noopener noreferrer"
+        data-wa="Phone dock"
         className="lm-dock-wa"
         aria-label={t("Chat with us on WhatsApp")}
       >

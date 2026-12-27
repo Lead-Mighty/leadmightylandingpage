@@ -66,6 +66,16 @@ beside the text and the reading time come from the body's `<h2>`s and words
 (`outline.tsx`), so a body is a plain function without hooks; anything
 interactive is its own component.
 
+The posts about software (topic "Software") compare vendors, ours among them.
+Their prices live in `app/_lib/payroll-prices.ts`, read from each vendor's own
+price page on one day. Read them all again before changing the date, say when we
+aren't the cheapest, and never call Lead Mighty "approved" by IRAS: it is on
+IRAS's list. These posts open with a drawn price slip instead of a photo:
+
+```bash
+node --experimental-strip-types scripts/draw-slips.mjs   # after the prices change; writes public/blog/{price-lists,free-tag,grant-slip}.png
+```
+
 The cards on `/resources` are photographs of the tools. When one changes how it
 looks, run `node scripts/capture-tools.mjs http://localhost:3000` with this site
 running.
@@ -81,6 +91,16 @@ node scripts/build-payslip-template.mjs                         # rebuilds the E
 Both use the HRMS repo beside this one: the first to compare the two CPF
 calculations, the second for its `exceljs`. So does `capture-tools.mjs`, for its
 Playwright.
+
+## Visitors and WhatsApp clicks
+
+Vercel Web Analytics counts page views, without cookies (`<Analytics />` in
+`app/_pages/root.tsx`; the numbers are in the Vercel project's Analytics tab).
+`app/_components/whatsapp-clicks.tsx` adds an event, "WhatsApp click", for every
+press on a `wa.me` link and for the contact form, with the button and the page
+the visit began on. A new WhatsApp link is counted by itself; give it a
+`data-wa="..."` name so the report can say which one it was. Never send what a
+visitor typed.
 
 ## Contact form
 

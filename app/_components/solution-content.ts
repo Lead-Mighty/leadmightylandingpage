@@ -30,7 +30,7 @@ export const OFFICIAL = {
   sdl: { name: "CPF Board, Skills Development Levy", href: "https://www.cpf.gov.sg/employer/employer-obligations/skills-development-levy" },
   ir8a: {
     name: "IRAS, employment income filing",
-    href: "https://www.iras.gov.sg/taxes/individual-income-tax/employers/filing-employee-earnings-(ir8a-appendix-8a-appendix-8b-ir8s)",
+    href: "https://www.iras.gov.sg/taxes/individual-income-tax/employers/auto-inclusion-scheme-(ais)-for-employment-income/reporting-employee-earnings-(ir8a-appendix-8a-appendix-8b)",
   },
   ais: {
     name: "IRAS, Auto-Inclusion Scheme",
@@ -44,6 +44,11 @@ export const OFFICIAL = {
     name: "IRAS, submitting employment income records",
     href: "https://www.iras.gov.sg/taxes/individual-income-tax/employers/auto-inclusion-scheme-(ais)-for-employment-income/submit-employment-income-records",
   },
+  // LEAD MIGHTY PTE. LTD. is on it (no. 71, 15 December 2026, for Year of
+  // Assessment 2027). Say "listed" or "on the list", never "approved": IRAS
+  // says the list is no endorsement. It is redone every year, so check it again
+  // when it says a new year.
+  irasVendors: { name: "IRAS, payroll software for 2026 income (PDF)", href: "https://go.gov.sg/ais-api-supporting-vendors" },
 } as const;
 
 export type SolutionContent = {
@@ -129,7 +134,7 @@ export const SOLUTION_CONTENT: Record<SolutionKey, SolutionContent> = {
       },
       {
         q: "Will payroll software submit my IR8A?",
-        a: "Yes. The forms are filled in from the year's payslips. You review them, sign in with Corppass and send them to IRAS from the same page, and the acknowledgement number is kept.",
+        a: "Yes. The forms are filled in from the year's payslips. You review them, sign in with Corppass and send them to IRAS from the same page, and the acknowledgement number is kept. Lead Mighty is on IRAS's list of payroll software that can submit 2026 income directly, for IR8A, Appendix 8A and Appendix 8B.",
       },
     ],
     features: ["CPF for employer and employee", "Itemised payslips", "Overtime, allowances and deductions", "Bank salary files", "IR8A, Appendix 8A and 8B sent to IRAS"],

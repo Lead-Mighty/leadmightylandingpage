@@ -83,7 +83,8 @@ export function FirstPayroll() {
       </ul>
       <p>
         When that day comes, <A to="/payroll-software">our payroll</A> takes over steps 2 to 6: it works out the pay,
-        writes the payslips, makes the bank and CPF files and sends IR8A. It starts at $5 per person a month. You’ll be able to check it, because you’ve done it yourself.
+        writes the payslips, makes the bank and CPF files and sends IR8A. It starts at $5 per person a month. You’ll be able to check it, because you’ve done it yourself. And if you’re shopping around, here’s{" "}
+        <A to="/blog/payroll-software-singapore-comparison">what nine systems cost</A>, ours included.
       </p>
     </>
   );

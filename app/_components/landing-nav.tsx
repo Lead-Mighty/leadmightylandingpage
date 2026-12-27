@@ -3,11 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, CirclePlay, Globe, LifeBuoy, Menu, MessageCircleQuestion, Newspaper, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, Calculator, ChevronDown, CirclePlay, Globe, LifeBuoy, Menu, MessageCircleQuestion, Newspaper, X, type LucideIcon } from "lucide-react";
 import { Logo } from "./brand";
 import { PRODUCT_ICONS } from "./module-icons";
 import { APP_URL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE } from "./site-data";
-import { BLOG } from "./site-pages";
+import { BLOG, RESOURCES_HUB } from "./site-pages";
 import { LanguageSwitch } from "./language-switch";
 import { useT } from "../_i18n/client";
 
@@ -36,13 +36,13 @@ const WEBSITE_ITEM: MenuItem = {
   Icon: Globe,
 };
 
-// "Resources" holds what a visitor reads or watches. The free tools are not in
-// the bar (the owner's call, December 2026): the footer, the blog and search
-// lead to them.
+// "Resources" holds what a visitor reads, watches or works something out with.
+// The free tools share one line, to the page that lists them.
 type ResourceItem = { href: string; name: string; line: string; Icon: LucideIcon; english?: boolean; app?: boolean };
 
 const RESOURCE_ITEMS: ResourceItem[] = [
   { href: BLOG.path, name: BLOG.name, line: "Questions about leave, pay and CPF", Icon: Newspaper, english: true },
+  { href: RESOURCES_HUB.path, name: RESOURCES_HUB.name, line: "Work out CPF, leave and payslips", Icon: Calculator, english: true },
   { href: `${APP_URL}/guides`, name: "Video guides", line: "Short videos for each task", Icon: CirclePlay, app: true },
   { href: "/support", name: "Support", line: "How to reach us when you need help", Icon: LifeBuoy },
   { href: "/#faq", name: "FAQ", line: "Prices, setup and your data", Icon: MessageCircleQuestion },

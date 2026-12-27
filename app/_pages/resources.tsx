@@ -400,7 +400,7 @@ const IR8A_FAQS: Faq[] = [
   },
   {
     q: "Can I submit from payroll software?",
-    a: "Yes, and IRAS encourages it. Software connected to IRAS sends the records after you sign in with Corppass. Lead Mighty does this.",
+    a: "Yes, and IRAS encourages it. Software connected to IRAS sends the records after you sign in with Corppass. IRAS keeps a list of the software that can, and Lead Mighty is on it.",
   },
 ];
 
@@ -442,7 +442,8 @@ const IR8A_STEPS: { title: string; body: React.ReactNode }[] = [
         <p>There are two ways:</p>
         <ul>
           <li>
-            <b>Payroll software.</b> It sends the records straight to IRAS after you sign in with Corppass. IRAS encourages this one.
+            <b>Payroll software.</b> It sends the records straight to IRAS after you sign in with Corppass. IRAS encourages this one. Check that yours is on{" "}
+            <Source href={OFFICIAL.irasVendors.href}>its list for 2026 income</Source>
           </li>
           <li>
             <b>myTax Portal.</b> Choose “Submit Employment Income Records”, then type them in or upload IRAS’s Excel file. Each submission takes up to 200 records.

@@ -445,6 +445,76 @@
     }
   }
 
+  /* One line of small print per vendor: the name sits over it on a phone. */
+  @media (max-width: 639px) {
+    .lm-post-smallprint thead {
+      display: none;
+    }
+    .lm-post-smallprint :is(table, tbody, tr, th, td) {
+      display: block;
+    }
+    .lm-post-smallprint tbody tr {
+      padding: 0.9rem 1.1rem;
+    }
+    .lm-post-smallprint tbody tr:first-child {
+      border-top: 0;
+    }
+    .lm-post-smallprint .lm-pg-table :is(th, td) {
+      padding: 0;
+    }
+  }
+
+  /* What each vendor comes to, on the site's own dotted lines; ours is marked. */
+  .lm-post-prices-in {
+    display: grid;
+    gap: 1.1rem 2rem;
+  }
+  @media (min-width: 520px) {
+    .lm-post-prices-in {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+    .lm-post-prices-in fieldset > span {
+      min-height: 2.75rem;
+      align-items: center;
+    }
+  }
+  .lm-post-prices ol {
+    margin-top: 1.4rem;
+    border-top: 1px solid var(--line);
+  }
+  .lm-post-prices li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lm-post-prices-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    line-height: 1.4;
+  }
+  .lm-post-prices-line strong {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .lm-post-prices-line em {
+    font-style: normal;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .lm-post-prices li[data-ours] :is(b, strong) {
+    padding: 0 0.35rem;
+    margin: 0 -0.35rem;
+    background: linear-gradient(to top, transparent 8%, color-mix(in oklab, var(--marker) 62%, transparent) 8% 82%, transparent 82%);
+  }
+  .lm-post-prices-note {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
   .lm-post-allow-bar {
     display: grid;
     gap: 0.75rem;

@@ -33,7 +33,7 @@ export function CustomWebsites() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="lm-btn lm-btn-primary max-sm:w-full">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-wa="Home, websites" className="lm-btn lm-btn-primary max-sm:w-full">
               <WhatsAppIcon className="h-4 w-4" /> {t("Enquire on WhatsApp")}
             </a>
             <Link href={lp("/websites")} className="lm-link max-sm:w-full max-sm:justify-center">

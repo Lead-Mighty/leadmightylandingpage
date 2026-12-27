@@ -59,6 +59,7 @@ export function WebsitesSection({ page = false }: { page?: boolean }) {
                 href={whatsappTo(t("Hi Lead Mighty, I'd like a website for my business."))}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-wa="Websites page"
                 className="lm-btn lm-btn-ghost max-md:w-full"
               >
                 <WhatsAppIcon className="h-4 w-4" /> {t("Ask on WhatsApp")}

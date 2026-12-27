@@ -64,7 +64,7 @@ export function SupportSection() {
                 </div>
                 <span className="lm-leader" aria-hidden />
                 {r.go ? (
-                  <a href={r.go.href} {...(r.go.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="lm-link">
+                  <a href={r.go.href} {...(r.go.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} data-wa="Support page" className="lm-link">
                     {r.go.label}
                     {r.go.external && <ArrowUpRight className="h-4 w-4" aria-hidden />}
                   </a>

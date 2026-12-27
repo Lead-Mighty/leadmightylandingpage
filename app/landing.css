@@ -2068,8 +2068,19 @@
       transform: none;
     }
   }
+  /* The words at the top of a page slide up but are never see-through. Google
+     times a page by its largest thing painted, and doesn't count text that
+     starts at opacity 0: it waited for the logo instead. */
+  @keyframes lm-slide-in {
+    from {
+      transform: translateY(14px);
+    }
+    to {
+      transform: none;
+    }
+  }
   .lm-rise {
-    animation: lm-rise-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: lm-slide-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   /* ── Hero scene: the product behind, the AI in front ───────────────────── */

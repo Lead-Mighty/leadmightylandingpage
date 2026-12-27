@@ -3,23 +3,15 @@
 import React from "react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useT } from "../_i18n/client";
 import type { T } from "../_i18n/core";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 import { CONTACT, LEGAL, PRODUCTS, SETUP_DAYS, TRIAL_DAYS, TRIAL_SEATS, WEBSITE_ENQUIRY, whatsappTo } from "./site-data";
+import { trackWhatsApp } from "./whatsapp-clicks";
 
-const schema = z.object({
-  name: z.string().trim().min(2, "Enter your name."),
-  company: z.string().optional(),
-  product: z.string().optional(),
-  people: z.string().optional(),
-  message: z.string().optional(),
-});
-type FormValues = z.infer<typeof schema>;
+type FormValues = { name: string; company?: string; product?: string; people?: string; message?: string };
 
 /**
  * The form as a WhatsApp message: a greeting, then a line per field that was
@@ -81,7 +73,6 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
     reset,
     formState: { errors },
   } = useForm<FormValues>({
-    resolver: zodResolver(schema),
     defaultValues: { product: forWebsite ? WEBSITE_ENQUIRY : PRODUCTS[0].name },
   });
   const website = watch("product") === WEBSITE_ENQUIRY;
@@ -100,6 +91,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
 
   const onSubmit = (values: FormValues) => {
     const url = whatsappTo(toMessage(values, website, t));
+    trackWhatsApp("Contact form");
     // A new tab where the browser allows one (WhatsApp Web on a computer, the
     // app on a phone); where a blocker says no, this tab goes instead.
     const tab = window.open(url, "_blank");
@@ -168,7 +160,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
         </div>
 
         {/* On a phone WhatsApp leads, and the form waits behind a button. */}
-        <a href={forWebsite ? whatsappWebsite : whatsapp} target="_blank" rel="noopener noreferrer" className="lm-wa md:hidden">
+        <a href={forWebsite ? whatsappWebsite : whatsapp} target="_blank" rel="noopener noreferrer" data-wa="Contact section" className="lm-wa md:hidden">
           <span className="lm-wa-icon">
             <WhatsAppIcon className="h-6 w-6" />
           </span>
@@ -187,6 +179,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
             href={forWebsite ? whatsappWebsite : whatsapp}
             target="_blank"
             rel="noopener noreferrer"
+            data-wa="Contact section"
             className="lm-contact-link max-md:hidden"
           >
             <span className="contents" style={{ color: "#25d366" }}>
@@ -231,7 +224,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
                 {t("Press send there, and we'll reply within one working day.")}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-                <a href={sent} target="_blank" rel="noopener noreferrer" className="lm-link">
+                <a href={sent} target="_blank" rel="noopener noreferrer" data-wa="Contact form, opened again" className="lm-link">
                   {t("Open WhatsApp again")} <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
                 <button type="button" onClick={() => setSent(null)} className="lm-link">
@@ -244,7 +237,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="c-name" className={label}>{t("Name")}</label>
-                  <input id="c-name" autoComplete="name" className={field} style={fieldStyle} {...register("name")} />
+                  <input id="c-name" autoComplete="name" className={field} style={fieldStyle} {...register("name", { validate: (v) => v.trim().length >= 2 || "Enter your name." })} />
                   {error(errors.name?.message)}
                 </div>
                 <div>

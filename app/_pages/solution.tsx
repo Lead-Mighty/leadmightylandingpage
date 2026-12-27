@@ -72,6 +72,11 @@ export function SolutionPage({ fn }: { fn: SolutionKey }) {
                     From <b>{money(FROM_PRICE)}</b> per person, per month
                   </p>
                 </div>
+                {fn === "payroll" && (
+                  <p className="lm-sh-listed">
+                    On <Source href={OFFICIAL.irasVendors.href}>IRAS’s list of payroll software</Source> for 2026 income
+                  </p>
+                )}
               </div>
               <Opening />
             </div>

@@ -101,7 +101,7 @@ export function SiteFooter() {
             <li><a href={`${APP_URL}/guides`} className="hover:text-white">{t("Video guides")}</a></li>
             <li><Link href={lp("/support")} className="hover:text-white">{t("Support")}</Link></li>
             <li><a href={`mailto:${CONTACT.email}`} className="hover:text-white">{CONTACT.email}</a></li>
-            <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp {CONTACT.phone}</a></li>
+            <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" data-wa="Footer" className="hover:text-white">WhatsApp {CONTACT.phone}</a></li>
           </FooterCol>
         </div>
 
@@ -113,7 +113,7 @@ export function SiteFooter() {
             <a href={LEGAL.security} className="hover:text-white">{t("Security")}</a>
           </div>
           <div className="flex gap-2">
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="lm-social-dark" aria-label="WhatsApp">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-wa="Footer icon" className="lm-social-dark" aria-label="WhatsApp">
               <WhatsAppIcon className="h-[18px] w-[18px]" />
             </a>
             <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="lm-social-dark" aria-label={`Instagram ${CONTACT.instagram.handle}`}>

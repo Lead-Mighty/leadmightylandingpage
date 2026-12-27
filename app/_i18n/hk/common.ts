@@ -67,7 +67,6 @@ export const COMMON: Dictionary = {
   ", ": "、",
   "per website, per year": "每個網站每年",
   Home: "首頁",
-  Notifications: "通知",
   // The company's name in Chinese, chosen by the owner: never "Lead Mighty" on a Chinese page.
   "Lead Mighty": "領先",
   "%s | Lead Mighty": "%s | 領先",

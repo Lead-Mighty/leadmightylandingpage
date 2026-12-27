@@ -1,5 +1,6 @@
 import type { ResourceKey, SitePage, SolutionKey } from "../_components/site-pages";
 import { OFFICIAL } from "../_components/solution-content";
+import { VENDORS } from "../_lib/payroll-prices";
 import type { Answer } from "./parts";
 
 /*
@@ -9,7 +10,8 @@ import type { Answer } from "./parts";
  *
  * Every rule and figure is read from the official page in `sources`. No made-up
  * customers, staff or stories: a joke is fine, an invented case is not. Each
- * post opens with a photo: a real place in Singapore where there is one.
+ * post opens with a photo: a real place in Singapore where there is one. The
+ * posts about software open with a drawn price slip (scripts/draw-slips.mjs).
  */
 
 export type Post = SitePage & {
@@ -21,11 +23,13 @@ export type Post = SitePage & {
   published: string;
   updated: string;
   /** What it is about, in a word or two. */
-  topic: "Leave" | "Pay" | "CPF" | "Leaving a job";
+  topic: "Leave" | "Pay" | "CPF" | "Leaving a job" | "Software";
   /** At the top of the post, on its card and in link previews. Licences: public/blog/CREDITS.md. */
   photo: { src: string; alt: string; caption?: string; credit?: { name: string; href: string } };
   answers: Answer[];
   sources: { name: string; href: string }[];
+  /** Under the sources, where the usual line about MOM doesn't fit. */
+  sourcesNote?: string;
   /** The product page and the free tool to offer at the end. */
   product: SolutionKey;
   tool: ResourceKey;
@@ -68,6 +72,21 @@ const CPF = {
   late: { name: "CPF Board, late payment", href: "https://www.cpf.gov.sg/employer/compliance-and-rectifications/enforcement-and-penalties-for-non-compliance" },
 };
 
+const GRANT = {
+  edge: { name: "Enterprise Singapore, EDGE Grant", href: "https://www.enterprisesg.gov.sg/financial-support/edge-grant" },
+  hrms: {
+    name: "Enterprise Singapore, the grant for HR systems",
+    href: "https://www.enterprisesg.gov.sg/financial-support/edge-grant/automation-and-digitalisation/single-function-solutions/human-resource-management-system",
+  },
+  list: { name: "IMDA, pre-approved HR systems and their packages", href: "https://smesgodigital.gov.sg/web/category/1/human-resource-management-system--hrms-" },
+};
+
+/** The price pages of the vendors named, or of them all. */
+const pricePages = (...names: string[]) => VENDORS.filter((v) => !names.length || names.includes(v.name)).map((v) => ({ name: `${v.name}, prices`, href: v.href }));
+
+const PRICES_NOTE =
+  "Read on 28 December 2026. Prices and plans change, so look at the vendor's own page before you decide. If one of these is out of date, tell us and we'll correct it. The product names belong to their owners, and none of them had a hand in this.";
+
 const DAY = "2026-12-28";
 
 const post = (p: Omit<Post, "path" | "name" | "line" | "published" | "updated"> & { published?: string; updated?: string }): Post => ({
@@ -102,6 +121,33 @@ export const POSTS: Post[] = [
     sources: [OFFICIAL.holidays, MOM.holidayPay],
     product: "leave",
     tool: "leave",
+  }),
+  post({
+    slug: "payroll-software-singapore-comparison",
+    title: "Nine payroll systems in Singapore, priced for your company",
+    intro: "We make one of them. Here are the other eight as well, including the two that cost less.",
+    topic: "Software",
+    photo: {
+      src: "/blog/price-lists.png",
+      alt: "A printed list of payroll prices for ten people, with Lead Mighty's $50 marked in yellow",
+      caption: "A month for ten people, with payroll, leave and claims",
+    },
+    seo: {
+      title: "Payroll Software in Singapore: 9 Prices Compared | Lead Mighty",
+      shareTitle: "Nine payroll systems in Singapore, priced for your company",
+      description:
+        "What payroll software costs in Singapore, from nine vendors' own price pages. Type in your headcount and compare Talenox, HReasily, Swingvy, Payboy and more.",
+    },
+    answers: [
+      ["Ten people, lowest of the nine", "Singroll, $25 a month"],
+      ["Lead Mighty, for the same", "$50 a month"],
+      ["Highest of the nine", "Employment Hero, $120"],
+      ["Can send IR8A to IRAS", "All nine"],
+    ],
+    sources: [...pricePages(), OFFICIAL.irasVendors, GRANT.list, OFFICIAL.records],
+    sourcesNote: PRICES_NOTE,
+    product: "payroll",
+    tool: "cpf",
   }),
   post({
     slug: "public-holiday-on-saturday-singapore",
@@ -175,6 +221,33 @@ export const POSTS: Post[] = [
     tool: "cpf",
   }),
   post({
+    slug: "psg-edge-grant-hr-software-singapore",
+    title: "The PSG has ended. Is the EDGE Grant worth it for HR software?",
+    intro: "It pays for half of the first year. For a small team, look at what half comes to.",
+    topic: "Software",
+    photo: {
+      src: "/blog/grant-slip.png",
+      alt: "A bill for $2,900 with $1,450 taken off by the EDGE Grant, marked in yellow",
+      caption: "QuickHR's package for up to ten people, before and after the grant",
+    },
+    seo: {
+      title: "PSG for HR Software Is Now the EDGE Grant: Worth It? | Lead Mighty",
+      shareTitle: "The PSG has ended. Is the EDGE Grant worth it for HR software?",
+      description:
+        "The EDGE Grant replaced Enterprise Singapore's PSG in September 2026. What it pays for HR and payroll software, how to apply, and when the full price is cheaper.",
+    },
+    answers: [
+      ["What replaced the PSG", "The EDGE Grant"],
+      ["For HR software", "Half, up to $10,000"],
+      ["Apply", "Before you pay anything"],
+      ["The money comes", "After you've paid it all"],
+    ],
+    sources: [GRANT.edge, GRANT.hrms, GRANT.list, ...pricePages("Swingvy", "BrioHR", "HReasily")],
+    sourcesNote: `${PRICES_NOTE} Whether you get the grant is Enterprise Singapore's decision.`,
+    product: "payroll",
+    tool: "cpf",
+  }),
+  post({
     slug: "notice-period-singapore",
     title: "How to count a notice period and get the last day right",
     intro: "With a counter, the difference between taking leave and trading it, and when the last salary is due.",
@@ -237,6 +310,35 @@ export const POSTS: Post[] = [
       ["IR8A", "By 1 March"],
     ],
     sources: [MOM.paying, MOM.rates, OFFICIAL.payslips, OFFICIAL.cpfRates, OFFICIAL.cpfDue, OFFICIAL.sdl, OFFICIAL.ais],
+    product: "payroll",
+    tool: "payslip",
+  }),
+  post({
+    slug: "free-payroll-software-singapore",
+    title: "Free payroll software in Singapore, and what free gets you",
+    intro: "One free plan, one free way without software, and the point where both run out.",
+    topic: "Software",
+    photo: { src: "/blog/free-tag.png", alt: "A price tag that says $0, for up to four people" },
+    seo: {
+      title: "Free Payroll Software in Singapore: What You Get | Lead Mighty",
+      shareTitle: "Free payroll software in Singapore, and what free gets you",
+      description:
+        "Is there free payroll software in Singapore? One plan is free for up to four people. What it leaves out, how to do payroll for nothing, and what comes after a trial.",
+    },
+    answers: [
+      ["Free for good", "Singroll, up to 4 people"],
+      ["Free without software", "A calculator and CPF EZPay"],
+      ["Free trials", "7 to 30 days"],
+      ["At five people", "From about $19 a month"],
+    ],
+    sources: [
+      ...pricePages("Singroll", "Payboy", "SimplePay", "HReasily", "Talenox", "Lead Mighty"),
+      { name: "CPF Board, CPF EZPay", href: "https://www.cpf.gov.sg/employer/making-cpf-contributions/submitting-cpf-contributions-via-cpf-ezpay" },
+      OFFICIAL.payslips,
+      OFFICIAL.ais,
+      CPF.late,
+    ],
+    sourcesNote: PRICES_NOTE,
     product: "payroll",
     tool: "payslip",
   }),

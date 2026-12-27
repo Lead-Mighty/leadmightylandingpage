@@ -38,6 +38,22 @@
     line-height: 1.4;
     color: var(--ink-2);
   }
+  .lm-sh-listed {
+    margin-top: 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .lm-sh-listed a {
+    display: inline;
+    font-size: inherit;
+    color: var(--ink-2);
+  }
+  .lm-sh-listed svg {
+    display: inline;
+    margin-left: 0.2rem;
+    vertical-align: -0.1em;
+  }
   .lm-sh-cta p b {
     font-family: var(--font-display);
     font-size: 1.25rem;
