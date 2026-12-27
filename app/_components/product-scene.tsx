@@ -4,6 +4,8 @@ import React from "react";
 import Image from "next/image";
 import { PhoneIncoming, RefreshCw, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { T } from "../_i18n/core";
+import { useT } from "../_i18n/client";
 import { BankRecScreen } from "./app-screens";
 import { useReducedMotion } from "./use-reduced-motion";
 import type { Shot } from "./site-data";
@@ -14,7 +16,8 @@ import type { Shot } from "./site-data";
  * one replaces it — with each beat a drawn re-enactment of a real feature.
  */
 
-type Beat = { key: string; title: string; body: React.ReactNode };
+/** `body` takes the locale's lookup, so a beat is drawn in the page's language. */
+type Beat = { key: string; title: string; body: (t: T["t"]) => React.ReactNode };
 
 function Line({ label, value, i, strong = false }: { label: string; value: string; i: number; strong?: boolean }) {
   return (
@@ -67,46 +70,46 @@ const ACCOUNTING: Beat[] = [
   {
     key: "payrun",
     title: "Pay run posted",
-    body: (
+    body: (t) => (
       <>
-        <p className="text-xs font-semibold">Payroll · November 2026</p>
+        <p className="text-xs font-semibold">{t("Payroll · November 2026")}</p>
         <div className="mt-2 grid gap-1">
-          <Line i={0} label="Dr Salaries & wages" value="128,850.99" />
-          <Line i={1} label="Dr Employer CPF" value="12,104.00" />
-          <Line i={2} label="Cr CPF payable" value="27,744.00" />
-          <Line i={3} label="Cr Salaries payable" value="113,210.99" />
+          <Line i={0} label={t("Dr Salaries & wages")} value="128,850.99" />
+          <Line i={1} label={t("Dr Employer CPF")} value="12,104.00" />
+          <Line i={2} label={t("Cr CPF payable")} value="27,744.00" />
+          <Line i={3} label={t("Cr Salaries payable")} value="113,210.99" />
         </div>
-        <Badge>Journal written from the HRMS</Badge>
+        <Badge>{t("Journal written from the HRMS")}</Badge>
       </>
     ),
   },
   {
     key: "claims",
     title: "Claims posted",
-    body: (
+    body: (t) => (
       <>
-        <p className="text-xs font-semibold">Claim batch · August 2026 · 4 claims</p>
+        <p className="text-xs font-semibold">{t("Claim batch · August 2026 · {n} claims", { n: 4 })}</p>
         <div className="mt-2 grid gap-1">
-          <Line i={0} label="Dr Staff welfare" value="312.40" />
-          <Line i={1} label="Dr GST input tax" value="28.12" />
-          <Line i={2} label="Cr Claims payable" value="340.52" />
+          <Line i={0} label={t("Dr Staff welfare")} value="312.40" />
+          <Line i={1} label={t("Dr GST input tax")} value="28.12" />
+          <Line i={2} label={t("Cr Claims payable")} value="340.52" />
         </div>
-        <Badge>Tax worked out per claim</Badge>
+        <Badge>{t("Tax worked out per claim")}</Badge>
       </>
     ),
   },
   {
     key: "gst",
     title: "GST return",
-    body: (
+    body: (t) => (
       <>
-        <p className="text-xs font-semibold">Q3 2026 · accrual basis</p>
+        <p className="text-xs font-semibold">{t("Q3 2026 · accrual basis")}</p>
         <div className="mt-2 grid gap-1">
-          <Line i={0} label="Output tax" value="12,480.00" />
-          <Line i={1} label="Input tax" value="3,215.60" />
-          <Line i={2} label="Net GST payable" value="9,264.40" strong />
+          <Line i={0} label={t("Output tax")} value="12,480.00" />
+          <Line i={1} label={t("Input tax")} value="3,215.60" />
+          <Line i={2} label={t("Net GST payable")} value="9,264.40" strong />
         </div>
-        <Badge>Straight from the ledger</Badge>
+        <Badge>{t("Straight from the ledger")}</Badge>
       </>
     ),
   },
@@ -116,48 +119,48 @@ const BUSINESS: Beat[] = [
   {
     key: "next",
     title: "Every deal has a next step",
-    body: (
+    body: (t) => (
       <>
-        <p className="text-xs font-semibold">Novena Pet Clinic · fit-out · S$182,000</p>
+        <p className="text-xs font-semibold">{t("Novena Pet Clinic · fit-out · {amount}", { amount: "S$182,000" })}</p>
         <div className="mt-2 grid gap-1">
-          <Line i={0} label="Stage" value="Proposal · 50%" />
-          <Line i={1} label="Next step" value="Send proposal v2" strong />
-          <Line i={2} label="Due" value="Today 11:00" />
-          <Line i={3} label="Owner" value="Sarah Lim" />
+          <Line i={0} label={t("Stage")} value={t("Proposal · {pct}", { pct: "50%" })} />
+          <Line i={1} label={t("Next step")} value={t("Send proposal v2")} strong />
+          <Line i={2} label={t("Due")} value={t("Today {time}", { time: "11:00" })} />
+          <Line i={3} label={t("Owner")} value="Sarah Lim" />
         </div>
-        <Badge>No next step = stalled, and the board says so</Badge>
+        <Badge>{t("No next step = stalled, and the board says so")}</Badge>
       </>
     ),
   },
   {
     key: "won",
     title: "Won means a quote and a project",
-    body: (
+    body: (t) => (
       <>
-        <p className="text-xs font-semibold">Keppel Bay MCST · lobby · S$210,000</p>
+        <p className="text-xs font-semibold">{t("Keppel Bay MCST · lobby · {amount}", { amount: "S$210,000" })}</p>
         <div className="mt-2 grid gap-1">
-          <Line i={0} label="Quote Q-0142" value="Accepted" />
-          <Line i={1} label="Deal" value="Won · December" strong />
-          <Line i={2} label="Project" value="Keppel Bay lobby · created" />
-          <Line i={3} label="Target" value="112% of S$200,000" />
+          <Line i={0} label={t("Quote {no}", { no: "Q-0142" })} value={t("Accepted")} />
+          <Line i={1} label={t("Deal")} value={t("Won · December")} strong />
+          <Line i={2} label={t("Project")} value={t("Keppel Bay lobby · created")} />
+          <Line i={3} label={t("Target")} value={t("{pct} of {amount}", { pct: "112%", amount: "S$200,000" })} />
         </div>
-        <Badge>Accounting and Projects, no re-keying</Badge>
+        <Badge>{t("Accounting and Projects, no re-keying")}</Badge>
       </>
     ),
   },
   {
     key: "timeline",
     title: "One timeline across the suite",
-    body: (
+    body: (t) => (
       <>
         <p className="text-xs font-semibold">Kaya Toast &amp; Co</p>
         <div className="mt-2 grid gap-1">
-          <Line i={0} label="Today" value="Call with Arjun · 8 min" />
-          <Line i={1} label="Tue" value="Ticket #412 opened · Help Desk" />
-          <Line i={2} label="Fri" value="INV-0192 sent · Accounting" />
-          <Line i={3} label="Outstanding" value="S$12,400 · due 28 Dec" strong />
+          <Line i={0} label={t("Today")} value={t("Call with Arjun · {n} min", { n: 8 })} />
+          <Line i={1} label={t("Tue")} value={t("Ticket {no} opened · Help Desk", { no: "#412" })} />
+          <Line i={2} label={t("Fri")} value={t("{no} sent · Accounting", { no: "INV-0192" })} />
+          <Line i={3} label={t("Outstanding")} value={t("{amount} · due {date}", { amount: "S$12,400", date: t("28 Dec") })} strong />
         </div>
-        <Badge>What the suite did, beside what you logged</Badge>
+        <Badge>{t("What the suite did, beside what you logged")}</Badge>
       </>
     ),
   },
@@ -167,47 +170,47 @@ const DESK: Beat[] = [
   {
     key: "reply",
     title: "Suggested reply",
-    body: (
+    body: (t) => (
       <>
         <p className="rounded-lg px-2.5 py-1.5 text-[11px]" style={{ background: "var(--paper)", color: "var(--ink-2)" }}>
-          “Do you have gluten-free sourdough today?”
+          {t("“Do you have gluten-free sourdough today?”")}
         </p>
         <p className="mt-2 min-h-[3.2em] rounded-lg border px-2.5 py-1.5 text-[11.5px] leading-snug" style={{ borderColor: "color-mix(in oklab, var(--violet) 35%, var(--line))", color: "var(--ink)" }}>
-          <Typed text="Yes! We have two loaves left. Shall I hold one for you until 6pm?" />
+          <Typed text={t("Yes! We have two loaves left. Shall I hold one for you until 6pm?")} />
         </p>
-        <Badge delay={2900} ai>Drafted from the ticket · you press send</Badge>
+        <Badge delay={2900} ai>{t("Drafted from the ticket · you press send")}</Badge>
       </>
     ),
   },
   {
     key: "triage",
     title: "Triage",
-    body: (
+    body: (t) => (
       <>
-        <p className="text-xs font-semibold">#1004 · “Invoice shows the wrong address”</p>
+        <p className="text-xs font-semibold">#1004 · {t("“Invoice shows the wrong address”")}</p>
         <div className="mt-2 grid gap-1">
-          <Line i={0} label="Priority" value="High" />
-          <Line i={1} label="Queue" value="Billing" />
-          <Line i={2} label="Tags" value="invoice, address" />
+          <Line i={0} label={t("Priority")} value={t("High")} />
+          <Line i={1} label={t("Queue")} value={t("Billing")} />
+          <Line i={2} label={t("Tags")} value={t("invoice, address")} />
         </div>
-        <Badge ai>Suggested by AI</Badge>
+        <Badge ai>{t("Suggested by AI")}</Badge>
       </>
     ),
   },
   {
     key: "summary",
     title: "Call summary",
-    body: (
+    body: (t) => (
       <>
-        <p className="text-xs font-semibold">Call · +65 6123 4567 · 3m 12s</p>
+        <p className="text-xs font-semibold">{t("Call · {number} · {m}m {s}s", { number: "+65 6123 4567", m: 3, s: 12 })}</p>
         <ul className="mt-2 grid gap-1 text-[11.5px]" style={{ color: "var(--ink-2)" }}>
-          {["Wants Friday's delivery moved to Saturday", "Agreed a 9am–12pm slot", "Follow-up: confirm by SMS"].map((t, i) => (
-            <li key={t} className="lm-ai-field" style={{ animationDelay: `${500 + i * 420}ms` }}>
-              {t}
+          {["Wants Friday's delivery moved to Saturday", "Agreed a 9am–12pm slot", "Follow-up: confirm by SMS"].map((line, i) => (
+            <li key={line} className="lm-ai-field" style={{ animationDelay: `${500 + i * 420}ms` }}>
+              {t(line)}
             </li>
           ))}
         </ul>
-        <Badge ai>Summarised from the recording</Badge>
+        <Badge ai>{t("Summarised from the recording")}</Badge>
       </>
     ),
   },
@@ -216,6 +219,7 @@ const DESK: Beat[] = [
 const BEAT_MS = 5600;
 
 export function ProductScene({ kind, shot, url, className }: { kind: "accounting" | "help-desk" | "business"; shot: Shot; url: string; className?: string }) {
+  const { t } = useT();
   const reduced = useReducedMotion();
   const beats = kind === "accounting" ? ACCOUNTING : kind === "business" ? BUSINESS : DESK;
   const [i, setI] = React.useState(0);
@@ -243,7 +247,7 @@ export function ProductScene({ kind, shot, url, className }: { kind: "accounting
             <BankRecScreen t={Infinity} />
           </div>
         ) : (
-          <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(min-width: 1024px) 40rem, 88vw" priority className="block h-auto w-full" />
+          <Image src={shot.src} alt={t(shot.alt)} width={shot.w} height={shot.h} sizes="(min-width: 1024px) 40rem, 88vw" priority className="block h-auto w-full" />
         )}
       </div>
 
@@ -251,11 +255,11 @@ export function ProductScene({ kind, shot, url, className }: { kind: "accounting
         <div className="lm-ai-card">
           <p className="lm-caption mb-2.5 flex items-center gap-1.5" style={{ color: accent }}>
             <span className="lm-dot lm-pulse" style={{ background: accent }} />
-            {kind === "accounting" ? "Live · " : kind === "help-desk" ? "AI · " : ""}
-            {b.title}
+            {kind === "accounting" ? t("Live · ") : kind === "help-desk" ? "AI · " : ""}
+            {t(b.title)}
           </p>
           <div key={b.key} className="lm-beat">
-            {b.body}
+            {b.body(t)}
           </div>
         </div>
       </div>
@@ -267,9 +271,9 @@ export function ProductScene({ kind, shot, url, className }: { kind: "accounting
               <RefreshCw className="lm-spin h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-semibold">Synced from Lead Mighty HRMS</p>
+              <p className="text-xs font-semibold">{t("Synced from Lead Mighty HRMS")}</p>
               <p className="mt-0.5 text-[11.5px]" style={{ color: "var(--muted)" }}>
-                Pay runs, claims and payments · just now
+                {t("Pay runs, claims and payments · just now")}
               </p>
             </div>
           </div>
@@ -279,9 +283,9 @@ export function ProductScene({ kind, shot, url, className }: { kind: "accounting
               <PhoneIncoming className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-semibold">Incoming call · Sales queue</p>
+              <p className="text-xs font-semibold">{t("Incoming call · Sales queue")}</p>
               <p className="mt-0.5 text-[11.5px]" style={{ color: "var(--muted)" }}>
-                Ringing Dave Ong · skipped Wei Lin (on leave)
+                {t("Ringing {who} · skipped {skipped} (on leave)", { who: "Dave Ong", skipped: "Wei Lin" })}
               </p>
             </div>
           </div>

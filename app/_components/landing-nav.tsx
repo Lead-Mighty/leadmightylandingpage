@@ -7,6 +7,8 @@ import { ArrowRight, ChevronDown, Globe, Menu, X, type LucideIcon } from "lucide
 import { Logo } from "./brand";
 import { PRODUCT_ICONS } from "./module-icons";
 import { PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, money } from "./site-data";
+import { LanguageSwitch } from "./language-switch";
+import { useT } from "../_i18n/client";
 
 // "Products" opens a pocket rate card: a row per product, its line and its
 // price, the same card the home page prints, then websites under a rule.
@@ -41,27 +43,30 @@ const LINKS = [
 ];
 
 function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
+  const { t, rich, lp } = useT();
   const { Icon } = item;
   return (
-    <Link href={item.href} className="lm-menu-row" onClick={onPick}>
+    <Link href={lp(item.href)} className="lm-menu-row" onClick={onPick}>
       <span className="lm-menu-icon" aria-hidden>
         <Icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.75} />
       </span>
       <span className="flex min-w-0 items-end gap-2">
-        <span className="lm-menu-name">{item.name}</span>
+        <span className="lm-menu-name">{t(item.name)}</span>
         <span className="lm-leader" aria-hidden />
       </span>
       <span className="lm-menu-price">
-        {item.from && <span className="lm-menu-from">from </span>}
-        {item.price}
+        {item.from
+          ? rich("{from}{price}", { from: <span className="lm-menu-from">{t("from ")}</span>, price: item.price })
+          : item.price}
       </span>
-      <span className="lm-menu-line">{item.line}</span>
-      <span className="lm-menu-unit">{item.unit}</span>
+      <span className="lm-menu-line">{t(item.line)}</span>
+      <span className="lm-menu-unit">{t(item.unit)}</span>
     </Link>
   );
 }
 
 export function LandingNav() {
+  const { t, lp } = useT();
   const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
   const [menu, setMenu] = React.useState(false);
@@ -102,7 +107,7 @@ export function LandingNav() {
         }}
       >
         <div className="lm-container flex h-16 items-center justify-between gap-6">
-          <Link href="/" aria-label="Lead Mighty home" className="flex shrink-0 items-center">
+          <Link href={lp("/")} aria-label={t("Lead Mighty home")} className="flex shrink-0 items-center">
             <Logo className="h-[30px]" />
           </Link>
 
@@ -122,7 +127,7 @@ export function LandingNav() {
                 aria-controls="lm-products-menu"
                 onClick={() => (menu ? setMenu(false) : open())}
               >
-                Products
+                {t("Products")}
                 <ChevronDown
                   className="h-3.5 w-3.5 transition-transform duration-200"
                   style={{ transform: menu ? "rotate(180deg)" : "none" }}
@@ -144,9 +149,9 @@ export function LandingNav() {
                     </li>
                   </ul>
                   <div className="lm-mega-foot">
-                    <span>Use one product, or all four on the same login.</span>
-                    <Link href="/#pricing" className="lm-link" onClick={() => setMenu(false)}>
-                      See pricing <ArrowRight className="h-3.5 w-3.5" />
+                    <span>{t("Use one product, or all four on the same login.")}</span>
+                    <Link href={lp("/#pricing")} className="lm-link" onClick={() => setMenu(false)}>
+                      {t("See pricing")} <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -154,25 +159,26 @@ export function LandingNav() {
             </li>
             {LINKS.map((l) => (
               <li key={l.name}>
-                <Link href={l.href} className="lm-nav-link">
-                  {l.name}
+                <Link href={lp(l.href)} className="lm-nav-link">
+                  {t(l.name)}
                 </Link>
               </li>
             ))}
           </ul>
 
           <div className="flex items-center gap-2">
+            <LanguageSwitch className="lm-nav-link hidden sm:inline-flex" />
             <a href={SIGN_IN} className="lm-nav-link hidden sm:inline-flex">
-              Log in
+              {t("Log in")}
             </a>
-            <a href={SIGN_UP} className="lm-btn lm-btn-primary lm-btn-sm hidden sm:inline-flex">
-              Get started
+            <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary lm-btn-sm hidden sm:inline-flex">
+              {t("Get started")}
             </a>
             <button
               type="button"
               className="grid h-10 w-10 place-items-center rounded-lg lg:hidden"
               style={{ border: "1px solid var(--line-2)" }}
-              aria-label={mobile ? "Close menu" : "Open menu"}
+              aria-label={mobile ? t("Close menu") : t("Open menu")}
               aria-expanded={mobile}
               aria-controls="lm-mobile-menu"
               onClick={() => setMobile((v) => !v)}
@@ -190,7 +196,7 @@ export function LandingNav() {
             className="max-h-[calc(100vh-4rem)] overflow-y-auto border-b px-5 pb-6"
             style={{ background: "var(--panel)", borderColor: "var(--line)" }}
           >
-            <p className="lm-caption pt-5 pb-1.5">Products</p>
+            <p className="lm-caption pt-5 pb-1.5">{t("Products")}</p>
             <ul className="-mx-3">
               {PRODUCT_ITEMS.map((item) => (
                 <li key={item.href}>
@@ -207,22 +213,25 @@ export function LandingNav() {
               {LINKS.map((l) => (
                 <li key={l.name}>
                   <Link
-                    href={l.href}
+                    href={lp(l.href)}
                     onClick={() => setMobile(false)}
                     className="block py-3 font-medium"
                     style={{ color: "var(--ink)" }}
                   >
-                    {l.name}
+                    {t(l.name)}
                   </Link>
                 </li>
               ))}
+              <li>
+                <LanguageSwitch className="py-3 font-medium" />
+              </li>
             </ul>
             <div className="mt-4 grid gap-2">
-              <a href={SIGN_UP} className="lm-btn lm-btn-primary w-full">
-                Get started
+              <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary w-full">
+                {t("Get started")}
               </a>
               <a href={SIGN_IN} className="lm-btn lm-btn-ghost w-full">
-                Log in
+                {t("Log in")}
               </a>
             </div>
           </div>

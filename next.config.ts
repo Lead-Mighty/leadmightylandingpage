@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Each language has its own root layout (app/(en), app/zh-hant), so a URL
+  // that matches neither gets app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   // The same site at leadmightylandingpage.vercel.app (and on localhost) is a
   // duplicate of www.leadmighty.com, and Vercel marks only PREVIEW deployments
   // `noindex`. Next anchors the pattern and matches it against the hostname

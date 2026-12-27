@@ -1,5 +1,8 @@
+"use client";
+
 import { Bell, Check, ChevronLeft, ChevronRight, ChevronsUpDown, Landmark, Lock, Plus, Sparkles, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "../_i18n/client";
 
 /*
  * The hero's screens of the suite, drawn rather than captured: payroll, the
@@ -11,6 +14,8 @@ import { cn } from "@/lib/utils";
  * root, so a screen scales with its frame like a picture.
  *
  * `t` is how far into the flash we are, in ms. Infinity draws it finished.
+ * So the locale's lookup is `tr` in this file; the data stays English and is
+ * translated where it is drawn.
  */
 
 const FACE_TONES = [
@@ -102,19 +107,20 @@ const BOARD: { name: string; dot: string; tasks: Task[] }[] = [
 export const TASK_LANDS_AT = 3300;
 
 function TaskCard({ task, className }: { task: Task; className?: string }) {
+  const { t: tr } = useT();
   return (
     <div className={cn("lm-kb-card", className)}>
       <span className="lm-kb-label" style={{ ["--lc" as string]: LABELS[task.label] }}>
         <i />
-        {task.label}
+        {tr(task.label)}
       </span>
       <p className="lm-kb-title" data-done={task.done}>
         {task.done && <Check className="lm-kb-tick" />}
-        {task.title}
+        {tr(task.title)}
       </p>
       <div className="lm-kb-meta">
         <span className="lm-kb-key">{task.key}</span>
-        {task.due && <span>{task.due}</span>}
+        {task.due && <span>{tr(task.due)}</span>}
         <Face name={task.who} className="ml-auto" />
       </div>
     </div>
@@ -122,6 +128,7 @@ function TaskCard({ task, className }: { task: Task; className?: string }) {
 }
 
 export function TaskBoardScreen({ t }: { t: number }) {
+  const { t: tr, rich } = useT();
   const landed = t >= TASK_LANDS_AT;
   const open = BOARD[0].tasks.length + BOARD[1].tasks.length + (landed ? 1 : 0);
   const done = BOARD[2].tasks.length;
@@ -130,7 +137,7 @@ export function TaskBoardScreen({ t }: { t: number }) {
       <div className="lm-app-in">
         <div className="flex items-center gap-[0.7em]">
           <span className="lm-app-mark">HR</span>
-          <p className="lm-app-h1">HR operations</p>
+          <p className="lm-app-h1">{tr("HR operations")}</p>
           <Star className="h-[1.3em] w-[1.3em] fill-[#f59e0b] text-[#f59e0b]" />
           <span className="lm-faces">
             <Face name="Serena Wong" />
@@ -139,7 +146,7 @@ export function TaskBoardScreen({ t }: { t: number }) {
           </span>
           <span className="lm-app-progress ml-auto">
             <span>
-              Progress <b className="lm-num">{done}/{open + done}</b>
+              {tr("Progress")} <b className="lm-num">{done}/{open + done}</b>
             </span>
             <i>
               <i style={{ width: `${(done / (open + done)) * 100}%` }} />
@@ -148,16 +155,19 @@ export function TaskBoardScreen({ t }: { t: number }) {
         </div>
         <div className="mt-[1.1em] flex items-center gap-[0.8em]">
           <span className="lm-app-tabs">
-            <span data-on>Board</span>
-            <span>List</span>
-            <span>Timeline</span>
-            <span>Reports</span>
+            <span data-on>{tr("Board")}</span>
+            <span>{tr("List")}</span>
+            <span>{tr("Timeline")}</span>
+            <span>{tr("Reports")}</span>
           </span>
           <span className="lm-app-muted ml-auto">
-            <span className="lm-num">{open}</span> open · <span className="lm-num">{done}</span> done
+            {rich("{open} open · {done} done", {
+              open: <span className="lm-num">{open}</span>,
+              done: <span className="lm-num">{done}</span>,
+            })}
           </span>
           <span className="lm-app-btn">
-            <Plus className="h-[1.1em] w-[1.1em]" /> Add item
+            <Plus className="h-[1.1em] w-[1.1em]" /> {tr("Add item")}
           </span>
         </div>
         <div className="lm-kb mt-[1.1em]">
@@ -165,7 +175,7 @@ export function TaskBoardScreen({ t }: { t: number }) {
             <div key={col.name} className="lm-kb-col">
               <p className="lm-kb-head">
                 <i style={{ background: col.dot }} />
-                {col.name}
+                {tr(col.name)}
                 <span className="lm-num">{col.tasks.length + (ci === 0 && landed ? 1 : 0)}</span>
               </p>
               {ci === 0 && (
@@ -215,66 +225,65 @@ export function linesMatched(t: number) {
 const amounts = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function BankRecScreen({ t }: { t: number }) {
+  const { t: tr } = useT();
   const matched = linesMatched(t);
   const left = BANK_LINES.reduce((sum, l, i) => (lineState(i, t) === "done" ? sum : sum + Math.abs(l.amount)), 0);
   const ready = matched === BANK_LINES.length;
   return (
     <div className="lm-app" data-live={Number.isFinite(t)} aria-hidden>
       <div className="lm-app-in">
-        <p className="lm-app-h1">Bank accounts</p>
-        <p className="lm-app-sub">Match every line of the statement to the books, then reconcile the month to lock it.</p>
+        <p className="lm-app-h1">{tr("Bank accounts")}</p>
+        <p className="lm-app-sub">{tr("Match every line of the statement to the books, then reconcile the month to lock it.")}</p>
         <div className="mt-[1em] flex items-center gap-[0.6em]">
           <span className="lm-app-chip">
-            <Landmark className="h-[1.1em] w-[1.1em]" /> LeadMighty Pte Ltd <ChevronsUpDown className="h-[1em] w-[1em] opacity-60" />
+            <Landmark className="h-[1.1em] w-[1.1em]" /> {tr("LeadMighty Pte Ltd")} <ChevronsUpDown className="h-[1em] w-[1em] opacity-60" />
           </span>
           <span className="lm-app-chip lm-app-muted">
-            <Lock className="h-[1em] w-[1em]" /> Closed to 31-10-2026
+            <Lock className="h-[1em] w-[1em]" /> {tr("Closed to {date}", { date: "31-10-2026" })}
           </span>
         </div>
         <span className="lm-app-tabs mt-[1em]">
-          <span>Accounts</span>
+          <span>{tr("Accounts")}</span>
           <span data-on>
-            1 · Statement <b className="lm-num">{BANK_LINES.length - matched}</b>
+            1 · {tr("Statement")} <b className="lm-num">{BANK_LINES.length - matched}</b>
           </span>
-          <span>2 · Reconcile</span>
+          <span>2 · {tr("Reconcile")}</span>
         </span>
 
         <div className="lm-br-sum mt-[1em]">
           <div>
-            <span>Account</span>
-            <b>1000 · Business bank account</b>
-            <small>DBS Bank 0721234567 · November</small>
+            <span>{tr("Account")}</span>
+            <b>1000 · {tr("Business bank account")}</b>
+            <small>DBS Bank 0721234567 · {tr("November")}</small>
           </div>
           <div>
-            <span>Matched</span>
-            <b className="lm-num">
-              {matched} of {BANK_LINES.length}
-            </b>
+            <span>{tr("Matched")}</span>
+            <b className="lm-num">{tr("{n} of {total}", { n: matched, total: BANK_LINES.length })}</b>
           </div>
           <div>
-            <span>Left to match</span>
+            <span>{tr("Left to match")}</span>
             <b className="lm-num" data-zero={left === 0}>
               ${amounts.format(left)}
             </b>
           </div>
           <span className="lm-app-btn" data-ready={ready}>
-            Reconcile November
+            {tr("Reconcile November")}
           </span>
         </div>
 
         <div className="lm-br-table mt-[1em]">
           <div className="lm-br-row lm-app-th">
-            <span>Date</span>
-            <span>Description</span>
-            <span className="text-right">Amount</span>
-            <span>Match</span>
+            <span>{tr("Date")}</span>
+            <span>{tr("Description")}</span>
+            <span className="text-right">{tr("Amount")}</span>
+            <span>{tr("Match")}</span>
           </div>
           {BANK_LINES.map((l, i) => {
             const state = lineState(i, t);
             return (
               <div key={l.date + l.text} className="lm-br-row" data-state={state}>
                 <span className="lm-num lm-app-muted">{l.date}</span>
-                <span className="truncate">{l.text}</span>
+                <span className="truncate">{tr(l.text)}</span>
                 <span className="lm-num text-right" data-in={l.amount > 0}>
                   {l.amount > 0 ? "+" : "−"}
                   {amounts.format(Math.abs(l.amount))}
@@ -283,12 +292,12 @@ export function BankRecScreen({ t }: { t: number }) {
                   {state === "done" ? (
                     <>
                       <Check className="h-[1.1em] w-[1.1em] flex-none" />
-                      <span className="truncate">{l.match}</span>
+                      <span className="truncate">{tr(l.match)}</span>
                     </>
                   ) : state === "now" ? (
-                    "Matching…"
+                    tr("Matching…")
                   ) : (
-                    "Find a match"
+                    tr("Find a match")
                   )}
                 </span>
               </div>
@@ -331,6 +340,7 @@ function Worked({ on, value }: { on: boolean; value: number }) {
 }
 
 export function PayrollScreen({ t }: { t: number }) {
+  const { t: tr } = useT();
   const live = Number.isFinite(t);
   const claimsIn = t >= CLAIMS_IN_AT;
   const ready = t >= PAYROLL_READY_AT;
@@ -339,59 +349,59 @@ export function PayrollScreen({ t }: { t: number }) {
       <div className="lm-app-in">
         <div className="flex items-start gap-[1em]">
           <div>
-            <p className="lm-app-h1">Run payroll — November 2026</p>
-            <p className="lm-app-sub">Period 2026-11 · 24 people</p>
+            <p className="lm-app-h1">{tr("Run payroll — November 2026")}</p>
+            <p className="lm-app-sub">{tr("Period {period} · {n} people", { period: "2026-11", n: 24 })}</p>
           </div>
           <span className="lm-app-status ml-auto" data-ready={ready}>
             {ready ? (
               <>
-                <Check className="h-[1.1em] w-[1.1em]" /> Ready to approve
+                <Check className="h-[1.1em] w-[1.1em]" /> {tr("Ready to approve")}
               </>
             ) : (
-              "Working out CPF…"
+              tr("Working out CPF…")
             )}
           </span>
         </div>
         <div className="lm-steps mt-[1em]">
           <span data-on>
-            <b>1</b> Adjust payroll
+            <b>1</b> {tr("Adjust payroll")}
           </span>
           <i />
           <span>
-            <b>2</b> Payment &amp; submission
+            <b>2</b> {tr("Payment & submission")}
           </span>
         </div>
         <div className="lm-pay-checks mt-[1em]">
           <div className="mr-auto">
-            <p className="font-semibold">Validate payroll items</p>
-            <p className="lm-app-muted text-[0.85em]">Review items before you continue.</p>
+            <p className="font-semibold">{tr("Validate payroll items")}</p>
+            <p className="lm-app-muted text-[0.85em]">{tr("Review items before you continue.")}</p>
           </div>
           <span className="lm-app-chip">
-            No-pay leave <small>auto-prorated</small>
+            {tr("No-pay leave")} <small>{tr("auto-prorated")}</small>
           </span>
           <span className="lm-app-chip" data-done={claimsIn}>
             {claimsIn ? (
               <>
-                <Check className="h-[1em] w-[1em]" /> 4 claims added
+                <Check className="h-[1em] w-[1em]" /> {tr("{n} claims added", { n: 4 })}
               </>
             ) : (
               <>
-                Claims <small>select</small>
+                {tr("Claims")} <small>{tr("select")}</small>
               </>
             )}
           </span>
           <span className="lm-app-chip">
-            Overtime <small>none</small>
+            {tr("Overtime")} <small>{tr("none")}</small>
           </span>
         </div>
         <div className="lm-app-table mt-[1em]">
           <div className="lm-pay-row lm-app-th">
-            <span>Employee</span>
-            <span>Basic</span>
-            <span>Claims</span>
-            <span>CPF, employee</span>
-            <span>CPF, employer</span>
-            <span>Net pay</span>
+            <span>{tr("Employee")}</span>
+            <span>{tr("Basic")}</span>
+            <span>{tr("Claims")}</span>
+            <span>{tr("CPF, employee")}</span>
+            <span>{tr("CPF, employer")}</span>
+            <span>{tr("Net pay")}</span>
           </div>
           {PAY_ROWS.map((r, i) => {
             const worked = t >= CPF_FROM + i * CPF_STEP;
@@ -401,7 +411,7 @@ export function PayrollScreen({ t }: { t: number }) {
                   <Face name={r.name} className="text-[1.1em]" />
                   <span className="min-w-0">
                     <b className="block truncate font-semibold">{r.name}</b>
-                    <small className="block truncate">{r.role}</small>
+                    <small className="block truncate">{tr(r.role)}</small>
                   </span>
                 </span>
                 <span className="lm-num">{amounts.format(r.basic)}</span>
@@ -461,6 +471,7 @@ const LEAVE_DRAFT_AT = 2900;
 const LEAVE_SENT_AT = 5700;
 
 function PendingRow({ p, className }: { p: Pending; className?: string }) {
+  const { t: tr } = useT();
   return (
     <div className={cn("lm-lv-row", className)}>
       <Face name={p.name} />
@@ -469,7 +480,7 @@ function PendingRow({ p, className }: { p: Pending; className?: string }) {
         <small className="lm-num truncate">{p.when}</small>
         <small className="lm-lv-type">
           <i style={{ background: LEAVE_TONES[p.type] }} />
-          {p.type} Leave
+          {tr(`${p.type} Leave`)}
         </small>
       </div>
     </div>
@@ -477,17 +488,18 @@ function PendingRow({ p, className }: { p: Pending; className?: string }) {
 }
 
 export function LeaveScreen({ t }: { t: number }) {
+  const { t: tr } = useT();
   const state = t >= LEAVE_SENT_AT ? "sent" : t >= LEAVE_DRAFT_AT ? "draft" : "none";
   return (
     <div className="lm-app" data-live={Number.isFinite(t)} aria-hidden>
       <div className="lm-app-in">
-        <p className="lm-app-muted text-[0.9em]">HR Space / Leave</p>
+        <p className="lm-app-muted text-[0.9em]">{tr("HR Space / Leave")}</p>
         <div className="mt-[0.5em] flex items-center gap-[0.6em]">
-          <p className="lm-app-h2">Calendar Overview</p>
+          <p className="lm-app-h2">{tr("Calendar Overview")}</p>
           <span className="lm-app-chip ml-auto">2026</span>
-          <span className="lm-app-chip">Reports</span>
+          <span className="lm-app-chip">{tr("Reports")}</span>
           <span className="lm-app-chip">
-            <Bell className="h-[1em] w-[1em]" /> Nudge approvers
+            <Bell className="h-[1em] w-[1em]" /> {tr("Nudge approvers")}
           </span>
         </div>
         <div className="lm-lv mt-[1em]">
@@ -499,20 +511,20 @@ export function LeaveScreen({ t }: { t: number }) {
               <span className="lm-app-iconbtn">
                 <ChevronRight className="h-[1em] w-[1em]" />
               </span>
-              <b className="ml-[0.4em] text-[1.15em] font-semibold">December 2026</b>
-              <span className="lm-app-chip ml-auto">Today</span>
+              <b className="ml-[0.4em] text-[1.15em] font-semibold">{tr("December 2026")}</b>
+              <span className="lm-app-chip ml-auto">{tr("Today")}</span>
             </div>
             <div className="lm-cal mt-[0.7em]">
               {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
                 <span key={d} className="lm-cal-head">
-                  {d}
+                  {tr(d)}
                 </span>
               ))}
               {DECEMBER.map(({ day, inMonth }, i) => (
                 <div key={i} className="lm-cal-day" data-out={!inMonth}>
                   <span className="lm-cal-num">
                     {day}
-                    {inMonth && day === 25 && <em>Christmas Day</em>}
+                    {inMonth && day === 25 && <em>{tr("Christmas Day")}</em>}
                   </span>
                   {inMonth && day === ASKED_DAY && (
                     <span className="lm-cal-chip lm-cal-new" data-state={state} style={{ ["--lc" as string]: LEAVE_TONES.Annual }}>
@@ -533,10 +545,10 @@ export function LeaveScreen({ t }: { t: number }) {
           </div>
           <div className="lm-lv-panel">
             <div className="lm-lv-tabs">
-              <span>Employees (110)</span>
-              <span data-on>Pending ({PENDING.length + (state === "sent" ? 1 : 0)})</span>
+              <span>{tr("Employees ({n})", { n: 110 })}</span>
+              <span data-on>{tr("Pending ({n})", { n: PENDING.length + (state === "sent" ? 1 : 0) })}</span>
             </div>
-            <p className="lm-lv-note">List of pending leave requests.</p>
+            <p className="lm-lv-note">{tr("List of pending leave requests.")}</p>
             <div className="lm-kb-slot" data-open={state === "sent"}>
               <div>
                 <PendingRow p={ASKED} className="lm-fresh" />
@@ -568,15 +580,16 @@ const FROM_RECEIPT: Claim = { type: "Meals", what: "Kopi & Co", amount: 48.2, da
 const CLAIM_LANDS_AT = 2400;
 
 function ClaimRow({ c, ai = false, className }: { c: Claim; ai?: boolean; className?: string }) {
+  const { t: tr } = useT();
   return (
     <div className={cn("lm-cl-row", className)}>
       <span className="min-w-0">
-        <b className="block font-semibold">{c.type}</b>
+        <b className="block font-semibold">{tr(c.type)}</b>
         <small className="flex items-center truncate">
-          {c.what}
+          {tr(c.what)}
           {ai && (
             <span className="lm-ai-tag">
-              <Sparkles className="h-[1em] w-[1em]" /> Read from the receipt
+              <Sparkles className="h-[1em] w-[1em]" /> {tr("Read from the receipt")}
             </span>
           )}
         </small>
@@ -584,9 +597,9 @@ function ClaimRow({ c, ai = false, className }: { c: Claim; ai?: boolean; classN
       <span className="lm-num">SGD {amounts.format(c.amount)}</span>
       <span className="lm-num lm-app-muted">{c.date}</span>
       <span className="lm-cl-status" data-s={c.status}>
-        {c.status}
+        {tr(c.status)}
       </span>
-      <span className="lm-cl-view">View</span>
+      <span className="lm-cl-view">{tr("View")}</span>
     </div>
   );
 }
@@ -594,36 +607,37 @@ function ClaimRow({ c, ai = false, className }: { c: Claim; ai?: boolean; classN
 const sum = (cs: Claim[]) => cs.reduce((a, c) => a + c.amount, 0);
 
 export function ClaimsScreen({ t }: { t: number }) {
+  const { t: tr } = useT();
   const landed = t >= CLAIM_LANDS_AT;
   const unsent = landed ? [FROM_RECEIPT, ...UNSENT] : UNSENT;
   return (
     <div className="lm-app" data-live={Number.isFinite(t)} aria-hidden>
       <div className="lm-app-in">
-        <p className="lm-app-h1">My claims</p>
-        <p className="lm-app-sub">Submit expenses and track reimbursement.</p>
+        <p className="lm-app-h1">{tr("My claims")}</p>
+        <p className="lm-app-sub">{tr("Submit expenses and track reimbursement.")}</p>
         <div className="mt-[1em] flex items-center gap-[0.5em]">
           <span className="lm-app-iconbtn">
             <ChevronLeft className="h-[1em] w-[1em]" />
           </span>
-          <b className="px-[0.8em] font-semibold">November 2026</b>
+          <b className="px-[0.8em] font-semibold">{tr("November 2026")}</b>
           <span className="lm-app-iconbtn">
             <ChevronRight className="h-[1em] w-[1em]" />
           </span>
           <span className="lm-app-btn ml-auto">
-            <Plus className="h-[1.1em] w-[1.1em]" /> Add
+            <Plus className="h-[1.1em] w-[1.1em]" /> {tr("Add")}
           </span>
         </div>
         <div className="lm-app-table mt-[1em]">
           <div className="lm-cl-row lm-app-th">
-            <span>Type</span>
-            <span>Amount</span>
-            <span>Date</span>
-            <span>Status</span>
-            <span className="text-right">Actions</span>
+            <span>{tr("Type")}</span>
+            <span>{tr("Amount")}</span>
+            <span>{tr("Date")}</span>
+            <span>{tr("Status")}</span>
+            <span className="text-right">{tr("Actions")}</span>
           </div>
           <div className="lm-cl-group">
             <span>
-              Not yet submitted <span className="lm-app-muted font-normal">· {unsent.length} claims</span>
+              {tr("Not yet submitted")} <span className="lm-app-muted font-normal">· {tr("{n} claims", { n: unsent.length })}</span>
             </span>
             <span className="lm-num lm-app-muted font-normal">SGD {amounts.format(sum(unsent))}</span>
           </div>
@@ -637,7 +651,7 @@ export function ClaimsScreen({ t }: { t: number }) {
           ))}
           <div className="lm-cl-group">
             <span>
-              November 2026 · Submission 1 <span className="lm-app-muted font-normal">· {SUBMITTED.length} claims</span>
+              {tr("November 2026 · Submission {n}", { n: 1 })} <span className="lm-app-muted font-normal">· {tr("{n} claims", { n: SUBMITTED.length })}</span>
             </span>
             <span className="lm-num lm-app-muted font-normal">SGD {amounts.format(sum(SUBMITTED))}</span>
           </div>

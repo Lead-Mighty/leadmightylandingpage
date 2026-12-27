@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { COUNTRIES, CUSTOMERS, type Customer } from "./site-data";
+import { useT } from "../_i18n/client";
 
 // Sized so a wordmark and a badge look the same weight side by side.
 const LOGO_SIZE: Record<Customer["shape"], string> = {
@@ -17,20 +20,21 @@ const LOGO_SIZE: Record<Customer["shape"], string> = {
  * Under reduced motion they stand still and wrap.
  */
 export function CustomersStrip() {
+  const { t } = useT();
   return (
     <section aria-labelledby="customers-title" className="lm-rule" style={{ background: "var(--panel)" }}>
       <div className="lm-container py-9 md:py-11">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <h2 id="customers-title" className="text-lg font-semibold tracking-[-0.01em]">
-            Used by companies across 10+ countries
+            {t("Used by companies across 10+ countries")}
           </h2>
-          <ul aria-label="Countries" className="flex items-center">
+          <ul aria-label={t("Countries")} className="flex items-center">
             {COUNTRIES.map((c, i) => (
               <li key={c.code} className={`relative hover:z-10 ${i ? "-ml-1.5" : ""}`}>
                 <Image
                   src={`/flags/${c.code}.svg`}
-                  alt={c.name}
-                  title={c.name}
+                  alt={t(c.name)}
+                  title={t(c.name)}
                   width={26}
                   height={26}
                   unoptimized
@@ -42,13 +46,13 @@ export function CustomersStrip() {
           </ul>
         </div>
         <div className="lm-marquee lm-marquee-logos mt-8">
-          <ul className="lm-marquee-track" aria-label="Customers" style={{ ["--marquee-time" as string]: `${CUSTOMERS.length * 8}s` }}>
+          <ul className="lm-marquee-track" aria-label={t("Customers")} style={{ ["--marquee-time" as string]: `${CUSTOMERS.length * 8}s` }}>
             {[...CUSTOMERS, ...CUSTOMERS].map((c, i) => (
               // The second copy is only there to close the loop.
               <li key={`${c.name}-${i}`} aria-hidden={i >= CUSTOMERS.length || undefined}>
                 <Image
                   src={c.logo.src}
-                  alt={i >= CUSTOMERS.length ? "" : c.logo.alt}
+                  alt={i >= CUSTOMERS.length ? "" : t(c.logo.alt)}
                   width={c.logo.w}
                   height={c.logo.h}
                   className={`${LOGO_SIZE[c.shape]} w-auto`}

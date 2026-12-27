@@ -9,6 +9,8 @@ import {
   type Product,
   type Shot,
 } from "./site-data";
+import { HREFLANG, HTML_LANG, LOCALES, OG_LOCALE, localePath, type Locale } from "../_i18n/core";
+import { getT } from "../_i18n/server";
 
 /*
  * What search engines and link previews read: the head of each marketing page
@@ -17,6 +19,11 @@ import {
  * Every URL is absolute on SITE_ORIGIN, never relative, because the HRMS
  * serves a copy of these pages from its own host and that copy must still
  * point at www.leadmighty.com (see SITE_ORIGIN).
+ *
+ * Each page exists in English and in Traditional Chinese (/zh-hant). Each
+ * copy is its own canonical and names the other as its alternate (hreflang),
+ * so search engines show the one in the searcher's language instead of
+ * treating them as duplicates. English is the x-default.
  */
 
 /** An absolute URL on the canonical marketing host. */
@@ -38,15 +45,38 @@ export const SHARE_IMAGE = {
 
 const SITE_NAME = "Lead Mighty";
 
+/**
+ * The share card in the page's language. The Chinese card is the same card in
+ * Chinese, with the 領先 logo (scripts/og-card-zh in this repo).
+ */
+function shareImage(locale: Locale) {
+  return {
+    ...SHARE_IMAGE,
+    ...(locale === "zh-hant" ? { url: siteUrl("/og/leadmighty-zh.png") } : {}),
+    alt: getT(locale).t(SHARE_IMAGE.alt),
+  };
+}
+
 /** Defaults for every marketing page; a page's own metadata replaces them. */
-export const SITE_METADATA_DEFAULTS: Pick<Metadata, "openGraph" | "twitter"> = {
-  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_SG", images: [SHARE_IMAGE] },
-  twitter: { card: "summary_large_image", images: [SHARE_IMAGE] },
-};
+export function siteMetadataDefaults(locale: Locale): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: { type: "website", siteName: getT(locale).t(SITE_NAME), locale: OG_LOCALE[locale], images: [shareImage(locale)] },
+    twitter: { card: "summary_large_image", images: [shareImage(locale)] },
+  };
+}
+
+/** One page's URL in every language, for hreflang and the sitemap. */
+export function languageAlternates(path: string): Record<string, string> {
+  return {
+    ...Object.fromEntries(LOCALES.map((l) => [HREFLANG[l], siteUrl(localePath(l, path))])),
+    "x-default": siteUrl(path),
+  };
+}
 
 /**
- * One marketing page's head. `title` is the search result's; `shareTitle` is
- * what a link preview shows, which can be friendlier than a keyword title.
+ * One marketing page's head, its text already in `locale`. `title` is the
+ * search result's; `shareTitle` is what a link preview shows, which can be
+ * friendlier than a keyword title. `path` is the page's English path.
  */
 export function marketingMetadata({
   title,
@@ -54,23 +84,34 @@ export function marketingMetadata({
   description,
   path,
   image,
+  locale,
 }: {
   title: string;
   shareTitle?: string;
   description: string;
   path: string;
   image?: Shot;
+  locale: Locale;
 }): Metadata {
-  const url = siteUrl(path);
+  const url = siteUrl(localePath(locale, path));
   const images = image
-    ? [{ url: siteUrl(image.src), width: image.w, height: image.h, alt: image.alt }]
-    : [SHARE_IMAGE];
+    ? [{ url: siteUrl(image.src), width: image.w, height: image.h, alt: getT(locale).t(image.alt) }]
+    : [shareImage(locale)];
   return {
     // Absolute: the title already ends with the brand.
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
-    openGraph: { type: "website", siteName: SITE_NAME, locale: "en_SG", url, title: shareTitle, description, images },
+    alternates: { canonical: url, languages: languageAlternates(path) },
+    openGraph: {
+      type: "website",
+      siteName: getT(locale).t(SITE_NAME),
+      locale: OG_LOCALE[locale],
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      url,
+      title: shareTitle,
+      description,
+      images,
+    },
     twitter: { card: "summary_large_image", title: shareTitle, description, images },
   };
 }
@@ -85,6 +126,8 @@ function organization() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE_NAME,
+    // The company's name in Chinese.
+    alternateName: getT("zh-hant").t(SITE_NAME),
     url: siteUrl("/"),
     logo: { "@type": "ImageObject", url: siteUrl("/lmlogosmall.png"), width: 512, height: 512 },
     email: CONTACT.email,
@@ -98,7 +141,7 @@ function organization() {
       email: CONTACT.email,
       telephone: CONTACT.phone,
       areaServed: "SG",
-      availableLanguage: "English",
+      availableLanguage: ["English", "Chinese"],
     },
   };
 }
@@ -109,7 +152,7 @@ function website() {
     "@id": siteUrl("/#website"),
     name: SITE_NAME,
     url: siteUrl("/"),
-    inLanguage: "en-SG",
+    inLanguage: LOCALES.map((l) => HTML_LANG[l]),
     publisher: { "@id": ORG_ID },
   };
 }
@@ -130,78 +173,96 @@ function offer(amount: number, unit: string, from: boolean | undefined, url: str
   };
 }
 
-function software(p: Product) {
-  const url = siteUrl(`/products/${p.slug}`);
+// The Chinese pages describe the same software and service in Chinese, at
+// their own URLs, so each copy's structured data matches the page it is on.
+
+function software(p: Product, locale: Locale) {
+  const { t } = getT(locale);
+  const url = siteUrl(localePath(locale, `/products/${p.slug}`));
   return {
     "@type": "SoftwareApplication",
     "@id": `${url}#software`,
-    name: p.name,
+    name: t(p.name),
     url,
-    description: p.summary,
+    inLanguage: HTML_LANG[locale],
+    description: t(p.summary),
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     image: siteUrl(p.hero.src),
-    featureList: p.points,
+    featureList: p.points.map((pt) => t(pt)),
     publisher: { "@id": ORG_ID },
-    offers: offer(p.price.amount, p.price.unit, p.price.from, url),
+    offers: offer(p.price.amount, t(p.price.unit), p.price.from, url),
   };
 }
 
-function websitesService() {
-  const url = siteUrl("/websites");
+function websitesService(locale: Locale) {
+  const { t } = getT(locale);
+  const url = siteUrl(localePath(locale, "/websites"));
   return {
     "@type": "Service",
     "@id": url,
-    name: "Websites, built and hosted",
-    serviceType: "Website design and hosting",
-    description: `${WEBSITE_INCLUDES.map((i) => i.name).join(", ")}, from $${WEBSITE_PRICE} a year.`,
+    name: t("Websites, built and hosted"),
+    serviceType: t("Website design and hosting"),
+    description: t("{includes}, from ${price} a year.", {
+      includes: WEBSITE_INCLUDES.map((i) => t(i.name)).join(t(", ")),
+      price: WEBSITE_PRICE,
+    }),
     provider: { "@id": ORG_ID },
     areaServed: SINGAPORE,
     url,
-    offers: offer(WEBSITE_PRICE, "per website, per year", true, url),
+    offers: offer(WEBSITE_PRICE, t("per website, per year"), true, url),
   };
 }
 
-function faqPage() {
+function faqPage(locale: Locale) {
+  const { t } = getT(locale);
   return {
     "@type": "FAQPage",
-    "@id": siteUrl("/#faq"),
+    "@id": siteUrl(localePath(locale, "/#faq")),
+    inLanguage: HTML_LANG[locale],
     mainEntity: FAQS.map((f) => ({
       "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      name: t(f.q),
+      acceptedAnswer: { "@type": "Answer", text: t(f.a) },
     })),
   };
 }
 
-function breadcrumb(p: Product) {
+function breadcrumb(p: Product, locale: Locale) {
+  const { t } = getT(locale);
   return {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl("/") },
-      { "@type": "ListItem", position: 2, name: p.short, item: siteUrl(`/products/${p.slug}`) },
+      { "@type": "ListItem", position: 1, name: t("Home"), item: siteUrl(localePath(locale, "/")) },
+      { "@type": "ListItem", position: 2, name: t(p.short), item: siteUrl(localePath(locale, `/products/${p.slug}`)) },
     ],
   };
 }
 
-export function homeJsonLd() {
+export function homeJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
-    "@graph": [organization(), website(), ...PRODUCTS.map(software), websitesService(), faqPage()],
+    "@graph": [
+      organization(),
+      website(),
+      ...PRODUCTS.map((p) => software(p, locale)),
+      websitesService(locale),
+      faqPage(locale),
+    ],
   };
 }
 
-export function websitesJsonLd() {
+export function websitesJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
-    "@graph": [organization(), websitesService()],
+    "@graph": [organization(), websitesService(locale)],
   };
 }
 
-export function productJsonLd(p: Product) {
+export function productJsonLd(p: Product, locale: Locale) {
   return {
     "@context": "https://schema.org",
-    "@graph": [organization(), software(p), breadcrumb(p)],
+    "@graph": [organization(), software(p, locale), breadcrumb(p, locale)],
   };
 }
 

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Noto+Sans+HK:wght@400;500;700;900&display=block" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f7fa; --panel: #ffffff; --ink: #0e1a3a; --ink-2: #3a4664; --muted: #646f8a;
+    --line: #e3e7ef; --line-2: #cfd6e3;
+    --blue: #1e56e8; --green: #0b7a5c; --amber: #b4570e; --rose: #b8235a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Inter, "Noto Sans HK", sans-serif;
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    gap: 56px;
+    padding: 64px 72px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .left { display: flex; flex-direction: column; justify-content: space-between; }
+  .logo { height: 44px; width: auto; display: block; align-self: flex-start; }
+  h1 {
+    font-family: "Schibsted Grotesk", "Noto Sans HK", sans-serif;
+    font-weight: 700;
+    font-size: 58px;
+    line-height: 1.25;
+  }
+  .foot { font-size: 21px; line-height: 1.45; color: var(--ink-2); }
+  .foot b { color: var(--ink); font-weight: 600; }
+  .card {
+    align-self: center;
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    padding: 10px 32px;
+    box-shadow: 0 1px 0 rgb(14 26 58 / 0.04), 0 24px 48px -28px rgb(14 26 58 / 0.28);
+  }
+  .row { padding: 20px 0; }
+  .line { display: flex; align-items: baseline; gap: 14px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .name { font-weight: 600; font-size: 25px; color: var(--pc); white-space: nowrap; line-height: 1; }
+  .leader {
+    flex: 1;
+    height: 0;
+    border-bottom: 2.5px dotted var(--line-2);
+    align-self: baseline;
+  }
+  .price { line-height: 1; white-space: nowrap; font-feature-settings: "tnum" 1, "lnum" 1; }
+  .amt { font-weight: 700; font-size: 34px; color: var(--pc); letter-spacing: -0.01em; }
+  .from { font-size: 17px; color: var(--muted); margin-right: 6px; }
+  .unit { display: block; text-align: right; font-size: 15px; color: var(--muted); margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <img class="logo" src="../../public/brand/lead-mighty-zh.svg" alt="">
+    <h1>人力資源、會計、<br>客服及 CRM 軟件</h1>
+    <p class="foot"><b>可只用一款，或以同一個登入使用全部四款。</b><br>在新加坡研發，由新加坡團隊支援。</p>
+  </div>
+  <div class="card">
+    <div class="row" style="--pc: var(--blue)">
+      <div class="line"><span class="name">HRMS</span><span class="leader"></span><span class="price"><span class="amt">$5</span><span class="from" style="margin:0 0 0 6px">起</span></span></div>
+      <span class="unit">每人每月</span>
+    </div>
+    <div class="row" style="--pc: var(--green)">
+      <div class="line"><span class="name">會計</span><span class="leader"></span><span class="price"><span class="amt">$49</span></span></div>
+      <span class="unit">每間公司每月</span>
+    </div>
+    <div class="row" style="--pc: var(--amber)">
+      <div class="line"><span class="name">客服中心</span><span class="leader"></span><span class="price"><span class="amt">$29</span></span></div>
+      <span class="unit">每位客服人員每月</span>
+    </div>
+    <div class="row" style="--pc: var(--rose)">
+      <div class="line"><span class="name">商務</span><span class="leader"></span><span class="price"><span class="amt">$29</span></span></div>
+      <span class="unit">每位銷售人員每月</span>
+    </div>
+  </div>
+</body>
+</html>

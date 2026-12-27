@@ -1,25 +1,31 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Logo } from "./brand";
-import { CONTACT, APP_URL, LEGAL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, money } from "./site-data";
+import { CONTACT, APP_URL, LEGAL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, money, whatsappTo } from "./site-data";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
+import { LanguageSwitch } from "./language-switch";
+import { useT } from "../_i18n/client";
 
 export function SiteFooter() {
+  const { t, lp } = useT();
+  const whatsapp = whatsappTo(t("Hi Lead Mighty, I'd like to know more about your software."));
   return (
     <footer className="lm-ink">
       <div className="lm-container py-14 md:py-20">
         <div className="flex flex-col gap-8 border-b pb-12 md:flex-row md:pb-16 md:items-end md:justify-between" style={{ borderColor: "var(--line)" }}>
-          <h2 className="lm-h2 max-w-xl">Start with one module. Add the rest when you need them</h2>
+          <h2 className="lm-h2 max-w-xl">{t("Start with one module. Add the rest when you need them")}</h2>
           <div className="flex flex-wrap gap-3">
-            <a href={SIGN_UP} className="lm-btn lm-btn-primary">
-              Get started <ArrowRight className="h-4 w-4" />
+            <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary">
+              {t("Get started")} <ArrowRight className="h-4 w-4" />
             </a>
             <Link
-              href="/#contact"
+              href={lp("/#contact")}
               className="lm-btn border text-white hover:border-white"
               style={{ borderColor: "var(--line-2)" }}
             >
-              Talk to us
+              {t("Talk to us")}
             </Link>
           </div>
         </div>
@@ -29,56 +35,56 @@ export function SiteFooter() {
           <div className="col-span-2 md:col-span-1">
             <Logo white className="h-6" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-              HR, accounting, help desk and CRM software, and websites we build and host. Made and supported in Singapore.
+              {t("HR, accounting, help desk and CRM software, and websites we build and host. Made and supported in Singapore.")}
             </p>
           </div>
 
-          <FooterCol title="Products">
+          <FooterCol title={t("Products")}>
             {PRODUCTS.map((p) => (
               <li key={p.slug}>
-                <Link href={`/products/${p.slug}`} className="hover:text-white">
-                  {p.short}
+                <Link href={lp(`/products/${p.slug}`)} className="hover:text-white">
+                  {t(p.short)}
                 </Link>
                 <span className="lm-num ml-2 text-xs" style={{ color: "var(--muted)" }}>
-                  {p.price.from && "from "}
-                  {money(p.price.amount)}
+                  {p.price.from ? t("from {price}", { price: money(p.price.amount) }) : money(p.price.amount)}
                 </span>
               </li>
             ))}
             <li>
-              <Link href="/websites" className="hover:text-white">
-                Websites
+              <Link href={lp("/websites")} className="hover:text-white">
+                {t("Websites")}
               </Link>
               <span className="lm-num ml-2 text-xs" style={{ color: "var(--muted)" }}>
-                from {money(WEBSITE_PRICE)} a year
+                {t("from {price} a year", { price: money(WEBSITE_PRICE) })}
               </span>
             </li>
           </FooterCol>
 
-          <FooterCol title="Company">
-            <li><Link href="/#pricing" className="hover:text-white">Pricing</Link></li>
-            <li><Link href="/#faq" className="hover:text-white">FAQ</Link></li>
-            <li><Link href="/#contact" className="hover:text-white">Contact</Link></li>
+          <FooterCol title={t("Company")}>
+            <li><Link href={lp("/#pricing")} className="hover:text-white">{t("Pricing")}</Link></li>
+            <li><Link href={lp("/#faq")} className="hover:text-white">{t("FAQ")}</Link></li>
+            <li><Link href={lp("/#contact")} className="hover:text-white">{t("Contact")}</Link></li>
+            <li><LanguageSwitch className="hover:text-white" showIcon={false} /></li>
           </FooterCol>
 
-          <FooterCol title="Customers" className="col-span-2 md:col-span-1">
-            <li><a href={SIGN_IN} className="hover:text-white">Log in</a></li>
-            <li><a href={`${APP_URL}/guides`} className="hover:text-white">Video guides</a></li>
-            <li><a href={`${APP_URL}/support`} className="hover:text-white">Support</a></li>
+          <FooterCol title={t("Customers")} className="col-span-2 md:col-span-1">
+            <li><a href={SIGN_IN} className="hover:text-white">{t("Log in")}</a></li>
+            <li><a href={`${APP_URL}/guides`} className="hover:text-white">{t("Video guides")}</a></li>
+            <li><a href={`${APP_URL}/support`} className="hover:text-white">{t("Support")}</a></li>
             <li><a href={`mailto:${CONTACT.email}`} className="hover:text-white">{CONTACT.email}</a></li>
-            <li><a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp {CONTACT.phone}</a></li>
+            <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp {CONTACT.phone}</a></li>
           </FooterCol>
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 md:mt-16">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs" style={{ color: "var(--muted)" }}>
-            <p>© {new Date().getFullYear()} Lead Mighty. Prices in Singapore dollars.</p>
-            <a href={LEGAL.privacy} className="hover:text-white">Privacy</a>
-            <a href={LEGAL.terms} className="hover:text-white">Terms</a>
-            <a href={LEGAL.security} className="hover:text-white">Security</a>
+            <p>© {new Date().getFullYear()} {t("Lead Mighty. Prices in Singapore dollars.")}</p>
+            <a href={LEGAL.privacy} className="hover:text-white">{t("Privacy")}</a>
+            <a href={LEGAL.terms} className="hover:text-white">{t("Terms")}</a>
+            <a href={LEGAL.security} className="hover:text-white">{t("Security")}</a>
           </div>
           <div className="flex gap-2">
-            <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="lm-social-dark" aria-label="WhatsApp">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="lm-social-dark" aria-label="WhatsApp">
               <WhatsAppIcon className="h-[18px] w-[18px]" />
             </a>
             <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="lm-social-dark" aria-label={`Instagram ${CONTACT.instagram.handle}`}>

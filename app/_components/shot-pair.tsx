@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Screen } from "./screen";
 import type { Shot } from "./site-data";
+import { useT } from "../_i18n/client";
 
 /**
  * A module from both sides: the admin screen in a window, and the employee's
@@ -21,16 +24,17 @@ export function ShotPair({
   className?: string;
   tags?: [string, string];
 }) {
+  const { t } = useT();
   return (
     <div className={cn("lm-pair", className)}>
       <div className="lm-pair-admin">
-        <span className="lm-pair-tag">{tags[0]}</span>
+        <span className="lm-pair-tag">{t(tags[0])}</span>
         <Screen shot={admin} url={url} className="lm-screen-peek" sizes="(min-width: 1024px) 46rem, 100vw" />
       </div>
       <figure className="lm-pair-app">
-        <span className="lm-pair-tag">{tags[1]}</span>
+        <span className="lm-pair-tag">{t(tags[1])}</span>
         <div className="lm-pair-app-frame">
-          <Image src={app.src} alt={app.alt} width={app.w} height={app.h} sizes="(min-width: 1024px) 20rem, 60vw" className="block h-auto w-full" />
+          <Image src={app.src} alt={t(app.alt)} width={app.w} height={app.h} sizes="(min-width: 1024px) 20rem, 60vw" className="block h-auto w-full" />
         </div>
       </figure>
     </div>

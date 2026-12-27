@@ -5,6 +5,7 @@ import Image from "next/image";
 import { MousePointer2, Pointer, RotateCcw, Sparkles } from "lucide-react";
 import SHOTS from "./story-shots.json";
 import { useReducedMotion } from "./use-reduced-motion";
+import { useT } from "../_i18n/client";
 
 /** A box on a capture, in percent of the image (scripts/capture-function-stories.mjs). */
 export type Box = { x: number; y: number; w: number; h: number };
@@ -153,6 +154,7 @@ export function SceneView({
   total: number;
   root: React.RefObject<HTMLElement | null>;
 }) {
+  const { t } = useT();
   const { ref, phase, shown, replay, done } = useScene(scene, root);
   if (!CAPTURES[scene.shots[0]]) return null;
   const Device = scene.device === "phone" ? PhoneFrame : LaptopFrame;
@@ -163,21 +165,21 @@ export function SceneView({
     <article ref={ref as React.RefObject<HTMLElement>} className="lm-story-scene" data-device={scene.device} data-phase={phase}>
       <header className="lm-story-scene-head">
         <span className="lm-story-scene-who">
-          {index + 1}/{total} · {scene.who}
+          {index + 1}/{total} · {t(scene.who)}
         </span>
-        <h3 className="lm-story-scene-title">{scene.title}</h3>
+        <h3 className="lm-story-scene-title">{t(scene.title)}</h3>
       </header>
 
       <div className="lm-story-scene-stage" data-pair={scene.phone ? "" : undefined}>
         <Device time={time}>
-          <Shot screen={scene} device={scene.device} alt={scene.title} phase={phase} shown={shown} first={0} />
+          <Shot screen={scene} device={scene.device} alt={t(scene.title)} phase={phase} shown={shown} first={0} />
         </Device>
         {scene.phone && (
           <PhoneFrame time={time}>
             <Shot
               screen={scene.phone}
               device="phone"
-              alt={`${scene.title}, on the phone`}
+              alt={t("{title}, on the phone", { title: t(scene.title) })}
               phase={phase}
               shown={shown}
               first={scene.notes.length}
@@ -191,13 +193,13 @@ export function SceneView({
         {notes.map((n, i) => (
           <li key={n.mark + i} data-on={shown > i || undefined}>
             <span className="lm-note-dot">{i + 1}</span>
-            {n.text}
+            {t(n.text)}
           </li>
         ))}
       </ol>
 
       <button type="button" className="lm-story-scene-replay" onClick={replay} data-on={done || undefined} tabIndex={done ? 0 : -1}>
-        <RotateCcw className="h-3.5 w-3.5" aria-hidden /> Replay
+        <RotateCcw className="h-3.5 w-3.5" aria-hidden /> {t("Replay")}
       </button>
     </article>
   );
@@ -222,6 +224,7 @@ function Shot({
   shown: number;
   first: number;
 }) {
+  const { t } = useT();
   const before = CAPTURES[screen.shots[0]];
   const after = screen.shots[1] ? CAPTURES[screen.shots[1]] : undefined;
   if (!before) return null;
@@ -260,7 +263,7 @@ function Shot({
         <span className="lm-story-ai" aria-hidden>
           {device === "phone" && (
             <span className="lm-story-sheet">
-              <span className="lm-story-sheet-head">Recents</span>
+              <span className="lm-story-sheet-head">{t("Recents")}</span>
               <span className="lm-story-sheet-grid">
                 <span className="lm-story-sheet-tile" data-doc>
                   <Image src={doc.src} alt="" width={doc.w} height={doc.h} sizes="5rem" />
@@ -274,7 +277,7 @@ function Shot({
           )}
           <span className="lm-story-doc">
             <span className="lm-story-doc-chip">
-              <Sparkles className="h-3 w-3" /> AI reading
+              <Sparkles className="h-3 w-3" /> {t("AI reading")}
             </span>
             <span className="lm-story-doc-page" style={{ aspectRatio: `${doc.w} / ${doc.h}` }}>
               <Image src={doc.src} alt="" width={doc.w} height={doc.h} sizes="16rem" />
@@ -299,7 +302,7 @@ function Shot({
         <span className="lm-tap" style={{ left: `${tapBox.x + tapBox.w / 2}%`, top: `${tapBox.y + tapBox.h / 2}%` }} aria-hidden>
           <span className="lm-tap-ripple" />
           {device === "phone" ? <Pointer className="lm-tap-finger" /> : <MousePointer2 className="lm-tap-cursor" />}
-          {screen.tap?.label && <span className="lm-tap-label">{screen.tap.label}</span>}
+          {screen.tap?.label && <span className="lm-tap-label">{t(screen.tap.label)}</span>}
         </span>
       )}
       {screen.notes.map((n, i) => {
@@ -318,7 +321,7 @@ function Shot({
           >
             <span className="lm-note-dot">{first + i + 1}</span>
             <span className="lm-note-line" />
-            <span className="lm-note-label">{n.text}</span>
+            <span className="lm-note-label">{t(n.text)}</span>
           </span>
         );
       })}

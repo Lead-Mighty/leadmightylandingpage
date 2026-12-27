@@ -7,6 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "../_i18n/client";
+import type { T } from "../_i18n/core";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 import { CONTACT, LEGAL, PRODUCTS, SETUP_DAYS, TRIAL_DAYS, TRIAL_SEATS, WEBSITE_ENQUIRY, whatsappTo } from "./site-data";
 
@@ -23,15 +25,18 @@ type FormValues = z.infer<typeof schema>;
  * The form as a WhatsApp message: a greeting, then a line per field that was
  * filled in, labels in WhatsApp's *bold*.
  */
-function toMessage(v: FormValues, website: boolean) {
-  const line = (label: string, value?: string) => (value?.trim() ? `*${label}:* ${value.trim()}` : null);
+function toMessage(v: FormValues, website: boolean, t: T["t"]) {
+  // In the visitor's language: a Chinese page sends a Chinese message.
+  const line = (label: string, value?: string) =>
+    value?.trim() ? t("*{label}:* {value}", { label: t(label), value: value.trim() }) : null;
   return [
-    website ? "Hi Lead Mighty, I'd like a website for my business." : "Hi Lead Mighty, I'd like to get started.",
+    website ? t("Hi Lead Mighty, I'd like a website for my business.") : t("Hi Lead Mighty, I'd like to get started."),
     "",
     line("Name", v.name),
     line("Company", v.company),
     website ? null : line("People", v.people),
-    website ? null : line("Start with", v.product),
+    // The value is the English option; the message names it as the form showed it.
+    website ? null : line("Start with", v.product && t(v.product)),
     line(website ? "About my business" : "How we run HR today", v.message),
   ]
     .filter((l): l is string => l !== null)
@@ -41,7 +46,7 @@ function toMessage(v: FormValues, website: boolean) {
 // What happens after someone gets in touch, in order: a line each.
 const STEPS = [
   "Message us on WhatsApp",
-  `Set up within ${SETUP_DAYS} working days`,
+  "Set up within {days} working days",
   "Bring your staff list, AI maps it in",
 ];
 
@@ -51,6 +56,9 @@ const STEPS = [
  * about a website instead, with no steps.
  */
 export function ContactSection({ forWebsite = false }: { forWebsite?: boolean }) {
+  const { t, rich } = useT();
+  const whatsapp = whatsappTo(t("Hi Lead Mighty, I'd like to know more about your software."));
+  const whatsappWebsite = whatsappTo(t("Hi Lead Mighty, I'd like a website for my business."));
   // The chat the form last opened, so it can be opened again.
   const [sent, setSent] = React.useState<string | null>(null);
   // On a phone WhatsApp leads and the form waits behind a button; wider
@@ -91,7 +99,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
   }, [setValue]);
 
   const onSubmit = (values: FormValues) => {
-    const url = whatsappTo(toMessage(values, website));
+    const url = whatsappTo(toMessage(values, website, t));
     // A new tab where the browser allows one (WhatsApp Web on a computer, the
     // app on a phone); where a blocker says no, this tab goes instead.
     const tab = window.open(url, "_blank");
@@ -109,7 +117,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
   };
   const label = "mb-1.5 block text-sm font-medium";
   const error = (msg?: string) =>
-    msg && <p className="mt-1.5 text-xs" style={{ color: "#c2341b" }}>{msg}</p>;
+    msg && <p className="mt-1.5 text-xs" style={{ color: "#c2341b" }}>{t(msg)}</p>;
 
   return (
     <section id="contact" className="lm-section lm-rule">
@@ -123,7 +131,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
             {/* A stock photo (public/people/CREDITS.md): never named or captioned. */}
             <Image
               src="/people/team-laptop.jpg"
-              alt="Two colleagues smiling over a laptop in a bright office"
+              alt={t("Two colleagues smiling over a laptop in a bright office")}
               fill
               sizes="(min-width: 1024px) 25.25rem, 28rem"
               className="object-cover object-[52%_25%]"
@@ -132,14 +140,17 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
           <div className="lm-contact-intro-text">
             {forWebsite ? (
               <>
-                <h2 className="lm-h2">Tell us about your business</h2>
-                <p className="mt-3 leading-relaxed">We&apos;ll reply within one working day with a quote.</p>
+                <h2 className="lm-h2">{t("Tell us about your business")}</h2>
+                <p className="mt-3 leading-relaxed">{t("We'll reply within one working day with a quote.")}</p>
               </>
             ) : (
               <>
-                <h2 className="lm-h2">Get started</h2>
+                <h2 className="lm-h2">{t("Get started")}</h2>
                 <p className="mt-3 leading-relaxed">
-                  Try Lead Mighty free for {TRIAL_DAYS} days, for up to {TRIAL_SEATS} people. We reply within a working day.
+                  {t("Try Lead Mighty free for {days} days, for up to {seats} people. We reply within a working day.", {
+                    days: TRIAL_DAYS,
+                    seats: TRIAL_SEATS,
+                  })}
                 </p>
                 <ol className="mt-5 grid gap-2.5">
                   {STEPS.map((step, i) => (
@@ -147,7 +158,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
                       <span className="lm-step-num" aria-hidden>
                         {i + 1}
                       </span>
-                      {step}
+                      {t(step, { days: SETUP_DAYS })}
                     </li>
                   ))}
                 </ol>
@@ -157,12 +168,12 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
         </div>
 
         {/* On a phone WhatsApp leads, and the form waits behind a button. */}
-        <a href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="lm-wa md:hidden">
+        <a href={forWebsite ? whatsappWebsite : whatsapp} target="_blank" rel="noopener noreferrer" className="lm-wa md:hidden">
           <span className="lm-wa-icon">
             <WhatsAppIcon className="h-6 w-6" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[0.95rem] font-semibold">Chat with us on WhatsApp</span>
+            <span className="block text-[0.95rem] font-semibold">{t("Chat with us on WhatsApp")}</span>
             <span className="mt-0.5 flex items-center gap-1.5 text-sm" style={{ color: "var(--ink-2)" }}>
               <span className="lm-dot lm-pulse" style={{ background: "#25d366" }} />
               {CONTACT.phone}
@@ -173,7 +184,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
 
         <div className="lm-contact-links">
           <a
-            href={forWebsite ? CONTACT.whatsappWebsite : CONTACT.whatsapp}
+            href={forWebsite ? whatsappWebsite : whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="lm-contact-link max-md:hidden"
@@ -206,7 +217,7 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
             setFormOpen(true);
           }}
         >
-          <MessageCircle className="h-4 w-4" /> Or fill in a short form first
+          <MessageCircle className="h-4 w-4" /> {t("Or fill in a short form first")}
         </button>
 
         <div id="lm-contact-form" className={cn("lm-card lm-contact-form p-6 md:p-8", !formOpen && "max-md:hidden")}>
@@ -215,16 +226,16 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
               <span className="lm-wa-icon">
                 <WhatsAppIcon className="h-6 w-6" />
               </span>
-              <h3 className="lm-h3 mt-4">Your message is ready in WhatsApp</h3>
+              <h3 className="lm-h3 mt-4">{t("Your message is ready in WhatsApp")}</h3>
               <p className="mt-2 max-w-sm text-sm" style={{ color: "var(--muted)" }}>
-                Press send there, and we&apos;ll reply within one working day.
+                {t("Press send there, and we'll reply within one working day.")}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
                 <a href={sent} target="_blank" rel="noopener noreferrer" className="lm-link">
-                  Open WhatsApp again <ArrowUpRight className="h-3.5 w-3.5" />
+                  {t("Open WhatsApp again")} <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
                 <button type="button" onClick={() => setSent(null)} className="lm-link">
-                  Start over
+                  {t("Start over")}
                 </button>
               </div>
             </div>
@@ -232,13 +243,13 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
             <form onSubmit={handleSubmit(onSubmit)} className="grid gap-5" noValidate>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="c-name" className={label}>Name</label>
+                  <label htmlFor="c-name" className={label}>{t("Name")}</label>
                   <input id="c-name" autoComplete="name" className={field} style={fieldStyle} {...register("name")} />
                   {error(errors.name?.message)}
                 </div>
                 <div>
                   <label htmlFor="c-company" className={label}>
-                    Company <span style={{ color: "var(--muted)", fontWeight: 400 }}>(optional)</span>
+                    {t("Company")} <span style={{ color: "var(--muted)", fontWeight: 400 }}>{t("(optional)")}</span>
                   </label>
                   <input id="c-company" autoComplete="organization" className={field} style={fieldStyle} {...register("company")} />
                 </div>
@@ -247,51 +258,53 @@ export function ContactSection({ forWebsite = false }: { forWebsite?: boolean })
                 {!website && (
                   <div>
                     <label htmlFor="c-people" className={label}>
-                      How many people? <span style={{ color: "var(--muted)", fontWeight: 400 }}>(optional)</span>
+                      {t("How many people?")} <span style={{ color: "var(--muted)", fontWeight: 400 }}>{t("(optional)")}</span>
                     </label>
                     <input id="c-people" type="number" inputMode="numeric" min={1} placeholder="25" className={field} style={fieldStyle} {...register("people")} />
                   </div>
                 )}
                 <div>
-                  <label htmlFor="c-product" className={label}>Start with</label>
+                  <label htmlFor="c-product" className={label}>{t("Start with")}</label>
                   <select id="c-product" className={field} style={fieldStyle} {...register("product")}>
                     {PRODUCTS.map((p) => (
-                      <option key={p.slug} value={p.name}>{p.name}</option>
+                      <option key={p.slug} value={p.name}>{t(p.name)}</option>
                     ))}
-                    <option value={WEBSITE_ENQUIRY}>{WEBSITE_ENQUIRY}</option>
-                    <option value="More than one product">More than one product</option>
-                    <option value="Enterprise">Enterprise</option>
+                    <option value={WEBSITE_ENQUIRY}>{t(WEBSITE_ENQUIRY)}</option>
+                    <option value="More than one product">{t("More than one product")}</option>
+                    <option value="Enterprise">{t("Enterprise")}</option>
                   </select>
                 </div>
               </div>
               <div>
                 <label htmlFor="c-message" className={label}>
-                  {website ? "Tell us about your business" : "How do you run HR today?"}{" "}
-                  <span style={{ color: "var(--muted)", fontWeight: 400 }}>(optional)</span>
+                  {t(website ? "Tell us about your business" : "How do you run HR today?")}{" "}
+                  <span style={{ color: "var(--muted)", fontWeight: 400 }}>{t("(optional)")}</span>
                 </label>
                 <textarea
                   id="c-message"
                   rows={4}
                   className={`${field} resize-none`}
                   style={fieldStyle}
-                  placeholder={
+                  placeholder={t(
                     website
                       ? "What you sell, and what the site should do: a menu, opening hours, a way to order."
-                      : "We're 40 people, running leave and claims on spreadsheets and payroll through our accountant."
-                  }
+                      : "We're 40 people, running leave and claims on spreadsheets and payroll through our accountant.",
+                  )}
                   {...register("message")}
                 />
               </div>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                 <button type="submit" className="lm-btn lm-btn-primary w-full sm:w-auto">
-                  <WhatsAppIcon className="h-4 w-4" /> Send on WhatsApp
+                  <WhatsAppIcon className="h-4 w-4" /> {t("Send on WhatsApp")}
                 </button>
                 <p className="text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
-                  Opens WhatsApp with your details typed in. By sending you agree to our{" "}
-                  <a href={LEGAL.privacy} className="underline hover:text-[color:var(--ink)]">
-                    privacy policy
-                  </a>
-                  .
+                  {rich("Opens WhatsApp with your details typed in. By sending you agree to our {link}.", {
+                    link: (
+                      <a href={LEGAL.privacy} className="underline hover:text-[color:var(--ink)]">
+                        {t("privacy policy")}
+                      </a>
+                    ),
+                  })}
                 </p>
               </div>
             </form>

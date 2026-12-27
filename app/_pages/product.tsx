@@ -2,17 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
-import { LandingNav } from "../../_components/landing-nav";
-import { SiteFooter } from "../../_components/site-footer";
-import { MODULE_ICONS } from "../../_components/module-icons";
-import { HeroScene } from "../../_components/hero-scene";
-import { ProductScene } from "../../_components/product-scene";
-import { Screen } from "../../_components/screen";
-import { ShotPair } from "../../_components/shot-pair";
-import { PRODUCTS, PRODUCT_BY_SLUG, TRIAL_DAYS, money, type ModuleKey, type Product } from "../../_components/site-data";
-import { JsonLd, marketingMetadata, productJsonLd } from "../../_components/seo";
+import { LandingNav } from "../_components/landing-nav";
+import { SiteFooter } from "../_components/site-footer";
+import { MODULE_ICONS } from "../_components/module-icons";
+import { HeroScene } from "../_components/hero-scene";
+import { ProductScene } from "../_components/product-scene";
+import { Screen } from "../_components/screen";
+import { ShotPair } from "../_components/shot-pair";
+import { PRODUCTS, PRODUCT_BY_SLUG, TRIAL_DAYS, money, type ModuleKey, type Product } from "../_components/site-data";
+import { JsonLd, marketingMetadata, productJsonLd } from "../_components/seo";
+import type { Locale, T } from "../_i18n/core";
+import { getT } from "../_i18n/server";
 
-export function generateStaticParams() {
+export function productStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
@@ -20,41 +22,44 @@ function find(slug: string): Product | undefined {
   return PRODUCT_BY_SLUG[slug as Product["slug"]];
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const p = find((await params).slug);
+export function productMetadata(locale: Locale, slug: string): Metadata {
+  const p = find(slug);
   if (!p) return {};
+  const { t } = getT(locale);
   return marketingMetadata({
-    title: p.seo.title,
-    shareTitle: `${p.name}: ${p.tagline.replace(/\.$/, "")}`,
-    description: p.seo.description,
+    title: t(p.seo.title),
+    shareTitle: t("{name}: {tagline}", { name: t(p.name), tagline: t(p.tagline).replace(/[.。]$/, "") }),
+    description: t(p.seo.description),
     path: `/products/${p.slug}`,
     image: p.hero,
+    locale,
   });
 }
 
-export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = find((await params).slug);
+export function ProductPage({ locale, slug }: { locale: Locale; slug: string }) {
+  const p = find(slug);
   if (!p) notFound();
+  const { t, lp } = getT(locale);
   const path = p.slug === "help-desk" ? "desk" : p.slug === "hrms" ? "dashboard" : p.slug;
 
   return (
     <>
-      <JsonLd data={productJsonLd(p)} />
+      <JsonLd data={productJsonLd(p, locale)} />
       <LandingNav />
       <main>
         <section className="lm-hero relative overflow-hidden pt-28 pb-16 md:pt-32 md:pb-20">
           <div className="lm-container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10">
             <div className="lm-rise">
               <p className="lm-product-name lm-product-name-lg" data-product={p.slug}>
-                {p.short}
+                {t(p.short)}
               </p>
-              <h1 className="lm-display mt-4 text-[clamp(1.9rem,3.3vw,2.85rem)]">{p.tagline}</h1>
-              <p className="lm-lead mt-5 max-w-xl">{p.summary}</p>
+              <h1 className="lm-display mt-4 text-[clamp(1.9rem,3.3vw,2.85rem)]">{t(p.tagline)}</h1>
+              <p className="lm-lead mt-5 max-w-xl">{t(p.summary)}</p>
               <ul className="mt-6 grid gap-2">
                 {p.points.map((pt) => (
                   <li key={pt} className="flex items-start gap-2 text-[0.95rem]" style={{ color: "var(--ink-2)" }}>
                     <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: p.accent }} />
-                    {pt}
+                    {t(pt)}
                   </li>
                 ))}
               </ul>
@@ -64,11 +69,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     {money(p.price.amount)}
                   </span>
                   <span className="text-sm" style={{ color: "var(--ink-2)" }}>
-                    {p.price.unit}
+                    {t(p.price.unit)}
                   </span>
                 </p>
-                <a href={p.signUp} className="lm-btn lm-btn-primary">
-                  Try {p.short} free for {TRIAL_DAYS} days <ArrowRight className="h-4 w-4" />
+                <a href={lp(p.signUp)} className="lm-btn lm-btn-primary">
+                  {t("Try {product} free for {days} days", { product: t(p.short), days: TRIAL_DAYS })} <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
@@ -81,12 +86,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </section>
 
         {/* Jump list: the same links as this product's column in the nav. */}
-        <nav aria-label={`${p.short} features`} className="lm-rule sticky top-16 z-30 overflow-x-auto" style={{ background: "color-mix(in oklab, var(--paper) 92%, transparent)", backdropFilter: "blur(10px)" }}>
+        <nav aria-label={t("{product} features", { product: t(p.short) })} className="lm-rule sticky top-16 z-30 overflow-x-auto" style={{ background: "color-mix(in oklab, var(--paper) 92%, transparent)", backdropFilter: "blur(10px)" }}>
           <ul className="lm-container flex gap-1 py-2">
             {p.features.map((f) => (
               <li key={f.id}>
                 <a href={`#${f.id}`} className="lm-nav-link whitespace-nowrap text-sm">
-                  {f.kicker.split(" · ")[0]}
+                  {t(f.kicker.split(" · ")[0])}
                 </a>
               </li>
             ))}
@@ -102,12 +107,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           >
             <div className="lm-container grid items-center gap-10 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16">
               <div>
-                <FeatureName kicker={f.kicker} id={f.id} product={p.slug} />
-                <p className="lm-h3 mt-4 text-[1.4rem]">{f.title}</p>
+                <FeatureName kicker={f.kicker} id={f.id} product={p.slug} t={t} />
+                <p className="lm-h3 mt-4 text-[1.4rem]">{t(f.title)}</p>
                 <p className="mt-4 leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                  {f.body}
+                  {t(f.body)}
                 </p>
-                {f.shot && <Bullets items={f.bullets} accent={p.accent} />}
+                {f.shot && <Bullets items={f.bullets} accent={p.accent} t={t} />}
               </div>
               {f.shot && f.appShot ? (
                 <ShotPair admin={f.shot} app={f.appShot} tags={f.tags} />
@@ -118,7 +123,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   {f.bullets.map((b) => (
                     <li key={b} className="p-6 text-[0.95rem] font-medium" style={{ background: "var(--panel)" }}>
                       <Check className="mb-3 h-4 w-4" style={{ color: p.accent }} />
-                      {b}
+                      {t(b)}
                     </li>
                   ))}
                 </ul>
@@ -129,18 +134,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         <section className="lm-rule py-20">
           <div className="lm-container">
-            <h2 className="lm-h3">The rest of the suite</h2>
+            <h2 className="lm-h3">{t("The rest of the suite")}</h2>
             <ul className="mt-6 grid gap-5 md:grid-cols-2">
               {PRODUCTS.filter((o) => o.slug !== p.slug).map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/products/${o.slug}`} className="lm-card group flex items-center justify-between gap-6 p-6">
+                  <Link href={lp(`/products/${o.slug}`)} className="lm-card group flex items-center justify-between gap-6 p-6">
                     <span>
                       <span className="flex items-center gap-2 font-semibold">
                         <span className="lm-dot" style={{ background: o.accent }} />
-                        {o.name}
+                        {t(o.name)}
                       </span>
                       <span className="mt-1 block text-sm" style={{ color: "var(--muted)" }}>
-                        {o.tagline}
+                        {t(o.tagline)}
                       </span>
                     </span>
                     <ArrowRight className="h-4 w-4 flex-none transition-transform group-hover:translate-x-0.5" style={{ color: "var(--blue)" }} />
@@ -156,13 +161,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   );
 }
 
-function Bullets({ items, accent }: { items: string[]; accent: string }) {
+function Bullets({ items, accent, t }: { items: string[]; accent: string; t: T["t"] }) {
   return (
     <ul className="mt-6 grid gap-2.5">
       {items.map((b) => (
         <li key={b} className="flex items-start gap-2 text-sm" style={{ color: "var(--ink-2)" }}>
           <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: accent }} />
-          {b}
+          {t(b)}
         </li>
       ))}
     </ul>
@@ -170,7 +175,7 @@ function Bullets({ items, accent }: { items: string[]; accent: string }) {
 }
 
 /** A feature's name as its headline: big, in the product's colours, with its icon and price. */
-function FeatureName({ kicker, id, product }: { kicker: string; id: string; product: Product["slug"] }) {
+function FeatureName({ kicker, id, product, t }: { kicker: string; id: string; product: Product["slug"]; t: T["t"] }) {
   const [name, note] = kicker.split(" · ");
   const Icon = MODULE_ICONS[id as ModuleKey];
   return (
@@ -181,10 +186,10 @@ function FeatureName({ kicker, id, product }: { kicker: string; id: string; prod
             <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
           </span>
         )}
-        {note && <span className="lm-tag text-sm">{note}</span>}
+        {note && <span className="lm-tag text-sm">{t(note)}</span>}
       </div>
       <h2 className="lm-product-name lm-feature-name mt-4" data-product={product}>
-        {name}
+        {t(name)}
       </h2>
     </div>
   );

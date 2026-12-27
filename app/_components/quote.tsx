@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Minus, Plus } from "lucide-react";
+import { useT } from "../_i18n/client";
 import {
   ACCOUNTING_PRICE,
   AGENT_PRICE,
@@ -147,9 +148,11 @@ export function Stepper({
   label: string;
   min?: number;
 }) {
+  // `label` comes already in the page's language (pricing-section passes t("employees")).
+  const { t } = useT();
   return (
     <div className="lm-step">
-      <button type="button" onClick={() => onChange(Math.max(min, value - 1))} aria-label={`Fewer ${label}`}>
+      <button type="button" onClick={() => onChange(Math.max(min, value - 1))} aria-label={t("Fewer {label}", { label })}>
         <Minus className="h-3.5 w-3.5" />
       </button>
       <input
@@ -158,7 +161,7 @@ export function Stepper({
         aria-label={label}
         onChange={(e) => onChange(Number(e.target.value.replace(/\D/g, "")) || min)}
       />
-      <button type="button" onClick={() => onChange(value + 1)} aria-label={`More ${label}`}>
+      <button type="button" onClick={() => onChange(value + 1)} aria-label={t("More {label}", { label })}>
         <Plus className="h-3.5 w-3.5" />
       </button>
     </div>

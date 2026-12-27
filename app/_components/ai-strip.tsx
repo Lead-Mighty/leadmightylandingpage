@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Check } from "lucide-react";
+import { useT } from "../_i18n/client";
 import { ImportDemo, ReceiptDemo, VoiceTaskDemo } from "./ai-demos";
 import { SwipeRow } from "./swipe-row";
 import { TalkingAvatar } from "./talking-avatar";
@@ -16,6 +17,7 @@ const LOOP_MS = 7000;
  * Names only: the demo says what each one does.
  */
 export function AiStrip() {
+  const { t } = useT();
   const reduced = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
   const [round, setRound] = React.useState(0);
@@ -53,7 +55,7 @@ export function AiStrip() {
                   <AssistantDemo on={seen} />
                 )}
               </div>
-              <h3 className="px-4 py-3 text-[0.95rem] font-semibold">{f.name}</h3>
+              <h3 className="px-4 py-3 text-[0.95rem] font-semibold">{t(f.name)}</h3>
             </li>
           );
         })}
@@ -75,6 +77,7 @@ const TALK_AT = [300, 2100, 4300, 5300];
 const TALK_LOOP = 9000;
 
 function AssistantDemo({ on }: { on: boolean }) {
+  const { t } = useT();
   const reduced = useReducedMotion();
   const [step, setStep] = React.useState(0);
 
@@ -108,11 +111,11 @@ function AssistantDemo({ on }: { on: boolean }) {
         </div>
         <div className="min-w-0">
           <p className="text-[13px] font-semibold" style={{ color: "var(--ink)" }}>
-            Assistant
+            {t("Assistant")}
           </p>
           <p className="flex items-center gap-1.5 text-[11px]" style={{ color: "var(--muted)" }}>
             {step >= TALK.length ? (
-              "Done"
+              t("Done")
             ) : listening ? (
               <>
                 <span className="lm-wave lm-wave-sm" aria-hidden>
@@ -121,10 +124,10 @@ function AssistantDemo({ on }: { on: boolean }) {
                   <i />
                   <i />
                 </span>
-                Listening
+                {t("Listening")}
               </>
             ) : (
-              "Speaking"
+              t("Speaking")
             )}
           </p>
         </div>
@@ -138,8 +141,8 @@ function AssistantDemo({ on }: { on: boolean }) {
                 <Check className="h-3 w-3" strokeWidth={3} />
               </span>
               <span className="min-w-0">
-                <span className="block font-semibold" style={{ color: "var(--ink)" }}>{m.text}</span>
-                <span className="block text-[11px]" style={{ color: "var(--muted)" }}>Annual leave · Fri 9 Jan · sent to Rachel</span>
+                <span className="block font-semibold" style={{ color: "var(--ink)" }}>{t(m.text)}</span>
+                <span className="block text-[11px]" style={{ color: "var(--muted)" }}>{t("Annual leave · Fri 9 Jan · sent to Rachel")}</span>
               </span>
             </div>
           ) : (
@@ -152,7 +155,7 @@ function AssistantDemo({ on }: { on: boolean }) {
                   : { alignSelf: "flex-start", background: "var(--panel)", color: "var(--ink)", border: "1px solid var(--line)", borderBottomLeftRadius: 6 }
               }
             >
-              {m.from === "you" ? `“${m.text}”` : m.text}
+              {m.from === "you" ? t("“{text}”", { text: t(m.text) }) : t(m.text)}
             </p>
           ),
         )}

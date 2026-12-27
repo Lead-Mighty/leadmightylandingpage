@@ -3,6 +3,7 @@
 import React from "react";
 import { Play, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "../_i18n/client";
 
 const PLAYER_ORIGIN = "https://www.youtube-nocookie.com";
 
@@ -26,6 +27,8 @@ type Video = { youtubeId: string; title: string };
  * regression suite drives this page and a modal would sit on every click.
  */
 export function VideoButton({ video, className, autoOpen = false }: { video: Video; className?: string; autoOpen?: boolean }) {
+  // `t` is taken already: the auto-open timer below.
+  const { t: tr } = useT();
   const dialog = React.useRef<HTMLDialogElement | null>(null);
   const frame = React.useRef<HTMLIFrameElement | null>(null);
   // null is closed; `muted` is how the film starts.
@@ -117,12 +120,12 @@ export function VideoButton({ video, className, autoOpen = false }: { video: Vid
         }}
         className={cn("lm-btn lm-btn-ghost", className)}
       >
-        <Play className="h-4 w-4 fill-current" aria-hidden /> Watch video
+        <Play className="h-4 w-4 fill-current" aria-hidden /> {tr("Watch video")}
       </button>
       <dialog
         ref={dialog}
         className="lm-video"
-        aria-label={video.title}
+        aria-label={tr(video.title)}
         onClose={() => setOpen(null)}
         onClick={(e) => {
           if (e.target === e.currentTarget) setOpen(null);
@@ -130,7 +133,7 @@ export function VideoButton({ video, className, autoOpen = false }: { video: Vid
       >
         {open && (
           <div className="lm-video-box">
-            <button type="button" onClick={() => setOpen(null)} aria-label="Close video" className="lm-video-close">
+            <button type="button" onClick={() => setOpen(null)} aria-label={tr("Close video")} className="lm-video-close">
               <X className="h-5 w-5" />
             </button>
             {open.muted && muted && (
@@ -142,14 +145,14 @@ export function VideoButton({ video, className, autoOpen = false }: { video: Vid
                   setMuted(false);
                 }}
               >
-                <VolumeX className="h-4 w-4" aria-hidden /> Turn sound on
+                <VolumeX className="h-4 w-4" aria-hidden /> {tr("Turn sound on")}
               </button>
             )}
             <div className="lm-video-frame">
               <iframe
                 ref={frame}
                 src={playerSrc(video.youtubeId, open.muted)}
-                title={video.title}
+                title={tr(video.title)}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                 allowFullScreen
                 referrerPolicy="strict-origin-when-cross-origin"

@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { Shot } from "./site-data";
+import { useT } from "../_i18n/client";
 
 /** A real screenshot in a plain window frame. */
 export function Screen({
@@ -16,6 +19,7 @@ export function Screen({
   sizes?: string;
   priority?: boolean;
 }) {
+  const { t } = useT();
   return (
     <figure className={cn("lm-screen", className)}>
       <div className="lm-screen-bar" aria-hidden>
@@ -26,7 +30,7 @@ export function Screen({
       </div>
       <Image
         src={shot.src}
-        alt={shot.alt}
+        alt={t(shot.alt)}
         width={shot.w}
         height={shot.h}
         sizes={sizes}

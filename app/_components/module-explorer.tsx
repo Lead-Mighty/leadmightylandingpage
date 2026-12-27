@@ -7,6 +7,7 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AiStrip } from "./ai-strip";
 import { SceneView } from "./function-story";
 import { STORIES } from "./function-stories";
+import { useT } from "../_i18n/client";
 import { CORE_ICONS, MODULE_ICONS } from "./module-icons";
 import { Screen } from "./screen";
 import { CORE, MODULES, PRODUCT_BY_SLUG, SIGN_UP, type ModuleKey, type Shot } from "./site-data";
@@ -79,6 +80,7 @@ const tone = (key: FnKey) => ({ "--tone": TONES[key] }) as React.CSSProperties;
  * includes, and a way to start.
  */
 export function ModuleExplorer() {
+  const { t } = useT();
   const [open, setOpen] = React.useState<number | null>(null);
 
   return (
@@ -90,8 +92,8 @@ export function ModuleExplorer() {
               HRMS
             </h2>
             <p className="lm-hrms-sub">
-              <strong>AI-powered HR management system</strong>
-              Leave, claims, payroll and attendance in one place, with an AI that fills in the forms.
+              <strong>{t("AI-powered HR management system")}</strong>
+              {t("Leave, claims, payroll and attendance in one place, with an AI that fills in the forms.")}
             </p>
           </div>
           {/* The product itself: an employee's home page. */}
@@ -100,7 +102,7 @@ export function ModuleExplorer() {
 
         <AiStrip />
 
-        <ul className="lm-fn-grid lm-reveal mt-14 md:mt-20" aria-label="HRMS functions">
+        <ul className="lm-fn-grid lm-reveal mt-14 md:mt-20" aria-label={t("HRMS functions")}>
           {FUNCTIONS.map((f, i) => {
             const Icon = ICONS[f.key];
             return (
@@ -109,14 +111,14 @@ export function ModuleExplorer() {
                   <span className="lm-fn-tile" aria-hidden>
                     <Icon />
                   </span>
-                  <span className="lm-fn-name">{f.name}</span>
+                  <span className="lm-fn-name">{t(f.name)}</span>
                 </button>
               </li>
             );
           })}
         </ul>
         <p className="lm-reveal mt-8 text-center text-sm" style={{ color: "var(--muted)" }}>
-          Open a function to see its screens and what it includes.
+          {t("Open a function to see its screens and what it includes.")}
         </p>
       </div>
 
@@ -131,6 +133,7 @@ export function ModuleExplorer() {
  * the arrow keys) step through the functions without closing.
  */
 function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i: number | null) => void }) {
+  const { t, lp } = useT();
   const dialog = React.useRef<HTMLDialogElement | null>(null);
   const body = React.useRef<HTMLDivElement | null>(null);
   const f = index === null ? null : FUNCTIONS[index];
@@ -183,23 +186,23 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
             </span>
             <div className="min-w-0 flex-1">
               <h2 id="fn-title" className="lm-h3 text-[1.2rem] md:text-[1.35rem]">
-                {f.name}
+                {t(f.name)}
               </h2>
               <p className="mt-0.5 truncate text-sm" style={{ color: "var(--ink-2)" }}>
-                {f.line}
+                {t(f.line)}
               </p>
             </div>
             <div className="flex flex-none items-center gap-1">
-              <button type="button" className="lm-fn-iconbtn" aria-label={`Previous: ${prev.name}`} onClick={() => step(-1)}>
+              <button type="button" className="lm-fn-iconbtn" aria-label={t("Previous: {name}", { name: t(prev.name) })} onClick={() => step(-1)}>
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <span className="lm-num w-12 text-center text-sm max-sm:hidden" style={{ color: "var(--muted)" }}>
                 {index! + 1} / {FUNCTIONS.length}
               </span>
-              <button type="button" className="lm-fn-iconbtn" aria-label={`Next: ${next.name}`} onClick={() => step(1)}>
+              <button type="button" className="lm-fn-iconbtn" aria-label={t("Next: {name}", { name: t(next.name) })} onClick={() => step(1)}>
                 <ChevronRight className="h-5 w-5" />
               </button>
-              <button type="button" className="lm-fn-iconbtn ml-1" aria-label="Close" onClick={() => onIndex(null)}>
+              <button type="button" className="lm-fn-iconbtn ml-1" aria-label={t("Close")} onClick={() => onIndex(null)}>
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -214,16 +217,16 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
               </div>
               <div className="lm-story-end mt-16">
                 <div>
-                  <h3 className="lm-h3 text-[1.1rem]">What {f.name} includes</h3>
+                  <h3 className="lm-h3 text-[1.1rem]">{t("What {name} includes", { name: t(f.name) })}</h3>
                   <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                    {f.body}
+                    {t(f.body)}
                   </p>
                   <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    <a href={SIGN_UP} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
-                      Get started <ArrowRight className="h-4 w-4" />
+                    <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
+                      {t("Get started")} <ArrowRight className="h-4 w-4" />
                     </a>
-                    <Link href={`/products/hrms#${f.key}`} className="lm-link text-sm">
-                      More on {f.name} <ArrowRight className="h-3.5 w-3.5" />
+                    <Link href={lp(`/products/hrms#${f.key}`)} className="lm-link text-sm">
+                      {t("More on {name}", { name: t(f.name) })} <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -231,7 +234,7 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
                   {f.entails.map((e) => (
                     <li key={e} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
                       <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--tone)" }} />
-                      {e}
+                      {t(e)}
                     </li>
                   ))}
                 </ul>
@@ -240,7 +243,7 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
           ) : (
             <div ref={body} className="lm-fn-body">
               <div className="grid min-w-0 content-start gap-3">
-                <p className="lm-caption">Admin</p>
+                <p className="lm-caption">{t("Admin")}</p>
                 <Screen
                   key={f.key}
                   shot={f.shot}
@@ -248,31 +251,31 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
                   sizes="(min-width: 1024px) 52rem, 100vw"
                   priority
                 />
-                <p className="lm-caption mt-5">Employee</p>
+                <p className="lm-caption mt-5">{t("Employee")}</p>
                 <figure className="lm-fn-app">
-                  <Image src={f.appShot.src} alt={f.appShot.alt} width={f.appShot.w} height={f.appShot.h} sizes="(min-width: 640px) 28rem, 100vw" className="block h-auto w-full" />
+                  <Image src={f.appShot.src} alt={t(f.appShot.alt)} width={f.appShot.w} height={f.appShot.h} sizes="(min-width: 640px) 28rem, 100vw" className="block h-auto w-full" />
                 </figure>
               </div>
 
               <aside className="lm-fn-aside">
                 <p className="text-[0.98rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                  {f.body}
+                  {t(f.body)}
                 </p>
-                <h3 className="mt-6 text-sm font-semibold">What it includes</h3>
+                <h3 className="mt-6 text-sm font-semibold">{t("What it includes")}</h3>
                 <ul className="mt-3 grid gap-2">
                   {f.entails.map((e) => (
                     <li key={e} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
                       <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--tone)" }} />
-                      {e}
+                      {t(e)}
                     </li>
                   ))}
                 </ul>
                 <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <a href={SIGN_UP} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
-                    Get started <ArrowRight className="h-4 w-4" />
+                  <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
+                    {t("Get started")} <ArrowRight className="h-4 w-4" />
                   </a>
-                  <Link href={`/products/hrms#${f.key}`} className="lm-link text-sm">
-                    More on {f.name} <ArrowRight className="h-3.5 w-3.5" />
+                  <Link href={lp(`/products/hrms#${f.key}`)} className="lm-link text-sm">
+                    {t("More on {name}", { name: t(f.name) })} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </aside>

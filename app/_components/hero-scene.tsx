@@ -3,6 +3,7 @@
 import React from "react";
 import { CalendarDays, Landmark, ListTodo, type LucideIcon, Receipt, Wallet } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "../_i18n/client";
 import { LeaveVoiceDemo, PayrollDemo, ReceiptDemo, StatementDemo, VoiceTaskDemo } from "./ai-demos";
 import { BankRecScreen, ClaimsScreen, LeaveScreen, PayrollScreen, TaskBoardScreen } from "./app-screens";
 import { TalkingAvatar } from "./talking-avatar";
@@ -127,6 +128,8 @@ export function HeroScene({
   only?: Flash["key"][];
 }) {
   const flashes = React.useMemo(() => (only ? FLASHES.filter((f) => only.includes(f.key)) : FLASHES), [only]);
+  // `t` here is the clock, so the locale's lookup goes by `tr`.
+  const { t: tr } = useT();
   const reduced = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
@@ -171,8 +174,10 @@ export function HeroScene({
   const now = reduced ? Infinity : t;
 
   const line = f.says?.filter((s) => now >= s.at).pop();
-  const typed = line ? Math.min(line.text.length, Math.floor((now - line.at) / CHAR_MS)) : 0;
-  const talking = !!line && typed < line.text.length;
+  // Typed out in the page's language: the line is translated, then sliced.
+  const said = line ? tr(line.text) : "";
+  const typed = line ? Math.min(said.length, Math.floor((now - line.at) / CHAR_MS)) : 0;
+  const talking = !!line && typed < said.length;
 
   const pick = (i: number) => {
     setAt(i);
@@ -222,7 +227,7 @@ export function HeroScene({
           <div className="lm-ai-card" style={{ ["--badge" as string]: f.ai ? undefined : f.accent }}>
             <p className="lm-caption mb-2.5 flex items-center gap-1.5" style={{ color: f.ai ? "var(--violet)" : f.accent }}>
               <span className="lm-dot lm-pulse" style={{ background: f.ai ? "var(--violet)" : f.accent }} />
-              {f.ai ? `AI · ${f.title}` : f.title}
+              {f.ai ? `AI · ${tr(f.title)}` : tr(f.title)}
             </p>
             <div key={`${f.key}-${epoch}`} className="lm-beat">
               <f.Demo t={now} />
@@ -242,13 +247,13 @@ export function HeroScene({
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold">
-                AI Assistant{" "}
+                {tr("AI Assistant")}{" "}
                 <span className="font-normal" style={{ color: "var(--muted)" }}>
-                  · {talking ? "speaking" : "listening"}
+                  · {talking ? tr("speaking") : tr("listening")}
                 </span>
               </p>
               <p className="mt-1 min-h-[2.6em] text-[14px] leading-snug md:text-[12.5px]" style={{ color: "var(--ink-2)" }} aria-live="off">
-                {line?.text.slice(0, typed)}
+                {said.slice(0, typed)}
                 {talking && <span className="lm-caret" aria-hidden />}
               </p>
             </div>
@@ -257,7 +262,7 @@ export function HeroScene({
       </div>
 
       {/* Which part is playing; any of them, on a click. */}
-      <div role="group" className="lm-rail mt-5 md:mt-3" style={{ ["--n" as string]: flashes.length }} aria-label="Parts of the suite">
+      <div role="group" className="lm-rail mt-5 md:mt-3" style={{ ["--n" as string]: flashes.length }} aria-label={tr("Parts of the suite")}>
         {flashes.map((x, i) => {
           const on = i === at;
           return (
@@ -274,7 +279,7 @@ export function HeroScene({
               </span>
               <span className="lm-rail-label">
                 <x.Icon className="h-3.5 w-3.5 flex-none max-sm:hidden" aria-hidden />
-                {x.label}
+                {tr(x.label)}
               </span>
             </button>
           );

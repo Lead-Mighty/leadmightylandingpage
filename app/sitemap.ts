@@ -1,22 +1,29 @@
 import type { MetadataRoute } from "next";
-import { PRODUCTS, SITE_ORIGIN } from "./_components/site-data";
+import { PRODUCTS } from "./_components/site-data";
+import { languageAlternates, siteUrl } from "./_components/seo";
+import { LOCALES, localePath } from "./_i18n/core";
 
 /**
- * Every page of the site. The HRMS serves a copy of these pages at
- * hr.leadmighty.com that names this host as canonical, and lists its own
- * pages (/guides, /support, /legal) in its own sitemap.
+ * Every page of the site, in each language: English at the root, Traditional
+ * Chinese under /zh-hant, each entry naming the other as its alternate. The
+ * HRMS serves a copy of the English pages at hr.leadmighty.com that names this
+ * host as canonical, and lists its own pages (/guides, /support, /legal) in
+ * its own sitemap.
  *
  * No `lastModified`: the build time isn't when a page changed, and Google
  * stops reading the field for a site whose dates it finds unreliable.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: `${SITE_ORIGIN}/`, changeFrequency: "weekly", priority: 1 },
-    ...PRODUCTS.map((p) => ({
-      url: `${SITE_ORIGIN}/products/${p.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    { url: `${SITE_ORIGIN}/websites`, changeFrequency: "monthly", priority: 0.6 },
+  const pages: { path: string; changeFrequency: "weekly" | "monthly"; priority: number }[] = [
+    { path: "/", changeFrequency: "weekly", priority: 1 },
+    ...PRODUCTS.map((p) => ({ path: `/products/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
+    { path: "/websites", changeFrequency: "monthly", priority: 0.6 },
   ];
+  return LOCALES.flatMap((locale) =>
+    pages.map(({ path, ...rest }) => ({
+      url: siteUrl(localePath(locale, path)),
+      ...rest,
+      alternates: { languages: languageAlternates(path) },
+    })),
+  );
 }

@@ -4000,3 +4000,26 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* ── Traditional Chinese (/zh-hant) ────────────────────────────────────────
+   Latin letters and figures keep the site's faces; Chinese falls through to
+   the system's Traditional Chinese face, Hong Kong forms first (no web font:
+   a CJK face is megabytes). Han characters are already square and evenly
+   spaced, so the negative tracking that tightens Latin headlines would crowd
+   them, and a 1.02 line height clips their tops: both go back to normal.
+   Unlayered, so it also beats the Tailwind tracking utilities. */
+.lm-root:lang(zh) {
+  --font-display: var(--font-schibsted), "PingFang HK", "PingFang TC", "Noto Sans HK", "Noto Sans TC",
+    "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), "PingFang HK", "PingFang TC", "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei",
+    ui-sans-serif, system-ui, sans-serif;
+}
+.lm-root:lang(zh) :is(h1, h2, h3, h4, p, li, a, button, span, label, dt, dd, figcaption) {
+  letter-spacing: 0;
+}
+.lm-root:lang(zh) :is(.lm-display, .lm-h2) {
+  line-height: 1.25;
+}
+.lm-root:lang(zh) .lm-h3 {
+  line-height: 1.35;
+}

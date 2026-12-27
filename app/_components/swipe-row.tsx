@@ -2,6 +2,7 @@
 
 import React from "react";
 import { cn } from "@/lib/utils";
+import { useT } from "../_i18n/client";
 
 /**
  * Cards that sit in a grid on wider screens and become one swipeable row on a
@@ -19,6 +20,8 @@ export function SwipeRow({
   className?: string;
   children: React.ReactNode;
 }) {
+  // `label` comes in English ("AI features") and is shown in the page's language.
+  const { t } = useT();
   const row = React.useRef<HTMLElement>(null);
   const [active, setActive] = React.useState(0);
   const count = React.Children.count(children);
@@ -51,12 +54,12 @@ export function SwipeRow({
       <Tag ref={row as never} className={cn("lm-swipe", className)}>
         {children}
       </Tag>
-      <div className="lm-swipe-marks md:hidden" role="group" aria-label={label}>
+      <div className="lm-swipe-marks md:hidden" role="group" aria-label={t(label)}>
         {Array.from({ length: count }, (_, i) => (
           <button
             key={i}
             type="button"
-            aria-label={`Show ${i + 1} of ${count}`}
+            aria-label={t("Show {n} of {count}", { n: i + 1, count })}
             aria-current={i === active}
             onClick={() => go(i)}
           />

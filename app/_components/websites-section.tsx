@@ -2,15 +2,16 @@
 
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { useT } from "../_i18n/client";
 import { WhatsAppIcon } from "./brand-icons";
 import { WEBSITE_ICONS } from "./module-icons";
 import {
-  CONTACT,
   WEBSITE_ENQUIRY,
   WEBSITE_EXAMPLES,
   WEBSITE_INCLUDES,
   WEBSITE_PRICE,
   money,
+  whatsappTo,
   type WebsiteExample,
 } from "./site-data";
 
@@ -20,28 +21,30 @@ import {
  * clears the fixed nav.
  */
 export function WebsitesSection({ page = false }: { page?: boolean }) {
+  const { t } = useT();
   const Heading = page ? "h1" : "h2";
   return (
     <section id="websites" className={page ? "lm-section pt-28 md:pt-36" : "lm-section lm-rule md:pt-14"}>
       <div className="lm-container">
         <div className="lm-reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
           <div>
-            <Heading className="lm-product-name">Websites</Heading>
-            <p className="lm-h3 mt-2 text-[1.2rem]">Made for your business, not from a template</p>
+            <Heading className="lm-product-name">{t("Websites")}</Heading>
+            <p className="lm-h3 mt-2 text-[1.2rem]">{t("Made for your business, not from a template")}</p>
             <p className="mt-3 max-w-3xl text-[1rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
-              We design and build your site, put it online, register the domain name and keep it running. When your
-              menu, prices or opening hours change, send us a message and we update it.
+              {t(
+                "We design and build your site, put it online, register the domain name and keep it running. When your menu, prices or opening hours change, send us a message and we update it.",
+              )}
             </p>
           </div>
 
           <div>
             <p className="flex items-baseline gap-2">
               <span className="text-sm" style={{ color: "var(--muted)" }}>
-                from
+                {t("from")}
               </span>
               <span className="lm-total text-[2.4rem] leading-none">{money(WEBSITE_PRICE)}</span>
               <span className="text-sm" style={{ color: "var(--ink-2)" }}>
-                a year, all included
+                {t("a year, all included")}
               </span>
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
@@ -51,15 +54,15 @@ export function WebsitesSection({ page = false }: { page?: boolean }) {
                 // The contact form listens for this and picks "A website" for the visitor.
                 onClick={() => window.dispatchEvent(new CustomEvent("lm-select-product", { detail: WEBSITE_ENQUIRY }))}
               >
-                Get a quote <ArrowRight className="h-4 w-4" />
+                {t("Get a quote")} <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href={CONTACT.whatsappWebsite}
+                href={whatsappTo(t("Hi Lead Mighty, I'd like a website for my business."))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="lm-btn lm-btn-ghost max-md:w-full"
               >
-                <WhatsAppIcon className="h-4 w-4" /> Ask on WhatsApp
+                <WhatsAppIcon className="h-4 w-4" /> {t("Ask on WhatsApp")}
               </a>
             </div>
           </div>
@@ -77,9 +80,9 @@ export function WebsitesSection({ page = false }: { page?: boolean }) {
                   <Icon className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.75} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[0.95rem] font-semibold">{item.name}</span>
+                  <span className="block text-[0.95rem] font-semibold">{t(item.name)}</span>
                   <span className="mt-0.5 block text-sm leading-snug" style={{ color: "var(--muted)" }}>
-                    {item.note}
+                    {t(item.note)}
                   </span>
                 </span>
               </li>
@@ -105,6 +108,7 @@ export function WebsitesSection({ page = false }: { page?: boolean }) {
  * at a pace set by the page's length.
  */
 export function SiteShowcase({ site }: { site: WebsiteExample }) {
+  const { t } = useT();
   return (
     <figure>
       <div className="lm-site" style={{ ["--scroll" as string]: `${Math.round(site.page.h / 550)}s` }}>
@@ -113,7 +117,7 @@ export function SiteShowcase({ site }: { site: WebsiteExample }) {
             <div className="lm-laptop-screen">
               <Image
                 src={site.page.src}
-                alt={site.page.alt}
+                alt={t(site.page.alt)}
                 width={site.page.w}
                 height={site.page.h}
                 sizes="(min-width: 768px) 28rem, 80vw"
@@ -127,7 +131,7 @@ export function SiteShowcase({ site }: { site: WebsiteExample }) {
           <div className="lm-iphone-screen" style={{ background: site.theme }}>
             <Image
               src={site.phone.src}
-              alt={site.phone.alt}
+              alt={t(site.phone.alt)}
               width={site.phone.w}
               height={site.phone.h}
               sizes="(min-width: 768px) 8rem, 25vw"
@@ -139,7 +143,7 @@ export function SiteShowcase({ site }: { site: WebsiteExample }) {
       <figcaption className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
         <h3 className="text-[1.05rem] font-semibold">{site.name}</h3>
         <p className="text-sm" style={{ color: "var(--muted)" }}>
-          {site.line}
+          {t(site.line)}
         </p>
       </figcaption>
     </figure>
