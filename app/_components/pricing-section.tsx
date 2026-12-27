@@ -18,7 +18,6 @@ import {
   SIGN_UP,
   TRIAL_DAYS,
   TRIAL_SEATS,
-  money,
   PACKAGE_BY_KEY,
   packagePrice,
   packageSize,
@@ -56,7 +55,7 @@ const TABS: Tab[] = [...PACKAGES.map((p) => p.key), "enterprise"];
  * quote beside it is the one total on the page.
  */
 export function PricingSection() {
-  const { t, lp } = useT();
+  const { t, lp, price, amount, cash } = useT();
   const q = useQuote();
   // Enterprise has no price to add up, so it lives here rather than in the
   // quote every other part of the page reads.
@@ -129,7 +128,7 @@ export function PricingSection() {
                         {p ? t(p.name) : t("Enterprise")}
                       </span>
                       <span className="lm-ftab-price">
-                        <span className="lm-total">{p ? money(packagePrice(p)) : t("Custom")}</span>
+                        <span className="lm-total">{p ? price(packagePrice(p)) : t("Custom")}</span>
                         {p && <span className="lm-ftab-unit">{t("/ person / mo")}</span>}
                       </span>
                     </button>
@@ -312,9 +311,9 @@ export function PricingSection() {
                   ) : (
                     <>
                       <span className="whitespace-nowrap" style={{ color: "var(--muted)" }}>
-                        {money(q.perPerson)} × {q.people}
+                        {cash(q.perPerson)} × {q.people}
                       </span>
-                      <span className="w-16 text-right">{money(q.seats)}</span>
+                      <span className="min-w-16 text-right whitespace-nowrap">{cash(q.seats)}</span>
                     </>
                   )}
                 </div>
@@ -327,13 +326,13 @@ export function PricingSection() {
                 </p>
               </li>
               {q.accounting && (
-                <QuoteLine name={t("Accounting")} total={ACCOUNTING_PRICE} />
+                <QuoteLine name={t("Accounting")} total={amount(ACCOUNTING_PRICE)} />
               )}
               {q.agents > 0 && (
-                <QuoteLine name={t("Help Desk agents")} calc={`${money(AGENT_PRICE)} × ${q.agents}`} total={AGENT_PRICE * q.agents} />
+                <QuoteLine name={t("Help Desk agents")} calc={`${price(AGENT_PRICE)} × ${q.agents}`} total={amount(AGENT_PRICE) * q.agents} />
               )}
               {q.sellers > 0 && (
-                <QuoteLine name={t("Business sellers")} calc={`${money(BUSINESS_PRICE)} × ${q.sellers}`} total={BUSINESS_PRICE * q.sellers} />
+                <QuoteLine name={t("Business sellers")} calc={`${price(BUSINESS_PRICE)} × ${q.sellers}`} total={amount(BUSINESS_PRICE) * q.sellers} />
               )}
             </ul>
 
@@ -342,14 +341,14 @@ export function PricingSection() {
                 <span className="text-sm font-medium">{t("Per month")}</span>
                 <span className="lm-total text-[2.25rem] leading-none" aria-live="polite" data-testid="quote-total">
                   <span key={enterprise ? "custom" : q.total} className="lm-tally">
-                    {enterprise ? t("Custom") : money(q.total)}
+                    {enterprise ? t("Custom") : cash(q.total)}
                   </span>
                 </span>
               </div>
               <p className="lm-num mt-1.5 text-right text-xs" style={{ color: "var(--muted)" }}>
                 {enterprise
                   ? t("We quote Enterprise for your headcount and setup")
-                  : t("{yearly} billed yearly · {perPerson} per person for HRMS", { yearly: money(q.total * 12), perPerson: money(q.perPerson) })}
+                  : t("{yearly} billed yearly · {perPerson} per person for HRMS", { yearly: cash(q.total * 12), perPerson: cash(q.perPerson) })}
               </p>
             </div>
 
@@ -411,14 +410,14 @@ function AddOn({
   line: string;
   children: React.ReactNode;
 }) {
-  const { t } = useT();
+  const { t, price: print } = useT();
   return (
     <div className="lm-card flex flex-col gap-1.5 p-4">
       <h3 className="lm-product-name text-[1.1rem]" data-product={product}>
         {name}
       </h3>
       <p className="text-xs" style={{ color: "var(--muted)" }}>
-        <span className="lm-total text-[0.95rem]" style={{ color: "var(--ink)" }}>{money(price)}</span> {t("/ {unit} / mo", { unit })}
+        <span className="lm-total text-[0.95rem]" style={{ color: "var(--ink)" }}>{print(price)}</span> {t("/ {unit} / mo", { unit })}
       </p>
       <p className="text-[0.8rem] leading-snug" style={{ color: "var(--ink-2)" }}>
         {line}
@@ -428,7 +427,9 @@ function AddOn({
   );
 }
 
+/** `total` is in the page's own money (see `amount`). */
 function QuoteLine({ name, calc, total }: { name: string; calc?: string; total: number }) {
+  const { cash } = useT();
   return (
     <li className="flex items-baseline gap-2">
       <span className="whitespace-nowrap" style={{ color: "var(--ink-2)" }}>
@@ -440,7 +441,7 @@ function QuoteLine({ name, calc, total }: { name: string; calc?: string; total: 
           {calc}
         </span>
       )}
-      <span className="w-16 text-right">{money(total)}</span>
+      <span className="min-w-16 text-right whitespace-nowrap">{cash(total)}</span>
     </li>
   );
 }

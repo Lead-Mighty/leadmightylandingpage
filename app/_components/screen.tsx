@@ -19,7 +19,7 @@ export function Screen({
   sizes?: string;
   priority?: boolean;
 }) {
-  const { t } = useT();
+  const { src, alt, w, h } = useT().pic(shot);
   return (
     <figure className={cn("lm-screen", className)}>
       <div className="lm-screen-bar" aria-hidden>
@@ -29,10 +29,10 @@ export function Screen({
         {url && <span>{url}</span>}
       </div>
       <Image
-        src={shot.src}
-        alt={t(shot.alt)}
-        width={shot.w}
-        height={shot.h}
+        src={src}
+        alt={alt}
+        width={w}
+        height={h}
         sizes={sizes}
         priority={priority}
         className="block h-auto w-full"

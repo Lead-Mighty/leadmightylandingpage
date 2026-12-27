@@ -16,7 +16,7 @@ import { useT } from "../_i18n/client";
 /** "Lead Mighty" with the mark — nav and anywhere the company signs its name. */
 export function Logo({ className, white = false }: { className?: string; white?: boolean }) {
   const { locale } = useT();
-  const zh = locale === "zh-hant";
+  const zh = locale === "hk";
   const name = zh ? "lead-mighty-zh" : "lead-mighty";
   return (
     <Image

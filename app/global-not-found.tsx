@@ -24,7 +24,7 @@ export default function GlobalNotFound() {
             <p lang="zh-Hant-HK" className="lm-lead">找不到此頁面</p>
             <div className="mt-2 flex flex-wrap justify-center gap-3">
               <a href="/" className="lm-btn lm-btn-primary">Go to the home page</a>
-              <a href="/zh-hant" lang="zh-Hant-HK" className="lm-btn lm-btn-ghost">返回首頁</a>
+              <a href="/hk" lang="zh-Hant-HK" className="lm-btn lm-btn-ghost">返回首頁</a>
             </div>
           </main>
         </div>

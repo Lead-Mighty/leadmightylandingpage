@@ -6,10 +6,10 @@ The public marketing site for **LeadMighty** — a standalone Next.js (App Route
 - `/products/[slug]` — one page per product (HRMS, Accounting, Help Desk, Business)
 - `/websites` — the website-building service
 
-Every page is also in Traditional Chinese, worded for Hong Kong, under
-`/zh-hant` (`/zh-hant/products/hrms`, …), where the company is 領先 and the
+Every page is also in Traditional Chinese for Hong Kong, with HK$ prices, under
+`/hk` (`/hk/products/hrms`, …), where the company is 領先 and the
 logo is the 領先 lockup. Each language has its own root layout
-(`app/(en)/layout.tsx`, `app/zh-hant/layout.tsx`); the page bodies are shared in
+(`app/(en)/layout.tsx`, `app/hk/layout.tsx`); the page bodies are shared in
 `app/_pages/`. Copy is written in English and translated through `t()`:
 `app/_i18n/README.md` has the rules, the glossary and how to add a string.
 After a copy change, `npm run build && node scripts/check-zh.mjs` lists any

@@ -7,9 +7,10 @@ import { useT } from "../_i18n/client";
 
 const PLAYER_ORIGIN = "https://www.youtube-nocookie.com";
 
-// Set once the film has opened by itself, so it does that once per visit
-// (this tab), not every time someone comes back to the home page.
-const SEEN_KEY = "lm:film-seen";
+// Set once a film has opened by itself, so it does that once per visit (this
+// tab), not every time someone comes back to the home page. Each language has
+// its own film, so each counts for itself.
+const seenKey = (id: string) => `lm:film-seen:${id}`;
 
 type Video = { youtubeId: string; title: string };
 
@@ -38,19 +39,19 @@ export function VideoButton({ video, className, autoOpen = false }: { video: Vid
   React.useEffect(() => {
     if (!autoOpen || navigator.webdriver) return;
     try {
-      if (sessionStorage.getItem(SEEN_KEY)) return;
+      if (sessionStorage.getItem(seenKey(video.youtubeId))) return;
     } catch {
       return;
     }
     const t = window.setTimeout(() => {
       try {
-        sessionStorage.setItem(SEEN_KEY, "1");
+        sessionStorage.setItem(seenKey(video.youtubeId), "1");
       } catch {}
       setMuted(true);
       setOpen((o) => o ?? { muted: true });
     }, 600);
     return () => window.clearTimeout(t);
-  }, [autoOpen]);
+  }, [autoOpen, video.youtubeId]);
 
   const command = React.useCallback(
     (func: string, args: unknown[] = []) =>

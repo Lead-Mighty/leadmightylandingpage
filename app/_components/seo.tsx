@@ -7,9 +7,8 @@ import {
   WEBSITE_INCLUDES,
   WEBSITE_PRICE,
   type Product,
-  type Shot,
 } from "./site-data";
-import { HREFLANG, HTML_LANG, LOCALES, OG_LOCALE, localePath, type Locale } from "../_i18n/core";
+import { CURRENCY, HREFLANG, HTML_LANG, LOCALES, OG_LOCALE, localePath, type Locale } from "../_i18n/core";
 import { getT } from "../_i18n/server";
 
 /*
@@ -20,8 +19,8 @@ import { getT } from "../_i18n/server";
  * serves a copy of these pages from its own host and that copy must still
  * point at www.leadmighty.com (see SITE_ORIGIN).
  *
- * Each page exists in English and in Traditional Chinese (/zh-hant). Each
- * copy is its own canonical and names the other as its alternate (hreflang),
+ * Each page exists in English and, for Hong Kong, in Traditional Chinese
+ * with Hong Kong dollar prices (/hk). Each copy is its own canonical and names the other as its alternate (hreflang),
  * so search engines show the one in the searcher's language instead of
  * treating them as duplicates. English is the x-default.
  */
@@ -32,27 +31,24 @@ export function siteUrl(path: string) {
 }
 
 /**
- * The card a shared link to the site draws: the four products on a rate card.
- * Rendered from scripts/og-card in the HRMS repo; the same file is in both.
- * It prints the prices, so re-render it when one changes.
+ * The card a shared link to the site draws: the product on a laptop and a
+ * phone, under the headline. Rendered by scripts/og-card, once per language.
+ * Chat apps keep a picture by its address: a new picture needs a new name.
  */
-export const SHARE_IMAGE = {
-  url: siteUrl("/og/leadmighty.png"),
+const SHARE_IMAGE = {
+  url: siteUrl("/og/mighty-systems.jpg"),
   width: 1200,
   height: 630,
-  alt: "Lead Mighty: HR, accounting, help desk and CRM software, with their prices",
+  alt: "Mighty Systems For Your Business: Lead Mighty on a laptop and a phone",
 };
 
 const SITE_NAME = "Lead Mighty";
 
-/**
- * The share card in the page's language. The Chinese card is the same card in
- * Chinese, with the 領先 logo (scripts/og-card-zh in this repo).
- */
+/** The share card in the page's language. */
 function shareImage(locale: Locale) {
   return {
     ...SHARE_IMAGE,
-    ...(locale === "zh-hant" ? { url: siteUrl("/og/leadmighty-zh.png") } : {}),
+    ...(locale === "hk" ? { url: siteUrl("/og/mighty-systems-hk.jpg") } : {}),
     alt: getT(locale).t(SHARE_IMAGE.alt),
   };
 }
@@ -68,7 +64,7 @@ export function siteMetadataDefaults(locale: Locale): Pick<Metadata, "openGraph"
 /** One page's URL in every language, for hreflang and the sitemap. */
 export function languageAlternates(path: string): Record<string, string> {
   return {
-    ...Object.fromEntries(LOCALES.map((l) => [HREFLANG[l], siteUrl(localePath(l, path))])),
+    ...Object.fromEntries(LOCALES.flatMap((l) => HREFLANG[l].map((lang) => [lang, siteUrl(localePath(l, path))]))),
     "x-default": siteUrl(path),
   };
 }
@@ -83,20 +79,16 @@ export function marketingMetadata({
   shareTitle = title,
   description,
   path,
-  image,
   locale,
 }: {
   title: string;
   shareTitle?: string;
   description: string;
   path: string;
-  image?: Shot;
   locale: Locale;
 }): Metadata {
   const url = siteUrl(localePath(locale, path));
-  const images = image
-    ? [{ url: siteUrl(image.src), width: image.w, height: image.h, alt: getT(locale).t(image.alt) }]
-    : [shareImage(locale)];
+  const images = [shareImage(locale)];
   return {
     // Absolute: the title already ends with the brand.
     title: { absolute: title },
@@ -119,7 +111,11 @@ export function marketingMetadata({
 /* ── Structured data (schema.org JSON-LD) ────────────────────────────── */
 
 const ORG_ID = siteUrl("/#organization");
-const SINGAPORE = { "@type": "Country", name: "Singapore" };
+/** Where the company serves customers, home first. */
+const AREA_SERVED = [
+  { "@type": "Country", name: "Singapore" },
+  { "@type": "AdministrativeArea", name: "Hong Kong" },
+];
 
 function organization() {
   return {
@@ -127,20 +123,20 @@ function organization() {
     "@id": ORG_ID,
     name: SITE_NAME,
     // The company's name in Chinese.
-    alternateName: getT("zh-hant").t(SITE_NAME),
+    alternateName: getT("hk").t(SITE_NAME),
     url: siteUrl("/"),
     logo: { "@type": "ImageObject", url: siteUrl("/lmlogosmall.png"), width: 512, height: 512 },
     email: CONTACT.email,
     telephone: CONTACT.phone,
     address: { "@type": "PostalAddress", addressCountry: "SG" },
-    areaServed: SINGAPORE,
+    areaServed: AREA_SERVED,
     sameAs: [CONTACT.instagram.url, CONTACT.tiktok.url],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
       email: CONTACT.email,
       telephone: CONTACT.phone,
-      areaServed: "SG",
+      areaServed: ["SG", "HK"],
       availableLanguage: ["English", "Chinese"],
     },
   };
@@ -157,17 +153,19 @@ function website() {
   };
 }
 
-/** A price as the page prints it: SGD, per unit, and a floor when it says "from". */
-function offer(amount: number, unit: string, from: boolean | undefined, url: string) {
+/** A list price as the page prints it: in its own currency, per unit, and a floor when it says "from". */
+function offer(locale: Locale, list: number, unit: string, from: boolean | undefined, url: string) {
+  const amount = getT(locale).amount(list);
+  const priceCurrency = CURRENCY[locale];
   return {
     "@type": "Offer",
     url,
     price: amount,
-    priceCurrency: "SGD",
+    priceCurrency,
     priceSpecification: {
       "@type": "UnitPriceSpecification",
       ...(from ? { minPrice: amount } : { price: amount }),
-      priceCurrency: "SGD",
+      priceCurrency,
       unitText: unit,
     },
   };
@@ -177,7 +175,7 @@ function offer(amount: number, unit: string, from: boolean | undefined, url: str
 // their own URLs, so each copy's structured data matches the page it is on.
 
 function software(p: Product, locale: Locale) {
-  const { t } = getT(locale);
+  const { t, pic } = getT(locale);
   const url = siteUrl(localePath(locale, `/products/${p.slug}`));
   return {
     "@type": "SoftwareApplication",
@@ -188,10 +186,10 @@ function software(p: Product, locale: Locale) {
     description: t(p.summary),
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
-    image: siteUrl(p.hero.src),
+    image: siteUrl(pic(p.hero).src),
     featureList: p.points.map((pt) => t(pt)),
     publisher: { "@id": ORG_ID },
-    offers: offer(p.price.amount, t(p.price.unit), p.price.from, url),
+    offers: offer(locale, p.price.amount, t(p.price.unit), p.price.from, url),
   };
 }
 
@@ -208,9 +206,9 @@ function websitesService(locale: Locale) {
       price: WEBSITE_PRICE,
     }),
     provider: { "@id": ORG_ID },
-    areaServed: SINGAPORE,
+    areaServed: AREA_SERVED,
     url,
-    offers: offer(WEBSITE_PRICE, t("per website, per year"), true, url),
+    offers: offer(locale, WEBSITE_PRICE, t("per website, per year"), true, url),
   };
 }
 

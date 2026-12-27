@@ -154,9 +154,9 @@ export function SceneView({
   total: number;
   root: React.RefObject<HTMLElement | null>;
 }) {
-  const { t } = useT();
+  const { t, story } = useT();
   const { ref, phase, shown, replay, done } = useScene(scene, root);
-  if (!CAPTURES[scene.shots[0]]) return null;
+  if (!story(scene.shots[0], CAPTURES)) return null;
   const Device = scene.device === "phone" ? PhoneFrame : LaptopFrame;
   const time = scene.time ?? "9:02";
   const notes = [...scene.notes, ...(scene.phone?.notes ?? [])];
@@ -224,13 +224,13 @@ function Shot({
   shown: number;
   first: number;
 }) {
-  const { t } = useT();
-  const before = CAPTURES[screen.shots[0]];
-  const after = screen.shots[1] ? CAPTURES[screen.shots[1]] : undefined;
+  const { t, story } = useT();
+  const before = story(screen.shots[0], CAPTURES);
+  const after = screen.shots[1] ? story(screen.shots[1], CAPTURES) : undefined;
   if (!before) return null;
   const last = after ?? before;
   const tapBox = screen.tap ? before.marks[screen.tap.mark] : undefined;
-  const doc = screen.ai ? CAPTURES[screen.ai.doc] : undefined;
+  const doc = screen.ai ? story(screen.ai.doc, CAPTURES) : undefined;
   const sizes = device === "phone" ? "18rem" : "(min-width: 1024px) 56rem, 100vw";
   const pct = (b: Box) => ({ left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, height: `${b.h}%` });
 

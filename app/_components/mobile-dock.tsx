@@ -3,7 +3,7 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "./brand-icons";
-import { FROM_PRICE, SIGN_UP, money, whatsappTo } from "./site-data";
+import { FROM_PRICE, SIGN_UP, whatsappTo } from "./site-data";
 import { useT } from "../_i18n/client";
 
 /**
@@ -12,7 +12,7 @@ import { useT } from "../_i18n/client";
  * at the contact section, where both are on the page already.
  */
 export function MobileDock() {
-  const { t, lp } = useT();
+  const { t, lp, price } = useT();
   const [show, setShow] = React.useState(false);
 
   React.useEffect(() => {
@@ -37,7 +37,7 @@ export function MobileDock() {
   return (
     <div className="lm-dock md:hidden" data-show={show} inert={!show} data-testid="mobile-dock">
       <p className="lm-dock-price">
-        <span className="lm-num">{t("from {price}", { price: money(FROM_PRICE) })}</span>
+        <span className="lm-num">{t("from {price}", { price: price(FROM_PRICE) })}</span>
         <span>{t("a person")}</span>
       </p>
       <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary min-w-0 flex-1">

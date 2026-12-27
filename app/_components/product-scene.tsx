@@ -219,7 +219,8 @@ const DESK: Beat[] = [
 const BEAT_MS = 5600;
 
 export function ProductScene({ kind, shot, url, className }: { kind: "accounting" | "help-desk" | "business"; shot: Shot; url: string; className?: string }) {
-  const { t } = useT();
+  const { t, pic } = useT();
+  const own = pic(shot);
   const reduced = useReducedMotion();
   const beats = kind === "accounting" ? ACCOUNTING : kind === "business" ? BUSINESS : DESK;
   const [i, setI] = React.useState(0);
@@ -247,7 +248,7 @@ export function ProductScene({ kind, shot, url, className }: { kind: "accounting
             <BankRecScreen t={Infinity} />
           </div>
         ) : (
-          <Image src={shot.src} alt={t(shot.alt)} width={shot.w} height={shot.h} sizes="(min-width: 1024px) 40rem, 88vw" priority className="block h-auto w-full" />
+          <Image src={own.src} alt={own.alt} width={own.w} height={own.h} sizes="(min-width: 1024px) 40rem, 88vw" priority className="block h-auto w-full" />
         )}
       </div>
 

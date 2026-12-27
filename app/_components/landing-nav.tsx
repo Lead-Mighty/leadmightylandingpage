@@ -6,20 +6,20 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Globe, Menu, X, type LucideIcon } from "lucide-react";
 import { Logo } from "./brand";
 import { PRODUCT_ICONS } from "./module-icons";
-import { PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, money } from "./site-data";
+import { PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE } from "./site-data";
 import { LanguageSwitch } from "./language-switch";
 import { useT } from "../_i18n/client";
 
 // "Products" opens a pocket rate card: a row per product, its line and its
 // price, the same card the home page prints, then websites under a rule.
-type MenuItem = { href: string; name: string; line: string; from?: boolean; price: string; unit: string; Icon: LucideIcon };
+type MenuItem = { href: string; name: string; line: string; from?: boolean; price: number; unit: string; Icon: LucideIcon };
 
 const PRODUCT_ITEMS: MenuItem[] = PRODUCTS.map((p) => ({
   href: `/products/${p.slug}`,
   name: p.short,
   line: p.tagline,
   from: p.price.from,
-  price: money(p.price.amount),
+  price: p.price.amount,
   unit: p.price.unit,
   Icon: PRODUCT_ICONS[p.slug],
 }));
@@ -30,7 +30,7 @@ const WEBSITE_ITEM: MenuItem = {
   name: "Websites",
   line: "Built, hosted and kept running",
   from: true,
-  price: money(WEBSITE_PRICE),
+  price: WEBSITE_PRICE,
   unit: "per site, per year",
   Icon: Globe,
 };
@@ -43,7 +43,7 @@ const LINKS = [
 ];
 
 function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
-  const { t, rich, lp } = useT();
+  const { t, rich, lp, price } = useT();
   const { Icon } = item;
   return (
     <Link href={lp(item.href)} className="lm-menu-row" onClick={onPick}>
@@ -56,8 +56,8 @@ function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
       </span>
       <span className="lm-menu-price">
         {item.from
-          ? rich("{from}{price}", { from: <span className="lm-menu-from">{t("from ")}</span>, price: item.price })
-          : item.price}
+          ? rich("{from}{price}", { from: <span className="lm-menu-from">{t("from ")}</span>, price: price(item.price) })
+          : price(item.price)}
       </span>
       <span className="lm-menu-line">{t(item.line)}</span>
       <span className="lm-menu-unit">{t(item.unit)}</span>

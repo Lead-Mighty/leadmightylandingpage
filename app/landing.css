@@ -4001,7 +4001,7 @@
   }
 }
 
-/* ── Traditional Chinese (/zh-hant) ────────────────────────────────────────
+/* ── Traditional Chinese (/hk) ────────────────────────────────────────
    Latin letters and figures keep the site's faces; Chinese falls through to
    the system's Traditional Chinese face, Hong Kong forms first (no web font:
    a CJK face is megabytes). Han characters are already square and evenly
@@ -4022,4 +4022,14 @@
 }
 .lm-root:lang(zh) .lm-h3 {
   line-height: 1.35;
+  text-wrap: balance;
+}
+/* Hong Kong prices run to four figures, and the display face's tabular comma
+   is as wide as a digit. */
+.lm-root:lang(zh) .lm-total {
+  font-variant-numeric: proportional-nums;
+}
+/* A last line of one character reads as a mistake. */
+.lm-root:lang(zh) :is(p, li) {
+  text-wrap: pretty;
 }

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Each language has its own root layout (app/(en), app/zh-hant), so a URL
+  // Each language has its own root layout (app/(en), app/hk), so a URL
   // that matches neither gets app/global-not-found.tsx.
   experimental: { globalNotFound: true },
   // The same site at leadmightylandingpage.vercel.app (and on localhost) is a
@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
   // Product pages that were retired, and the old HRMS slug.
   async redirects() {
     return [
+      // The Hong Kong site's first address, for a day in December 2026.
+      { source: "/zh-hant", destination: "/hk", permanent: true },
+      { source: "/zh-hant/:path*", destination: "/hk/:path*", permanent: true },
       { source: "/products/leadmighty-hrms", destination: "/products/hrms", permanent: true },
       { source: "/products/fall-in", destination: "/", permanent: true },
       { source: "/products/menumatch", destination: "/", permanent: true },

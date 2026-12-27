@@ -88,11 +88,13 @@ export const CUSTOMERS: Customer[] = [
 
 /**
  * The flags beside "across 10+ countries", chosen by the owner 2026-12-20:
- * the markets the app is translated for, and Hong Kong. Flags are the
+ * the markets the app is translated for, and Hong Kong (second since
+ * 2026-12-27, where it is seen). Flags are the
  * MIT-licensed flag-icons set (1x1), in public/flags.
  */
 export const COUNTRIES = [
   { code: "sg", name: "Singapore" },
+  { code: "hk", name: "Hong Kong" },
   { code: "my", name: "Malaysia" },
   { code: "id", name: "Indonesia" },
   { code: "ph", name: "Philippines" },
@@ -101,7 +103,6 @@ export const COUNTRIES = [
   { code: "kh", name: "Cambodia" },
   { code: "mm", name: "Myanmar" },
   { code: "cn", name: "China" },
-  { code: "hk", name: "Hong Kong" },
   { code: "tw", name: "Taiwan" },
   { code: "jp", name: "Japan" },
 ];
@@ -433,8 +434,6 @@ export const TOTAL_UNITS = CORE.length + PICK_UNITS;
 // Ahead of the app's rate card (`ADDON_MONTHLY_CENTS.accounting`,
 // `SEAT_ADDON_CENTS.helpdesk_agent`), which still bills $35 and $9 until the
 // matching Stripe prices exist.
-// These and FROM_PRICE are also printed on the share card, a picture
-// (scripts/og-card in the HRMS repo): re-render it when one changes.
 export const ACCOUNTING_PRICE = 49; // per company, per month
 export const AGENT_PRICE = 29; // per Help Desk agent, per month
 export const BUSINESS_PRICE = 29; // per Business user (seller), per month
@@ -577,6 +576,8 @@ export const AI_FEATURES = [
 
 /** The film behind the hero's "Watch video", on the Lead Mighty channel. */
 export const HERO_VIDEO = { youtubeId: "KWhyi3bq3RY", title: "Mighty Systems For Your Business | Lead Mighty" };
+/** The same film in Cantonese, for the Chinese pages. */
+export const HERO_VIDEO_ZH = { youtubeId: "f1TnZ7d_zuE", title: "為你嘅生意，打造強大系統 | 領先" };
 
 export type Product = {
   slug: "hrms" | "accounting" | "help-desk" | "business";

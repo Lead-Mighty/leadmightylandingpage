@@ -3,7 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { Dollar } from "./dollar";
 import { HeroScene } from "./hero-scene";
-import { HERO_VIDEO, SIGN_UP, TRIAL_DAYS, TRIAL_SEATS } from "./site-data";
+import { HERO_VIDEO, HERO_VIDEO_ZH, SIGN_UP, TRIAL_DAYS, TRIAL_SEATS } from "./site-data";
 import { VideoButton } from "./video-button";
 import { useT } from "../_i18n/client";
 
@@ -47,7 +47,7 @@ export function Hero() {
             <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary max-md:flex-1 max-md:py-3.5">
               {t("Get started")} <ArrowRight className="h-4 w-4" />
             </a>
-            <VideoButton video={HERO_VIDEO} autoOpen className="max-md:flex-1 max-md:py-3.5" />
+            <VideoButton video={locale === "en" ? HERO_VIDEO : HERO_VIDEO_ZH} autoOpen className="max-md:flex-1 max-md:py-3.5" />
           </div>
           <p className="lm-hero-note mt-3 text-sm max-md:text-center md:mt-4">
             {t("{days} days free, for up to {seats} people. We set it up for you.", { days: TRIAL_DAYS, seats: TRIAL_SEATS })}

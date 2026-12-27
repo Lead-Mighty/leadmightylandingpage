@@ -10,7 +10,6 @@ import {
   WEBSITE_EXAMPLES,
   WEBSITE_INCLUDES,
   WEBSITE_PRICE,
-  money,
   whatsappTo,
   type WebsiteExample,
 } from "./site-data";
@@ -21,7 +20,7 @@ import {
  * clears the fixed nav.
  */
 export function WebsitesSection({ page = false }: { page?: boolean }) {
-  const { t } = useT();
+  const { t, price } = useT();
   const Heading = page ? "h1" : "h2";
   return (
     <section id="websites" className={page ? "lm-section pt-28 md:pt-36" : "lm-section lm-rule md:pt-14"}>
@@ -42,7 +41,7 @@ export function WebsitesSection({ page = false }: { page?: boolean }) {
               <span className="text-sm" style={{ color: "var(--muted)" }}>
                 {t("from")}
               </span>
-              <span className="lm-total text-[2.4rem] leading-none">{money(WEBSITE_PRICE)}</span>
+              <span className="lm-total text-[2.4rem] leading-none">{price(WEBSITE_PRICE)}</span>
               <span className="text-sm" style={{ color: "var(--ink-2)" }}>
                 {t("a year, all included")}
               </span>

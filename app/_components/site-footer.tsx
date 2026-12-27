@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Logo } from "./brand";
-import { CONTACT, APP_URL, LEGAL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, money, whatsappTo } from "./site-data";
+import { CONTACT, APP_URL, LEGAL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, whatsappTo } from "./site-data";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 import { LanguageSwitch } from "./language-switch";
 import { useT } from "../_i18n/client";
 
 export function SiteFooter() {
-  const { t, lp } = useT();
+  const { t, lp, price } = useT();
   const whatsapp = whatsappTo(t("Hi Lead Mighty, I'd like to know more about your software."));
   return (
     <footer className="lm-ink">
@@ -46,7 +46,7 @@ export function SiteFooter() {
                   {t(p.short)}
                 </Link>
                 <span className="lm-num ml-2 text-xs" style={{ color: "var(--muted)" }}>
-                  {p.price.from ? t("from {price}", { price: money(p.price.amount) }) : money(p.price.amount)}
+                  {p.price.from ? t("from {price}", { price: price(p.price.amount) }) : price(p.price.amount)}
                 </span>
               </li>
             ))}
@@ -55,7 +55,7 @@ export function SiteFooter() {
                 {t("Websites")}
               </Link>
               <span className="lm-num ml-2 text-xs" style={{ color: "var(--muted)" }}>
-                {t("from {price} a year", { price: money(WEBSITE_PRICE) })}
+                {t("from {price} a year", { price: price(WEBSITE_PRICE) })}
               </span>
             </li>
           </FooterCol>

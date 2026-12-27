@@ -64,6 +64,9 @@ const TONES: Record<FnKey, string> = {
   facilities: "#0b7a5c",
 };
 
+/** A shot as next/image wants it. */
+const image = ({ src, alt, w, h }: Shot) => ({ src, alt, width: w, height: h });
+
 /** The header's hero: what an employee sees when they sign in. */
 const HOME_SHOT: Shot = {
   src: "/leadmightyHR/shots/home-dashboard.png",
@@ -133,7 +136,7 @@ export function ModuleExplorer() {
  * the arrow keys) step through the functions without closing.
  */
 function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i: number | null) => void }) {
-  const { t, lp } = useT();
+  const { t, lp, pic } = useT();
   const dialog = React.useRef<HTMLDialogElement | null>(null);
   const body = React.useRef<HTMLDivElement | null>(null);
   const f = index === null ? null : FUNCTIONS[index];
@@ -253,7 +256,7 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
                 />
                 <p className="lm-caption mt-5">{t("Employee")}</p>
                 <figure className="lm-fn-app">
-                  <Image src={f.appShot.src} alt={t(f.appShot.alt)} width={f.appShot.w} height={f.appShot.h} sizes="(min-width: 640px) 28rem, 100vw" className="block h-auto w-full" />
+                  <Image {...image(pic(f.appShot))} sizes="(min-width: 640px) 28rem, 100vw" className="block h-auto w-full" />
                 </figure>
               </div>
 

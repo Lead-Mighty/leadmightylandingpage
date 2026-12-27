@@ -24,7 +24,8 @@ export function ShotPair({
   className?: string;
   tags?: [string, string];
 }) {
-  const { t } = useT();
+  const { t, pic } = useT();
+  const own = pic(app);
   return (
     <div className={cn("lm-pair", className)}>
       <div className="lm-pair-admin">
@@ -34,7 +35,7 @@ export function ShotPair({
       <figure className="lm-pair-app">
         <span className="lm-pair-tag">{t(tags[1])}</span>
         <div className="lm-pair-app-frame">
-          <Image src={app.src} alt={t(app.alt)} width={app.w} height={app.h} sizes="(min-width: 1024px) 20rem, 60vw" className="block h-auto w-full" />
+          <Image src={own.src} alt={own.alt} width={own.w} height={own.h} sizes="(min-width: 1024px) 20rem, 60vw" className="block h-auto w-full" />
         </div>
       </figure>
     </div>

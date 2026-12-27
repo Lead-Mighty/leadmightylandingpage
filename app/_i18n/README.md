@@ -1,8 +1,8 @@
-# The site in Traditional Chinese
+# The Hong Kong site, in Traditional Chinese
 
 English is at the root (`/`, `/products/hrms`, `/websites`). Traditional
-Chinese, worded for Hong Kong, is the same site under `/zh-hant`. Each locale
-has its own root layout (`app/(en)/layout.tsx`, `app/zh-hant/layout.tsx`), so
+Chinese, worded and priced for Hong Kong, is the same site under `/hk`. Each locale
+has its own root layout (`app/(en)/layout.tsx`, `app/hk/layout.tsx`), so
 `<html lang>` is right on both (`en-SG`, `zh-Hant-HK`). The page bodies are
 shared: `app/_pages/` renders a page for whichever locale its route passes in.
 
@@ -21,24 +21,27 @@ const { t, rich, lp } = useT();
 <Link href={lp("/#contact")}>…</Link>
 ```
 
-- `t(english, vars?)` looks the exact English up in `zh-hant/*.ts`. `{name}`
+- `t(english, vars?)` looks the exact English up in `hk/*.ts`. `{name}`
   placeholders are filled from `vars`; keep numbers and prices out of the key
   that way, so a price change does not orphan the translation.
 - `rich(english, parts)` is the same with React nodes in the placeholders.
 - `lp(path)` turns a site path into this locale's (`/#contact` →
-  `/zh-hant#contact`). Every internal link goes through it. External links
+  `/hk#contact`). Every internal link goes through it. External links
   (the app, WhatsApp, mailto) don't need it.
+- `pic(shot)` gives a screenshot in this locale: the app photographed in
+  Chinese, with its alt text translated. `story(key, english)` is the same for
+  a function's story. A picture with no Chinese twin shows the English one.
 - Data in `site-data.ts` stays English; the component that renders a field
   wraps it: `t(p.tagline)`, `t(shot.alt)`.
 - Server code (metadata, JSON-LD, sitemap) uses `getT(locale)` from
   `server.ts`. Components use `useT()`, so a component that shows text is a
   client component.
 - A string with no translation shows in English and the build log says
-  `[i18n] no zh-hant for: "…"`. `node scripts/check-zh.mjs` after `npm run
+  `[i18n] no hk for: "…"`. `node scripts/check-zh.mjs` after `npm run
   build` lists any English left on the built Chinese pages.
 
 Adding or changing English copy: add or change its entry in the matching
-`zh-hant/` file in the same commit.
+`hk/` file in the same commit.
 
 ## The company's name
 
@@ -48,8 +51,32 @@ decision, 2026-12-27). Products are 領先 HRMS, 領先會計, 領先客服中�
 beside it: `public/brand/lead-mighty-zh.svg` and `-white.svg`, which `Logo`
 picks on Chinese pages. They are the brand's master Chinese lockup (the HRMS
 repo's `design/logo-kit/svg/lm-zh-horizontal*.svg`) re-framed to match the
-English logo by `scripts/brand-zh/build.mjs`; change the kit, then re-run it. The Chinese share card is `public/og/leadmighty-zh.png`
-(`scripts/og-card-zh`). Web addresses and the email address stay as they are.
+English logo by `scripts/brand-zh/build.mjs`; change the kit, then re-run it. The
+share card is `public/og/mighty-systems-hk.jpg` (`scripts/og-card`, which
+draws the English one too). Web addresses and the email address stay as they are.
+
+## Prices
+
+`site-data.ts` holds one list of prices, in Singapore dollars. The Hong Kong
+pages show each at a fixed rate, rounded up to a whole dollar (`HKD_PER_SGD` in
+`core.tsx`; the owner's choice, 2026-12-27), so $5 is HK$31 and the calculator
+multiplies the HK$31. In a component: `price(FROM_PRICE)` prints one,
+`amount()` adds them up, `cash()` prints the sum. In the dictionary a price is a
+token, never a figure: `{$49}`, or `{$5x25x12}` for 25 people for a year.
+
+## Pictures of the app
+
+The Chinese pages show the app in its own zh-TW pack: `public/shots-zh/`,
+listed in `hk/pictures.json` by the English picture each replaces. They
+are taken by `node scripts/capture-zh/capture.mjs` from the HRMS running on
+localhost:3000 (its header has the details; `--only <key>` for one).
+
+- `scripts/capture-zh/data-zh.mjs` puts the sample company's data into Chinese,
+  and fills in what the app's pack still says in English. That second list,
+  `APP_GAPS`, is a list of things to fix in the HRMS repo: until they are, the
+  real app shows those labels in English.
+- When an English screenshot is retaken, retake its Chinese twin.
+- The pack is worded for Taiwan (薪資單, 休假) where this site says 糧單, 假期.
 
 ## Style
 
@@ -59,8 +86,8 @@ English logo by `scripts/brand-zh/build.mjs`; change the kit, then re-run it. Th
   headings, product taglines or buttons (the English has none either).
 - A half-width space between Chinese and Latin words or numbers:
   `Lead Mighty 會計`, `每人每月 $5`, `30 天`.
-- Prices stay as the English prints them (`$5`, `$1,500`): Singapore dollars,
-  said once in the footer. "per person, per month" → 每人每月.
+- Prices are in Hong Kong dollars: `HK$31`. "per person, per month" → 每人每月.
+  See "Prices" below.
 - Keep in English: HRMS (as a name), CPF, IR8A, IRAS, GST, SST,
   PDPA, Xero, WhatsApp, Instagram, TikTok, QR, AI, CSV, Excel, SIP, SLA, P&L,
   customer and person names, SOC 2, ISO 27001.

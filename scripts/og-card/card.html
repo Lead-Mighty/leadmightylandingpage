@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- The share card: render.mjs fills it in, once per language. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Schibsted+Grotesk:wght@700&family=Noto+Sans+HK:wght@500;700;900&display=block" rel="stylesheet">
+<style>
+  :root { --blue: #1e56e8; --bar: #2f68f6; --ink: #0e1a3a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--blue); color: #fff; font-family: Inter, "Noto Sans HK", sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* The logo's three rising bars, drawn as big as the card: what the devices stand in front of. */
+  .bars { position: absolute; right: -148px; bottom: 0; height: 612px; width: auto; }
+  .bars path { fill: var(--bar); }
+
+  .words { position: absolute; left: 64px; top: 58px; bottom: 58px; width: 470px; display: flex; flex-direction: column; justify-content: space-between; }
+  .logo { height: 46px; width: auto; align-self: flex-start; }
+  h1 { font-family: "Schibsted Grotesk", "Noto Sans HK", sans-serif; font-weight: 700; font-size: 69px; line-height: 1.02; letter-spacing: -0.035em; white-space: nowrap; }
+  :lang(zh) h1 { font-weight: 900; font-size: 74px; line-height: 1.22; letter-spacing: 0; }
+  .parts { font-size: 24px; font-weight: 600; }
+  :lang(zh) .parts { font-size: 27px; font-weight: 700; }
+
+  .laptop { position: absolute; left: 616px; top: 92px; width: 760px; }
+  .laptop .lid { padding: 13px 13px 15px; border-radius: 20px 20px 0 0; background: var(--ink); box-shadow: 0 40px 70px -30px rgb(6 14 44 / 0.75); }
+  .laptop img { display: block; width: 100%; border-radius: 8px; }
+  .laptop .deck { height: 20px; margin: 0 -44px; border-radius: 3px 3px 16px 16px; background: linear-gradient(#dfe6f5, #a9b6d6); }
+
+  .phone { position: absolute; left: 566px; top: 200px; width: 214px; padding: 8px; border-radius: 36px; background: var(--ink); box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.16), 0 36px 60px -18px rgb(6 14 44 / 0.8); }
+  .phone .glass { position: relative; height: 446px; border-radius: 28px; overflow: hidden; background: #f8faff; }
+  .phone .status { display: flex; justify-content: space-between; align-items: center; height: 30px; padding: 4px 18px 0; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .phone .status i { width: 56px; height: 16px; border-radius: 9px; background: var(--ink); }
+  .phone .status b { width: 17px; height: 8px; border-radius: 2.5px; background: var(--ink); }
+  .phone img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+  <svg class="bars" viewBox="32 77 192 147.2" aria-hidden="true"><g transform="translate(0 19.2)">
+    <path d="M36 204.8 A4 4 0 0 1 32 200.8 L32 98.7 A4 4 0 0 1 38 95.24 L86 122.95 A4 4 0 0 1 88 126.42 L88 200.8 A4 4 0 0 1 84 204.8 Z"/>
+    <path d="M104 204.8 A4 4 0 0 1 100 200.8 L100 137.96 A4 4 0 0 1 106 134.5 L126.01 146.05 A3 3 0 0 0 129.63 145.57 L149.17 126.03 A4 4 0 0 1 156 128.86 L156 200.8 A4 4 0 0 1 152 204.8 Z"/>
+    <path d="M172 204.8 A4 4 0 0 1 168 200.8 L168 108.86 A4 4 0 0 1 169.17 106.03 L217.17 58.03 A4 4 0 0 1 224 60.86 L224 200.8 A4 4 0 0 1 220 204.8 Z"/>
+  </g></svg>
+  <div class="laptop"><div class="lid"><img id="screen" alt=""></div><div class="deck"></div></div>
+  <div class="phone"><div class="glass"><div class="status"><span>9:02</span><i></i><b></b></div><img id="phone" alt=""></div></div>
+  <div class="words">
+    <img class="logo" id="logo" alt="">
+    <h1 id="line"></h1>
+    <p class="parts" id="parts"></p>
+  </div>
+</body>
+</html>

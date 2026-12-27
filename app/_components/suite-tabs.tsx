@@ -18,7 +18,7 @@ const TABS = [PRODUCT_BY_SLUG.accounting, PRODUCT_BY_SLUG["help-desk"], PRODUCT_
  * page; the ones not chosen are hidden.
  */
 export function SuiteTabs() {
-  const { t, lp } = useT();
+  const { t, lp, price } = useT();
   const [active, setActive] = React.useState(0);
   const tabs = React.useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -65,7 +65,7 @@ export function SuiteTabs() {
             >
               <span className="lm-suite-tab-name">{t(p.short)}</span>
               <span className="text-sm max-md:hidden" style={{ color: "var(--muted)" }}>
-                {t("{price} {unit}", { price: money(p.price.amount), unit: t(p.price.unit) })}
+                {t("{price} {unit}", { price: price(p.price.amount), unit: t(p.price.unit) })}
               </span>
             </button>
           ))}
@@ -94,7 +94,7 @@ export function SuiteTabs() {
                 )}
                 <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
                   <span className="lm-total text-4xl" style={{ color: p.accent }}>
-                    {money(p.price.amount)}
+                    {price(p.price.amount)}
                   </span>
                   <span className="text-sm" style={{ color: "var(--ink-2)" }}>
                     {t("{unit}. {note}", { unit: t(p.price.unit), note: p.tab?.note ? t(p.tab.note) : "" })}

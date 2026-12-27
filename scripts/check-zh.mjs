@@ -3,7 +3,7 @@
 //
 //   npm run build && node scripts/check-zh.mjs
 //
-// Reads every prerendered page under /zh-hant in .next/server/app, takes its
+// Reads every prerendered page under /hk in .next/server/app, takes its
 // visible text and the attributes people hear or see (alt, title, aria-label,
 // placeholder), and prints any run of Latin words that is not a name the site
 // keeps in English (KEEP). A string with no translation shows its English on
@@ -37,11 +37,11 @@ function pages(dir) {
   return out;
 }
 
-const files = [path.join(APP, "zh-hant.html"), ...(fs.existsSync(path.join(APP, "zh-hant")) ? pages(path.join(APP, "zh-hant")) : [])].filter(
+const files = [path.join(APP, "hk.html"), ...(fs.existsSync(path.join(APP, "hk")) ? pages(path.join(APP, "hk")) : [])].filter(
   (f) => fs.existsSync(f),
 );
 if (!files.length) {
-  console.error("No built /zh-hant pages in .next/server/app. Run `npm run build` first.");
+  console.error("No built /hk pages in .next/server/app. Run `npm run build` first.");
   process.exit(2);
 }
 

@@ -7,7 +7,7 @@ import { HOME_SEO, SITE_ORIGIN } from "../_components/site-data";
 import { siteMetadataDefaults } from "../_components/seo";
 import { HTML_LANG, type Locale } from "../_i18n/core";
 import { LocaleProvider } from "../_i18n/client";
-import { dictionaryFor, getT } from "../_i18n/server";
+import { dictionaryFor, getT, picturesFor } from "../_i18n/server";
 
 // Display — a firm newsroom grotesk, so headlines read as a statement rather
 // than another rounded SaaS sans.
@@ -52,7 +52,7 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
   return (
     <html lang={HTML_LANG[locale]}>
       <body className={`${fontDisplay.variable} ${fontBody.variable}`}>
-        <LocaleProvider locale={locale} dict={dictionaryFor(locale)}>
+        <LocaleProvider locale={locale} dict={dictionaryFor(locale)} pictures={picturesFor(locale)}>
           <div className="lm-root">{children}</div>
         </LocaleProvider>
         <Toaster position="top-center" containerAriaLabel={t("Notifications")} />

@@ -5,7 +5,7 @@ import { LOCALES, localePath } from "./_i18n/core";
 
 /**
  * Every page of the site, in each language: English at the root, Traditional
- * Chinese under /zh-hant, each entry naming the other as its alternate. The
+ * Chinese under /hk, each entry naming the other as its alternate. The
  * HRMS serves a copy of the English pages at hr.leadmighty.com that names this
  * host as canonical, and lists its own pages (/guides, /support, /legal) in
  * its own sitemap.

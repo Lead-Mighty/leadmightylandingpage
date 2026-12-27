@@ -122,14 +122,16 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
 
 export function useQuote() {
   const q = React.useContext(QuoteContext);
+  const { amount } = useT();
   if (!q) throw new Error("useQuote must be used inside <QuoteProvider>");
   const plan = PACKAGE_BY_KEY[q.pkg];
   const all = plan.picks === null;
   const pickedModules = PICKABLE.filter((m) => all || q.picks[q.pkg].includes(m.key));
   const open = all ? 0 : Math.max(0, (plan.picks ?? 0) - picksUsed(q.picks[q.pkg]));
-  const perPerson = packagePerPerson(q.pkg);
+  // In the page's own money from here on: print these with `cash`.
+  const perPerson = amount(packagePerPerson(q.pkg));
   const seats = perPerson * q.people;
-  const total = seats + (q.accounting ? ACCOUNTING_PRICE : 0) + q.agents * AGENT_PRICE + q.sellers * BUSINESS_PRICE;
+  const total = seats + (q.accounting ? amount(ACCOUNTING_PRICE) : 0) + q.agents * amount(AGENT_PRICE) + q.sellers * amount(BUSINESS_PRICE);
   return { ...q, plan, all, pickedModules, open, perPerson, seats, total };
 }
 

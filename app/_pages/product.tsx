@@ -9,7 +9,7 @@ import { HeroScene } from "../_components/hero-scene";
 import { ProductScene } from "../_components/product-scene";
 import { Screen } from "../_components/screen";
 import { ShotPair } from "../_components/shot-pair";
-import { PRODUCTS, PRODUCT_BY_SLUG, TRIAL_DAYS, money, type ModuleKey, type Product } from "../_components/site-data";
+import { PRODUCTS, PRODUCT_BY_SLUG, TRIAL_DAYS, type ModuleKey, type Product } from "../_components/site-data";
 import { JsonLd, marketingMetadata, productJsonLd } from "../_components/seo";
 import type { Locale, T } from "../_i18n/core";
 import { getT } from "../_i18n/server";
@@ -31,7 +31,6 @@ export function productMetadata(locale: Locale, slug: string): Metadata {
     shareTitle: t("{name}: {tagline}", { name: t(p.name), tagline: t(p.tagline).replace(/[.。]$/, "") }),
     description: t(p.seo.description),
     path: `/products/${p.slug}`,
-    image: p.hero,
     locale,
   });
 }
@@ -39,7 +38,7 @@ export function productMetadata(locale: Locale, slug: string): Metadata {
 export function ProductPage({ locale, slug }: { locale: Locale; slug: string }) {
   const p = find(slug);
   if (!p) notFound();
-  const { t, lp } = getT(locale);
+  const { t, lp, price } = getT(locale);
   const path = p.slug === "help-desk" ? "desk" : p.slug === "hrms" ? "dashboard" : p.slug;
 
   return (
@@ -66,7 +65,7 @@ export function ProductPage({ locale, slug }: { locale: Locale; slug: string }) 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <p className="flex items-baseline gap-1.5">
                   <span className="lm-total text-[2.6rem] leading-none" style={{ color: p.accent }}>
-                    {money(p.price.amount)}
+                    {price(p.price.amount)}
                   </span>
                   <span className="text-sm" style={{ color: "var(--ink-2)" }}>
                     {t(p.price.unit)}

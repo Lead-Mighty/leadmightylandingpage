@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "./brand-icons";
 import { SiteShowcase } from "./websites-section";
-import { WEBSITE_EXAMPLES, WEBSITE_PRICE, money, whatsappTo } from "./site-data";
+import { WEBSITE_EXAMPLES, WEBSITE_PRICE, whatsappTo } from "./site-data";
 import { useT } from "../_i18n/client";
 
 const SITES = WEBSITE_EXAMPLES.filter((s) => s.onHome);
@@ -16,7 +16,7 @@ const SITES = WEBSITE_EXAMPLES.filter((s) => s.onHome);
  * no seam; it stops under the pointer, and stays put under reduced motion.
  */
 export function CustomWebsites() {
-  const { t, lp } = useT();
+  const { t, lp, price } = useT();
   // The same message as CONTACT.whatsappWebsite, typed in the page's language.
   const whatsapp = whatsappTo(t("Hi Lead Mighty, I'd like a website for my business."));
   return (
@@ -28,7 +28,7 @@ export function CustomWebsites() {
             <p className="lm-lead mt-4 max-w-2xl">
               {t(
                 "Custom website building, maintenance, hosting and domain set-up. We build your site, keep it online and make your changes, from {price} a year.",
-                { price: money(WEBSITE_PRICE) },
+                { price: price(WEBSITE_PRICE) },
               )}
             </p>
           </div>

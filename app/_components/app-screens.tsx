@@ -27,7 +27,11 @@ const FACE_TONES = [
   ["#e0eef5", "#1d5f7a"],
 ];
 
-/** People whose photo the site's screenshots already show, under the same names. */
+/**
+ * People whose photo the site's screenshots already show, under the same names;
+ * and Wei Lin Tan, the employee of the hero's payslip and leave (a stock
+ * portrait: public/people/CREDITS.md).
+ */
 const PHOTOS: Record<string, string> = {
   "Adrian Koh": "/faces/adrian-koh.webp",
   "David Lee": "/faces/david-lee.webp",
@@ -36,6 +40,7 @@ const PHOTOS: Record<string, string> = {
   "Nurul Huda": "/faces/nurul-huda.webp",
   "Rachel Chua": "/faces/rachel-chua.webp",
   "Serena Wong": "/faces/serena-wong.webp",
+  "Wei Lin Tan": "/faces/wei-lin-tan.webp",
 };
 
 /** A person's photo, or their initials in a tinted circle as the app shows them without one. */
