@@ -802,6 +802,7 @@
     border-bottom-color: var(--line);
   }
   .lm-nav-link {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
@@ -811,6 +812,11 @@
     font-weight: 500;
     color: var(--ink-2);
     transition: color 120ms, background-color 120ms;
+  }
+  @media (min-width: 1024px) and (max-width: 1120px) {
+    .lm-nav-link {
+      padding-inline: 0.55rem;
+    }
   }
   .lm-nav-link:hover,
   .lm-nav-link[aria-expanded="true"] {

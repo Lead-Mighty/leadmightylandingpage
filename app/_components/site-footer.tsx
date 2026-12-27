@@ -6,10 +6,14 @@ import { Logo } from "./brand";
 import { CONTACT, APP_URL, LEGAL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, whatsappTo } from "./site-data";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 import { LanguageSwitch } from "./language-switch";
+import { BLOG, RESOURCES_HUB, RESOURCE_LIST, SOLUTION_LIST } from "./site-pages";
 import { useT } from "../_i18n/client";
+import { cn } from "@/lib/utils";
 
 export function SiteFooter() {
-  const { t, lp, price } = useT();
+  const { t, lp, price, locale } = useT();
+  // The pages on Singapore's rules exist in English only.
+  const english = locale === "en";
   const whatsapp = whatsappTo(t("Hi Lead Mighty, I'd like to know more about your software."));
   return (
     <footer className="lm-ink">
@@ -31,7 +35,14 @@ export function SiteFooter() {
         </div>
 
         {/* Two columns of links on a phone; the long contact column takes a full row. */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:gap-12 md:pt-14">
+        <div
+          className={cn(
+            "grid grid-cols-2 gap-x-6 gap-y-10 pt-10 md:pt-14",
+            english
+              ? "md:grid-cols-3 md:gap-x-10 md:gap-y-12 lg:grid-cols-[1.1fr_1.25fr_1.3fr_1.3fr_0.75fr_1.3fr] lg:gap-x-8"
+              : "md:grid-cols-[1.3fr_1fr_1fr_1fr] md:gap-12",
+          )}
+        >
           <div className="col-span-2 md:col-span-1">
             <Logo white className="h-6" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
@@ -60,10 +71,28 @@ export function SiteFooter() {
             </li>
           </FooterCol>
 
+          {english && (
+            <FooterCol title="HR functions">
+              {SOLUTION_LIST.map((p) => (
+                <li key={p.path}><Link href={p.path} className="hover:text-white">{p.name}</Link></li>
+              ))}
+            </FooterCol>
+          )}
+
+          {english && (
+            <FooterCol title={RESOURCES_HUB.name}>
+              {RESOURCE_LIST.map((p) => (
+                <li key={p.path}><Link href={p.path} className="hover:text-white">{p.name}</Link></li>
+              ))}
+              <li><Link href={RESOURCES_HUB.path} className="hover:text-white">See all</Link></li>
+            </FooterCol>
+          )}
+
           <FooterCol title={t("Company")}>
             <li><Link href={lp("/#pricing")} className="hover:text-white">{t("Pricing")}</Link></li>
             <li><Link href={lp("/#faq")} className="hover:text-white">{t("FAQ")}</Link></li>
             <li><Link href={lp("/#contact")} className="hover:text-white">{t("Contact")}</Link></li>
+            {english && <li><Link href={BLOG.path} className="hover:text-white">{BLOG.name}</Link></li>}
             <li><LanguageSwitch className="hover:text-white" showIcon={false} /></li>
           </FooterCol>
 

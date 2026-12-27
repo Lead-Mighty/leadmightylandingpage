@@ -5,8 +5,17 @@ The public marketing site for **LeadMighty** — a standalone Next.js (App Route
 - `/` — the home page (products, pricing, websites, contact)
 - `/products/[slug]` — one page per product (HRMS, Accounting, Help Desk, Business)
 - `/websites` — the website-building service
+- `/payroll-software`, `/attendance-system`, `/leave-management-system`,
+  `/expense-claims-software` — one page per HRMS function people search for
+- `/resources` — free tools: CPF calculator, annual leave calculator, payslip
+  template, IR8A guide
+- `/blog` and `/blog/[slug]` — questions about pay and leave in Singapore
 
-Every page is also in Traditional Chinese for Hong Kong, with HK$ prices, under
+The last three groups are English only, because they are about Singapore's
+rules. `app/_components/site-pages.ts` lists every page with its title and
+description; the sitemap, the structured data and the footer read from it.
+
+Every other page is also in Traditional Chinese for Hong Kong, with HK$ prices, under
 `/hk` (`/hk/products/hrms`, …), where the company is 領先 and the
 logo is the 領先 lockup. Each language has its own root layout
 (`app/(en)/layout.tsx`, `app/hk/layout.tsx`); the page bodies are shared in
@@ -29,6 +38,24 @@ npm run dev
 ```
 
 Open http://localhost:3000.
+
+## Blog and free tools
+
+To add a post, write its body in `app/_blog/`, list it in `bodies.tsx`, and
+describe it in `posts.ts`. The index, the sitemap and the structured data
+follow. Read every rule and figure from the official page and list that page in
+`sources`. Don't invent customers, staff or stories.
+
+The sums live in `app/_lib/` (CPF, leave, overtime, notice). When a rate or a
+public holiday changes, change it there, then run:
+
+```bash
+node --experimental-strip-types scripts/check-calculators.mjs   # against exact sums, MOM's examples and the figures the blog prints
+node scripts/build-payslip-template.mjs                         # rebuilds the Excel payslip in public/downloads
+```
+
+Both use the HRMS repo beside this one: the first to compare the two CPF
+calculations, the second for its `exceljs`.
 
 ## Contact form
 

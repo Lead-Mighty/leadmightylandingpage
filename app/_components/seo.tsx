@@ -10,6 +10,8 @@ import {
 } from "./site-data";
 import { CURRENCY, HREFLANG, HTML_LANG, LOCALES, OG_LOCALE, localePath, type Locale } from "../_i18n/core";
 import { getT } from "../_i18n/server";
+import { BLOG, RESOURCES_HUB, type SitePage } from "./site-pages";
+import type { Post } from "../_blog/posts";
 
 /*
  * What search engines and link previews read: the head of each marketing page
@@ -22,7 +24,8 @@ import { getT } from "../_i18n/server";
  * Each page exists in English and, for Hong Kong, in Traditional Chinese
  * with Hong Kong dollar prices (/hk). Each copy is its own canonical and names the other as its alternate (hreflang),
  * so search engines show the one in the searcher's language instead of
- * treating them as duplicates. English is the x-default.
+ * treating them as duplicates. English is the x-default. The pages in
+ * site-pages.ts are English only and name no alternate.
  */
 
 /** An absolute URL on the canonical marketing host. */
@@ -80,12 +83,15 @@ export function marketingMetadata({
   description,
   path,
   locale,
+  englishOnly = false,
 }: {
   title: string;
   shareTitle?: string;
   description: string;
   path: string;
   locale: Locale;
+  /** The page has no copy in another language, so it names no alternate. */
+  englishOnly?: boolean;
 }): Metadata {
   const url = siteUrl(localePath(locale, path));
   const images = [shareImage(locale)];
@@ -93,12 +99,12 @@ export function marketingMetadata({
     // Absolute: the title already ends with the brand.
     title: { absolute: title },
     description,
-    alternates: { canonical: url, languages: languageAlternates(path) },
+    alternates: { canonical: url, ...(englishOnly ? {} : { languages: languageAlternates(path) }) },
     openGraph: {
       type: "website",
       siteName: getT(locale).t(SITE_NAME),
       locale: OG_LOCALE[locale],
-      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      alternateLocale: englishOnly ? undefined : LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       url,
       title: shareTitle,
       description,
@@ -261,6 +267,176 @@ export function productJsonLd(p: Product, locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@graph": [organization(), software(p, locale), breadcrumb(p, locale)],
+  };
+}
+
+/* ── The English-only pages (site-pages.ts) ──────────────────────────── */
+
+export function sitePageMetadata(page: SitePage): Metadata {
+  return marketingMetadata({ ...page.seo, path: page.path, locale: "en", englishOnly: true });
+}
+
+export type Faq = { q: string; a: string };
+
+function crumbs(trail: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...trail].map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: siteUrl(c.path),
+    })),
+  };
+}
+
+function faqsOf(path: string, faqs: Faq[]) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${siteUrl(path)}#faq`,
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+/** One HRMS function sold on its own page: the same software, named by what it does. */
+export function solutionJsonLd(page: SitePage, faqs: Faq[], features: string[]) {
+  const hrms = PRODUCTS.find((p) => p.slug === "hrms")!;
+  const url = siteUrl(page.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization(),
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${url}#software`,
+        name: `Lead Mighty ${page.name}`,
+        url,
+        description: page.seo.description,
+        applicationCategory: "BusinessApplication",
+        applicationSubCategory: page.name,
+        operatingSystem: "Web",
+        featureList: features,
+        areaServed: AREA_SERVED[0],
+        isPartOf: { "@id": `${siteUrl("/products/hrms")}#software` },
+        publisher: { "@id": ORG_ID },
+        offers: offer("en", hrms.price.amount, hrms.price.unit, true, url),
+      },
+      crumbs([{ name: hrms.short, path: "/products/hrms" }, page]),
+      faqsOf(page.path, faqs),
+    ],
+  };
+}
+
+const HUB_CRUMB = { name: RESOURCES_HUB.name, path: RESOURCES_HUB.path };
+
+/** A free tool that runs on the page. */
+export function toolJsonLd(page: SitePage, faqs: Faq[]) {
+  const url = siteUrl(page.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization(),
+      {
+        "@type": "WebApplication",
+        "@id": `${url}#tool`,
+        name: page.name,
+        url,
+        description: page.seo.description,
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Web",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: 0, priceCurrency: "SGD" },
+        publisher: { "@id": ORG_ID },
+      },
+      crumbs([HUB_CRUMB, page]),
+      faqsOf(page.path, faqs),
+    ],
+  };
+}
+
+/** A written guide. `published` and `updated` are "YYYY-MM-DD". */
+export function guideJsonLd(page: SitePage, faqs: Faq[], published: string, updated: string) {
+  const url = siteUrl(page.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization(),
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: page.seo.shareTitle,
+        description: page.seo.description,
+        mainEntityOfPage: url,
+        image: SHARE_IMAGE.url,
+        datePublished: published,
+        dateModified: updated,
+        author: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
+      },
+      crumbs([HUB_CRUMB, page]),
+      faqsOf(page.path, faqs),
+    ],
+  };
+}
+
+export function hubJsonLd(pages: SitePage[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization(),
+      {
+        "@type": "CollectionPage",
+        "@id": siteUrl(RESOURCES_HUB.path),
+        name: RESOURCES_HUB.seo.shareTitle,
+        description: RESOURCES_HUB.seo.description,
+        hasPart: pages.map((p) => ({ "@type": "WebPage", name: p.name, url: siteUrl(p.path) })),
+      },
+      crumbs([HUB_CRUMB]),
+    ],
+  };
+}
+
+/** `updated` moves with the text, so Google can trust it. */
+export function postJsonLd(post: Post) {
+  const url = siteUrl(post.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization(),
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#post`,
+        headline: post.title,
+        description: post.seo.description,
+        mainEntityOfPage: url,
+        image: SHARE_IMAGE.url,
+        datePublished: post.published,
+        dateModified: post.updated,
+        inLanguage: "en-SG",
+        author: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
+        citation: post.sources.map((s) => s.href),
+      },
+      crumbs([BLOG, { name: post.title, path: post.path }]),
+    ],
+  };
+}
+
+export function blogJsonLd(posts: Post[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization(),
+      {
+        "@type": "Blog",
+        "@id": siteUrl(BLOG.path),
+        name: "Lead Mighty blog",
+        description: BLOG.seo.description,
+        publisher: { "@id": ORG_ID },
+        blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: siteUrl(p.path), datePublished: p.published })),
+      },
+      crumbs([BLOG]),
+    ],
   };
 }
 

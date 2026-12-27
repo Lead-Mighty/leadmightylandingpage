@@ -616,7 +616,7 @@ export const PRODUCTS: Product[] = [
     short: "HRMS",
     tagline: "HR that does the busywork for you",
     summary:
-      "The whole employee record: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals, plus room booking. Choose a package for each group of people and pick the functions it carries.",
+      "HR and payroll software for Singapore companies: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals, plus room booking. Choose a package for each group of people and pick the functions it carries.",
     seo: {
       title: "HR & Payroll Software in Singapore, CPF & IR8A | Lead Mighty",
       description: `Singapore HRMS with CPF payroll and IR8A, leave, expense claims, attendance, timesheets and appraisals, plus an AI assistant. From ${money(FROM_PRICE)} a person a month.`,
@@ -661,7 +661,7 @@ export const PRODUCTS: Product[] = [
     short: "Accounting",
     tagline: "Books that write themselves",
     summary:
-      "A double-entry general ledger with GST, bills, bank reconciliation and the reports your accountant asks for. Inside the HRMS, every pay run and approved claim posts itself. On its own, it's a complete ledger for a small company.",
+      "Accounting software for small businesses in Singapore: a double-entry ledger with GST, bills, bank reconciliation and the reports your accountant asks for. Inside the HRMS, every pay run and approved claim posts itself. It also works on its own.",
     seo: {
       title: "Accounting Software for Singapore SMEs, GST F5 | Lead Mighty",
       description: `Double-entry accounting for small companies in Singapore: GST F5 returns, invoices, bills, bank reconciliation and Xero integration. ${money(ACCOUNTING_PRICE)} per company a month.`,

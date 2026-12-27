@@ -7,6 +7,7 @@ import { ArrowRight, ChevronDown, Globe, Menu, X, type LucideIcon } from "lucide
 import { Logo } from "./brand";
 import { PRODUCT_ICONS } from "./module-icons";
 import { PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE } from "./site-data";
+import { BLOG, RESOURCES_HUB } from "./site-pages";
 import { LanguageSwitch } from "./language-switch";
 import { useT } from "../_i18n/client";
 
@@ -35,12 +36,14 @@ const WEBSITE_ITEM: MenuItem = {
   Icon: Globe,
 };
 
-const LINKS = [
+const LINKS: { name: string; href: string; wide?: boolean }[] = [
   { name: "Pricing", href: "/#pricing" },
   { name: "Websites", href: "/#websites" },
   { name: "FAQ", href: "/#faq" },
   { name: "Contact", href: "/#contact" },
 ];
+/** English only: the tools and the blog are about Singapore's rules. `wide`: the bar has no room for them under 75rem; the footer has them too. */
+const ENGLISH_LINKS = [...LINKS.slice(0, 2), ...[RESOURCES_HUB, BLOG].map((p) => ({ name: p.name, href: p.path, wide: true })), ...LINKS.slice(2)];
 
 function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
   const { t, rich, lp, price } = useT();
@@ -66,7 +69,8 @@ function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
 }
 
 export function LandingNav() {
-  const { t, lp } = useT();
+  const { t, lp, locale } = useT();
+  const links = locale === "en" ? ENGLISH_LINKS : LINKS;
   const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
   const [menu, setMenu] = React.useState(false);
@@ -157,8 +161,8 @@ export function LandingNav() {
                 </div>
               </div>
             </li>
-            {LINKS.map((l) => (
-              <li key={l.name}>
+            {links.map((l) => (
+              <li key={l.name} className={l.wide ? "hidden min-[75rem]:block" : undefined}>
                 <Link href={lp(l.href)} className="lm-nav-link">
                   {t(l.name)}
                 </Link>
@@ -210,7 +214,7 @@ export function LandingNav() {
               </li>
             </ul>
             <ul className="mt-3 border-t pt-1" style={{ borderColor: "var(--line)" }}>
-              {LINKS.map((l) => (
+              {links.map((l) => (
                 <li key={l.name}>
                   <Link
                     href={lp(l.href)}

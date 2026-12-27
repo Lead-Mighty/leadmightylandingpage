@@ -7,10 +7,12 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AiStrip } from "./ai-strip";
 import { SceneView } from "./function-story";
 import { STORIES } from "./function-stories";
+import type { Locale } from "../_i18n/core";
 import { useT } from "../_i18n/client";
 import { CORE_ICONS, MODULE_ICONS } from "./module-icons";
 import { Screen } from "./screen";
 import { CORE, MODULES, PRODUCT_BY_SLUG, SIGN_UP, type ModuleKey, type Shot } from "./site-data";
+import { TONES, solutionPath } from "./site-pages";
 
 type FnKey = ModuleKey | "people";
 
@@ -46,24 +48,6 @@ const FUNCTIONS: HrFunction[] = [
 
 const ICONS = { ...MODULE_ICONS, people: CORE_ICONS.employees };
 
-/**
- * Each function's colour: its tile is a wash of it, its icon the colour
- * itself. Spread so no two neighbours, across or down the five-wide grid,
- * share one.
- */
-const TONES: Record<FnKey, string> = {
-  people: "#0e7490",
-  leave: "#6d4aff",
-  claims: "#b4570e",
-  payment_requests: "#0b7a5c",
-  attendance: "#1e56e8",
-  payroll: "#b8235a",
-  timesheets: "#1e56e8",
-  projects: "#6d4aff",
-  performance: "#b4570e",
-  facilities: "#0b7a5c",
-};
-
 /** A shot as next/image wants it. */
 const image = ({ src, alt, w, h }: Shot) => ({ src, alt, width: w, height: h });
 
@@ -76,6 +60,9 @@ const HOME_SHOT: Shot = {
 };
 
 const tone = (key: FnKey) => ({ "--tone": TONES[key] }) as React.CSSProperties;
+
+/** Where "More on Payroll" goes: the function's own page in English, its part of the HRMS page otherwise. */
+const morePath = (key: FnKey, locale: Locale) => (locale === "en" && solutionPath(key)) || `/products/hrms#${key}`;
 
 /**
  * The HRMS as a grid of its functions, each a coloured tile. A tile opens the
@@ -136,7 +123,7 @@ export function ModuleExplorer() {
  * the arrow keys) step through the functions without closing.
  */
 function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i: number | null) => void }) {
-  const { t, lp, pic } = useT();
+  const { t, lp, pic, locale } = useT();
   const dialog = React.useRef<HTMLDialogElement | null>(null);
   const body = React.useRef<HTMLDivElement | null>(null);
   const f = index === null ? null : FUNCTIONS[index];
@@ -228,7 +215,7 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
                     <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
                       {t("Get started")} <ArrowRight className="h-4 w-4" />
                     </a>
-                    <Link href={lp(`/products/hrms#${f.key}`)} className="lm-link text-sm">
+                    <Link href={lp(morePath(f.key, locale))} className="lm-link text-sm">
                       {t("More on {name}", { name: t(f.name) })} <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -277,7 +264,7 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
                   <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
                     {t("Get started")} <ArrowRight className="h-4 w-4" />
                   </a>
-                  <Link href={lp(`/products/hrms#${f.key}`)} className="lm-link text-sm">
+                  <Link href={lp(morePath(f.key, locale))} className="lm-link text-sm">
                     {t("More on {name}", { name: t(f.name) })} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>

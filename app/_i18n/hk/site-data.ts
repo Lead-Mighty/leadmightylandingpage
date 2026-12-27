@@ -283,8 +283,8 @@ export const SITE_DATA: Dictionary = {
   "Lead Mighty HRMS": "領先 HRMS",
   "HRMS": "HRMS",
   "HR that does the busywork for you": "繁瑣的人事工作，交給系統代勞",
-  "The whole employee record: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals, plus room booking. Choose a package for each group of people and pick the functions it carries.":
-    "完整的員工記錄：假期、報銷、CPF 薪酬、考勤、工時表、項目及考核，還有房間預約。為每組員工選擇一個方案，再挑選方案包含的功能。",
+  "HR and payroll software for Singapore companies: leave, claims, CPF payroll, attendance, timesheets, projects and appraisals, plus room booking. Choose a package for each group of people and pick the functions it carries.":
+    "人事及薪酬管理軟件：假期、報銷、CPF 薪酬、考勤、工時表、項目及考核，還有房間預約。為每組員工選擇一個方案，再挑選方案包含的功能。",
   "HR & Payroll Software in Singapore, CPF & IR8A | Lead Mighty": "香港人事管理系統 HRMS：假期、報銷、考勤 | 領先",
   "Singapore HRMS with CPF payroll and IR8A, leave, expense claims, attendance, timesheets and appraisals, plus an AI assistant. From $5 a person a month.":
     "人事管理系統，涵蓋假期、報銷、考勤、工時表、考核及薪酬（支援新加坡 CPF 及 IR8A），另附 AI 助理。每人每月 {$5} 起。",
@@ -317,8 +317,8 @@ export const SITE_DATA: Dictionary = {
   "Lead Mighty Accounting": "領先會計",
   "Accounting": "會計",
   "Books that write themselves": "自動入賬的賬簿",
-  "A double-entry general ledger with GST, bills, bank reconciliation and the reports your accountant asks for. Inside the HRMS, every pay run and approved claim posts itself. On its own, it's a complete ledger for a small company.":
-    "複式記賬的總分類賬，包括 GST、賬單、銀行對賬及會計師要求的各類報表。配合 HRMS 使用時，每次薪酬計算及已批核的報銷都會自動入賬。單獨使用時，它就是一套適合小型公司的完整分類賬。",
+  "Accounting software for small businesses in Singapore: a double-entry ledger with GST, bills, bank reconciliation and the reports your accountant asks for. Inside the HRMS, every pay run and approved claim posts itself. It also works on its own.":
+    "適合中小企的會計軟件：複式記賬的分類賬，包括 GST、賬單、銀行對賬及會計師要求的各類報表。配合 HRMS 使用時，每次薪酬計算及已批核的報銷都會自動入賬，亦可單獨使用。",
   "Accounting Software for Singapore SMEs, GST F5 | Lead Mighty": "香港中小企會計軟件：發票、賬單、銀行對賬 | 領先",
   "Double-entry accounting for small companies in Singapore: GST F5 returns, invoices, bills, bank reconciliation and Xero integration. $49 per company a month.":
     "為小型公司而設的複式記賬會計軟件：發票、賬單、銀行對賬、Xero 整合及新加坡 GST F5 申報。每間公司每月 {$49}。",

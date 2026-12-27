@@ -11,6 +11,7 @@ import { Screen } from "../_components/screen";
 import { ShotPair } from "../_components/shot-pair";
 import { PRODUCTS, PRODUCT_BY_SLUG, TRIAL_DAYS, type ModuleKey, type Product } from "../_components/site-data";
 import { JsonLd, marketingMetadata, productJsonLd } from "../_components/seo";
+import { SOLUTIONS, type SolutionKey } from "../_components/site-pages";
 import type { Locale, T } from "../_i18n/core";
 import { getT } from "../_i18n/server";
 
@@ -112,6 +113,7 @@ export function ProductPage({ locale, slug }: { locale: Locale; slug: string }) 
                   {t(f.body)}
                 </p>
                 {f.shot && <Bullets items={f.bullets} accent={p.accent} t={t} />}
+                {locale === "en" && p.slug === "hrms" && <MoreOn id={f.id} />}
               </div>
               {f.shot && f.appShot ? (
                 <ShotPair admin={f.shot} app={f.appShot} tags={f.tags} />
@@ -157,6 +159,17 @@ export function ProductPage({ locale, slug }: { locale: Locale; slug: string }) 
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+/** To the function's own page, where it has one (English only). */
+function MoreOn({ id }: { id: string }) {
+  if (!(id in SOLUTIONS)) return null;
+  const page = SOLUTIONS[id as SolutionKey];
+  return (
+    <Link href={page.path} className="lm-link mt-6 text-[0.95rem]">
+      More on our {page.name.toLowerCase()} <ArrowRight className="h-4 w-4" />
+    </Link>
   );
 }
 
