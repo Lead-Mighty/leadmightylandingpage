@@ -3,7 +3,7 @@ import type { Dictionary } from "../core";
 /*
  * Everything in app/_components/site-data.ts, keyed by the English exactly as
  * it evaluates at runtime (template literals already filled in: "$5", "$49",
- * "$260", "30 days"); the Chinese writes a price as a token, `{$49}`. Names of customers and the websites we built stay as
+ * "$560", "30 days"); the Chinese writes a price as a token, `{$49}`. Names of customers and the websites we built stay as
  * they are. ../README.md has the glossary.
  */
 export const SITE_DATA: Dictionary = {
@@ -31,6 +31,8 @@ export const SITE_DATA: Dictionary = {
   "Deye": "Deye",
   "Wittis": "Wittis",
   "PAVE Education": "PAVE Education",
+  "Tudung Muezza": "Tudung Muezza",
+  "HANOA": "HANOA",
   "Muscle Prep": "Muscle Prep",
   "Huggie Buddies": "Huggie Buddies",
   "Ministry of Spud": "Ministry of Spud",
@@ -230,8 +232,8 @@ export const SITE_DATA: Dictionary = {
   /* ── Websites ── */
   "A website": "網站",
   "Website Design & Hosting for Singapore Businesses | Lead Mighty": "香港商業網站設計、製作及寄存服務 | 領先",
-  "We design, build and host your business website, register the domain and make your changes, from $260 a year, all included.":
-    "我們為你設計、製作及寄存商業網站，代為註冊網域，並按你的要求修改內容，每年 {$260} 起，全包在內。",
+  "We design, build and host your business website, register the domain and make your changes, from $560 a year, all included.":
+    "我們為你設計、製作及寄存商業網站，代為註冊網域，並按你的要求修改內容，每年 {$560} 起，全包在內。",
   "Design and build": "設計及製作",
   "Made for phones and computers": "手機和電腦都適用",
   "Hosting": "網站寄存",
@@ -247,6 +249,9 @@ export const SITE_DATA: Dictionary = {
   "High-protein meals at KINEX, Paya Lebar.": "位於 Paya Lebar KINEX 的高蛋白餐。",
   "The Muscle Prep website, from its menu to its contact form": "Muscle Prep 網站，由菜單到聯絡表格",
   "The Muscle Prep website on a phone": "手機上的 Muscle Prep 網站",
+  "Matcha and hojicha from a home café in Tampines.": "位於 Tampines 的家庭咖啡店，主打抹茶及焙茶。",
+  "The HANOA website, from its menu to its opening hours": "HANOA 網站，由菜單到營業時間",
+  "The HANOA website on a phone": "手機上的 HANOA 網站",
   "Pet cakes, cat boarding and a cat playground in Subang Jaya.": "位於 Subang Jaya 的寵物蛋糕、貓咪寄宿及貓咪遊樂場。",
   "The Manjapot website, from its pet cakes to its opening hours": "Manjapot 網站，由寵物蛋糕到營業時間",
   "The Manjapot website on a phone": "手機上的 Manjapot 網站",
@@ -533,7 +538,7 @@ export const SITE_DATA: Dictionary = {
   "How are Help Desk calls charged?": "客服中心的通話如何收費？",
   "The agent licence covers the inbox, email, chat and the softphone. Phone minutes and numbers are drawn from prepaid credit at the per-minute rates listed in the app.":
     "客服人員授權涵蓋收件匣、電郵、聊天及網絡電話。通話分鐘及號碼的費用從預付額度中扣除，按應用程式內列明的每分鐘收費計算。",
-  "What does a website from $260 a year include?": "每年 {$260} 起的網站包括甚麼？",
+  "What does a website from $560 a year include?": "每年 {$560} 起的網站包括甚麼？",
   "We design and build it, host it, register and renew the domain name, and make the changes you send us through the year: new prices, photos, opening hours. You don't need any of our software to get one. A site with more pages or more to do costs more, so tell us about yours and we'll quote it.":
     "我們負責設計及製作、寄存網站、註冊及續期網域名稱，並在一年內按你的要求修改內容，如新價格、相片、營業時間。你無須使用我們任何軟件也可訂購。頁面更多或功能更多的網站收費較高，告訴我們你的需要，我們便會報價。",
   "We already use Xero. Can we keep it?": "我們已在使用 Xero，可以繼續用嗎？",

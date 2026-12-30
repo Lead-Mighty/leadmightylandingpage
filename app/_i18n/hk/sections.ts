@@ -45,7 +45,7 @@ export const SECTIONS: Dictionary = {
   "Made for your business, not from a template": "為你的業務度身訂造，不套用模板",
   "We design and build your site, put it online, register the domain name and keep it running. When your menu, prices or opening hours change, send us a message and we update it.":
     "我們為你設計及建立網站、將網站上線、註冊域名，並負責日常運作。餐牌、價格或營業時間有變，只需給我們發個訊息，我們便會更新。",
-  // "from $260 a year, all included": three pieces, styled apart.
+  // "from $560 a year, all included": three pieces, styled apart.
   from: "每年",
   "a year, all included": "起，費用全包",
   "Get a quote": "索取報價",

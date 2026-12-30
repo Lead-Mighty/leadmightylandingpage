@@ -63,7 +63,7 @@ export const COMMON: Dictionary = {
   "The rest of the suite": "套裝內的其他產品",
   "Websites, built and hosted": "網站建立及託管",
   "Website design and hosting": "網站設計及託管",
-  "{includes}, from ${price} a year.": "{includes}，每年 {$260} 起。",
+  "{includes}, from ${price} a year.": "{includes}，每年 {$560} 起。",
   ", ": "、",
   "per website, per year": "每個網站每年",
   Home: "首頁",

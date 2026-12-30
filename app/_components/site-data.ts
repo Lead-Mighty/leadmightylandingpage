@@ -56,7 +56,8 @@ export type Shot = { src: string; w: number; h: number; alt: string };
 
 /* ── Customers ───────────────────────────────────────────────────────── */
 
-// Named by the owner as customers, 2026-12-20. Some run the HRMS, some a
+// Named by the owner as customers, 2026-12-20; Tudung Muezza (HRMS) and HANOA
+// (a website) joined 2026-12-30. Some run the HRMS, some a
 // website we built; the strip says only that they work with us. The order is
 // the owner's.
 export type Customer = {
@@ -77,6 +78,9 @@ export const CUSTOMERS: Customer[] = [
   // Drawn for this strip, 2026-12-20: they have no logo in public (pave.com.sg
   // and pave.org.sg are other companies). A P on a yellow tile, set in Lexend.
   { name: "PAVE Education", shape: "wordmark", logo: { src: "/customers/pave-education.png", w: 638, h: 112, alt: "PAVE Education" } },
+  // The profile picture of their TikTok, @tudungmuezzasg, with its white taken out.
+  { name: "Tudung Muezza", shape: "wordmark", logo: { src: "/customers/tudung-muezza.png", w: 868, h: 192, alt: "Tudung Muezza" } },
+  { name: "HANOA", shape: "square", logo: { src: "/customers/hanoa.jpg", w: 320, h: 320, alt: "HANOA" } },
   { name: "Muscle Prep", shape: "round", logo: { src: "/customers/muscle-prep.jpg", w: 150, h: 150, alt: "Muscle Prep" } },
   { name: "Huggie Buddies", shape: "tall", logo: { src: "/customers/huggie-buddies.png", w: 173, h: 263, alt: "Huggie Buddies" } },
   { name: "Ministry of Spud", shape: "square", logo: { src: "/customers/ministry-of-spud.jpg", w: 320, h: 320, alt: "Ministry of Spud" } },
@@ -444,7 +448,7 @@ export const SETUP_DAYS = 3;
 // A service, not a product: we design the site, host it, register the domain
 // and make the changes the owner sends. One yearly price covers all of it;
 // a bigger site is quoted from there.
-export const WEBSITE_PRICE = 260; // per website, per year, from
+export const WEBSITE_PRICE = 560; // per website, per year, from
 /** What the contact form's "Start with" reads for a website. */
 export const WEBSITE_ENQUIRY = "A website";
 
@@ -478,7 +482,7 @@ export type WebsiteExample = {
 const WEB = "/websites";
 
 // Captures of the live sites: Muscle Prep and Ministry of Spud 2026-12-19,
-// the rest 2026-12-20. Shown without their addresses, at the owner's wish.
+// HANOA 2026-12-30, the rest 2026-12-20. Shown without their addresses, at the owner's wish.
 export const WEBSITE_EXAMPLES: WebsiteExample[] = [
   {
     name: "Muscle Prep",
@@ -486,6 +490,14 @@ export const WEBSITE_EXAMPLES: WebsiteExample[] = [
     page: { src: `${WEB}/muscle-prep-page.jpg`, w: 1440, h: 6061, alt: "The Muscle Prep website, from its menu to its contact form" },
     phone: { src: `${WEB}/muscle-prep-phone.jpg`, w: 780, h: 1688, alt: "The Muscle Prep website on a phone" },
     theme: "#092819",
+    onHome: true,
+  },
+  {
+    name: "HANOA",
+    line: "Matcha and hojicha from a home café in Tampines.",
+    page: { src: `${WEB}/hanoa-page.jpg`, w: 1440, h: 9434, alt: "The HANOA website, from its menu to its opening hours" },
+    phone: { src: `${WEB}/hanoa-phone.jpg`, w: 780, h: 1688, alt: "The HANOA website on a phone" },
+    theme: "#8f9580",
     onHome: true,
   },
   {

@@ -22,7 +22,7 @@ const APP = path.join(ROOT, ".next/server/app");
 const KEEP = new Set(
   `HRMS CPF IR8A IRAS GST SST PDPA Xero WhatsApp Instagram TikTok YouTube QR AI CSV Excel PDF SIP SLA SLAs
   P&L SOC ISO IEC Type II CRM HR MC NRIC SSO SGD API HTTPS TLS Office Word OK KPI KPIs F5 Board leadmighty com hr
-  Wizlearn Technologies ASKnLearn Deye Wittis PAVE Education Muscle Prep Huggie Buddies Ministry of Spud Manjapot
+  Wizlearn Technologies ASKnLearn Deye Wittis PAVE Education Tudung Muezza HANOA Muscle Prep Huggie Buddies Ministry of Spud Manjapot
   Furever Love slow sips Smart Technology KINEX Wei Lin Tan Jasmine Room Sprint Bug Epic Gemini Zoho Google
   Gmail Outlook iPhone Android Chrome Safari Windows Mac Pexels English brianyuk`.split(/\s+/).filter(Boolean),
 );

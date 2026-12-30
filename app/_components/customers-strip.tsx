@@ -16,7 +16,7 @@ const LOGO_SIZE: Record<Customer["shape"], string> = {
  * Right under the hero: who already works with us.
  * The heading and its flags sit on their own line; the logos drift past
  * under it on a slow loop (.lm-marquee), large enough that one pass of the
- * nine is wider than a laptop screen, so the loop is not seen to repeat.
+ * logos is wider than a laptop screen, so the loop is not seen to repeat.
  * Under reduced motion they stand still and wrap.
  */
 export function CustomersStrip() {
@@ -46,7 +46,7 @@ export function CustomersStrip() {
           </ul>
         </div>
         <div className="lm-marquee lm-marquee-logos mt-8">
-          <ul className="lm-marquee-track" aria-label={t("Customers")} style={{ ["--marquee-time" as string]: `${CUSTOMERS.length * 8}s` }}>
+          <ul className="lm-marquee-track" aria-label={t("Customers")} style={{ ["--marquee-time" as string]: `${CUSTOMERS.length * 7.6}s` }}>
             {[...CUSTOMERS, ...CUSTOMERS].map((c, i) => (
               // The second copy is only there to close the loop.
               <li key={`${c.name}-${i}`} aria-hidden={i >= CUSTOMERS.length || undefined}>
