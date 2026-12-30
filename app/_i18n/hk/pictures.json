@@ -90,11 +90,6 @@
       "w": 2000,
       "h": 1520
     },
-    "/leadmightyHR/shots/app-people.png": {
-      "src": "/shots-zh/app-people.c7117bd8.jpg",
-      "w": 1400,
-      "h": 1720
-    },
     "/leadmightyHR/shots/app-performance.png": {
       "src": "/shots-zh/app-performance.84276581.jpg",
       "w": 2200,
@@ -145,11 +140,6 @@
       "src": "/shots-zh/payroll-run-page.bf112eb2.jpg",
       "w": 2600,
       "h": 1634
-    },
-    "/leadmightyHR/shots/people-org-chart.png": {
-      "src": "/shots-zh/people-org-chart.1f5c18f4.jpg",
-      "w": 2128,
-      "h": 800
     },
     "/leadmightyHR/shots/performance-cycles.png": {
       "src": "/shots-zh/performance-cycles.72af8f09.jpg",
@@ -430,6 +420,76 @@
         }
       }
     },
+    "drive-home": {
+      "src": "/shots-zh/drive-home.126ca5a3.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "folder": {
+          "x": 25.1,
+          "y": 31.6,
+          "w": 4.7,
+          "h": 2.7
+        }
+      }
+    },
+    "drive-list": {
+      "src": "/shots-zh/drive-list.8d221dd7.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "file": {
+          "x": 8.4,
+          "y": 61.1,
+          "w": 10.7,
+          "h": 2.7
+        }
+      }
+    },
+    "drive-phone": {
+      "src": "/shots-zh/drive-phone.9f321a23.jpg",
+      "w": 390,
+      "h": 800,
+      "marks": {}
+    },
+    "drive-share": {
+      "src": "/shots-zh/drive-share.f4889367.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "who": {
+          "x": 28.1,
+          "y": 19.3,
+          "w": 12.6,
+          "h": 4
+        },
+        "access": {
+          "x": 57.8,
+          "y": 82.9,
+          "w": 9.3,
+          "h": 4.3
+        }
+      }
+    },
+    "drive-versions": {
+      "src": "/shots-zh/drive-versions.897a8671.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "by": {
+          "x": 31.8,
+          "y": 49,
+          "w": 26,
+          "h": 2.1
+        },
+        "restore": {
+          "x": 62.1,
+          "y": 54.2,
+          "w": 6,
+          "h": 4.3
+        }
+      }
+    },
     "fac-phone-cards": {
       "src": "/shots-zh/fac-phone-cards.6bbff06a.jpg",
       "w": 390,
@@ -484,6 +544,113 @@
           "y": 2.4,
           "w": 7.5,
           "h": 4.8
+        }
+      }
+    },
+    "inv-asset": {
+      "src": "/shots-zh/inv-asset.44fa2fa9.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "label": {
+          "x": 75.9,
+          "y": 15.6,
+          "w": 13.8,
+          "h": 29.1
+        },
+        "worth": {
+          "x": 26,
+          "y": 37.2,
+          "w": 18.2,
+          "h": 2.1
+        },
+        "custody": {
+          "x": 4,
+          "y": 60.3,
+          "w": 94,
+          "h": 3.7
+        },
+        "repairs": {
+          "x": 4,
+          "y": 84.1,
+          "w": 94,
+          "h": 3.7
+        }
+      }
+    },
+    "inv-home": {
+      "src": "/shots-zh/inv-home.9be5154f.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "total": {
+          "x": 6.1,
+          "y": 19.9,
+          "w": 30.5,
+          "h": 6.4
+        },
+        "attention": {
+          "x": 78.3,
+          "y": 47.1,
+          "w": 4,
+          "h": 2.1
+        },
+        "offices": {
+          "x": 5.8,
+          "y": 72.2,
+          "w": 52.4,
+          "h": 2.7
+        }
+      }
+    },
+    "inv-phone": {
+      "src": "/shots-zh/inv-phone.57578ed5.jpg",
+      "w": 390,
+      "h": 800,
+      "marks": {
+        "have": {
+          "x": 8.5,
+          "y": 22.4,
+          "w": 83.1,
+          "h": 4
+        }
+      }
+    },
+    "inv-phone-ok": {
+      "src": "/shots-zh/inv-phone-ok.8006006a.jpg",
+      "w": 390,
+      "h": 800,
+      "marks": {
+        "confirmed": {
+          "x": 8.5,
+          "y": 22.4,
+          "w": 18,
+          "h": 2.8
+        },
+        "request": {
+          "x": 70.6,
+          "y": 1,
+          "w": 25.3,
+          "h": 4
+        },
+        "approved": {
+          "x": 78.6,
+          "y": 79,
+          "w": 13.9,
+          "h": 2.8
+        }
+      }
+    },
+    "inv-register": {
+      "src": "/shots-zh/inv-register.14aefd04.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "row": {
+          "x": 10.2,
+          "y": 24.8,
+          "w": 9,
+          "h": 2.7
         }
       }
     },
@@ -579,6 +746,139 @@
           "y": 55.1,
           "w": 10,
           "h": 2.7
+        }
+      }
+    },
+    "news-feed": {
+      "src": "/shots-zh/news-feed.f86bbfe7.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "compose": {
+          "x": 25.7,
+          "y": 11.7,
+          "w": 45.3,
+          "h": 7.7
+        }
+      }
+    },
+    "news-phone": {
+      "src": "/shots-zh/news-phone.778d495a.jpg",
+      "w": 390,
+      "h": 800,
+      "marks": {
+        "pinned": {
+          "x": 39.4,
+          "y": 19.3,
+          "w": 3.6,
+          "h": 1.8
+        },
+        "event": {
+          "x": 72,
+          "y": 40.9,
+          "w": 10.3,
+          "h": 4.8
+        },
+        "office": {
+          "x": 46,
+          "y": 87.1,
+          "w": 12.4,
+          "h": 2.6
+        }
+      }
+    },
+    "news-post": {
+      "src": "/shots-zh/news-post.a1267e2d.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "axes": {
+          "x": 24.1,
+          "y": 22.2,
+          "w": 5.5,
+          "h": 4
+        },
+        "reach": {
+          "x": 24.1,
+          "y": 62.1,
+          "w": 51.8,
+          "h": 2.1
+        }
+      }
+    },
+    "org-chart": {
+      "src": "/shots-zh/org-chart.c18441d9.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "card": {
+          "x": 61.6,
+          "y": 79.8,
+          "w": 7.8,
+          "h": 1.7
+        }
+      }
+    },
+    "org-countries": {
+      "src": "/shots-zh/org-countries.4a41ff8a.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "trace": {
+          "x": 70.4,
+          "y": 62.9,
+          "w": 1.3,
+          "h": 2.1
+        }
+      }
+    },
+    "org-move": {
+      "src": "/shots-zh/org-move.dfbcd37a.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "confirm": {
+          "x": 41.7,
+          "y": 52.2,
+          "w": 18.7,
+          "h": 14.7
+        },
+        "vacant": {
+          "x": 9.4,
+          "y": 69.4,
+          "w": 1.7,
+          "h": 1.7
+        },
+        "export": {
+          "x": 69.5,
+          "y": 15.7,
+          "w": 6,
+          "h": 4.3
+        }
+      }
+    },
+    "org-phone": {
+      "src": "/shots-zh/org-phone.f031239c.jpg",
+      "w": 390,
+      "h": 800,
+      "marks": {}
+    },
+    "org-traced": {
+      "src": "/shots-zh/org-traced.fa0c848a.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "lane": {
+          "x": 74.2,
+          "y": 28.3,
+          "w": 1.1,
+          "h": 1.4
+        },
+        "line": {
+          "x": 2,
+          "y": 94.8,
+          "w": 34.8,
+          "h": 2.1
         }
       }
     },
@@ -956,6 +1256,112 @@
           "y": 12.3,
           "w": 8.2,
           "h": 4.3
+        }
+      }
+    },
+    "roster-day": {
+      "src": "/shots-zh/roster-day.36480cef.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "busy": {
+          "x": 86.9,
+          "y": 25.8,
+          "w": 3.9,
+          "h": 3.2
+        },
+        "short": {
+          "x": 5.4,
+          "y": 23.3,
+          "w": 15.7,
+          "h": 2.7
+        },
+        "draft": {
+          "x": 48.1,
+          "y": 51,
+          "w": 34.3,
+          "h": 5.9
+        }
+      }
+    },
+    "roster-phone": {
+      "src": "/shots-zh/roster-phone.57244e57.jpg",
+      "w": 390,
+      "h": 800,
+      "marks": {
+        "shift": {
+          "x": 38.2,
+          "y": 30.4,
+          "w": 21.9,
+          "h": 2.5
+        },
+        "note": {
+          "x": 38.2,
+          "y": 41.6,
+          "w": 53.3,
+          "h": 2.4
+        },
+        "total": {
+          "x": 8.5,
+          "y": 69.4,
+          "w": 9.3,
+          "h": 2
+        }
+      }
+    },
+    "roster-publish": {
+      "src": "/shots-zh/roster-publish.7b0ee432.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "gaps": {
+          "x": 32,
+          "y": 20,
+          "w": 36,
+          "h": 2.6
+        },
+        "only": {
+          "x": 30.8,
+          "y": 13.4,
+          "w": 38.5,
+          "h": 2.7
+        },
+        "send": {
+          "x": 60.7,
+          "y": 85.2,
+          "w": 8.6,
+          "h": 4.8
+        }
+      }
+    },
+    "roster-week": {
+      "src": "/shots-zh/roster-week.1b371715.jpg",
+      "w": 1200,
+      "h": 750,
+      "marks": {
+        "publish": {
+          "x": 88.1,
+          "y": 4.5,
+          "w": 9.9,
+          "h": 4.8
+        },
+        "short": {
+          "x": 81,
+          "y": 28.4,
+          "w": 8.9,
+          "h": 2.1
+        },
+        "leave": {
+          "x": 80.9,
+          "y": 60.4,
+          "w": 9.2,
+          "h": 5.9
+        },
+        "pay": {
+          "x": 5.4,
+          "y": 91.2,
+          "w": 11.8,
+          "h": 2.1
         }
       }
     },

@@ -92,6 +92,28 @@ Both use the HRMS repo beside this one: the first to compare the two CPF
 calculations, the second for its `exceljs`. So does `capture-tools.mjs`, for its
 Playwright.
 
+## Pictures of the HRMS
+
+Each tile in the HRMS section opens to scenes: a screenshot on a drawn phone or
+laptop, a press, and notes that point at parts of it. The scenes are written in
+`app/_components/function-stories.ts`; the screenshots and the box each note
+points at are in `story-shots.json`.
+
+The org chart, rostering, inventory, Drive and news are taken from this repo, with
+the HRMS running on localhost:3000 (the script's header has the details):
+
+```bash
+node scripts/capture-zh/capture.mjs --en --only org-chart   # English; leave out --only for all of them
+node scripts/capture-zh/capture.mjs --only org-chart        # its Chinese twin
+```
+
+They show a made-up company. `samples.mjs` holds its people, shifts, assets, files
+and posts, and `serve-sample.mjs` gives them to the app in place of the database's
+answers, on the way to the browser. Nothing is written to the database: anything the
+page tries to save is dropped. `core.mjs` says which screens to take and what to
+mark. The other functions' English screenshots come from
+`scripts/capture-function-stories.mjs` in the HRMS repo.
+
 ## Visitors and WhatsApp clicks
 
 Vercel Web Analytics counts page views, without cookies (`<Analytics />` in

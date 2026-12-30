@@ -3,13 +3,13 @@
 import React from "react";
 import { SceneView } from "./function-story";
 import { STORIES } from "./function-stories";
-import type { SolutionKey } from "./site-pages";
+import type { FnKey } from "./site-data";
 
 /** A function's screens, played down the page instead of in the home page's pop-up. */
-export function SceneList({ fn, only }: { fn: SolutionKey; only?: number[] }) {
+export function SceneList({ fn, only }: { fn: FnKey; only?: number[] }) {
   // No scroll container: the scenes play as they come into the window.
   const root = React.useRef<HTMLElement | null>(null);
-  const all = STORIES[fn] ?? [];
+  const all = STORIES[fn];
   const scenes = only ? only.map((i) => all[i]).filter(Boolean) : all;
   return (
     <div className="lm-story lm-pg-scenes">

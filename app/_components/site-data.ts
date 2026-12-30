@@ -426,6 +426,85 @@ export const CORE = [
   },
 ] as const;
 
+/**
+ * The functions with screens to show but no price of their own: the four every
+ * package includes, and rostering, which comes with Attendance or Timesheets.
+ * They open from the grid on the home page and have a part of /products/hrms.
+ */
+export type ExtraKey = "people" | "rostering" | "inventory" | "drive" | "news";
+
+/** Anything the HRMS section can open. */
+export type FnKey = ModuleKey | ExtraKey;
+
+type Extra = {
+  name: string;
+  /** Over its part of the HRMS page: a name, and how it comes. */
+  kicker: string;
+  /** A shorter name for the page's jump list, which has fifteen in a row. */
+  jump?: string;
+  line: string;
+  body: string;
+  entails: readonly string[];
+  bullets: string[];
+  /** Which scene of its story plays on the HRMS page. */
+  scene: number;
+};
+
+const core = (key: (typeof CORE)[number]["key"]) => {
+  const { name, entails } = CORE.find((c) => c.key === key)!;
+  return { name, entails, kicker: `${name} · included` };
+};
+
+export const EXTRAS: Record<ExtraKey, Extra> = {
+  people: {
+    ...core("employees"),
+    jump: "People",
+    line: "A directory that knows who reports to whom",
+    body: "Records carry departments, offices, countries and roles, and the org chart is drawn from them. Drag a person onto another to change their manager, and approvals follow.",
+    bullets: ["Employee records with documents and history", "Drag-to-rearrange org chart", "Managers see their own people only"],
+    scene: 0,
+  },
+  rostering: {
+    name: "Rostering",
+    kicker: "Rostering · with Attendance or Timesheets",
+    line: "Who is working, and when, on one board",
+    body: "Plan the week for full-timers and part-timers together. Leave and public holidays are already on the board, a day that's short of people is marked, and nobody is told anything until you publish.",
+    entails: [
+      "Day, week and month views",
+      "How many people each office needs a day",
+      "Copy last week, then change what's different",
+      "Shifts imported from a spreadsheet",
+      "Staff told when their shifts change",
+    ],
+    bullets: ["Day, week and month views", "Copy last week, then change what's different", "Staff told when their shifts change"],
+    scene: 1,
+  },
+  inventory: {
+    ...core("inventory"),
+    jump: "Inventory",
+    line: "Know who has what, and what it's worth",
+    body: "Every laptop, phone, key and till has a record: who has it, who had it before, its warranty and its repairs. Staff confirm what they're given and ask for what they need from their phone.",
+    bullets: ["Asset register", "Assign and return equipment, with acknowledgement", "Maintenance schedules and reminders"],
+    scene: 1,
+  },
+  drive: {
+    ...core("drive"),
+    jump: "Drive",
+    line: "The company's files, beside its people",
+    body: "Handbooks, contracts and store plans live where your team already signs in. Share a folder with one person, a department or everyone, and go back to an earlier version when someone saves over the wrong one.",
+    bullets: ["Sharing one folder at a time", "Preview and edit Office files", "Version history"],
+    scene: 0,
+  },
+  news: {
+    ...core("news"),
+    jump: "News",
+    line: "Announcements that reach the right people",
+    body: "Post to the whole company, or to one country, office or department. You see how many people it reaches before it goes out, and what matters most stays pinned to the top.",
+    bullets: ["Announcements with photos and video", "Posts for everyone, or one office, department or team", "Pinned posts and company events"],
+    scene: 1,
+  },
+};
+
 /** Every function the HRMS has — the four included plus every pick. */
 export const TOTAL_UNITS = CORE.length + PICK_UNITS;
 
@@ -545,9 +624,16 @@ export const TRIAL_SEATS = 30;
 
 /* ── The three products ──────────────────────────────────────────────── */
 
+const extraFeature = (id: ExtraKey): Feature => {
+  const { kicker, jump, line, body, bullets, scene } = EXTRAS[id];
+  return { id, kicker, jump, title: line, body, bullets, scene };
+};
+
 export type Feature = {
   id: string;
   kicker: string;
+  /** Its name in the page's jump list, when the kicker's is long. */
+  jump?: string;
   title: string;
   body: string;
   bullets: string[];
@@ -555,6 +641,8 @@ export type Feature = {
   appShot?: Shot;
   /** Tags on the pair, when they aren't admin and employee. */
   tags?: [string, string];
+  /** In place of a screenshot: this scene of the function's story, played. */
+  scene?: number;
 };
 
 /* ── AI built into the HRMS ──────────────────────────────────────────── */
@@ -636,24 +724,14 @@ export const PRODUCTS: Product[] = [
     hero: { src: `${HR}/payroll-run.png`, w: 2248, h: 1770, alt: "Running payroll in Lead Mighty HRMS" },
     points: ["CPF payroll and IR8A built in", "AI assistant, receipt scanning and import", "Leave, claims, attendance and more"],
     features: [
-      {
-        id: "people",
-        kicker: "People",
-        title: "A directory that knows who reports to whom",
-        body: "Records carry departments, offices, countries and roles, and the org chart is drawn from them. Drag a person onto another to change their manager, and approvals follow.",
-        bullets: ["Employee records with documents and history", "Drag-to-rearrange org chart", "Managers see their own people only"],
-        shot: { src: `${HR}/people-org-chart.png`, w: 2120, h: 705, alt: "Org chart: managers and their reports" },
-        appShot: { src: `${HR}/app-people.png`, w: 1180, h: 1492, alt: "An employee's own profile" },
-      },
-      ...MODULES.map((m) => ({
-        id: m.key,
-        kicker: m.name,
-        title: m.line,
-        body: m.body,
-        bullets: m.bullets,
-        shot: m.shot,
-        appShot: m.appShot,
-      })),
+      extraFeature("people"),
+      ...MODULES.flatMap((m): Feature[] => {
+        const own = { id: m.key, kicker: m.name, title: m.line, body: m.body, bullets: m.bullets, shot: m.shot, appShot: m.appShot };
+        return m.key === "attendance" ? [own, extraFeature("rostering")] : [own];
+      }),
+      extraFeature("inventory"),
+      extraFeature("drive"),
+      extraFeature("news"),
       {
         id: "reports",
         kicker: "Reports · included",

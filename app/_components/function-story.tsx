@@ -165,7 +165,8 @@ export function SceneView({
     <article ref={ref as React.RefObject<HTMLElement>} className="lm-story-scene" data-device={scene.device} data-phase={phase}>
       <header className="lm-story-scene-head">
         <span className="lm-story-scene-who">
-          {index + 1}/{total} · {t(scene.who)}
+          {total > 1 && `${index + 1}/${total} · `}
+          {t(scene.who)}
         </span>
         <h3 className="lm-story-scene-title">{t(scene.title)}</h3>
       </header>

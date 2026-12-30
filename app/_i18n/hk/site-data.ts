@@ -229,6 +229,30 @@ export const SITE_DATA: Dictionary = {
   "Pinned posts and company events": "置頂帖子及公司活動",
   "An email to everyone a post is for": "以電郵通知帖子的所有對象",
 
+  /* ── Extras: the functions without a price of their own ── */
+  Rostering: "更表編排",
+  Inventory: "資產及存貨",
+  Drive: "雲端硬碟",
+  News: "公司消息",
+  "with Attendance or Timesheets": "隨考勤或工時表提供",
+  "Who is working, and when, on one board": "誰在何時上班，一張更表看清",
+  "Plan the week for full-timers and part-timers together. Leave and public holidays are already on the board, a day that's short of people is marked, and nobody is told anything until you publish.":
+    "全職及兼職員工的更次一併編排。假期及公眾假期自動顯示，人手不足的日子會標示出來；發佈之前，不會通知任何人。",
+  "Day, week and month views": "日、週、月檢視",
+  "How many people each office needs a day": "各辦公室每日所需人手",
+  "Copy last week, then change what's different": "複製上週更表，再作修改",
+  "Shifts imported from a spreadsheet": "由電子表格匯入更次",
+  "Staff told when their shifts change": "更次有變時通知員工",
+  "Know who has what, and what it's worth": "清楚物品在誰手上、價值多少",
+  "Every laptop, phone, key and till has a record: who has it, who had it before, its warranty and its repairs. Staff confirm what they're given and ask for what they need from their phone.":
+    "每部手提電腦、手機、收銀機及每條鎖匙都有記錄：現時由誰使用、之前由誰使用、保養期及維修紀錄。員工可用手機確認收到的物品，並申請所需物品。",
+  "The company's files, beside its people": "公司檔案，與員工資料同在一處",
+  "Handbooks, contracts and store plans live where your team already signs in. Share a folder with one person, a department or everyone, and go back to an earlier version when someone saves over the wrong one.":
+    "員工手冊、合約及門市計劃，都放在團隊本已登入的系統內。資料夾可分享給個別員工、整個部門或所有人；如有人誤存覆蓋，可還原至較早的版本。",
+  "Announcements that reach the right people": "公告直達相關的人",
+  "Post to the whole company, or to one country, office or department. You see how many people it reaches before it goes out, and what matters most stays pinned to the top.":
+    "發佈給全公司，或只發給指定國家、辦公室或部門。發佈前可先看有多少人會收到，重要消息則置頂顯示。",
+
   /* ── Websites ── */
   "A website": "網站",
   "Website Design & Hosting for Singapore Businesses | Lead Mighty": "香港商業網站設計、製作及寄存服務 | 領先",
@@ -305,8 +329,6 @@ export const SITE_DATA: Dictionary = {
   "Employee records with documents and history": "附文件及歷史的員工記錄",
   "Drag-to-rearrange org chart": "拖放即可調整的組織架構圖",
   "Managers see their own people only": "經理只能看到自己的下屬",
-  "Org chart: managers and their reports": "組織架構圖：經理及其下屬",
-  "An employee's own profile": "員工自己的個人檔案",
   "Reports · included": "報表 · 已包括",
   "Reports": "報表",
   "included": "已包括",

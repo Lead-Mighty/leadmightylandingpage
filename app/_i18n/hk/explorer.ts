@@ -13,7 +13,6 @@ export const EXPLORER: Dictionary = {
   "Next: {name}": "下一項：{name}",
   Close: "關閉",
   "What {name} includes": "{name}包括的內容",
-  "What it includes": "包括的內容",
   "Get started": "立即開始",
   "More on {name}": "進一步了解{name}",
 
@@ -37,6 +36,15 @@ export const EXPLORER: Dictionary = {
   "Managers and HR": "經理及 HR",
 
   // function-stories.ts: employee management
+  "The org chart, drawn from your own records": "組織架構圖，由員工記錄自動繪製",
+  "Drag onto a new manager": "拖到新上司身上",
+  "Drop someone on their new manager, and it asks before it changes": "把員工拖到新上司身上，確認後才會更改",
+  "Open roles keep their place": "保留空缺職位",
+  "Export the chart as a PDF or a picture": "可匯出為 PDF 或圖片",
+  "One chart for every country you're in": "跨國團隊，一張圖看清",
+  "Follow one line": "只看這條匯報線",
+  "Each country in its own lane": "每個國家各佔一欄",
+  "How many people answer to them, and in how many countries": "有多少人向其匯報、分佈在多少個國家",
   "Start from your old spreadsheet: AI maps every column": "由舊有的電子表格開始：AI 自動對應每一欄",
   "Map with AI": "用 AI 對應",
   "Your own column names, in any order": "沿用你的欄位名稱，順序不拘",
@@ -97,6 +105,22 @@ export const EXPLORER: Dictionary = {
   "9 of 12 in, counted as they arrive": "12 人中 9 人已到，隨到隨計",
   "Each clock-in: the time, and the office QR it was taken at": "每次打卡的時間，以及所用的辦公室 QR 碼",
   "Fix a missed clock-in in a few clicks": "漏打卡？按幾下即可補回",
+
+  // function-stories.ts: rostering
+  "Full-timers and part-timers on one board": "全職及兼職，同一張更表",
+  "A day that's short of people shows as you plan": "編更時，人手不足的日子即時標示",
+  "Approved leave is already on it": "已批准的假期自動顯示",
+  "What the hourly shifts cost, day by day": "時薪更次的每日成本",
+  "Plan in draft, then publish the week": "先擬草稿，再發佈整週更表",
+  Publish: "發佈",
+  "Only the people whose shifts change are told": "只通知更次有變的員工",
+  "Gaps pointed out before anyone is told": "通知員工前，先指出人手缺口",
+  "Their own week, on their phone": "員工在手機查看自己的一週更次",
+  "A note on the shift that needs one": "可為個別更次加上備註",
+  "The week's hours, added up": "自動計算全週工時",
+  "One day, hour by hour": "逐小時查看一天的人手",
+  "How many people are in at each hour": "每小時有多少人上班",
+  "Dashed until it's published": "發佈前以虛線顯示",
 
   // function-stories.ts: payroll
   "Run payroll, then release every payslip": "計算薪酬，然後發放每份糧單",
@@ -161,4 +185,38 @@ export const EXPLORER: Dictionary = {
   "Rooms that need approval show as waiting": "需要審批的房間顯示為待審批",
   "Your own bookings in blue": "你的預約以藍色顯示",
   "Book from here, or from the phone": "可在此預約，或用手機預約",
+
+  // function-stories.ts: assets and inventory
+  "Staff confirm what they've been given": "員工確認收到的物品",
+  "I have this": "我已收到",
+  "Ask for something new from the same page": "在同一頁申請新物品",
+  "Confirmed, and kept on record": "確認後即記錄在案",
+  "And see when it's approved": "並查看是否已獲批准",
+  "Every laptop, phone and key, and who has it": "每部手提電腦、手機及每條鎖匙在誰手上",
+  "Open an asset": "開啟資產",
+  "Print its QR label: scanning it opens this page": "列印 QR 標籤，掃描即可開啟此頁",
+  "What it's worth today": "現時的賬面價值",
+  "Everyone who has had it, and the condition it was in": "歷來由誰使用，以及當時的狀況",
+  "What you own, in every office": "各辦公室擁有的物品",
+  "Assets and stock, added up in one currency": "資產及存貨以同一貨幣合計",
+  "Overdue returns, low stock and warranties about to end": "逾期未還、存貨不足及保養即將到期",
+
+  // function-stories.ts: Company Drive
+  "Share a folder with just the people who need it": "資料夾只分享給需要的人",
+  "Share a folder": "分享資料夾",
+  "One person, a department or everyone": "個別員工、整個部門或所有人",
+  "They can view it, or edit it": "可設定為只供查看或可以編輯",
+  "Go back to an earlier version": "還原至較早的版本",
+  "Who saved it, and when": "由誰儲存、何時儲存",
+  "Restore any of the last 20 versions": "可還原最近 20 個版本",
+
+  // function-stories.ts: Company news
+  "Company news, on everyone's phone": "公司消息，直達每人的手機",
+  "What matters most stays pinned to the top": "重要消息置頂",
+  "Events show their date": "活動附有日期",
+  "Some news is only for one office": "部分消息只發給個別辦公室",
+  "Post to everyone, or only the people it's for": "發佈給所有人，或只發給相關的人",
+  "Write a post": "撰寫帖子",
+  "Choose countries, offices, departments or people": "選擇國家、辦公室、部門或個別員工",
+  "See how many people it reaches before you post": "發佈前先看有多少人會收到",
 };

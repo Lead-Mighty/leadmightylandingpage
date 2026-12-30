@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AiStrip } from "./ai-strip";
@@ -9,12 +8,10 @@ import { SceneView } from "./function-story";
 import { STORIES } from "./function-stories";
 import type { Locale } from "../_i18n/core";
 import { useT } from "../_i18n/client";
-import { CORE_ICONS, MODULE_ICONS } from "./module-icons";
+import { FN_ICONS } from "./module-icons";
 import { Screen } from "./screen";
-import { CORE, MODULES, PRODUCT_BY_SLUG, SIGN_UP, type ModuleKey, type Shot } from "./site-data";
+import { EXTRAS, MODULES, SIGN_UP, type ExtraKey, type FnKey, type Shot } from "./site-data";
 import { TONES, solutionPath } from "./site-pages";
-
-type FnKey = ModuleKey | "people";
 
 type HrFunction = {
   key: FnKey;
@@ -22,34 +19,23 @@ type HrFunction = {
   line: string;
   body: string;
   entails: readonly string[];
-  shot: Shot;
-  appShot: Shot;
 };
 
-const PEOPLE = PRODUCT_BY_SLUG.hrms.features.find((f) => f.id === "people")!;
+const extra = (key: ExtraKey): HrFunction => ({ key, ...EXTRAS[key] });
 
 /**
- * Every HRMS function that has screens to show: employee management (in every
- * package) and the nine a package picks from. The pricing section is where
- * they are chosen; here each one opens to its screens.
+ * Every HRMS function that has screens to show: the four in every package, the
+ * nine a package picks from, and rostering beside the attendance it belongs
+ * to. The pricing section is where they are chosen; here each one opens to its
+ * screens.
  */
 const FUNCTIONS: HrFunction[] = [
-  {
-    key: "people",
-    name: CORE[0].name,
-    line: PEOPLE.title,
-    body: PEOPLE.body,
-    entails: CORE[0].entails,
-    shot: PEOPLE.shot!,
-    appShot: PEOPLE.appShot!,
-  },
-  ...MODULES.map((m) => ({ key: m.key, name: m.name, line: m.line, body: m.body, entails: m.entails, shot: m.shot, appShot: m.appShot })),
+  extra("people"),
+  ...MODULES.flatMap((m) => (m.key === "attendance" ? [m, extra("rostering")] : [m])),
+  extra("inventory"),
+  extra("drive"),
+  extra("news"),
 ];
-
-const ICONS = { ...MODULE_ICONS, people: CORE_ICONS.employees };
-
-/** A shot as next/image wants it. */
-const image = ({ src, alt, w, h }: Shot) => ({ src, alt, width: w, height: h });
 
 /** The header's hero: what an employee sees when they sign in. */
 const HOME_SHOT: Shot = {
@@ -94,7 +80,7 @@ export function ModuleExplorer() {
 
         <ul className="lm-fn-grid lm-reveal mt-14 md:mt-20" aria-label={t("HRMS functions")}>
           {FUNCTIONS.map((f, i) => {
-            const Icon = ICONS[f.key];
+            const Icon = FN_ICONS[f.key];
             return (
               <li key={f.key}>
                 <button type="button" className="lm-fn" style={tone(f.key)} aria-haspopup="dialog" onClick={() => setOpen(i)}>
@@ -123,7 +109,7 @@ export function ModuleExplorer() {
  * the arrow keys) step through the functions without closing.
  */
 function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i: number | null) => void }) {
-  const { t, lp, pic, locale } = useT();
+  const { t, lp, locale } = useT();
   const dialog = React.useRef<HTMLDialogElement | null>(null);
   const body = React.useRef<HTMLDivElement | null>(null);
   const f = index === null ? null : FUNCTIONS[index];
@@ -150,7 +136,8 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
   };
   const prev = index === null ? null : FUNCTIONS[(index - 1 + FUNCTIONS.length) % FUNCTIONS.length];
   const next = index === null ? null : FUNCTIONS[(index + 1) % FUNCTIONS.length];
-  const Icon = f ? ICONS[f.key] : null;
+  const Icon = f ? FN_ICONS[f.key] : null;
+  const scenes = f ? STORIES[f.key] : [];
 
   return (
     <dialog
@@ -186,7 +173,7 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
               <button type="button" className="lm-fn-iconbtn" aria-label={t("Previous: {name}", { name: t(prev.name) })} onClick={() => step(-1)}>
                 <ChevronLeft className="h-5 w-5" />
               </button>
-              <span className="lm-num w-12 text-center text-sm max-sm:hidden" style={{ color: "var(--muted)" }}>
+              <span className="lm-num w-16 text-center text-sm max-sm:hidden" style={{ color: "var(--muted)" }}>
                 {index! + 1} / {FUNCTIONS.length}
               </span>
               <button type="button" className="lm-fn-iconbtn" aria-label={t("Next: {name}", { name: t(next.name) })} onClick={() => step(1)}>
@@ -198,69 +185,19 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
             </div>
           </header>
 
-          {STORIES[f.key] ? (
-            <div ref={body} className="lm-fn-body lm-fn-body-story">
-              <div className="lm-story">
-                {STORIES[f.key]!.map((scene, i) => (
-                  <SceneView key={`${f.key}-${i}`} scene={scene} index={i} total={STORIES[f.key]!.length} root={body} />
-                ))}
-              </div>
-              <div className="lm-story-end mt-16">
-                <div>
-                  <h3 className="lm-h3 text-[1.1rem]">{t("What {name} includes", { name: t(f.name) })}</h3>
-                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                    {t(f.body)}
-                  </p>
-                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
-                      {t("Get started")} <ArrowRight className="h-4 w-4" />
-                    </a>
-                    <Link href={lp(morePath(f.key, locale))} className="lm-link text-sm">
-                      {t("More on {name}", { name: t(f.name) })} <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-                <ul className="grid content-start gap-2">
-                  {f.entails.map((e) => (
-                    <li key={e} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
-                      <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--tone)" }} />
-                      {t(e)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <div ref={body} className="lm-fn-body">
+            <div className="lm-story">
+              {scenes.map((scene, i) => (
+                <SceneView key={`${f.key}-${i}`} scene={scene} index={i} total={scenes.length} root={body} />
+              ))}
             </div>
-          ) : (
-            <div ref={body} className="lm-fn-body">
-              <div className="grid min-w-0 content-start gap-3">
-                <p className="lm-caption">{t("Admin")}</p>
-                <Screen
-                  key={f.key}
-                  shot={f.shot}
-                  url={`hr.leadmighty.com/${f.key.replace("_", "-")}`}
-                  sizes="(min-width: 1024px) 52rem, 100vw"
-                  priority
-                />
-                <p className="lm-caption mt-5">{t("Employee")}</p>
-                <figure className="lm-fn-app">
-                  <Image {...image(pic(f.appShot))} sizes="(min-width: 640px) 28rem, 100vw" className="block h-auto w-full" />
-                </figure>
-              </div>
-
-              <aside className="lm-fn-aside">
-                <p className="text-[0.98rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
+            <div className="lm-story-end mt-16">
+              <div>
+                <h3 className="lm-h3 text-[1.1rem]">{t("What {name} includes", { name: t(f.name) })}</h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
                   {t(f.body)}
                 </p>
-                <h3 className="mt-6 text-sm font-semibold">{t("What it includes")}</h3>
-                <ul className="mt-3 grid gap-2">
-                  {f.entails.map((e) => (
-                    <li key={e} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
-                      <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--tone)" }} />
-                      {t(e)}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <a href={lp(SIGN_UP)} className="lm-btn lm-btn-primary" onClick={() => onIndex(null)}>
                     {t("Get started")} <ArrowRight className="h-4 w-4" />
                   </a>
@@ -268,9 +205,17 @@ function FunctionDialog({ index, onIndex }: { index: number | null; onIndex: (i:
                     {t("More on {name}", { name: t(f.name) })} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
-              </aside>
+              </div>
+              <ul className="grid content-start gap-2">
+                {f.entails.map((e) => (
+                  <li key={e} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--ink-2)" }}>
+                    <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: "var(--tone)" }} />
+                    {t(e)}
+                  </li>
+                ))}
+              </ul>
             </div>
-          )}
+          </div>
         </div>
       )}
     </dialog>

@@ -36,23 +36,6 @@ export const SHOTS = [
   { key: "home-dashboard", shot: `${HR}/home-dashboard.png`, path: "/dashboard", viewport: { width: 1440, height: 810 }, clock: false, settle: 5000 },
 
   /* HRMS: the admin's screen, then the employee's */
-  {
-    key: "people-org-chart",
-    shot: `${HR}/people-org-chart.png`,
-    path: "/hr-space/org-chart",
-    viewport: PLATE,
-    css: NO_RAIL,
-    // The chart centres on whoever is searched for: a manager, between the
-    // heads of department and the teams.
-    steps: [
-      { fill: [{ placeholder: /Search name/ }, "manager 1"], settle: 2000 },
-      { press: "Enter", settle: 2500 },
-      { fill: [{ placeholder: /Search name/ }, ""], settle: 1200 },
-      { eval: "document.activeElement?.blur()", settle: 3500 },
-    ],
-    clip: { box: { x: 118, y: 440, width: 1064, height: 400 } },
-  },
-  { key: "app-people", shot: `${HR}/app-people.png`, path: "/employees/k9707ykabwwew7mw6swvxemav98ccbsa", viewport: PLATE, css: NO_BARS, clip: { box: { x: 0, y: 0, width: 700, height: 860 } }, settle: 4500, say: { Active: "在職" } },
   { key: "leave-calendar-page", shot: `${HR}/leave-calendar.png`, path: "/hr-space/leave", viewport: { width: 1300, height: 1200 }, steps: back(4), css: NO_RAIL, clip: { from: { css: "main [role=tablist]" }, maxHeight: 1000 }, say: { test: "恩恤假" } },
   { key: "app-leave", shot: `${HR}/app-leave.png`, path: "/leave", viewport: { width: 1000, height: 900 }, steps: [{ click: { role: ["button", "Apply for leave"] } }], clip: { element: DIALOG } },
   { key: "claims-admin", shot: `${HR}/claims-admin.png`, path: "/hr-space/claims", viewport: PLATE, clip: { maxHeight: 775 }, css: NO_RAIL },

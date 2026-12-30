@@ -4,6 +4,7 @@
      node scripts/capture-zh/capture.mjs                     # everything
      node scripts/capture-zh/capture.mjs --only home-dashboard,leave-phone-home
      node scripts/capture-zh/capture.mjs --list
+     node scripts/capture-zh/capture.mjs --en                # the ENGLISH pictures of core.mjs
      … --draft <dir>   write there and leave the site alone
 
    Needs the HRMS repo beside this one (hr.mjs) with its app running on
@@ -30,6 +31,8 @@ import path from "node:path";
 import { FIRST_ONLY, INITIALS, NAME_MAP } from "./names.mjs";
 import { APP_GAPS, EXACT, PHRASES } from "./data-zh.mjs";
 import { MONDAY, STORIES } from "./stories.mjs";
+import { core } from "./core.mjs";
+import { serveSample } from "./serve-sample.mjs";
 import { SHOTS } from "./shots.mjs";
 import { HR, ROOT } from "./hr.mjs";
 
@@ -42,8 +45,12 @@ const opt = (name, fallback) => {
 };
 const BASE = opt("--base", "http://localhost:3000");
 const DRAFT = opt("--draft", "");
-const OUT = DRAFT ? path.resolve(DRAFT) : path.join(ROOT, "public/shots-zh");
-const MANIFEST = DRAFT ? path.join(OUT, "pictures.json") : path.join(ROOT, "app/_i18n/hk/pictures.json");
+// The stories told with the made-up company (core.mjs) are taken here in both
+// languages; every other English picture comes from the HRMS repo's script.
+const EN = args.includes("--en");
+const FOLDER = EN ? "leadmightyHR/stories" : "shots-zh";
+const OUT = DRAFT ? path.resolve(DRAFT) : path.join(ROOT, "public", FOLDER);
+const MANIFEST = DRAFT ? path.join(OUT, "pictures.json") : path.join(ROOT, EN ? "app/_components/story-shots.json" : "app/_i18n/hk/pictures.json");
 const ONLY = opt("--only", "").split(",").map((s) => s.trim()).filter(Boolean);
 const SHOW = args.includes("--english"); // list the English left, picture by picture
 
@@ -151,6 +158,7 @@ async function rewrite(page, zh, own = {}) {
       for (const el of document.querySelectorAll("input:not([type=file]), textarea")) {
         const v = text(el.value);
         if (v !== el.value) el.value = v;
+        if (exact && el.placeholder && Object.prototype.hasOwnProperty.call(exact, el.placeholder)) el.placeholder = exact[el.placeholder];
       }
     },
     {
@@ -260,7 +268,8 @@ const LOADING = '[data-loading], [data-slot="skeleton"]';
 async function ready(page, settle = 1500) {
   const t0 = Date.now();
   while (Date.now() - t0 < 60_000) {
-    if ((await page.locator(LOADING).count().catch(() => 1)) === 0) break;
+    const busy = await page.evaluate((sel) => !!document.querySelector(sel) || /Opening your workspace/.test(document.body.innerText), LOADING).catch(() => true);
+    if (!busy) break;
     await page.waitForTimeout(250);
   }
   await page.waitForTimeout(settle);
@@ -285,6 +294,15 @@ async function tidy(page, css) {
 async function run(page, step) {
   if (step.wait) return page.waitForTimeout(step.wait);
   if (step.click) return find(page, step.click).click({ timeout: 15_000 });
+  if (step.menu) return find(page, step.menu).click({ button: "right", timeout: 15_000 });
+  if (step.drag) {
+    const [a, b] = [await find(page, step.drag[0]).boundingBox(), await find(page, step.drag[1]).boundingBox()];
+    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 25 });
+    await page.waitForTimeout(300);
+    return page.mouse.up();
+  }
   if (step.fill) return find(page, step.fill[0]).fill(step.fill[1]);
   if (step.press) return page.keyboard.press(step.press);
   if (step.scrollTo) return find(page, step.scrollTo).scrollIntoViewIfNeeded();
@@ -319,11 +337,13 @@ async function shoot(page, key, viewport, { marks, clip, own, alt, scale = 1 } =
   await tag(page, marks, viewport);
   if (clip?.element) await tag(page, { __clip: clip.element }, viewport);
   if (clip?.from) await tag(page, { __from: clip.from }, viewport);
-  await speak(page, "zh-TW");
-  await retag(page);
-  await rewrite(page, true, own);
-  await page.waitForTimeout(300);
-  await rewrite(page, true, own);
+  if (!EN) {
+    await speak(page, "zh-TW");
+    await retag(page);
+    await rewrite(page, true, own);
+    await page.waitForTimeout(300);
+    await rewrite(page, true, own);
+  }
 
   let box = { x: 0, y: 0, width: viewport.width, height: viewport.height };
   if (clip?.element) {
@@ -354,12 +374,12 @@ async function shoot(page, key, viewport, { marks, clip, own, alt, scale = 1 } =
   for (const old of fs.readdirSync(OUT)) if (old.startsWith(`${key}.`) && old !== name) fs.unlinkSync(path.join(OUT, old));
   fs.writeFileSync(path.join(OUT, name), buf);
   const measured = await measure(page, marks, viewport);
-  return { src: `/shots-zh/${name}`, w: Math.round(box.width * scale), h: Math.round(box.height * scale), ...(alt ? { alt } : {}), ...(marks ? { marks: measured } : {}) };
+  return { src: `/${FOLDER}/${name}`, w: Math.round(box.width * scale), h: Math.round(box.height * scale), ...(alt ? { alt } : {}), ...(marks ? { marks: measured } : {}) };
 }
 
 /* ── Main ────────────────────────────────────────────────────────────── */
 
-const LIST = [...SHOTS, ...STORIES];
+const LIST = EN ? core(false) : [...SHOTS, ...STORIES, ...core(true)];
 if (args.includes("--list")) {
   for (const s of LIST) console.log(s.key, s.device ?? "window", s.path);
   process.exit(0);
@@ -367,7 +387,8 @@ if (args.includes("--list")) {
 const wanted = (s) => !ONLY.length || ONLY.includes(s.key);
 
 fs.mkdirSync(OUT, { recursive: true });
-const pictures = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : { shots: {}, stories: {} };
+const saved = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : null;
+const pictures = EN ? { shots: {}, stories: saved ?? {} } : (saved ?? { shots: {}, stories: {} });
 const browser = await chromium.launch({ channel: "chrome" });
 let failed = 0;
 
@@ -378,18 +399,25 @@ for (const s of LIST.filter(wanted)) {
     storageState: path.join(HR, "tests/.auth/localhost-3000.json"),
     serviceWorkers: "block",
     // Chinese, so the browser's own date boxes read 2026/12/28.
-    locale: "zh-TW",
+    locale: EN ? "en-SG" : "zh-TW",
     timezoneId: "Asia/Singapore",
     colorScheme: "light",
   });
   await openLanguage(context);
+  if (s.sample) await serveSample(context, s.sample, !EN);
+  if (s.storage) await context.addInitScript((kv) => Object.entries(kv).forEach(([k, v]) => localStorage.setItem(k, v)), s.storage);
   const page = await context.newPage();
   if (s.clock !== false) await page.clock.setFixedTime(new Date(s.clock ?? MONDAY));
   process.stdout.write(`• ${s.key} ${s.path} `);
-  const css = s.device ? (s.chrome ? "" : PAGE_ONLY) : (s.css ?? "");
+  const css = s.device ? (s.chrome ? "" : PAGE_ONLY) + (s.css ?? "") : (s.css ?? "");
   try {
     await page.goto(`${BASE}${s.path}`, { timeout: 90_000 });
     await ready(page, s.settle ?? 2500);
+    // Now and then the app sticks on its opening screen: once more, then.
+    if (await page.getByText("Opening your workspace").isVisible()) {
+      await page.reload({ timeout: 90_000 });
+      await ready(page, s.settle ?? 2500);
+    }
     await tidy(page, css);
     for (const step of s.steps ?? []) {
       await run(page, step);
@@ -403,7 +431,7 @@ for (const s of LIST.filter(wanted)) {
     for (const n of s.next ?? []) {
       if (n.steps) {
         // Steps are found by their English.
-        await speak(page, "en");
+        if (!EN) await speak(page, "en");
         for (const step of n.steps) {
           await run(page, step);
           await ready(page, step.settle ?? 900);
@@ -411,7 +439,7 @@ for (const s of LIST.filter(wanted)) {
       } else {
         await page.locator(tagged(n.tap)).first().click({ timeout: 15_000 });
         await ready(page, 900);
-        await speak(page, "en");
+        if (!EN) await speak(page, "en");
       }
       await ready(page, n.settle ?? 1200);
       await page.evaluate(() => {
@@ -433,8 +461,8 @@ for (const s of LIST.filter(wanted)) {
 await browser.close();
 
 const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)));
-fs.writeFileSync(MANIFEST, JSON.stringify({ shots: sorted(pictures.shots), stories: sorted(pictures.stories) }, null, 2) + "\n");
-const left = Object.entries(report).filter(([, v]) => v.length);
+fs.writeFileSync(MANIFEST, JSON.stringify(EN ? sorted(pictures.stories) : { shots: sorted(pictures.shots), stories: sorted(pictures.stories) }, null, 2) + "\n");
+const left = EN ? [] : Object.entries(report).filter(([, v]) => v.length);
 if (left.length) {
   console.log("\nEnglish still on screen (names are fine):");
   for (const [key, v] of left) console.log(SHOW ? `\n${key}\n  ${v.join("\n  ")}` : `  ${key}: ${v.length}`);

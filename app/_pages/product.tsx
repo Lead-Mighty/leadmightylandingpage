@@ -4,14 +4,15 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { LandingNav } from "../_components/landing-nav";
 import { SiteFooter } from "../_components/site-footer";
-import { MODULE_ICONS } from "../_components/module-icons";
+import { FN_ICONS } from "../_components/module-icons";
 import { HeroScene } from "../_components/hero-scene";
 import { ProductScene } from "../_components/product-scene";
+import { SceneList } from "../_components/scene-list";
 import { Screen } from "../_components/screen";
 import { ShotPair } from "../_components/shot-pair";
-import { PRODUCTS, PRODUCT_BY_SLUG, TRIAL_DAYS, type ModuleKey, type Product } from "../_components/site-data";
+import { PRODUCTS, PRODUCT_BY_SLUG, TRIAL_DAYS, type FnKey, type Product } from "../_components/site-data";
 import { JsonLd, marketingMetadata, productJsonLd } from "../_components/seo";
-import { SOLUTIONS, type SolutionKey } from "../_components/site-pages";
+import { SOLUTIONS, TONES, type SolutionKey } from "../_components/site-pages";
 import type { Locale, T } from "../_i18n/core";
 import { getT } from "../_i18n/server";
 
@@ -91,7 +92,7 @@ export function ProductPage({ locale, slug }: { locale: Locale; slug: string }) 
             {p.features.map((f) => (
               <li key={f.id}>
                 <a href={`#${f.id}`} className="lm-nav-link whitespace-nowrap text-sm">
-                  {t(f.kicker.split(" · ")[0])}
+                  {t(f.jump ?? f.kicker.split(" · ")[0])}
                 </a>
               </li>
             ))}
@@ -105,31 +106,53 @@ export function ProductPage({ locale, slug }: { locale: Locale; slug: string }) 
             className="lm-rule scroll-mt-32 py-20 md:py-28"
             style={i % 2 ? { background: "var(--panel)" } : undefined}
           >
-            <div className="lm-container grid items-center gap-10 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16">
-              <div>
-                <FeatureName kicker={f.kicker} id={f.id} product={p.slug} t={t} />
-                <p className="lm-h3 mt-4 text-[1.4rem]">{t(f.title)}</p>
-                <p className="mt-4 leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                  {t(f.body)}
-                </p>
-                {f.shot && <Bullets items={f.bullets} accent={p.accent} t={t} />}
-                {locale === "en" && p.slug === "hrms" && <MoreOn id={f.id} />}
+            {f.scene !== undefined ? (
+              // Its story's best scene, played full width under the words. What
+              // reaches past the laptop (its base, a cursor) never widens the page.
+              <div className="overflow-x-clip">
+                <div className="lm-container">
+                  <div className="grid gap-x-16 gap-y-2 lg:grid-cols-[minmax(0,40rem)_minmax(0,1fr)] lg:items-end">
+                    <div>
+                      <FeatureName kicker={f.kicker} id={f.id} product={p.slug} t={t} />
+                      <p className="lm-h3 mt-4 text-[1.4rem]">{t(f.title)}</p>
+                      <p className="mt-4 leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                        {t(f.body)}
+                      </p>
+                    </div>
+                    <Bullets items={f.bullets} accent={p.accent} t={t} />
+                  </div>
+                  <div className="mt-12 md:mt-16" style={{ "--tone": TONES[f.id as FnKey] } as React.CSSProperties}>
+                    <SceneList fn={f.id as FnKey} only={[f.scene]} />
+                  </div>
+                </div>
               </div>
-              {f.shot && f.appShot ? (
-                <ShotPair admin={f.shot} app={f.appShot} tags={f.tags} />
-              ) : f.shot ? (
-                <Screen shot={f.shot} />
-              ) : (
-                <ul className="grid gap-px overflow-hidden rounded-xl border sm:grid-cols-3" style={{ borderColor: "var(--line)", background: "var(--line)" }}>
-                  {f.bullets.map((b) => (
-                    <li key={b} className="p-6 text-[0.95rem] font-medium" style={{ background: "var(--panel)" }}>
-                      <Check className="mb-3 h-4 w-4" style={{ color: p.accent }} />
-                      {t(b)}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            ) : (
+              <div className="lm-container grid items-center gap-10 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16">
+                <div>
+                  <FeatureName kicker={f.kicker} id={f.id} product={p.slug} t={t} />
+                  <p className="lm-h3 mt-4 text-[1.4rem]">{t(f.title)}</p>
+                  <p className="mt-4 leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                    {t(f.body)}
+                  </p>
+                  {f.shot && <Bullets items={f.bullets} accent={p.accent} t={t} />}
+                  {locale === "en" && p.slug === "hrms" && <MoreOn id={f.id} />}
+                </div>
+                {f.shot && f.appShot ? (
+                  <ShotPair admin={f.shot} app={f.appShot} tags={f.tags} />
+                ) : f.shot ? (
+                  <Screen shot={f.shot} />
+                ) : (
+                  <ul className="grid gap-px overflow-hidden rounded-xl border sm:grid-cols-3" style={{ borderColor: "var(--line)", background: "var(--line)" }}>
+                    {f.bullets.map((b) => (
+                      <li key={b} className="p-6 text-[0.95rem] font-medium" style={{ background: "var(--panel)" }}>
+                        <Check className="mb-3 h-4 w-4" style={{ color: p.accent }} />
+                        {t(b)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
           </section>
         ))}
 
@@ -189,7 +212,7 @@ function Bullets({ items, accent, t }: { items: string[]; accent: string; t: T["
 /** A feature's name as its headline: big, in the product's colours, with its icon and price. */
 function FeatureName({ kicker, id, product, t }: { kicker: string; id: string; product: Product["slug"]; t: T["t"] }) {
   const [name, note] = kicker.split(" · ");
-  const Icon = MODULE_ICONS[id as ModuleKey];
+  const Icon = FN_ICONS[id as FnKey];
   return (
     <div>
       <div className="flex items-center gap-3">

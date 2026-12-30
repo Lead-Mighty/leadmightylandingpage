@@ -75,6 +75,9 @@ localhost:3000 (its header has the details; `--only <key>` for one).
   and fills in what the app's pack still says in English. That second list,
   `APP_GAPS`, is a list of things to fix in the HRMS repo: until they are, the
   real app shows those labels in English.
+- The screens of the made-up company (org chart, rostering, inventory, Drive,
+  news) carry their own Chinese: the sample data in `samples.mjs`, and what the
+  app's pack leaves in English or words badly in `core.mjs`.
 - When an English screenshot is retaken, retake its Chinese twin.
 - The pack is worded for Taiwan (薪資單, 休假) where this site says 糧單, 假期.
 
@@ -132,6 +135,7 @@ localhost:3000 (its header has the details; `--only <key>` for one).
 | CPF | 公積金 (CPF) |
 | clock in | 打卡 |
 | roster | 更表 |
+| Rostering | 更表編排 |
 | overtime | 加班 |
 | appraisal | 考核 |
 | ledger / general ledger | 分類賬 / 總分類賬 |

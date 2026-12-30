@@ -1,4 +1,4 @@
-import { LEGAL, type ModuleKey } from "./site-data";
+import { LEGAL, type FnKey, type ModuleKey } from "./site-data";
 
 /*
  * The pages that answer one search each: a page per HRMS function people look
@@ -194,18 +194,22 @@ export function solutionPath(key: string): string | undefined {
 }
 
 /**
- * Each function's colour, on its tile and on its page. Spread so no two
- * neighbours, across or down the five-wide grid on the home page, share one.
+ * Each function's colour, on its tile and on its page. In the grid's order, and
+ * spread so no two neighbours share one, whether it is seven, five or two wide.
  */
-export const TONES: Record<ModuleKey | "people", string> = {
+export const TONES: Record<FnKey, string> = {
   people: "#0e7490",
   leave: "#6d4aff",
   claims: "#b4570e",
-  payment_requests: "#0b7a5c",
+  payment_requests: "#0e7490",
   attendance: "#1e56e8",
+  rostering: "#6d4aff",
   payroll: "#b8235a",
   timesheets: "#1e56e8",
-  projects: "#6d4aff",
-  performance: "#b4570e",
+  projects: "#b4570e",
+  performance: "#0e7490",
   facilities: "#0b7a5c",
+  inventory: "#6d4aff",
+  drive: "#b8235a",
+  news: "#0b7a5c",
 };

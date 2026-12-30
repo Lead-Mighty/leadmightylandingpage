@@ -1,14 +1,41 @@
 import type { Scene } from "./function-story";
+import type { FnKey } from "./site-data";
 
 /**
  * Each HRMS function's story in its pop-up: the scenes in the order that
  * matters most to someone choosing it, the employee's own screen first where
  * there is one, and AI shown at work where the function has it. Two or three
  * notes a scene, never the obvious. Captures and their marks are in
- * story-shots.json, made by scripts/capture-function-stories.mjs.
+ * story-shots.json: those of a made-up company (the org chart, rostering,
+ * inventory, Drive and news) are taken by `scripts/capture-zh/capture.mjs --en`,
+ * the rest by the HRMS repo's scripts/capture-function-stories.mjs.
  */
-export const STORIES: Partial<Record<string, Scene[]>> = {
+export const STORIES: Record<FnKey, Scene[]> = {
   people: [
+    {
+      device: "laptop",
+      who: "HR",
+      title: "The org chart, drawn from your own records",
+      shots: ["org-chart", "org-move"],
+      tap: { mark: "card", label: "Drag onto a new manager" },
+      notes: [
+        { mark: "confirm", text: "Drop someone on their new manager, and it asks before it changes", side: "right" },
+        { mark: "vacant", text: "Open roles keep their place", side: "left" },
+        { mark: "export", text: "Export the chart as a PDF or a picture", side: "left" },
+      ],
+      phone: { shots: ["org-phone"], notes: [] },
+    },
+    {
+      device: "laptop",
+      who: "HR",
+      title: "One chart for every country you're in",
+      shots: ["org-countries", "org-traced"],
+      tap: { mark: "trace", label: "Follow one line" },
+      notes: [
+        { mark: "lane", text: "Each country in its own lane", side: "right" },
+        { mark: "line", text: "How many people answer to them, and in how many countries", side: "right" },
+      ],
+    },
     {
       device: "laptop",
       who: "HR",
@@ -181,6 +208,51 @@ export const STORIES: Partial<Record<string, Scene[]>> = {
     },
   ],
 
+  rostering: [
+    {
+      device: "laptop",
+      who: "HR and managers",
+      title: "Full-timers and part-timers on one board",
+      shots: ["roster-week"],
+      notes: [
+        { mark: "short", text: "A day that's short of people shows as you plan", side: "right" },
+        { mark: "leave", text: "Approved leave is already on it", side: "right" },
+        { mark: "pay", text: "What the hourly shifts cost, day by day", side: "left" },
+      ],
+    },
+    {
+      device: "laptop",
+      who: "HR and managers",
+      title: "Plan in draft, then publish the week",
+      shots: ["roster-week", "roster-publish"],
+      tap: { mark: "publish", label: "Publish" },
+      notes: [
+        { mark: "only", text: "Only the people whose shifts change are told", side: "right" },
+        { mark: "gaps", text: "Gaps pointed out before anyone is told", side: "left" },
+      ],
+    },
+    {
+      device: "phone",
+      who: "Employee",
+      title: "Their own week, on their phone",
+      shots: ["roster-phone"],
+      notes: [
+        { mark: "note", text: "A note on the shift that needs one", side: "right" },
+        { mark: "total", text: "The week's hours, added up", side: "left" },
+      ],
+    },
+    {
+      device: "laptop",
+      who: "HR and managers",
+      title: "One day, hour by hour",
+      shots: ["roster-day"],
+      notes: [
+        { mark: "busy", text: "How many people are in at each hour", side: "right" },
+        { mark: "draft", text: "Dashed until it's published", side: "right" },
+      ],
+    },
+  ],
+
   payroll: [
     {
       device: "laptop",
@@ -345,6 +417,94 @@ export const STORIES: Partial<Record<string, Scene[]>> = {
         { mark: "pending", text: "Rooms that need approval show as waiting", side: "left" },
         { mark: "mine", text: "Your own bookings in blue", side: "left" },
         { mark: "add", text: "Book from here, or from the phone", side: "left" },
+      ],
+    },
+  ],
+
+  inventory: [
+    {
+      device: "phone",
+      who: "Employee",
+      title: "Staff confirm what they've been given",
+      shots: ["inv-phone", "inv-phone-ok"],
+      tap: { mark: "have", label: "I have this" },
+      notes: [
+        { mark: "request", text: "Ask for something new from the same page", side: "right" },
+        { mark: "confirmed", text: "Confirmed, and kept on record", side: "left" },
+        { mark: "approved", text: "And see when it's approved", side: "right" },
+      ],
+    },
+    {
+      device: "laptop",
+      who: "HR",
+      title: "Every laptop, phone and key, and who has it",
+      shots: ["inv-register", "inv-asset"],
+      tap: { mark: "row", label: "Open an asset" },
+      notes: [
+        { mark: "label", text: "Print its QR label: scanning it opens this page", side: "right" },
+        { mark: "worth", text: "What it's worth today", side: "left" },
+        { mark: "custody", text: "Everyone who has had it, and the condition it was in", side: "left" },
+      ],
+    },
+    {
+      device: "laptop",
+      who: "HR",
+      title: "What you own, in every office",
+      shots: ["inv-home"],
+      notes: [
+        { mark: "total", text: "Assets and stock, added up in one currency", side: "left" },
+        { mark: "attention", text: "Overdue returns, low stock and warranties about to end", side: "right" },
+      ],
+    },
+  ],
+
+  drive: [
+    {
+      device: "laptop",
+      who: "Everyone",
+      title: "Share a folder with just the people who need it",
+      shots: ["drive-home", "drive-share"],
+      tap: { mark: "folder", label: "Share a folder" },
+      notes: [
+        { mark: "who", text: "One person, a department or everyone", side: "left" },
+        { mark: "access", text: "They can view it, or edit it", side: "right" },
+      ],
+      phone: { shots: ["drive-phone"], notes: [] },
+    },
+    {
+      device: "laptop",
+      who: "Everyone",
+      title: "Go back to an earlier version",
+      shots: ["drive-list", "drive-versions"],
+      tap: { mark: "file", label: "Version history" },
+      notes: [
+        { mark: "by", text: "Who saved it, and when", side: "left" },
+        { mark: "restore", text: "Restore any of the last 20 versions", side: "right" },
+      ],
+    },
+  ],
+
+  news: [
+    {
+      device: "phone",
+      who: "Everyone",
+      title: "Company news, on everyone's phone",
+      shots: ["news-phone"],
+      notes: [
+        { mark: "pinned", text: "What matters most stays pinned to the top", side: "right" },
+        { mark: "event", text: "Events show their date", side: "right" },
+        { mark: "office", text: "Some news is only for one office", side: "right" },
+      ],
+    },
+    {
+      device: "laptop",
+      who: "HR",
+      title: "Post to everyone, or only the people it's for",
+      shots: ["news-feed", "news-post"],
+      tap: { mark: "compose", label: "Write a post" },
+      notes: [
+        { mark: "axes", text: "Choose countries, offices, departments or people", side: "left" },
+        { mark: "reach", text: "See how many people it reaches before you post", side: "right" },
       ],
     },
   ],
