@@ -32,6 +32,7 @@ export const SITE_DATA: Dictionary = {
   "Wittis": "Wittis",
   "PAVE Education": "PAVE Education",
   "Tudung Muezza": "Tudung Muezza",
+  "Next Door Manpower": "Next Door Manpower",
   "HANOA": "HANOA",
   "Muscle Prep": "Muscle Prep",
   "Huggie Buddies": "Huggie Buddies",
@@ -354,11 +355,6 @@ export const SITE_DATA: Dictionary = {
   "Payroll and claims post themselves": "薪酬及報銷自動入賬",
   "GST returns from the ledger": "直接從分類賬產生 GST 申報",
   "Xero integration included": "已包括 Xero 整合",
-  "A double-entry general ledger with GST, bills, bank reconciliation and the reports your accountant asks for. On its own, it's a complete ledger for a small company.":
-    "複式記賬的總分類賬，包括 GST、賬單、銀行對賬及會計師要求的各類報表。單獨使用時，它就是一套適合小型公司的完整分類賬。",
-  "With the HRMS": "配合 HRMS 使用",
-  "every pay run and approved claim posts itself to the ledger.": "每次薪酬計算及已批核的報銷都會自動記入分類賬。",
-  "Xero included.": "已包括 Xero。",
   "General ledger": "總分類賬",
   "Double-entry, with nothing to re-key": "複式記賬，無須重複輸入",
   "A chart of accounts, journals and a trial balance that are always current. When a pay run is released or a claim batch is approved in the HRMS, the journal is posted as it happens.":
@@ -424,10 +420,6 @@ export const SITE_DATA: Dictionary = {
   "Phone, email and chat together": "電話、電郵及聊天集於一處",
   "Local phone numbers, bought in-app": "在應用程式內購買本地電話號碼",
   "Supervisors and admins free": "主管及管理員免費",
-  "One inbox for every customer conversation, answered by your own team. Local phone numbers, SLAs, satisfaction surveys, a public help centre and AI-drafted replies.":
-    "一個收件匣處理所有客戶對話，由你自己的團隊回覆。本地電話號碼、SLA、滿意度調查、公開的幫助中心，以及由 AI 草擬的回覆。",
-  "your agents sign in with the login they already have, on the same yearly bill.": "你的客服人員以現有帳戶登入，費用列在同一張年度賬單上。",
-  "Supervisors and admins free.": "主管及管理員免費。",
   "Inbox": "收件匣",
   "Every channel, one timeline": "所有渠道，一條時間線",
   "A call, the email that followed and last week's chat sit on one ticket for one customer. Assign it, add a private note, set the priority, and see when a colleague is already replying.":
@@ -487,11 +479,6 @@ export const SITE_DATA: Dictionary = {
   "Companies, people and one pipeline": "公司、聯絡人及一條銷售漏斗",
   "A next step on every deal": "每個商機都有下一步",
   "Managers and admins free": "經理及管理員免費",
-  "A simple CRM for a small team: the companies and people you sell to, one deal pipeline, and a Today page that says what to do next.":
-    "為小團隊而設的簡易 CRM：你的客戶公司及聯絡人、一條商機銷售漏斗，以及告訴你下一步做甚麼的「今日」頁面。",
-  "With the suite": "配合整套系統",
-  "a won deal becomes a quote in Accounting and a project in Projects, without re-keying.": "贏得的商機會成為會計中的報價單和「項目與任務」中的項目，無須重新輸入。",
-  "Managers and admins free.": "經理及管理員免費。",
   "Today": "今日",
   "What to do next, every morning": "每天早上，清楚下一步",
   "Your follow-ups grouped by overdue, today, tomorrow and this week, the pipeline's shape, and the deals that have gone quiet. Tick a step off and the deal asks for the next one.":

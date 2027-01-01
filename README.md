@@ -114,6 +114,29 @@ page tries to save is dropped. `core.mjs` says which screens to take and what to
 mark. The other functions' English screenshots come from
 `scripts/capture-function-stories.mjs` in the HRMS repo.
 
+## Pictures of Accounting and Help Desk
+
+The Accounting, Help Desk and Business tabs of the home page are laid out as the
+HRMS section is: a row of live cards (`suite-demos.tsx`; the sparkle is only on what
+AI does), then tiles that open to scenes. The scenes and tiles are in
+`app/_components/suite-stories.ts`, under `<product>:<feature id>`, and the
+product pages play the first scene of each (`story` and `scene` on a feature in
+`site-data.ts`). Business has no recordings: its tiles show its page's screenshots.
+
+The screens are taken the same way, from a made-up bakery's books and help desk:
+
+```bash
+node scripts/capture-zh/capture.mjs --en --only acc-bank,desk-live   # English
+node scripts/capture-zh/capture.mjs --only acc-bank,desk-live        # their Chinese twins
+node scripts/capture-zh/doc-bill.mjs                                 # the supplier's bill AI reads, both languages
+```
+
+`suite.mjs` says which screens to take and what to mark, `samples-books.mjs` holds
+the bakery's ledger, invoices, bills, bank lines and reports, and `samples-desk.mjs`
+its tickets, calls, chat and help centre. Run one capture at a time, and give a new
+screen a key no other has: a picture's file is named by its key, and the script
+refuses two specs that share one.
+
 ## Visitors and WhatsApp clicks
 
 Vercel Web Analytics counts page views, without cookies (`<Analytics />` in

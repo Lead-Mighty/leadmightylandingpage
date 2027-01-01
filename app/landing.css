@@ -1095,6 +1095,15 @@
       border-radius: 28px;
     }
   }
+  /* A tab's six or seven tiles, where five fit a row: two even rows, not one over. */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .lm-fn-grid[data-tiles="6"] {
+      --per-row: 3;
+    }
+    .lm-fn-grid[data-tiles="7"] {
+      --per-row: 4;
+    }
+  }
   @media (hover: hover) {
     .lm-fn:hover .lm-fn-tile {
       transform: translateY(-4px);
@@ -1181,6 +1190,8 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    /* A laptop's base is wider than its lid: it never makes the pop-up scroll sideways. */
+    overflow-x: hidden;
     padding: 2.25rem 1rem 3.5rem;
     background: var(--paper);
   }
@@ -1700,6 +1711,14 @@
   .lm-story-scene[data-phase="finger"] .lm-tap-label,
   .lm-story-scene[data-phase="press"] .lm-tap-label {
     opacity: 1;
+  }
+  /* Below a desktop's width nothing may hang past the right of the screen:
+     a label there would be cut off, and would let the pop-up slide sideways. */
+  @media (max-width: 1023px) {
+    .lm-tap[data-edge="right"] .lm-tap-label {
+      left: auto;
+      right: 0.5rem;
+    }
   }
 
   /* Notes: a numbered dot on the thing, a line out, and a label. On the
@@ -3300,6 +3319,13 @@
       box-shadow: var(--shadow-lg);
     }
   }
+  /* A suite tab's header: its names are longer than "HRMS", so the words
+     get more of the row and the name is set a size down. */
+  @media (min-width: 1024px) {
+    .lm-hrms-head.lm-suite-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+  }
   /* In a half-width column: sized so "Accounting" never clips. */
   .lm-product-name-lg {
     font-size: clamp(2.4rem, 5.1vw, 4.45rem);
@@ -3454,8 +3480,11 @@
     -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
+  /* Seconds a logo, so the row drifts at about 24px a second on a phone and
+     30px a second from 768px. */
   .lm-marquee-logos .lm-marquee-track {
-    --marquee-gap: 4rem;
+    --marquee-gap: 3.5rem;
+    --marquee-time: calc(var(--marquee-n, 12) * 7.19s);
     align-items: center;
   }
   .lm-marquee-logos .lm-marquee-track > li {
@@ -3463,7 +3492,8 @@
   }
   @media (min-width: 768px) {
     .lm-marquee-logos .lm-marquee-track {
-      --marquee-gap: 5.5rem;
+      --marquee-gap: 4.75rem;
+      --marquee-time: calc(var(--marquee-n, 12) * 6.84s);
     }
   }
   @media (prefers-reduced-motion: reduce) {

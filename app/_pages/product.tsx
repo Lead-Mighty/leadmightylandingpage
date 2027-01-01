@@ -121,8 +121,8 @@ export function ProductPage({ locale, slug }: { locale: Locale; slug: string }) 
                     </div>
                     <Bullets items={f.bullets} accent={p.accent} t={t} />
                   </div>
-                  <div className="mt-12 md:mt-16" style={{ "--tone": TONES[f.id as FnKey] } as React.CSSProperties}>
-                    <SceneList fn={f.id as FnKey} only={[f.scene]} />
+                  <div className="mt-12 md:mt-16" style={{ "--tone": f.story ? p.accent : TONES[f.id as FnKey] } as React.CSSProperties}>
+                    <SceneList fn={f.story ?? f.id} only={[f.scene]} />
                   </div>
                 </div>
               </div>

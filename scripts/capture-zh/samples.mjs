@@ -12,6 +12,9 @@
    the faces are the ones the site already shows (public/faces).
    ══════════════════════════════════════════════════════════════════════════ */
 
+import { books } from "./samples-books.mjs";
+import { desk } from "./samples-desk.mjs";
+
 const DAY = 86_400_000;
 const at = (iso) => new Date(`${iso}+08:00`).getTime();
 
@@ -385,5 +388,9 @@ const SAMPLES = {
   "equipment-confirmed": (zh) => equipment(zh, true),
   drive,
   news,
+  books,
+  // The documents inbox before anything has arrived.
+  "books-empty": (zh) => ({ ...books(zh), "accounting/capture:list": { counts: { done: 38, reading: 0, review: 0 }, rows: [] }, "accounting/capture:get": null }),
+  desk,
 };
 export const sample = (name, zh) => SAMPLES[name](zh);

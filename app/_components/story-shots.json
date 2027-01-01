@@ -1,4 +1,407 @@
 {
+  "acc-balance": {
+    "src": "/leadmightyHR/stories/acc-balance.ecc63480.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "equity": {
+        "x": 61.4,
+        "y": 21.2,
+        "w": 16.7,
+        "h": 2.2
+      },
+      "receivable": {
+        "x": 6.8,
+        "y": 79.7,
+        "w": 2.3,
+        "h": 2
+      },
+      "asAt": {
+        "x": 4,
+        "y": 5.6,
+        "w": 39.4,
+        "h": 2.7
+      }
+    }
+  },
+  "acc-bank": {
+    "src": "/leadmightyHR/stories/acc-bank.2aff5534.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "tie": {
+        "x": 9.2,
+        "y": 55.5,
+        "w": 40.6,
+        "h": 2.7
+      },
+      "line": {
+        "x": 5.4,
+        "y": 80.3,
+        "w": 33,
+        "h": 2.7
+      },
+      "match": {
+        "x": 53,
+        "y": 84.1,
+        "w": 32.7,
+        "h": 2.7
+      }
+    }
+  },
+  "acc-bills": {
+    "src": "/leadmightyHR/stories/acc-bills.073d9a81.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "payroll": {
+        "x": 25.9,
+        "y": 80.6,
+        "w": 5.8,
+        "h": 2.3
+      },
+      "overdue": {
+        "x": 37.1,
+        "y": 30.7,
+        "w": 27.8,
+        "h": 2.1
+      },
+      "pay": {
+        "x": 61.2,
+        "y": 21.1,
+        "w": 13.1,
+        "h": 4.3
+      },
+      "read": {
+        "x": 25.9,
+        "y": 88.2,
+        "w": 13.6,
+        "h": 2.3
+      }
+    }
+  },
+  "acc-dashboard": {
+    "src": "/leadmightyHR/stories/acc-dashboard.0da79bcf.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "cash": {
+        "x": 5.4,
+        "y": 32.9,
+        "w": 6,
+        "h": 2.1
+      },
+      "moves": {
+        "x": 5.4,
+        "y": 46.9,
+        "w": 51,
+        "h": 2.7
+      },
+      "needs": {
+        "x": 68.8,
+        "y": 46.9,
+        "w": 5.9,
+        "h": 2.7
+      },
+      "gst": {
+        "x": 80.5,
+        "y": 32.9,
+        "w": 5.1,
+        "h": 2.1
+      }
+    }
+  },
+  "acc-gst-f5": {
+    "src": "/leadmightyHR/stories/acc-gst-f5.6920ecc6.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "check": {
+        "x": 7.4,
+        "y": 8.8,
+        "w": 9.9,
+        "h": 2.1
+      },
+      "output": {
+        "x": 13.1,
+        "y": 48.3,
+        "w": 8,
+        "h": 2.3
+      },
+      "net": {
+        "x": 13.1,
+        "y": 59.3,
+        "w": 22.7,
+        "h": 2.3
+      },
+      "yourself": {
+        "x": 5.8,
+        "y": 84.6,
+        "w": 90.5,
+        "h": 2.7
+      }
+    }
+  },
+  "acc-inbox": {
+    "src": "/leadmightyHR/stories/acc-inbox.6fb81656.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "ready": {
+        "x": 24.8,
+        "y": 36.4,
+        "w": 4.1,
+        "h": 2.6
+      },
+      "duplicate": {
+        "x": 19.7,
+        "y": 49.9,
+        "w": 9.2,
+        "h": 2.6
+      },
+      "supplier": {
+        "x": 59.3,
+        "y": 34.1,
+        "w": 31.4,
+        "h": 4.8
+      },
+      "reference": {
+        "x": 77.2,
+        "y": 42.9,
+        "w": 17,
+        "h": 4.8
+      },
+      "date": {
+        "x": 59.3,
+        "y": 51.7,
+        "w": 17,
+        "h": 4.8
+      },
+      "due": {
+        "x": 77.2,
+        "y": 51.7,
+        "w": 17,
+        "h": 4.8
+      },
+      "line0": {
+        "x": 60.3,
+        "y": 64,
+        "w": 22.1,
+        "h": 4.3
+      },
+      "line1": {
+        "x": 60.3,
+        "y": 76.1,
+        "w": 22.1,
+        "h": 4.3
+      },
+      "account": {
+        "x": 60.3,
+        "y": 69.3,
+        "w": 22.1,
+        "h": 4.3
+      }
+    }
+  },
+  "acc-inbox-empty": {
+    "src": "/leadmightyHR/stories/acc-inbox-empty.938af04f.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "upload": {
+        "x": 84.6,
+        "y": 22.8,
+        "w": 10,
+        "h": 4.3
+      },
+      "address": {
+        "x": 7.4,
+        "y": 23.6,
+        "w": 38.7,
+        "h": 2.7
+      }
+    }
+  },
+  "acc-invoice": {
+    "src": "/leadmightyHR/stories/acc-invoice.428c672b.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "stands": {
+        "x": 71.1,
+        "y": 30.3,
+        "w": 23.2,
+        "h": 2.7
+      },
+      "paid": {
+        "x": 71.1,
+        "y": 63.9,
+        "w": 23.2,
+        "h": 2.7
+      },
+      "receipt": {
+        "x": 69.2,
+        "y": 21.1,
+        "w": 12.6,
+        "h": 4.3
+      },
+      "send": {
+        "x": 58.8,
+        "y": 21.1,
+        "w": 9.8,
+        "h": 4.3
+      }
+    }
+  },
+  "acc-invoice-list": {
+    "src": "/leadmightyHR/stories/acc-invoice-list.0135f4b9.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "row": {
+        "x": 9.4,
+        "y": 58.5,
+        "w": 6.3,
+        "h": 2.3
+      },
+      "late": {
+        "x": 9.4,
+        "y": 49,
+        "w": 6.6,
+        "h": 2.3
+      },
+      "sent": {
+        "x": 83.3,
+        "y": 60.1,
+        "w": 5,
+        "h": 2.9
+      }
+    }
+  },
+  "acc-pnl": {
+    "src": "/leadmightyHR/stories/acc-pnl.66759eb5.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "net": {
+        "x": 4,
+        "y": 18.9,
+        "w": 46.7,
+        "h": 2.7
+      },
+      "compare": {
+        "x": 56.6,
+        "y": 26.3,
+        "w": 8.2,
+        "h": 2.7
+      },
+      "multi": {
+        "x": 89.3,
+        "y": 17.4,
+        "w": 8.7,
+        "h": 4.3
+      },
+      "email": {
+        "x": 70.6,
+        "y": 17.3,
+        "w": 10.5,
+        "h": 4.3
+      },
+      "export": {
+        "x": 88,
+        "y": 25.5,
+        "w": 8.9,
+        "h": 4.3
+      }
+    }
+  },
+  "acc-review": {
+    "src": "/leadmightyHR/stories/acc-review.9a0df29a.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "run": {
+        "x": 11.1,
+        "y": 59.4,
+        "w": 13.4,
+        "h": 2.7
+      },
+      "open": {
+        "x": 7.4,
+        "y": 59.4,
+        "w": 2.3,
+        "h": 3.7
+      },
+      "settled": {
+        "x": 6.8,
+        "y": 32.8,
+        "w": 19.8,
+        "h": 2.3
+      }
+    }
+  },
+  "acc-review-open": {
+    "src": "/leadmightyHR/stories/acc-review-open.fc5f2c38.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "wages": {
+        "x": 15.2,
+        "y": 75.9,
+        "w": 9.7,
+        "h": 2.1
+      },
+      "cpf": {
+        "x": 17.2,
+        "y": 88.5,
+        "w": 6.3,
+        "h": 2.1
+      },
+      "post": {
+        "x": 83.8,
+        "y": 33.2,
+        "w": 13.4,
+        "h": 4.3
+      },
+      "claims": {
+        "x": 50.4,
+        "y": 108.5,
+        "w": 13.3,
+        "h": 13
+      }
+    }
+  },
+  "acc-sales": {
+    "src": "/leadmightyHR/stories/acc-sales.ce2423ff.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "overdue": {
+        "x": 75.1,
+        "y": 23.3,
+        "w": 19.1,
+        "h": 2.1
+      },
+      "coming": {
+        "x": 7.8,
+        "y": 37.5,
+        "w": 10.9,
+        "h": 3.2
+      },
+      "top": {
+        "x": 60.8,
+        "y": 37.5,
+        "w": 33.4,
+        "h": 3.2
+      },
+      "quotes": {
+        "x": 74.3,
+        "y": 75.2,
+        "w": 11.3,
+        "h": 2.1
+      }
+    }
+  },
   "attendance-hr-today": {
     "src": "/leadmightyHR/stories/attendance-hr-today.607be6eb.jpg",
     "w": 1200,
@@ -118,6 +521,24 @@
       }
     }
   },
+  "biz-board": {
+    "src": "/business/shots/board.png",
+    "w": 2880,
+    "h": 1920,
+    "marks": {}
+  },
+  "biz-deal": {
+    "src": "/business/shots/deal.png",
+    "w": 2880,
+    "h": 1920,
+    "marks": {}
+  },
+  "biz-today": {
+    "src": "/business/shots/today.png",
+    "w": 2880,
+    "h": 1920,
+    "marks": {}
+  },
   "claims-approvals": {
     "src": "/leadmightyHR/stories/claims-approvals.6c453dd2.jpg",
     "w": 1200,
@@ -234,6 +655,384 @@
         "y": 83.9,
         "w": 69.3,
         "h": 2.5
+      }
+    }
+  },
+  "desk-call": {
+    "src": "/leadmightyHR/stories/desk-call.fe66d965.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "recording": {
+        "x": 39.4,
+        "y": 32.7,
+        "w": 17.5,
+        "h": 2.6
+      },
+      "summary": {
+        "x": 44.3,
+        "y": 42.2,
+        "w": 24,
+        "h": 29.3
+      },
+      "internal": {
+        "x": 52.4,
+        "y": 38.7,
+        "w": 5.5,
+        "h": 2.5
+      }
+    }
+  },
+  "desk-catchup": {
+    "src": "/leadmightyHR/stories/desk-catchup.0334f08e.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "summary": {
+        "x": 40.8,
+        "y": 36.3,
+        "w": 27.3,
+        "h": 11.2
+      },
+      "steps": {
+        "x": 42.5,
+        "y": 48.8,
+        "w": 25.7,
+        "h": 2.6
+      },
+      "first": {
+        "x": 43.1,
+        "y": 70.4,
+        "w": 26.5,
+        "h": 26.4
+      }
+    }
+  },
+  "desk-chat-phone": {
+    "src": "/leadmightyHR/stories/desk-chat-phone.6e95e8f0.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "ai": {
+        "x": 4.1,
+        "y": 30.8,
+        "w": 78,
+        "h": 12
+      },
+      "human": {
+        "x": 4.1,
+        "y": 66.9,
+        "w": 78,
+        "h": 7
+      },
+      "call": {
+        "x": 4.1,
+        "y": 10.5,
+        "w": 91.8,
+        "h": 6
+      }
+    }
+  },
+  "desk-contact-phone": {
+    "src": "/leadmightyHR/stories/desk-contact-phone.b8a35146.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "call": {
+        "x": 26.7,
+        "y": 39.2,
+        "w": 55.9,
+        "h": 2.8
+      },
+      "chat": {
+        "x": 8.5,
+        "y": 59.1,
+        "w": 35.6,
+        "h": 2.3
+      },
+      "whatsapp": {
+        "x": 55.9,
+        "y": 59.1,
+        "w": 35.6,
+        "h": 2.3
+      },
+      "answers": {
+        "x": 4.1,
+        "y": 85.7,
+        "w": 91.8,
+        "h": 2.5
+      }
+    }
+  },
+  "desk-draft": {
+    "src": "/leadmightyHR/stories/desk-draft.c93e30af.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "reply": {
+        "x": 39.5,
+        "y": 65.9,
+        "w": 30,
+        "h": 26.1
+      },
+      "macros": {
+        "x": 40.2,
+        "y": 93,
+        "w": 9.5,
+        "h": 4.3
+      }
+    }
+  },
+  "desk-help": {
+    "src": "/leadmightyHR/stories/desk-help.fef3189b.jpg",
+    "w": 390,
+    "h": 800,
+    "marks": {
+      "search": {
+        "x": 4.1,
+        "y": 10.6,
+        "w": 91.8,
+        "h": 5.5
+      },
+      "section": {
+        "x": 4.1,
+        "y": 46.6,
+        "w": 91.8,
+        "h": 2
+      }
+    }
+  },
+  "desk-live": {
+    "src": "/leadmightyHR/stories/desk-live.b7e07246.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "answer": {
+        "x": 85.6,
+        "y": 24.6,
+        "w": 10.7,
+        "h": 5.9
+      },
+      "listen": {
+        "x": 76.9,
+        "y": 44.3,
+        "w": 6.1,
+        "h": 3.7
+      },
+      "whisper": {
+        "x": 83.5,
+        "y": 44.3,
+        "w": 7.2,
+        "h": 3.7
+      },
+      "back": {
+        "x": 5.4,
+        "y": 38.1,
+        "w": 29,
+        "h": 2.7
+      },
+      "team": {
+        "x": 39.9,
+        "y": 53.9,
+        "w": 55.4,
+        "h": 2.7
+      }
+    }
+  },
+  "desk-reports": {
+    "src": "/leadmightyHR/stories/desk-reports.d7cf49e7.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "target": {
+        "x": 5.5,
+        "y": 28.1,
+        "w": 28.5,
+        "h": 2.1
+      },
+      "perDay": {
+        "x": 37.6,
+        "y": 48.9,
+        "w": 8.5,
+        "h": 2.7
+      },
+      "channel": {
+        "x": 73.8,
+        "y": 48.9,
+        "w": 22.8,
+        "h": 2.7
+      },
+      "touch": {
+        "x": 68.1,
+        "y": 14.8,
+        "w": 28.5,
+        "h": 2.1
+      }
+    }
+  },
+  "desk-sla-targets": {
+    "src": "/leadmightyHR/stories/desk-sla-targets.5482c31b.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "urgent": {
+        "x": 5.4,
+        "y": 39.1,
+        "w": 12,
+        "h": 2.7
+      },
+      "hours": {
+        "x": 5.4,
+        "y": 25.1,
+        "w": 32,
+        "h": 1.9
+      },
+      "survey": {
+        "x": 9.1,
+        "y": 89.7,
+        "w": 39.4,
+        "h": 3.2
+      },
+      "policies": {
+        "x": 9.1,
+        "y": 71.8,
+        "w": 53.7,
+        "h": 3.2
+      }
+    }
+  },
+  "desk-ticket": {
+    "src": "/leadmightyHR/stories/desk-ticket.0acb1e8a.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "draft": {
+        "x": 57,
+        "y": 93,
+        "w": 5.7,
+        "h": 4.3
+      },
+      "note": {
+        "x": 52.4,
+        "y": 54.7,
+        "w": 5.5,
+        "h": 2.5
+      },
+      "due": {
+        "x": 17.8,
+        "y": 31.7,
+        "w": 5.1,
+        "h": 2.4
+      },
+      "live": {
+        "x": 17.8,
+        "y": 43.9,
+        "w": 3.9,
+        "h": 2.4
+      },
+      "urgent": {
+        "x": 26.1,
+        "y": 68.6,
+        "w": 3.2,
+        "h": 2.1
+      },
+      "waiting": {
+        "x": 10.7,
+        "y": 4,
+        "w": 19.6,
+        "h": 2.6
+      },
+      "others": {
+        "x": 73.3,
+        "y": 36.1,
+        "w": 22.3,
+        "h": 2.2
+      },
+      "sla": {
+        "x": 73.3,
+        "y": 47.1,
+        "w": 22.3,
+        "h": 2.2
+      }
+    }
+  },
+  "desk-today": {
+    "src": "/leadmightyHR/stories/desk-today.20e12194.jpg",
+    "w": 1200,
+    "h": 750,
+    "marks": {
+      "needs": {
+        "x": 6.1,
+        "y": 22.4,
+        "w": 19.6,
+        "h": 2.6
+      },
+      "next": {
+        "x": 6.4,
+        "y": 40.5,
+        "w": 46.5,
+        "h": 3
+      },
+      "take": {
+        "x": 90.8,
+        "y": 47.8,
+        "w": 4.8,
+        "h": 4.3
+      },
+      "solved": {
+        "x": 76.3,
+        "y": 22.4,
+        "w": 19.6,
+        "h": 2.6
+      }
+    }
+  },
+  "doc-bill": {
+    "src": "/leadmightyHR/stories/doc-bill.f29fa913.png",
+    "w": 560,
+    "h": 551,
+    "marks": {
+      "supplier": {
+        "x": 7.1,
+        "y": 6.9,
+        "w": 47.3,
+        "h": 13.2
+      },
+      "number": {
+        "x": 67.4,
+        "y": 12.9,
+        "w": 25.5,
+        "h": 10.6
+      },
+      "line0": {
+        "x": 7.1,
+        "y": 46.6,
+        "w": 85.7,
+        "h": 7.4
+      },
+      "line1": {
+        "x": 7.1,
+        "y": 54.1,
+        "w": 85.7,
+        "h": 7.4
+      },
+      "line2": {
+        "x": 7.1,
+        "y": 61.5,
+        "w": 85.7,
+        "h": 7.4
+      },
+      "line3": {
+        "x": 7.1,
+        "y": 69,
+        "w": 85.7,
+        "h": 7.4
+      },
+      "total": {
+        "x": 51.8,
+        "y": 89.2,
+        "w": 41.1,
+        "h": 5.6
       }
     }
   },

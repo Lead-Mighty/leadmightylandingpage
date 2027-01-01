@@ -14,7 +14,7 @@ import { BANK_LINES, Face, linesMatched } from "./app-screens";
  * stay as the source document prints them.
  */
 
-function Field({ label, value, i, start = 900 }: { label: string; value: string; i: number; start?: number }) {
+export function Field({ label, value, i, start = 900 }: { label: string; value: string; i: number; start?: number }) {
   return (
     <div className="lm-ai-field" style={{ animationDelay: `${start + i * 380}ms` }}>
       <span style={{ color: "var(--muted)" }}>{label}</span>
@@ -26,7 +26,7 @@ function Field({ label, value, i, start = 900 }: { label: string; value: string;
 }
 
 /** A note under a demo; only the AI's own work wears the sparkle. */
-function Badge({ children, delay, ai = true }: { children: React.ReactNode; delay: number; ai?: boolean }) {
+export function Badge({ children, delay, ai = true }: { children: React.ReactNode; delay: number; ai?: boolean }) {
   return (
     <span className="lm-ai-badge" style={{ animationDelay: `${delay}ms`, ...(ai ? null : { ["--badge" as string]: "var(--blue)" }) }}>
       {ai ? <Sparkles className="h-3 w-3" /> : <Check className="h-3 w-3" />} {children}
@@ -34,7 +34,7 @@ function Badge({ children, delay, ai = true }: { children: React.ReactNode; dela
   );
 }
 
-function Wave({ bars = 18 }: { bars?: number }) {
+export function Wave({ bars = 18 }: { bars?: number }) {
   return (
     <span className="lm-wave" aria-hidden>
       {Array.from({ length: bars }, (_, i) => (

@@ -58,11 +58,8 @@ export const SECTIONS: Dictionary = {
   Products: "產品",
   // A tab's price: "$29 per agent, per month" → "每位客服人員每月 $29".
   "{price} {unit}": "{unit} {price}",
-  "{label}:": "{label}：",
-  "{unit}. {note}": "{unit}。{note}",
   "Try {product} free": "免費試用{product}",
   "See everything in {product}": "查看{product}的全部功能",
-  "A bank statement with every line matched to the books, ready to reconcile": "銀行月結單每一行都已與賬目配對，可以進行對賬",
 
   /* ── video-button.tsx (the film itself stays English) ── */
   "Watch video": "觀看影片",

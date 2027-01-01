@@ -300,7 +300,13 @@ function Shot({
         </span>
       )}
       {tapBox && after && (
-        <span className="lm-tap" style={{ left: `${tapBox.x + tapBox.w / 2}%`, top: `${tapBox.y + tapBox.h / 2}%` }} aria-hidden>
+        <span
+          className="lm-tap"
+          // Pressed near the right edge: on a narrow page its label sits to the left, where there is room.
+          data-edge={tapBox.x + tapBox.w / 2 > 62 ? "right" : undefined}
+          style={{ left: `${tapBox.x + tapBox.w / 2}%`, top: `${tapBox.y + tapBox.h / 2}%` }}
+          aria-hidden
+        >
           <span className="lm-tap-ripple" />
           {device === "phone" ? <Pointer className="lm-tap-finger" /> : <MousePointer2 className="lm-tap-cursor" />}
           {screen.tap?.label && <span className="lm-tap-label">{t(screen.tap.label)}</span>}

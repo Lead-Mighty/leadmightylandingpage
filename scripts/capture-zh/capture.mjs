@@ -34,6 +34,7 @@ import { MONDAY, STORIES } from "./stories.mjs";
 import { core } from "./core.mjs";
 import { serveSample } from "./serve-sample.mjs";
 import { SHOTS } from "./shots.mjs";
+import { suite } from "./suite.mjs";
 import { HR, ROOT } from "./hr.mjs";
 
 const { chromium, devices } = createRequire(path.join(HR, "package.json"))("playwright");
@@ -379,7 +380,17 @@ async function shoot(page, key, viewport, { marks, clip, own, alt, scale = 1 } =
 
 /* ── Main ────────────────────────────────────────────────────────────── */
 
-const LIST = EN ? core(false) : [...SHOTS, ...STORIES, ...core(true)];
+const LIST = EN ? [...core(false), ...suite(false)] : [...SHOTS, ...STORIES, ...core(true), ...suite(true)];
+// A picture's file is named by its key, and taking one clears the key's older
+// files: two specs sharing a key would each delete the other's picture.
+{
+  const keys = LIST.flatMap((s) => [s.key, ...(s.next ?? []).map((n) => n.key)]);
+  const twice = [...new Set(keys.filter((k, i) => keys.indexOf(k) !== i))];
+  if (twice.length) {
+    console.error(`Two captures share a key: ${twice.join(", ")}. Rename one.`);
+    process.exit(1);
+  }
+}
 if (args.includes("--list")) {
   for (const s of LIST) console.log(s.key, s.device ?? "window", s.path);
   process.exit(0);
@@ -459,6 +470,11 @@ for (const s of LIST.filter(wanted)) {
   await context.close();
 }
 await browser.close();
+
+// Business's pop-ups play the screenshots of its page: the same Chinese
+// pictures, under the names its stories ask for (suite-stories.ts).
+const SHOT_STORIES = { "biz-today": "/business/shots/today.png", "biz-board": "/business/shots/board.png", "biz-deal": "/business/shots/deal.png" };
+if (!EN) for (const [key, src] of Object.entries(SHOT_STORIES)) if (pictures.shots[src]) pictures.stories[key] = { src: pictures.shots[src].src, w: pictures.shots[src].w, h: pictures.shots[src].h, marks: {} };
 
 const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)));
 fs.writeFileSync(MANIFEST, JSON.stringify(EN ? sorted(pictures.stories) : { shots: sorted(pictures.shots), stories: sorted(pictures.stories) }, null, 2) + "\n");

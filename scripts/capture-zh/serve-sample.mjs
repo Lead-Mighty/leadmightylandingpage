@@ -8,7 +8,8 @@ import { sample } from "./samples.mjs";
 
 export async function serveSample(context, name, zh) {
   const answers = sample(name, zh);
-  const answer = (q) => (typeof answers[q.path] === "function" ? answers[q.path](q.args) : answers[q.path]);
+  // A function is handed what was asked and the app's own answer, when there is one.
+  const answer = (q, real) => (typeof answers[q.path] === "function" ? answers[q.path](q.args, real) : answers[q.path]);
 
   await context.routeWebSocket(/\/sync(\?|$)/, (ws) => {
     const asked = new Map();
@@ -33,7 +34,7 @@ export async function serveSample(context, name, zh) {
         const q = asked.get(x.queryId);
         if (!q || !(q.path in answers) || x.type === "QueryRemoved") return x;
         // A made-up id is an error to the real server, and an answer here.
-        return { type: "QueryUpdated", queryId: x.queryId, value: answer(q), logLines: [], journal: x.journal ?? null };
+        return { type: "QueryUpdated", queryId: x.queryId, value: answer(q, x.type === "QueryUpdated" ? x.value : undefined), logLines: [], journal: x.journal ?? null };
       });
       ws.send(JSON.stringify(m));
     });
@@ -42,6 +43,7 @@ export async function serveSample(context, name, zh) {
   await context.route(/\/__sample\/faces\/([a-z-]+\.webp)$/, (route) =>
     route.fulfill({ contentType: "image/webp", body: fs.readFileSync(path.join(ROOT, "public/faces", path.basename(new URL(route.request().url()).pathname))) }),
   );
+  await context.route(/\/__sample\/bill-(zh|en)\.png$/, async (route) => route.fulfill({ contentType: "image/png", body: await draw(context, supplierBill(zh), 560, 760) }));
   await context.route(/\/__sample\/poster-(zh|en)\.png$/, async (route) => route.fulfill({ contentType: "image/png", body: await draw(context, poster(zh), 1040, 460) }));
   await context.route(/\/api\/drive\/thumbnail\/node_/, async (route) => {
     const key = /node_(\w+)/.exec(route.request().url())[1];
@@ -56,6 +58,32 @@ async function draw(context, html, width, height) {
   await page.close();
   return buf;
 }
+
+// A supplier's bill, as it arrives by email: what the documents inbox reads.
+export const supplierBill = (zh) => {
+  const T = (en, cn) => (zh ? cn : en);
+  const rows = [
+    [T("Bread flour, 25 kg", "高筋麵粉 25 公斤"), "60", "38.00", "2,280.00"],
+    [T("Wholemeal flour, 25 kg", "全麥麵粉 25 公斤"), "20", "42.00", "840.00"],
+    [T("Rye flour, 10 kg", "黑麥麵粉 10 公斤"), "12", "32.00", "384.00"],
+    [T("Delivery", "送貨"), "1", "96.00", "96.00"],
+  ];
+  const td = "padding:9px 8px;border-bottom:1px solid #e5e7eb";
+  return `<div style="background:#fff;min-height:100%;padding:38px 40px;color:#1f2933;font-size:13px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div data-m="supplier"><div style="font-size:21px;font-weight:700;color:#8a5a12">Golden Wheat ${T("Flour Mills", "麵粉廠")}</div><div style="color:#667;margin-top:5px;line-height:1.5">21 Senoko Drive, Singapore 758210<br>GST Reg. No. 200412345K</div></div>
+    <div style="text-align:right"><div style="font-size:20px;font-weight:700;letter-spacing:.04em">${T("TAX INVOICE", "稅務發票")}</div><div data-m="number" style="color:#667;margin-top:5px;line-height:1.5">${T("No.", "編號")} GW-88214<br>${T("Date", "日期")} 18/12/2026<br>${T("Due", "到期")} 17/01/2027</div></div>
+  </div>
+  <div style="margin-top:26px;color:#667">${T("Bill to", "客戶")}</div><div style="font-weight:600;margin-top:3px">Pandan Lane Bakery Pte Ltd</div>
+  <table style="width:100%;border-collapse:collapse;margin-top:22px"><tr style="background:#f6f1e7;font-weight:600"><td style="${td}">${T("Description", "項目")}</td><td style="${td};text-align:right">${T("Qty", "數量")}</td><td style="${td};text-align:right">${T("Unit", "單價")}</td><td style="${td};text-align:right">${T("Amount", "金額")}</td></tr>
+  ${rows.map((r, n) => `<tr data-m="line${n}">${r.map((c, i) => `<td style="${td};text-align:${i ? "right" : "left"}">${c}</td>`).join("")}</tr>`).join("")}</table>
+  <div style="margin:18px 0 0 auto;width:230px;line-height:2">
+    <div style="display:flex;justify-content:space-between"><span>${T("Subtotal", "小計")}</span><span>3,600.00</span></div>
+    <div style="display:flex;justify-content:space-between"><span>GST 9%</span><span>324.00</span></div>
+    <div data-m="total" style="display:flex;justify-content:space-between;font-weight:700;font-size:15px;border-top:1.5px solid #1f2933"><span>${T("Total SGD", "總計 SGD")}</span><span>3,924.00</span></div>
+  </div>
+  <div style="margin-top:34px;color:#667;line-height:1.6">${T("Payment within 30 days to DBS 072-904518-2.", "請於 30 天內付款至 DBS 072-904518-2。")}</div></div>`;
+};
 
 const poster = (zh) => `<div style="height:100%;background:#0f3d33;color:#fdf6e3;padding:52px 60px;position:relative;overflow:hidden">
   <div style="font-size:21px;color:#f2b84b;font-weight:600">${zh ? "12 月 31 日，星期四" : "Thursday, 31 December"}</div>

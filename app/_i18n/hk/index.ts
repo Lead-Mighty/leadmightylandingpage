@@ -5,6 +5,7 @@ import { PRICING } from "./pricing";
 import { EXPLORER } from "./explorer";
 import { SCREENS } from "./screens";
 import { SECTIONS } from "./sections";
+import { SUITE } from "./suite";
 
 /*
  * Traditional Chinese for Hong Kong: its wording, and its dollars. A list price
@@ -13,7 +14,7 @@ import { SECTIONS } from "./sections";
  * One file per part of the site, so two changes to different sections do not
  * touch the same file. ../README.md has the glossary.
  */
-const PARTS: Record<string, Dictionary> = { COMMON, SITE_DATA, PRICING, EXPLORER, SCREENS, SECTIONS };
+const PARTS: Record<string, Dictionary> = { COMMON, SITE_DATA, PRICING, EXPLORER, SCREENS, SECTIONS, SUITE };
 
 function merge(parts: Record<string, Dictionary>): Dictionary {
   const out: Dictionary = {};

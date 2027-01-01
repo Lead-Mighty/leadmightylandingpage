@@ -57,7 +57,7 @@ export type Shot = { src: string; w: number; h: number; alt: string };
 /* ── Customers ───────────────────────────────────────────────────────── */
 
 // Named by the owner as customers, 2026-12-20; Tudung Muezza (HRMS) and HANOA
-// (a website) joined 2026-12-30. Some run the HRMS, some a
+// (a website) joined 2026-12-30, Next Door Manpower 2027-01-01. Some run the HRMS, some a
 // website we built; the strip says only that they work with us. The order is
 // the owner's.
 export type Customer = {
@@ -80,6 +80,9 @@ export const CUSTOMERS: Customer[] = [
   { name: "PAVE Education", shape: "wordmark", logo: { src: "/customers/pave-education.png", w: 638, h: 112, alt: "PAVE Education" } },
   // The profile picture of their TikTok, @tudungmuezzasg, with its white taken out.
   { name: "Tudung Muezza", shape: "wordmark", logo: { src: "/customers/tudung-muezza.png", w: 868, h: 192, alt: "Tudung Muezza" } },
+  // Their own door mark (the SVG nextdoormanpower.sg serves) beside the name as
+  // their site sets it: Inter Display 600, two lines.
+  { name: "Next Door Manpower", shape: "wordmark", logo: { src: "/customers/next-door-manpower.png", w: 856, h: 224, alt: "Next Door Manpower" } },
   { name: "HANOA", shape: "square", logo: { src: "/customers/hanoa.jpg", w: 320, h: 320, alt: "HANOA" } },
   { name: "Muscle Prep", shape: "round", logo: { src: "/customers/muscle-prep.jpg", w: 150, h: 150, alt: "Muscle Prep" } },
   { name: "Huggie Buddies", shape: "tall", logo: { src: "/customers/huggie-buddies.png", w: 173, h: 263, alt: "Huggie Buddies" } },
@@ -643,6 +646,8 @@ export type Feature = {
   tags?: [string, string];
   /** In place of a screenshot: this scene of the function's story, played. */
   scene?: number;
+  /** The story that scene is in, when it isn't the HRMS function of this id (suite-stories.ts). */
+  story?: string;
 };
 
 /* ── AI built into the HRMS ──────────────────────────────────────────── */
@@ -699,7 +704,8 @@ export type Product = {
    * The home page's tab for a product other than the HRMS: a shorter summary,
    * what it does beside the rest of the suite, and a word under the price.
    */
-  tab?: { brief: string; together: { label: string; text: string }; note: string };
+  /** Its tab on the home page: one sentence under the tagline. */
+  tab?: { line: string };
 };
 
 const ACC = "/accounting/shots";
@@ -758,15 +764,12 @@ export const PRODUCTS: Product[] = [
     signUp: signUpFor("accounting"),
     hero: { src: `${ACC}/chart.png`, w: 2248, h: 1598, alt: "Chart of accounts" },
     points: ["Payroll and claims post themselves", "GST returns from the ledger", "Xero integration included"],
-    tab: {
-      brief:
-        "A double-entry general ledger with GST, bills, bank reconciliation and the reports your accountant asks for. On its own, it's a complete ledger for a small company.",
-      together: { label: "With the HRMS", text: "every pay run and approved claim posts itself to the ledger." },
-      note: "Xero included.",
-    },
+    tab: { line: "Invoices, bills, bank and GST in one ledger, with AI that reads your suppliers' bills." },
     features: [
       {
         id: "ledger",
+        story: "accounting:ledger",
+        scene: 0,
         kicker: "General ledger",
         title: "Double-entry, with nothing to re-key",
         body: "A chart of accounts, journals and a trial balance that are always current. When a pay run is released or a claim batch is approved in the HRMS, the journal is posted as it happens.",
@@ -775,6 +778,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: "gst",
+        story: "accounting:gst",
+        scene: 0,
         kicker: "GST",
         title: "Tax worked out line by line",
         body: "Every line carries its tax code, so net plus tax always equals gross. Run the GST report on an accrual or cash basis when the return is due.",
@@ -783,6 +788,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: "payables",
+        story: "accounting:payables",
+        scene: 0,
         kicker: "Bills & payments",
         title: "What you owe, and when",
         body: "Enter supplier bills, approve and pay them, and see what's due this week. Expenses, payment requests and purchase orders all land in the same payables ledger.",
@@ -791,6 +798,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: "sales",
+        story: "accounting:sales",
+        scene: 0,
         kicker: "Invoices & quotes",
         title: "Quote it, invoice it, get paid",
         body: "Send quotes, turn them into invoices, record receipts and set up repeating invoices for retainers.",
@@ -801,6 +810,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: "bank",
+        story: "accounting:bank",
+        scene: 0,
         kicker: "Bank reconciliation",
         title: "Match the statement in one sitting",
         body: "Import your bank statement as a CSV and match each line to a payment, a receipt or a new entry.",
@@ -809,6 +820,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: "reports",
+        story: "accounting:reports",
+        scene: 0,
         kicker: "Reports & Xero",
         title: "The reports your accountant asks for",
         body: "Profit and loss, balance sheet, trial balance, aged payables and the accounts list. Already on Xero? The integration is included, and pushes finalised records across.",
@@ -833,15 +846,12 @@ export const PRODUCTS: Product[] = [
     signUp: signUpFor("desk"),
     hero: { src: `${DESK}/inbox.png`, w: 2410, h: 1582, alt: "A website chat open in the Help Desk inbox" },
     points: ["Phone, email and chat together", "Local phone numbers, bought in-app", "Supervisors and admins free"],
-    tab: {
-      brief:
-        "One inbox for every customer conversation, answered by your own team. Local phone numbers, SLAs, satisfaction surveys, a public help centre and AI-drafted replies.",
-      together: { label: "With the HRMS", text: "your agents sign in with the login they already have, on the same yearly bill." },
-      note: "Supervisors and admins free.",
-    },
+    tab: { line: "Calls, email and website chat answered in one place, with AI that drafts the reply." },
     features: [
       {
         id: "inbox",
+        story: "help-desk:inbox",
+        scene: 0,
         kicker: "Inbox",
         title: "Every channel, one timeline",
         body: "A call, the email that followed and last week's chat sit on one ticket for one customer. Assign it, add a private note, set the priority, and see when a colleague is already replying.",
@@ -850,6 +860,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: "calls",
+        story: "help-desk:calls",
+        scene: 0,
         kicker: "Calls",
         title: "A phone line that rings in the browser",
         body: "Buy a local number in the app, set business hours and queues, and calls ring the next free agent. Hold, transfer, listen in, voicemail and optional recording are all there.",
@@ -857,6 +869,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: "chat",
+        story: "help-desk:chat",
+        scene: 0,
         kicker: "Website chat",
         title: "Chat on your site in one script tag",
         body: "Add the widget to your website and visitors can chat with your team. It suggests help articles as they type, and conversations land in the same inbox.",
@@ -864,6 +878,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: "sla",
+        story: "help-desk:sla",
+        scene: 0,
         kicker: "SLAs & surveys",
         title: "Deadlines counted in business hours",
         body: "Set a first-reply and resolution target per priority. The clock pauses outside business hours and on public holidays, and tickets close to their deadline come to the top.",
@@ -872,6 +888,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: "knowledge",
+        story: "help-desk:knowledge",
+        scene: 0,
         kicker: "Knowledge base",
         title: "A help centre your customers can search",
         body: "Write articles once and publish them to a public help centre. Agents insert links to them in replies, and the chat widget suggests them before a visitor asks.",
@@ -879,6 +897,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: "ai",
+        story: "help-desk:ai",
+        scene: 0,
         kicker: "AI assist",
         title: "Suggested replies and call summaries",
         body: "Draft a reply from the ticket's history, suggest a priority and tags, or summarise a call or voicemail. Each is a button an agent presses, never something sent on its own.",
@@ -902,12 +922,7 @@ export const PRODUCTS: Product[] = [
     signUp: signUpFor("business"),
     hero: { src: `${BIZ}/board.png`, w: 2880, h: 1920, alt: "The deal board, one column per stage" },
     points: ["Companies, people and one pipeline", "A next step on every deal", "Managers and admins free"],
-    tab: {
-      brief:
-        "A simple CRM for a small team: the companies and people you sell to, one deal pipeline, and a Today page that says what to do next.",
-      together: { label: "With the suite", text: "a won deal becomes a quote in Accounting and a project in Projects, without re-keying." },
-      note: "Managers and admins free.",
-    },
+    tab: { line: "The companies and people you sell to, one deal pipeline, and a Today page that says what to do next." },
     features: [
       {
         id: "today",

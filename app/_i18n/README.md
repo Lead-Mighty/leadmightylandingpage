@@ -78,6 +78,11 @@ localhost:3000 (its header has the details; `--only <key>` for one).
 - The screens of the made-up company (org chart, rostering, inventory, Drive,
   news) carry their own Chinese: the sample data in `samples.mjs`, and what the
   app's pack leaves in English or words badly in `core.mjs`.
+- Accounting and Help Desk are a made-up bakery: `samples-books.mjs` and
+  `samples-desk.mjs` write each name and line in both languages (`T(en, zh)`), and
+  `suite.mjs` holds what the pack leaves in English on those screens (`BOOKS_ZH`).
+  A mark found by sample text needs its Chinese too: the page is already in
+  Chinese when the sample's own words are looked for.
 - When an English screenshot is retaken, retake its Chinese twin.
 - The pack is worded for Taiwan (薪資單, 休假) where this site says 糧單, 假期.
 
