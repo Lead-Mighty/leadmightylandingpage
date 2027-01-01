@@ -6,7 +6,8 @@
 // CPF: every status, age band and year over a sweep of salaries and bonuses,
 // against the same sum done in whole numbers, and against a few of the CPF
 // Board's figures typed out below. It also says where the HRMS's payroll engine
-// (convex/model/cpf.ts) differs from the exact sum. Leave: MOM's examples.
+// (convex/model/cpf.ts) differs from the exact sum. Everything else: the worked
+// examples on the official pages, and the figures our own pages print.
 
 import assert from "node:assert/strict";
 import path from "node:path";
@@ -94,6 +95,133 @@ assert.deepEqual(["Payboy", "SimplePay", "HReasily", "Talenox", "Lead Mighty", "
 assert.equal(price("Singroll", 4), 0);
 for (let n = 3; n <= 200; n++) assert.ok(price("SimplePay", n, "leave") < price("Lead Mighty", n, "leave") && price("HReasily", n, "leave") < price("Lead Mighty", n, "leave"), `${n} people`);
 console.log("Payroll prices: the blog's figures hold");
+
+/* ── The tools on pay, levies and family leave, on the official examples ── */
+const wd = await import("../app/_lib/workdays.ts");
+const part = await import("../app/_lib/part-month.ts");
+const fund = await import("../app/_lib/funds.ts");
+const sal = await import("../app/_lib/salary.ts");
+const sick = await import("../app/_lib/sick-leave.ts");
+const care = await import("../app/_lib/childcare.ts");
+const levy = await import("../app/_lib/levy.ts");
+const mat = await import("../app/_lib/maternity.ts");
+
+// Every holiday is on the weekday MOM prints, and there are eleven a year before the Mondays in lieu.
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const named = (list) => Object.keys(list).map((d) => `${d.slice(5)} ${DAYS[leave.weekday(d)]}`).join(", ");
+assert.equal(named(leave.HOLIDAYS_2026), "01-01 Thu, 02-17 Tue, 02-18 Wed, 03-21 Sat, 04-03 Fri, 05-01 Fri, 05-27 Wed, 05-31 Sun, 06-01 Mon, 08-09 Sun, 08-10 Mon, 11-08 Sun, 11-09 Mon, 12-25 Fri");
+assert.equal(named(leave.HOLIDAYS_2027), "01-01 Fri, 02-06 Sat, 02-07 Sun, 02-08 Mon, 03-10 Wed, 03-26 Fri, 05-01 Sat, 05-17 Mon, 05-20 Thu, 08-09 Mon, 10-28 Thu, 12-25 Sat");
+for (const list of [leave.HOLIDAYS_2026, leave.HOLIDAYS_2027]) assert.equal(Object.values(list).filter((n) => !n.includes("in lieu")).length, 11);
+
+// Working days: the year, and a month with a whole, a half and no Saturday.
+const span = (a, b, w) => {
+  const c = wd.countDays(a, b, w);
+  return [c.calendar, c.working, c.holidays];
+};
+assert.deepEqual(span("2027-01-01", "2027-12-31", 5), [365, 261, 8]);
+assert.deepEqual(span("2027-01-01", "2027-12-31", 6), [365, 313, 11]);
+assert.deepEqual(span("2027-01-01", "2027-12-31", 5.5), [365, 287, 9.5]);
+assert.deepEqual(span("2027-02-01", "2027-02-28", 5), [28, 20, 1]);
+assert.equal(wd.countDays("2027-03-02", "2027-03-01", 5), null);
+assert.equal(wd.addWorkingDays("2027-02-05", 1, 5), "2027-02-09"); // over Chinese New Year
+assert.equal(wd.addWorkingDays("2027-12-31", 1, 5), null);
+const months = Array.from({ length: 12 }, (_, i) => wd.countDays(...wd.monthEnds(`2027-${String(i + 1).padStart(2, "0")}`), 5).working);
+assert.deepEqual(months, [21, 20, 23, 22, 21, 22, 22, 22, 22, 21, 22, 23]);
+
+// The part month in the blog, and MOM's daily rate.
+assert.equal(part.partMonthPay(350000, 10, 21), 166667);
+assert.equal(part.partMonthPay(350000, 21, 21), 350000);
+assert.equal(Math.round(part.dailyRate(260000, 5)), 12000);
+
+// MOM's rest day and holiday rules on $2,600 and five days a week: $120 a day.
+assert.equal(ot.restDayPayCents(260000, 5, 1), 24000);
+assert.equal(ot.holidayPayCents(260000, 5, 1), 12000);
+// MOM prints $40.80 for two hours at this salary, from an hourly rate it rounds to $13.60.
+assert.equal(ot.overtimePayCents(260000, 120), 4091);
+
+// SDL: the CPF Board's example of five people, and its rounding of the company's total.
+const wages = [60950, 200000, 450000, 450203, 1000000];
+assert.deepEqual(wages.map((w) => cpf.sdlFor(w)), [200, 500, 1125, 1125, 1125]);
+assert.equal(Math.floor(wages.reduce((n, w) => n + cpf.sdlFor(w), 0) / 100), 40);
+
+// The funds, on either side of a band.
+assert.deepEqual([200000, 200001, 500000, 750000, 750001].map((w) => fund.fundFor("cdac", w)), [50, 100, 150, 200, 300]);
+assert.deepEqual([100000, 300000, 300001, 1000001].map((w) => fund.fundFor("mbmf", w)), [300, 650, 1500, 2600]);
+assert.deepEqual([450000, 450001, 1500001].map((w) => fund.fundFor("sinda", w)), [700, 900, 3000]);
+assert.deepEqual([100000, 400001, 1000001].map((w) => fund.fundFor("ecf", w)), [200, 1200, 2000]);
+
+// Take-home, and the salary that leaves a given amount, over every kind of person.
+assert.deepEqual([sal.takeHome(500000, { age: "55", status: "full", fund: "cdac" }).net, sal.takeHome(500000, { age: "55", status: "full" }).cost], [399850, 586125]);
+assert.equal(sal.takeHome(500000, { age: "55", status: "foreigner" }).net, 500000);
+let asked = 0;
+for (const status of ["full", "pr1", "pr2", "foreigner"])
+  for (const age of ["55", "60", "65", "70", "above"])
+    for (const f of [undefined, ...fund.FUND_KEYS])
+      for (let net = 30000; net <= 1500000; net += 73100) {
+        const who = { age, status, fund: f };
+        const s = sal.salaryFor(net, who);
+        assert.ok(sal.takeHome(s, who).net >= net && sal.takeHome(s - 100, who).net < net, `${status} ${age} ${f} ${net}`);
+        asked++;
+      }
+
+// Sick leave: MOM's table for someone who starts on 13 February.
+const ill = (on, used) => {
+  const r = sick.sickLeave("2023-02-13", on, used);
+  return [r.months, r.outpatientLeft, r.hospitalLeft];
+};
+assert.deepEqual(["2023-05-12", "2023-05-13", "2023-06-13", "2023-07-13", "2023-08-13"].map((d) => ill(d)), [[2, 0, 0], [3, 5, 15], [4, 8, 30], [5, 11, 45], [6, 14, 60]]);
+assert.deepEqual(ill("2024-01-01", { outpatient: 14, hospital: 0 }), [10, 0, 46]);
+assert.equal(sick.sickLeave("2023-02-13", "2023-03-01").next.on, "2023-05-13");
+
+// Childcare leave: MOM's tables, then the schemes.
+assert.deepEqual([0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(care.proRatedChildcare), [2, 2, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
+const kid = (o) => {
+  const r = care.childcareLeave({ scheme: "law", citizen: true, youngestBorn: 2024, children: 1, start: "2024-01-01", ...o });
+  return [r.days, r.kind];
+};
+assert.deepEqual(kid({}), [6, "six"]);
+assert.deepEqual(kid({ youngestBorn: 2021 }), [6, "six"]); // turns 6
+assert.deepEqual(kid({ youngestBorn: 2020 }), [2, "extended"]); // turns 7
+assert.deepEqual(kid({ youngestBorn: 2014 }), [0, "none"]); // turns 13
+assert.deepEqual(kid({ last: "2027-03-15" }), [2, "six"]); // MOM's example of leaving on 15 March
+assert.deepEqual(kid({ start: "2027-07-01" }), [3, "six"]);
+assert.deepEqual(kid({ start: "2027-11-01" }), [0, "none"]);
+assert.deepEqual(kid({ citizen: false, youngestBorn: 2022 }), [2, "act"]);
+assert.deepEqual(kid({ citizen: false, youngestBorn: 2020 }), [0, "none"]);
+assert.deepEqual([1, 2, 3].map((children) => kid({ scheme: "new", youngestBorn: 2017, children })[0]), [8, 10, 12]);
+
+// Maternity leave: MOM's example of a birth due on 7 July.
+const mum = (o) => mat.maternityLeave({ due: "2027-07-07", start: "2027-06-09", citizen: true, served: true, order: 1, plan: "block", daysAWeek: 5, ...o });
+assert.deepEqual([mum().earliest, mum().blockEnds, mum().weeks, mum().payback], ["2027-06-09", "2027-09-28", 16, 20000]);
+assert.deepEqual([mum({ plan: "split" }).blockEnds, mum({ plan: "split" }).days, mum({ plan: "split", daysAWeek: 6 }).days], ["2027-08-03", 40, 48]);
+assert.equal(mum({ due: "2026-06-15", start: "2026-06-15" }).useBy, "2027-06-14"); // MSF's example
+assert.deepEqual([mum({ citizen: false, plan: "split", daysAWeek: 6 }).days, mum({ citizen: false }).paidWeeks, mum({ citizen: false, order: 3 }).paidWeeks, mum({ served: false }).weeks], [24, 8, 0, 12]);
+
+// The levy: the two bills in MOM's guide, its quotas, and the daily rates it prints.
+const factory = levy.levyFor({ sector: "manufacturing", full: 25, sPass: 6, higher: 8, basic: 17 });
+assert.deepEqual([factory.workforce, factory.total], [56, 1443000]);
+assert.equal(levy.levyFor({ sector: "services", full: 7, higher: 3 }).total, 130000);
+assert.deepEqual(
+  [["construction", 2], ["process", 2], ["marine", 2], ["manufacturing", 4], ["services", 13], ["services", 65]].map(([sector, full]) => levy.levyFor({ sector, full }).limit),
+  [10, 10, 6, 6, 7, 35],
+);
+assert.equal(levy.levyFor({ sector: "services", full: 3, half: 2 }).counted, 4);
+assert.deepEqual(
+  [650, 300, 450, 400, 600, 800, 250, 370, 350, 470, 550, 500, 900, 700, 200].map((m) => levy.dailyLevy(m * 100) / 100),
+  [21.37, 9.87, 14.8, 13.16, 19.73, 26.31, 8.22, 12.17, 11.51, 15.46, 18.09, 16.44, 29.59, 23.02, 6.58],
+);
+// The figures the tools' pages print in their text.
+const rounded = (n) => Math.round(n) / 100;
+assert.deepEqual([rounded(ot.hourlyRateCents(300000)), rounded(ot.hourlyRateCents(240000)), rounded(ot.hourlyRateCents(240000) * 1.5)], [15.73, 12.59, 18.88]);
+assert.equal(rounded(part.dailyRate(350000, 5)), 161.54);
+assert.equal(wd.countDays("2027-01-18", "2027-01-31", 5).working, 10);
+assert.deepEqual([5, 6].map((w) => { const c = wd.countDays("2027-01-01", "2027-12-31", w); return c.working - c.holidays; }), [253, 302]);
+assert.equal(wd.addWorkingDays("2027-03-01", 10, 5), "2027-03-16");
+assert.deepEqual([Math.min(...months), Math.max(...months)], [20, 23]);
+assert.equal(levy.levyFor({ sector: "services", full: 2 }).limit, 1); // two locals, one Work Permit holder
+assert.deepEqual([8, 9].map((full) => levy.levyFor({ sector: "services", full }).sPassRoom), [false, true]); // nine others for an S Pass holder
+assert.deepEqual(Object.values(levy.SECTORS).flatMap((s) => (s.tiers ?? s.groups).flatMap((r) => [r.higher, r.basic])).reduce(([a, b], n) => [Math.min(a, n), Math.max(b, n)], [1e9, 0]), [20000, 90000]);
+console.log(`Pay, levy and family leave: the official examples hold, and ${asked} take-home sums work backwards`);
 
 /* ── CPF against exact arithmetic, and the HRMS against the same ── */
 

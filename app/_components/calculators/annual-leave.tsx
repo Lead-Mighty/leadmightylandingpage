@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { Field, Results } from "./cpf-calculator";
-import { SOLUTIONS } from "./site-pages";
-import { annualLeave, minimumDays } from "../_lib/leave";
+import { SOLUTIONS } from "../site-pages";
+import { annualLeave, minimumDays } from "../../_lib/leave";
+import { Field, Results } from "./parts";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const ordinal = (n: number) => `${n}${["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]}`;

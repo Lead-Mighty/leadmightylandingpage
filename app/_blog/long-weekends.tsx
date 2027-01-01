@@ -77,7 +77,8 @@ export function LongWeekends() {
       <h2>You’re owed something for the Saturdays</h2>
       <p>
         Saturday 6 February, Saturday 1 May and Saturday 25 December are all public holidays. If you work Monday to Friday, you get a day off or a day’s pay for each. That’s
-        up to three more days, and people forget to ask. We wrote about <A to="/blog/public-holiday-on-saturday-singapore">how the Saturday rule works</A>.
+        up to three more days, and people forget to ask. We wrote about <A to="/blog/public-holiday-on-saturday-singapore">how the Saturday rule works</A>. All eleven dates, and a file
+        that puts them in your calendar, are on <A to="/resources/public-holidays-singapore">the public holidays page</A>.
       </p>
 
       <h2>If you’re the one approving it</h2>

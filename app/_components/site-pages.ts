@@ -18,7 +18,21 @@ export type SitePage = {
 };
 
 export type SolutionKey = Extract<ModuleKey, "payroll" | "attendance" | "leave" | "claims">;
-export type ResourceKey = "cpf" | "leave" | "payslip" | "ir8a";
+export type ResourceKey =
+  | "cpf"
+  | "salary"
+  | "overtime"
+  | "partMonth"
+  | "sdl"
+  | "levy"
+  | "holidays"
+  | "workingDays"
+  | "leave"
+  | "childcare"
+  | "maternity"
+  | "sick"
+  | "payslip"
+  | "ir8a";
 
 export const SOLUTIONS: Record<SolutionKey, SitePage> = {
   payroll: {
@@ -73,10 +87,87 @@ export const RESOURCES: Record<ResourceKey, SitePage> = {
     name: "CPF calculator",
     line: "Employer and employee contributions for 2026 and 2027",
     seo: {
-      title: "CPF Contribution Calculator 2027, Employer & Employee | Lead Mighty",
-      shareTitle: "CPF contribution calculator for 2027",
+      title: "CPF Calculator 2027: Employer & Employee Contributions | Lead Mighty",
+      shareTitle: "CPF calculator for 2027",
       description:
         "Work out employer and employee CPF from a monthly salary and bonus, on the 2026 and 2027 rates, by age and for new PRs. With the rate tables and rounding rules.",
+    },
+  },
+  salary: {
+    path: "/resources/salary-calculator",
+    name: "Salary calculator",
+    line: "Take-home pay after CPF, or the salary behind it",
+    seo: {
+      title: "Salary Calculator Singapore 2027: Take-Home Pay After CPF | Lead Mighty",
+      shareTitle: "Salary calculator for Singapore, after CPF",
+      description:
+        "What a monthly salary comes to after CPF in 2027, for citizens, PRs and work pass holders, and what it costs the employer. Works backwards from take-home pay too.",
+    },
+  },
+  overtime: {
+    path: "/resources/overtime-calculator",
+    name: "Overtime calculator",
+    line: "Overtime, rest days and public holidays",
+    seo: {
+      title: "Overtime Pay Calculator Singapore: MOM's 1.5× Rate | Lead Mighty",
+      shareTitle: "Overtime pay calculator for Singapore",
+      description:
+        "Work out overtime, rest day and public holiday pay in Singapore from a monthly basic salary, by MOM's formula. With the $2,600 and $4,500 limits explained.",
+    },
+  },
+  partMonth: {
+    path: "/resources/pro-rated-salary-calculator",
+    name: "Pro-rated salary calculator",
+    line: "Pay for someone who joined, left or took no-pay leave",
+    seo: {
+      title: "Pro-Rated Salary Calculator Singapore: Incomplete Month | Lead Mighty",
+      shareTitle: "Pro-rated salary calculator for an incomplete month",
+      description:
+        "Work out a part month's pay in Singapore the way MOM does, for someone who joined, left or took no-pay leave. Pays out unused annual leave too.",
+    },
+  },
+  sdl: {
+    path: "/resources/sdl-calculator",
+    name: "SDL calculator",
+    line: "The levy, with CDAC, MBMF, SINDA and ECF",
+    seo: {
+      title: "SDL Calculator Singapore, with CDAC, MBMF, SINDA & ECF | Lead Mighty",
+      shareTitle: "SDL calculator, with the self-help group funds",
+      description:
+        "Work out the month's Skills Development Levy for your team, rounded as the CPF Board rounds it, and what to take for CDAC, MBMF, SINDA or ECF. With the rate tables.",
+    },
+  },
+  levy: {
+    path: "/resources/foreign-worker-levy-calculator",
+    name: "Foreign worker levy calculator",
+    line: "The month's levy, and how many more you may hire",
+    seo: {
+      title: "Foreign Worker Levy & Quota Calculator Singapore 2027 | Lead Mighty",
+      shareTitle: "Foreign worker levy and quota calculator",
+      description:
+        "Work out the monthly levy for S Pass and Work Permit holders by sector and tier, and how many more people your quota lets you hire. On MOM's rates for 2027.",
+    },
+  },
+  holidays: {
+    path: "/resources/public-holidays-singapore",
+    name: "Public holidays 2027",
+    line: "The dates, what each one gives you, and the school holidays",
+    seo: {
+      title: "Public Holidays 2027 Singapore: Dates & Off in Lieu | Lead Mighty",
+      shareTitle: "Singapore's public holidays for 2027",
+      description:
+        "All 11 public holidays in Singapore for 2027, which ones earn another day off, the MOE school holidays beside them, and a file for your phone's calendar.",
+    },
+  },
+  workingDays: {
+    path: "/resources/working-days-calculator",
+    name: "Working days calculator",
+    line: "Days between two dates, without the holidays",
+    seo: {
+      title: "Working Days Calculator Singapore 2027, Month by Month | Lead Mighty",
+      shareTitle: "Working days calculator for Singapore",
+      description:
+        "Count the working days between two dates in Singapore, with the 2026 and 2027 public holidays taken out. 2027 has 253 on a five-day week: see each month.",
     },
   },
   leave: {
@@ -84,10 +175,43 @@ export const RESOURCES: Record<ResourceKey, SitePage> = {
     name: "Annual leave calculator",
     line: "Pro-rated leave from a start and an end date",
     seo: {
-      title: "Annual Leave Calculator Singapore, Pro-Rated (MOM) | Lead Mighty",
+      title: "Annual Leave Calculator Singapore 2027, Pro-Rated (MOM) | Lead Mighty",
       shareTitle: "Annual leave calculator for Singapore",
       description:
         "Work out pro-rated annual leave in Singapore from a start date and a last day, the way MOM counts it: completed months, 7 to 14 days, rounded at half a day.",
+    },
+  },
+  childcare: {
+    path: "/resources/childcare-leave-calculator",
+    name: "Childcare leave calculator",
+    line: "6 days, 2 days, or the new 8, 10 and 12",
+    seo: {
+      title: "Childcare Leave Calculator Singapore 2027: 6 to 12 Days | Lead Mighty",
+      shareTitle: "Childcare leave calculator for 2027",
+      description:
+        "How many days of childcare leave a parent gets in 2027, pro-rated for joiners and leavers, what the Government pays back, and the new 8, 10 or 12 days from 2028.",
+    },
+  },
+  maternity: {
+    path: "/resources/maternity-leave-calculator",
+    name: "Maternity leave calculator",
+    line: "The dates, the weeks and who pays for them",
+    seo: {
+      title: "Maternity Leave Calculator Singapore 2027: Dates & Pay | Lead Mighty",
+      shareTitle: "Maternity leave calculator for Singapore",
+      description:
+        "Enter a due date to get 16 or 12 weeks of maternity leave in dates, when to tell the employer, and who pays. With paternity and shared parental leave for 2027.",
+    },
+  },
+  sick: {
+    path: "/resources/sick-leave-calculator",
+    name: "Sick leave calculator",
+    line: "Paid MC and hospitalisation days by months worked",
+    seo: {
+      title: "Sick Leave Calculator Singapore: MC Entitlement by Month | Lead Mighty",
+      shareTitle: "Sick leave calculator for Singapore",
+      description:
+        "How many days of paid MC and hospitalisation leave an employee has in Singapore, from the day they started. 5 days after three months, 14 after six.",
     },
   },
   payslip: {
@@ -117,12 +241,12 @@ export const RESOURCES: Record<ResourceKey, SitePage> = {
 export const RESOURCES_HUB: SitePage = {
   path: "/resources",
   name: "Free tools",
-  line: "Calculators, a template and a guide",
+  line: "Calculators for pay, leave and levies, and a payslip",
   seo: {
     title: "Free HR & Payroll Tools for Singapore Employers | Lead Mighty",
     shareTitle: "Free HR and payroll tools for Singapore employers",
     description:
-      "A CPF calculator, an annual leave calculator, an itemised payslip template and an IR8A guide, for employers in Singapore. Free, with no sign-up.",
+      "Free calculators for CPF, take-home pay, overtime, levies, leave and public holidays in Singapore, with a payslip template and an IR8A guide. No sign-up.",
   },
 };
 
@@ -177,6 +301,8 @@ export const LEGAL_PAGES: Record<LegalKey, SitePage> = {
 export const LEGAL_LIST = Object.values(LEGAL_PAGES);
 export const SOLUTION_LIST = Object.values(SOLUTIONS);
 export const RESOURCE_LIST = Object.values(RESOURCES);
+/** The tools the footer has room for, most searched first. */
+export const FOOTER_TOOLS: SitePage[] = (["cpf", "salary", "holidays", "leave", "childcare", "overtime", "partMonth", "levy"] as const).map((k) => RESOURCES[k]);
 
 /** The English-only pages, for the sitemap, which adds the posts (_blog/posts.ts) and the legal pages itself. */
 export const ENGLISH_PAGES: SitePage[] = [...SOLUTION_LIST, RESOURCES_HUB, ...RESOURCE_LIST, BLOG];

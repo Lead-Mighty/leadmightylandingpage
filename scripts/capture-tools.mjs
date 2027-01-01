@@ -18,9 +18,20 @@ const { chromium } = createRequire(path.join(HR, "package.json"))("playwright");
 const base = process.argv[2] ?? "http://localhost:3001";
 
 /** The part of each page to show, and how wide a window to show it in. */
+const calc = (key, slug) => ({ key, path: `/resources/${slug}`, pick: ".lm-pg-calc", width: 1060 });
 const TOOLS = [
-  { key: "cpf", path: "/resources/cpf-calculator", pick: ".lm-pg-calc", width: 1060 },
-  { key: "leave", path: "/resources/annual-leave-calculator", pick: ".lm-pg-calc", width: 1060 },
+  calc("cpf", "cpf-calculator"),
+  calc("salary", "salary-calculator"),
+  calc("overtime", "overtime-calculator"),
+  calc("partMonth", "pro-rated-salary-calculator"),
+  calc("sdl", "sdl-calculator"),
+  calc("levy", "foreign-worker-levy-calculator"),
+  calc("holidays", "public-holidays-singapore"),
+  calc("workingDays", "working-days-calculator"),
+  calc("leave", "annual-leave-calculator"),
+  calc("childcare", "childcare-leave-calculator"),
+  calc("maternity", "maternity-leave-calculator"),
+  calc("sick", "sick-leave-calculator"),
   { key: "payslip", path: "/resources/itemised-payslip-template", pick: ".lm-pg-sheet", width: 1100 },
   { key: "ir8a", path: "/resources/how-to-submit-ir8a", pick: ".lm-pg-steps", width: 900 },
 ];
@@ -31,7 +42,7 @@ const browser = await chromium.launch();
 for (const t of TOOLS) {
   const page = await browser.newPage({ viewport: { width: t.width, height: 900 }, deviceScaleFactor: 2 });
   await page.goto(base + t.path, { waitUntil: "networkidle" });
-  await page.addStyleTag({ content: "nextjs-portal, .lm-pg-add { display: none !important } .lm-pg-calc, .lm-pg-sheet { border: 0 !important; border-radius: 0 !important; box-shadow: none !important } .lm-pg-steps { padding: 1.25rem 2.5rem } .lm-pg-steps > li:first-child { border-top: 0 }" });
+  await page.addStyleTag({ content: "nextjs-portal, .lm-pg-add, header { display: none !important } .lm-pg-calc { min-height: 36rem } .lm-pg-calc, .lm-pg-sheet { border: 0 !important; border-radius: 0 !important; box-shadow: none !important } .lm-pg-steps { padding: 1.25rem 2.5rem } .lm-pg-steps > li:first-child { border-top: 0 }" });
   const el = page.locator(t.pick).first();
   await el.scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);

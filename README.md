@@ -7,8 +7,10 @@ The public marketing site for **LeadMighty** — a standalone Next.js (App Route
 - `/websites` — the website-building service
 - `/payroll-software`, `/attendance-system`, `/leave-management-system`,
   `/expense-claims-software` — one page per HRMS function people search for
-- `/resources` — free tools: CPF calculator, annual leave calculator, payslip
-  template, IR8A guide
+- `/resources` — fourteen free tools for the sums people in Singapore search for:
+  pay (CPF, take-home salary, overtime, part months, payslip), leave and holidays
+  (annual, childcare, maternity, sick, public holidays, working days), and what the
+  company pays and files (foreign worker levy, SDL, IR8A)
 - `/blog` and `/blog/[slug]` — questions about pay and leave in Singapore
 - `/support` — where a customer takes a question; "Help" on the apps' sign-in
   pages leads here
@@ -76,15 +78,33 @@ IRAS's list. These posts open with a drawn price slip instead of a photo:
 node --experimental-strip-types scripts/draw-slips.mjs   # after the prices change; writes public/blog/{price-lists,free-tag,grant-slip}.png
 ```
 
+Each tool is four files: the sum in `app/_lib/`, the form in
+`app/_components/calculators/` (shared fields in `parts.tsx`), the page's words in
+`app/_pages/tools/`, and a route under `app/(en)/resources/`. Its title, address
+and description go in `RESOURCES` in `site-pages.ts`, and its card in
+`app/_pages/resources-hub.tsx`.
+
 The cards on `/resources` are photographs of the tools. When one changes how it
 looks, run `node scripts/capture-tools.mjs http://localhost:3000` with this site
 running.
 
-The sums live in `app/_lib/` (CPF, leave, overtime, notice). When a rate or a
-public holiday changes, change it there, then run:
+When a rate or a public holiday changes, change it in `app/_lib/`. These go out of
+date, and none of them says so by itself:
+
+- `leave.ts` — the year's public holidays, which also make the calendar file at
+  `/resources/public-holidays-singapore/2027.ics`. The school holidays are typed
+  into `app/_pages/tools/holidays.tsx`
+- `cpf.ts` and `funds.ts` — the CPF rates and ceilings, and the CDAC, MBMF, SINDA
+  and ECF tables
+- `levy.ts` — the levy, the quotas and the local qualifying salary, usually
+  changed at the Budget
+- `childcare.ts` and `maternity.ts` — 8, 10 or 12 days of childcare leave become
+  the law on 1 January 2028, and what the Government pays back changes with them
+
+Then run:
 
 ```bash
-node --experimental-strip-types scripts/check-calculators.mjs   # against exact sums, MOM's examples and the figures the blog prints
+node --experimental-strip-types scripts/check-calculators.mjs   # against exact sums, the official examples and the figures our pages print
 node scripts/build-payslip-template.mjs                         # rebuilds the Excel payslip in public/downloads
 ```
 

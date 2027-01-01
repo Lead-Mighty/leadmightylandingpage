@@ -6,7 +6,7 @@ import { Logo } from "./brand";
 import { CONTACT, APP_URL, LEGAL, PRODUCTS, SIGN_IN, SIGN_UP, WEBSITE_PRICE, whatsappTo } from "./site-data";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./brand-icons";
 import { LanguageSwitch } from "./language-switch";
-import { BLOG, RESOURCES_HUB, RESOURCE_LIST, SOLUTION_LIST } from "./site-pages";
+import { BLOG, FOOTER_TOOLS, RESOURCES_HUB, RESOURCE_LIST, SOLUTION_LIST } from "./site-pages";
 import { useT } from "../_i18n/client";
 import { cn } from "@/lib/utils";
 
@@ -81,10 +81,10 @@ export function SiteFooter() {
 
           {english && (
             <FooterCol title={RESOURCES_HUB.name}>
-              {RESOURCE_LIST.map((p) => (
+              {FOOTER_TOOLS.map((p) => (
                 <li key={p.path}><Link href={p.path} className="hover:text-white">{p.name}</Link></li>
               ))}
-              <li><Link href={RESOURCES_HUB.path} className="hover:text-white">See all</Link></li>
+              <li><Link href={RESOURCES_HUB.path} className="hover:text-white">See all {RESOURCE_LIST.length}</Link></li>
             </FooterCol>
           )}
 

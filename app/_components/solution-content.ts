@@ -4,7 +4,7 @@ import { RESOURCES, SOLUTIONS, type SitePage, type SolutionKey } from "./site-pa
 
 /*
  * What each function page says. Every rule links the official page it was read
- * from (December 2026); when a rate or a date changes, change it here and in
+ * from (December 2026 and January 2027); when a rate or a date changes, change it here and in
  * app/_lib. Every "does" is something the HRMS does today.
  */
 
@@ -28,6 +28,43 @@ export const OFFICIAL = {
     href: "https://www.cpf.gov.sg/service/article/what-is-the-ordinary-wage-ow-ceiling",
   },
   sdl: { name: "CPF Board, Skills Development Levy", href: "https://www.cpf.gov.sg/employer/employer-obligations/skills-development-levy" },
+  funds: {
+    name: "CPF Board, self-help group funds",
+    href: "https://www.cpf.gov.sg/employer/employer-obligations/contributions-to-self-help-groups",
+  },
+  holidayPay: { name: "MOM, public holiday entitlement and pay", href: "https://www.mom.gov.sg/employment-practices/public-holidays-entitlement-and-pay" },
+  payRates: { name: "MOM, monthly and daily salary", href: "https://www.mom.gov.sg/employment-practices/salary/monthly-and-daily-salary" },
+  partMonth: { name: "MOM, pay for an incomplete month", href: "https://www.mom.gov.sg/employment-practices/salary/calculate-pay-for-incomplete-month" },
+  schoolTerms: { name: "MOE, academic calendar", href: "https://www.moe.gov.sg/calendar" },
+  childcareLeave: { name: "MSF, childcare leave", href: "https://www.profamilyleave.msf.gov.sg/schemes/childcare-leave" },
+  childcareMom: {
+    name: "MOM, childcare leave",
+    href: "https://www.mom.gov.sg/employment-practices/leave/childcare-leave/eligibility-and-entitlement",
+  },
+  childcareProRated: {
+    name: "MOM, pro-rated childcare leave",
+    href: "https://www.mom.gov.sg/employment-practices/leave/childcare-leave/pro-rated-childcare-leave",
+  },
+  familyLeave2028: {
+    name: "NPTD, the changes for 2027 and 2028",
+    href: "https://www.population.gov.sg/media-centre/enhanced-childcare-leave-to-be-mandated-from-2028/",
+  },
+  maternity: { name: "MSF, maternity leave", href: "https://www.profamilyleave.msf.gov.sg/schemes/maternity-leave" },
+  maternityMom: {
+    name: "MOM, maternity leave",
+    href: "https://www.mom.gov.sg/employment-practices/leave/maternity-leave/eligibility-and-entitlement",
+  },
+  paternity: { name: "MSF, paternity leave", href: "https://www.profamilyleave.msf.gov.sg/schemes/paternity-leave" },
+  sharedLeave: { name: "MSF, shared parental leave", href: "https://www.profamilyleave.msf.gov.sg/schemes/shared-parental-leave" },
+  levyRates: {
+    name: "MOM, levy and quota by sector",
+    href: "https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/sector-specific-rules",
+  },
+  levyGuide: {
+    name: "MOM, how to work out quota and levy (PDF)",
+    href: "https://www.mom.gov.sg/-/media/mom/documents/services-forms/passes/guide_on_comp_of_company_quota_balance.pdf",
+  },
+  sPass: { name: "MOM, S Pass quota and levy", href: "https://www.mom.gov.sg/passes-and-permits/s-pass/quota-and-levy/levy-and-quota-requirements" },
   ir8a: {
     name: "IRAS, employment income filing",
     href: "https://www.iras.gov.sg/taxes/individual-income-tax/employers/auto-inclusion-scheme-(ais)-for-employment-income/reporting-employee-earnings-(ir8a-appendix-8a-appendix-8b)",
@@ -138,7 +175,7 @@ export const SOLUTION_CONTENT: Record<SolutionKey, SolutionContent> = {
       },
     ],
     features: ["CPF for employer and employee", "Itemised payslips", "Overtime, allowances and deductions", "Bank salary files", "IR8A, Appendix 8A and 8B sent to IRAS"],
-    more: [RESOURCES.cpf, RESOURCES.payslip, RESOURCES.ir8a, SOLUTIONS.attendance],
+    more: [RESOURCES.cpf, RESOURCES.partMonth, RESOURCES.sdl, RESOURCES.levy, RESOURCES.payslip, RESOURCES.ir8a],
   },
 
   attendance: {
@@ -201,7 +238,7 @@ export const SOLUTION_CONTENT: Record<SolutionKey, SolutionContent> = {
       },
     ],
     features: ["QR code and GPS clock-in", "Offices with their own radius", "Rosters from work patterns", "Late starts and overtime", "Corrections with approval"],
-    more: [SOLUTIONS.payroll, SOLUTIONS.leave, RESOURCES.payslip, RESOURCES.cpf],
+    more: [RESOURCES.overtime, RESOURCES.workingDays, SOLUTIONS.payroll, SOLUTIONS.leave],
   },
 
   leave: {
@@ -264,7 +301,7 @@ export const SOLUTION_CONTENT: Record<SolutionKey, SolutionContent> = {
       },
     ],
     features: ["Leave applications and approvals by phone", "Balances, pro-rating and carry-forward", "Singapore public holidays per office", "Team leave calendar", "No-pay leave sent to payroll"],
-    more: [RESOURCES.leave, SOLUTIONS.payroll, SOLUTIONS.attendance, SOLUTIONS.claims],
+    more: [RESOURCES.leave, RESOURCES.holidays, RESOURCES.childcare, SOLUTIONS.attendance],
   },
 
   claims: {

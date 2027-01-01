@@ -11,7 +11,7 @@ export function NoticePeriod() {
         and it’s usually because nobody was sure whether today counts. It does.
       </p>
 
-      <h2>Count it here</h2>
+      <h2>Notice period calculator</h2>
       <Wide>
         <NoticeCounter />
       </Wide>
@@ -97,7 +97,8 @@ export function NoticePeriod() {
         If they’re a foreign employee, hold the money first and file for tax clearance with IRAS. Tell them you’re doing it. Otherwise it looks exactly like not being paid.
       </p>
       <p>
-        For the leave they’ve earned up to that day, our <A to="/resources/annual-leave-calculator">annual leave calculator</A> counts the completed months for you.
+        For the leave they’ve earned up to that day, our <A to="/resources/annual-leave-calculator">annual leave calculator</A> counts the completed months for you. Then put the last day
+        and the unused leave into <A to="/resources/pro-rated-salary-calculator">the pro-rated salary calculator</A>, and it gives you the final pay before CPF.
       </p>
     </>
   );

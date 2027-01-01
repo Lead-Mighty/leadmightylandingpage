@@ -6,7 +6,7 @@ export function SaturdayHoliday() {
   return (
     <>
       <p>
-        Three public holidays fall on a Saturday in 2027: the first day of Chinese New Year, Labour Day and Christmas. So three times next year, somebody will stop at HR’s desk and
+        Three public holidays fall on a Saturday in 2027: the first day of Chinese New Year, Labour Day and Christmas. So three times this year, somebody will stop at HR’s desk and
         ask, very casually, whether they get a day for that. They do.
       </p>
 
@@ -77,7 +77,8 @@ export function SaturdayHoliday() {
         <li>Announce it in January. All three dates are already known, so you can answer the question before it gets to your desk.</li>
       </ul>
       <p>
-        If you’d like the dates and the leave that goes with them, we worked out <A to="/blog/long-weekends-2027-singapore">the long weekends in 2027</A> too.
+        For a six-day week, <A to="/resources/public-holidays-singapore">the list of 2027’s public holidays</A> shows what each one gives you. And if you’d like the leave that goes with
+        them, we worked out <A to="/blog/long-weekends-2027-singapore">the long weekends</A> too.
       </p>
     </>
   );

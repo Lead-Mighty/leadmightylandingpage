@@ -22,7 +22,7 @@ const nextDay = (x: D): D => {
 };
 
 /** Whole months from `a` up to but not including `b`. */
-function monthsBetween(a: D, b: D) {
+export function monthsBetween(a: D, b: D) {
   let n = (b.y - a.y) * 12 + (b.m - a.m);
   // A start on the 31st completes a shorter month on its last day.
   const lastOfB = new Date(Date.UTC(b.y, b.m, 0)).getUTCDate();
@@ -78,6 +78,24 @@ export function annualLeave(startIso: string, endIso: string, companyDays?: numb
 
 /* ── Public holidays ─────────────────────────────────────────────────── */
 
+/** MOM's list for 2026, with the Monday off after a Sunday holiday. */
+export const HOLIDAYS_2026: Record<string, string> = {
+  "2026-01-01": "New Year's Day",
+  "2026-02-17": "Chinese New Year",
+  "2026-02-18": "Chinese New Year",
+  "2026-03-21": "Hari Raya Puasa",
+  "2026-04-03": "Good Friday",
+  "2026-05-01": "Labour Day",
+  "2026-05-27": "Hari Raya Haji",
+  "2026-05-31": "Vesak Day",
+  "2026-06-01": "Vesak Day (in lieu)",
+  "2026-08-09": "National Day",
+  "2026-08-10": "National Day (in lieu)",
+  "2026-11-08": "Deepavali",
+  "2026-11-09": "Deepavali (in lieu)",
+  "2026-12-25": "Christmas Day",
+};
+
 /** MOM's list for 2027, with the Monday off after a Sunday holiday. */
 export const HOLIDAYS_2027: Record<string, string> = {
   "2027-01-01": "New Year's Day",
@@ -132,3 +150,18 @@ export const BRIDGES = [
   { name: "Vesak Day", from: "2027-05-18", to: "2027-05-21" },
   { name: "Deepavali", from: "2027-10-29", to: "2027-10-29" },
 ];
+
+/** Completed months of service from a first day to a last day, both worked. Null if the dates are wrong. */
+export function completedMonths(startIso: string, lastIso: string): number | null {
+  const start = parseDay(startIso);
+  const last = parseDay(lastIso);
+  if (!start || !last || utc(last) < utc(start)) return null;
+  return monthsBetween(start, nextDay(last));
+}
+
+/** The date `n` months after `iso`: the day someone has completed them. The 31st becomes the month's last day. */
+export function addMonths(iso: string, n: number) {
+  const { y, m, d } = parseDay(iso)!;
+  const last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10);
+}

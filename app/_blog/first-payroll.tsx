@@ -32,6 +32,9 @@ export function FirstPayroll() {
         ]}
         total={["January's pay", "$1,666.67"]}
       />
+      <p>
+        For other dates, <A to="/resources/pro-rated-salary-calculator">the pro-rated salary calculator</A> counts the days and does the sum.
+      </p>
 
       <h2>3. Take off their share, add yours</h2>
       <p>
@@ -51,7 +54,8 @@ export function FirstPayroll() {
       />
       <p>
         Most people also give a few dollars to a community fund: CDAC, MBMF, SINDA or ECF. That comes out of their pay, goes in with the CPF, and depends on which fund and how much they earn.
-        For other ages and new PRs, <A to="/resources/cpf-calculator">the calculator</A> has the rates.
+        Look up the amount with <A to="/resources/sdl-calculator">the SDL and CDAC calculator</A>. For other ages and new PRs, <A to="/resources/cpf-calculator">the CPF calculator</A> has the
+        rates.
       </p>
 
       <h2>4. Pay them, and show your working</h2>

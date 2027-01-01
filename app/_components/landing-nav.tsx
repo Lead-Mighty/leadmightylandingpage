@@ -42,7 +42,7 @@ type ResourceItem = { href: string; name: string; line: string; Icon: LucideIcon
 
 const RESOURCE_ITEMS: ResourceItem[] = [
   { href: BLOG.path, name: BLOG.name, line: "Questions about leave, pay and CPF", Icon: Newspaper, english: true },
-  { href: RESOURCES_HUB.path, name: RESOURCES_HUB.name, line: "Work out CPF, leave and payslips", Icon: Calculator, english: true },
+  { href: RESOURCES_HUB.path, name: RESOURCES_HUB.name, line: "Work out CPF, pay, leave and levies", Icon: Calculator, english: true },
   { href: `${APP_URL}/guides`, name: "Video guides", line: "Short videos for each task", Icon: CirclePlay, app: true },
   { href: "/support", name: "Support", line: "How to reach us when you need help", Icon: LifeBuoy },
   { href: "/#faq", name: "FAQ", line: "Prices, setup and your data", Icon: MessageCircleQuestion },

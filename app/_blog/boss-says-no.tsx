@@ -14,7 +14,12 @@ const CASES: { ask: string; verdict: Verdict; word: string; why: React.ReactNode
     ask: "I'm on MC today.",
     verdict: "no",
     word: "Can't refuse",
-    why: "Sick leave has to be granted on an MC from any doctor or dentist registered in Singapore. They need three months with you to be paid for it, and they should tell you within 48 hours.",
+    why: (
+      <>
+        Sick leave has to be granted on an MC from any doctor or dentist registered in Singapore. They need three months with you to be paid for it, and they should tell you within 48
+        hours. <A to="/resources/sick-leave-calculator">Count the paid days they have</A>.
+      </>
+    ),
   },
   {
     ask: "I went to my own clinic.",
@@ -38,7 +43,12 @@ const CASES: { ask: string; verdict: Verdict; word: string; why: React.ReactNode
     ask: "I need childcare leave on Thursday.",
     verdict: "depends",
     word: "Can, but be careful",
-    why: "It needs approval, and work can be a reason to say no. But MOM takes a serious view of employers who refuse unreasonably, and some things can't wait, such as an immunisation or school registration. It can't be carried over or cashed in either.",
+    why: (
+      <>
+        It needs approval, and work can be a reason to say no. But MOM takes a serious view of employers who refuse unreasonably, and some things can’t wait, such as an immunisation or
+        school registration. It can’t be carried over or cashed in either. <A to="/resources/childcare-leave-calculator">See how many days a parent has</A>.
+      </>
+    ),
   },
   {
     ask: "Can I work from home on Wednesdays?",

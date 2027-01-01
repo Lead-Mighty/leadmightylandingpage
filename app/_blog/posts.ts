@@ -104,6 +104,7 @@ export const POSTS: Post[] = [
     slug: "long-weekends-2027-singapore",
     title: "Long weekends in 2027, and the three days in May to book first",
     intro: "Every public holiday, and where ten days of leave turn into 27 days off.",
+    updated: "2027-01-01",
     topic: "Leave",
     photo: { src: "/blog/long-weekends.jpg", alt: "Travellers pushing a luggage trolley through a departure hall at Changi Airport", caption: "Changi Airport" },
     seo: {
@@ -120,7 +121,7 @@ export const POSTS: Post[] = [
     ],
     sources: [OFFICIAL.holidays, MOM.holidayPay],
     product: "leave",
-    tool: "leave",
+    tool: "holidays",
   }),
   post({
     slug: "payroll-software-singapore-comparison",
@@ -153,6 +154,7 @@ export const POSTS: Post[] = [
     slug: "public-holiday-on-saturday-singapore",
     title: "The public holiday is on a Saturday. What do your staff get?",
     intro: "It happens three times in 2027, and Chinese New Year is the one people miss.",
+    updated: "2027-01-01",
     topic: "Leave",
     photo: {
       src: "/blog/chinatown.jpg",
@@ -174,7 +176,7 @@ export const POSTS: Post[] = [
     ],
     sources: [MOM.holidayPay, MOM.saturday, OFFICIAL.holidays],
     product: "leave",
-    tool: "leave",
+    tool: "holidays",
   }),
   post({
     slug: "is-13th-month-bonus-compulsory-singapore",
@@ -251,13 +253,14 @@ export const POSTS: Post[] = [
     slug: "notice-period-singapore",
     title: "How to count a notice period and get the last day right",
     intro: "With a counter, the difference between taking leave and trading it, and when the last salary is due.",
+    updated: "2027-01-01",
     topic: "Leaving a job",
     photo: { src: "/blog/handshake.jpg", alt: "Two colleagues shaking hands in an office" },
     seo: {
-      title: "Notice Period in Singapore: Count the Last Day | Lead Mighty",
+      title: "Notice Period Calculator Singapore: Find the Last Day | Lead Mighty",
       shareTitle: "How to count a notice period and get the last day right",
       description:
-        "Work out the last day of a notice period in Singapore. What counts, how annual leave and MCs affect it, leave encashment, and when the final salary must be paid.",
+        "Enter the day notice is given to get the last working day in Singapore. With how annual leave and MCs affect it, leave encashment, and when final salary is due.",
     },
     answers: [
       ["The day notice is given", "Counts as day one"],
@@ -267,12 +270,13 @@ export const POSTS: Post[] = [
     ],
     sources: [MOM.notice, MOM.paying, MOM.rates, CPF.list],
     product: "leave",
-    tool: "leave",
+    tool: "partMonth",
   }),
   post({
     slug: "can-employer-reject-leave-mc-resignation",
     title: "Can the boss say no? Leave, MCs, resignations and five more",
     intro: "Eight things people ask for at work, and who gets the last word on each.",
+    updated: "2027-01-01",
     topic: "Leave",
     photo: { src: "/blog/two-colleagues.jpg", alt: "A colleague standing at a desk, talking to a man at his laptop" },
     seo: {
@@ -289,12 +293,13 @@ export const POSTS: Post[] = [
     ],
     sources: [MOM.termination, MOM.clinics, MOM.returnEarly, MOM.leaveCases, MOM.childcare, MOM.flexible, OFFICIAL.hours, OFFICIAL.sickLeave],
     product: "leave",
-    tool: "leave",
+    tool: "sick",
   }),
   post({
     slug: "how-to-do-payroll-in-singapore",
     title: "How to do payroll in Singapore for your first employee",
     intro: "By hand, once, from someone who sells software for it.",
+    updated: "2027-01-01",
     topic: "Pay",
     photo: { src: "/blog/cafe-owner.jpg", alt: "A woman in an apron working on a laptop at a café counter" },
     seo: {
