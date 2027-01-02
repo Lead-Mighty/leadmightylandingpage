@@ -56,7 +56,7 @@ export const SECTIONS: Dictionary = {
   "Every product runs on one integrated system, and your data syncs between them automatically.":
     "所有產品都在同一個整合系統上運作，數據會在產品之間自動同步。",
   Products: "產品",
-  // A tab's price: "$29 per agent, per month" → "每位客服人員每月 $29".
+  // A tab's price: "$35 per agent, per month" → "每位客服人員每月 $35".
   "{price} {unit}": "{unit} {price}",
   "Try {product} free": "免費試用{product}",
   "See everything in {product}": "查看{product}的全部功能",
