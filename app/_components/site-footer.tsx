@@ -11,7 +11,7 @@ import { useT } from "../_i18n/client";
 import { cn } from "@/lib/utils";
 
 export function SiteFooter() {
-  const { t, lp, price, locale } = useT();
+  const { t, lp, price, cash, deskSystem, locale } = useT();
   // The pages on Singapore's rules exist in English only.
   const english = locale === "en";
   const whatsapp = whatsappTo(t("Hi Lead Mighty, I'd like to know more about your software."));
@@ -57,6 +57,7 @@ export function SiteFooter() {
                   {t(p.short)}
                 </Link>
                 <span className="lm-num ml-2 text-xs" style={{ color: "var(--muted)" }}>
+                  {p.price.system && deskSystem > 0 && `${cash(deskSystem)} + `}
                   {p.price.from ? t("from {price}", { price: price(p.price.amount) }) : price(p.price.amount)}
                 </span>
               </li>

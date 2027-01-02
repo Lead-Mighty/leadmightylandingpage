@@ -40,7 +40,8 @@ export function productMetadata(locale: Locale, slug: string): Metadata {
 export function ProductPage({ locale, slug }: { locale: Locale; slug: string }) {
   const p = find(slug);
   if (!p) notFound();
-  const { t, lp, price } = getT(locale);
+  const { t, lp, price, cash, deskSystem } = getT(locale);
+  const system = p.price.system ? deskSystem : 0;
   const path = p.slug === "help-desk" ? "desk" : p.slug === "hrms" ? "dashboard" : p.slug;
 
   return (
@@ -65,8 +66,19 @@ export function ProductPage({ locale, slug }: { locale: Locale; slug: string }) 
                 ))}
               </ul>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                {system > 0 && (
+                  <p className="flex items-baseline gap-1.5">
+                    <span className="lm-total text-[2.6rem] leading-none" style={{ color: p.accent }}>
+                      {cash(system)}
+                    </span>
+                    <span className="text-sm" style={{ color: "var(--ink-2)" }}>
+                      {t("for the system, per month")}
+                    </span>
+                  </p>
+                )}
                 <p className="flex items-baseline gap-1.5">
                   <span className="lm-total text-[2.6rem] leading-none" style={{ color: p.accent }}>
+                    {system > 0 && "+ "}
                     {price(p.price.amount)}
                   </span>
                   <span className="text-sm" style={{ color: "var(--ink-2)" }}>

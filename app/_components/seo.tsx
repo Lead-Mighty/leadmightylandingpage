@@ -161,9 +161,12 @@ function website() {
   };
 }
 
-/** A list price as the page prints it: in its own currency, per unit, and a floor when it says "from". */
-function offer(locale: Locale, list: number, unit: string, from: boolean | undefined, url: string) {
-  const amount = getT(locale).amount(list);
+/**
+ * A list price as the page prints it: in its own currency, per unit, and a floor when it says "from". `system` is a
+ * monthly fee on top, already in that currency: the offer is then the least a company pays, the fee and one unit.
+ */
+function offer(locale: Locale, list: number, unit: string, from: boolean | undefined, url: string, system = 0) {
+  const amount = getT(locale).amount(list) + system;
   const priceCurrency = CURRENCY[locale];
   return {
     "@type": "Offer",
@@ -183,8 +186,9 @@ function offer(locale: Locale, list: number, unit: string, from: boolean | undef
 // their own URLs, so each copy's structured data matches the page it is on.
 
 function software(p: Product, locale: Locale) {
-  const { t, pic } = getT(locale);
+  const { t, pic, deskSystem } = getT(locale);
   const url = siteUrl(localePath(locale, `/products/${p.slug}`));
+  const system = p.price.system ? deskSystem : 0;
   return {
     "@type": "SoftwareApplication",
     "@id": `${url}#software`,
@@ -197,7 +201,9 @@ function software(p: Product, locale: Locale) {
     image: siteUrl(pic(p.hero).src),
     featureList: p.points.map((pt) => t(pt)),
     publisher: { "@id": ORG_ID },
-    offers: offer(locale, p.price.amount, t(p.price.unit), p.price.from, url),
+    offers: system > 0
+      ? offer(locale, p.price.amount, t("the system and one agent, per month"), true, url, system)
+      : offer(locale, p.price.amount, t(p.price.unit), p.price.from, url),
   };
 }
 

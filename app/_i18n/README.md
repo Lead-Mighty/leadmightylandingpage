@@ -57,12 +57,20 @@ draws the English one too). Web addresses and the email address stay as they are
 
 ## Prices
 
-`site-data.ts` holds one list of prices, in Singapore dollars. The Hong Kong
-pages show each at a fixed rate, rounded up to a whole dollar (`HKD_PER_SGD` in
-`core.tsx`; the owner's choice, 2026-12-27), so $5 is HK$31 and the calculator
-multiplies the HK$31. In a component: `price(FROM_PRICE)` prints one,
-`amount()` adds them up, `cash()` prints the sum. In the dictionary a price is a
-token, never a figure: `{$49}`, or `{$5x25x12}` for 25 people for a year.
+`site-data.ts` holds one list of prices, in Singapore dollars, and the Hong Kong
+prices the owner set by hand (2027-01-02): the HRMS packages at HK$35, HK$50 and
+HK$70 (`hkd`), Accounting at HK$300, and the Help Desk at HK$190 an agent
+(`HKD_PRICES`). The Hong Kong pages show any other price at a fixed rate, rounded
+up to a whole dollar (`HKD_PER_SGD` in `core.tsx`; the owner's choice,
+2026-12-27), so $29 is HK$175. The calculator multiplies the Hong Kong figure.
+
+In Hong Kong only, the Help Desk also has a system fee of HK$1,000 a month before
+its agents (`DESK_SYSTEM_HKD`). `deskSystem` is that fee, and 0 on the English
+pages; in the dictionary it is `{$system}`. The quote adds it once there is an agent.
+
+In a component: `price(FROM_PRICE)` prints one, `amount()` adds them up, `cash()`
+prints the sum. In the dictionary a price is a token, never a figure: `{$49}`, or
+`{$5x25x12}` for 25 people for a year.
 
 ## Pictures of the app
 
@@ -94,7 +102,7 @@ localhost:3000 (its header has the details; `--only <key>` for one).
   headings, product taglines or buttons (the English has none either).
 - A half-width space between Chinese and Latin words or numbers:
   `Lead Mighty 會計`, `每人每月 $5`, `30 天`.
-- Prices are in Hong Kong dollars: `HK$31`. "per person, per month" → 每人每月.
+- Prices are in Hong Kong dollars: `HK$35`. "per person, per month" → 每人每月.
   See "Prices" below.
 - Keep in English: HRMS (as a name), CPF, IR8A, IRAS, GST, SST,
   PDPA, Xero, WhatsApp, Instagram, TikTok, QR, AI, CSV, Excel, SIP, SLA, P&L,

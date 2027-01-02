@@ -1,4 +1,5 @@
 import React from "react";
+import { DESK_SYSTEM_HKD, HKD_PRICES } from "../_components/site-data";
 
 /*
  * The site in more than one language. English is the source: every string is
@@ -70,7 +71,8 @@ export type Pictures = { shots: Record<string, Picture>; stories: Record<string,
  * What a Singapore dollar costs in Hong Kong dollars: 27 December 2026. Fixed,
  * so the prices on the page don't move with the market; change it here when
  * they should. Hong Kong prices are the list price at this rate, rounded UP
- * to a whole dollar (the owner's rule).
+ * to a whole dollar (the owner's rule), except those with a price of their own
+ * (`HKD_PRICES` in site-data.ts).
  */
 const HKD_PER_SGD = 6.03;
 
@@ -78,10 +80,10 @@ export const CURRENCY: Record<Locale, string> = { en: "SGD", hk: "HKD" };
 
 /** A list price (Singapore dollars, site-data.ts) in the locale's own money. */
 function amountIn(locale: Locale, list: number) {
-  return locale === "hk" ? Math.ceil(list * HKD_PER_SGD) : list;
+  return locale === "hk" ? (HKD_PRICES[list] ?? Math.ceil(list * HKD_PER_SGD)) : list;
 }
 
-/** Money already in the locale's currency, as its page prints it: "$125", "HK$775". */
+/** Money already in the locale's currency, as its page prints it: "$125", "HK$875". */
 function cashIn(locale: Locale, n: number) {
   const figure = Number.isInteger(n) ? n.toLocaleString("en-SG") : n.toFixed(2);
   return `${locale === "hk" ? "HK" : ""}$${figure}`;
@@ -104,6 +106,7 @@ export type T = {
    * { n: 30 }). A string the dictionary lacks is shown in English, and the
    * build log names it. In the dictionary, `{$49}` is the list price of 49
    * in the locale's money, and `{$5x25x12}` is 25 of them for a year.
+   * `{$system}` is the Help Desk's system fee.
    */
   t: (s: string, vars?: Vars) => string;
   /**
@@ -114,12 +117,14 @@ export type T = {
   rich: (s: string, parts: Record<string, React.ReactNode>) => React.ReactNode;
   /** A site path in this locale (see localePath). */
   lp: (path: string) => string;
-  /** A list price from site-data.ts, as this locale prints it: price(5) → "$5", "HK$31". */
+  /** A list price from site-data.ts, as this locale prints it: price(5) → "$5", "HK$35". */
   price: (list: number) => string;
   /** The same as a number, to add up. */
   amount: (list: number) => number;
   /** A sum of `amount`s, printed. */
   cash: (n: number) => string;
+  /** The Help Desk's monthly system fee in the locale's money; 0 where there is none. Print it with `cash`. */
+  deskSystem: number;
   /** A screenshot as this locale shows it: the app in its language, its alt text too. */
   pic: <S extends { src: string; w: number; h: number; alt: string }>(shot: S) => S;
   /** A story's screen in this locale, or the English one's given fallback. */
@@ -129,11 +134,12 @@ export type T = {
 export function makeT(locale: Locale, dict: Dictionary | null, pictures: Pictures | null = null): T {
   const amount = (list: number) => amountIn(locale, list);
   const cash = (n: number) => cashIn(locale, n);
+  const deskSystem = locale === "hk" ? DESK_SYSTEM_HKD : 0;
   const lookup = (s: string) => {
     if (!dict) return s;
     const hit = dict[s];
     if (hit !== undefined)
-      return hit.replace(/\{\$(\d+)((?:x\d+)*)\}/g, (_, list: string, times: string) =>
+      return hit.replace("{$system}", () => cash(deskSystem)).replace(/\{\$(\d+)((?:x\d+)*)\}/g, (_, list: string, times: string) =>
         cash(times.split("x").slice(1).reduce((sum, n) => sum * Number(n), amount(Number(list)))),
       );
     // On the server only, once per string: the build log is where a missing
@@ -165,6 +171,7 @@ export function makeT(locale: Locale, dict: Dictionary | null, pictures: Picture
     price: (list) => cash(amount(list)),
     amount,
     cash,
+    deskSystem,
     pic: (shot) => {
       if (!dict) return shot;
       const own = pictures?.shots[shot.src];

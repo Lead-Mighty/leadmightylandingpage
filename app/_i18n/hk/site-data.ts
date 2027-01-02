@@ -411,11 +411,14 @@ export const SITE_DATA: Dictionary = {
   "Help Desk": "客服中心",
   "Every customer, one inbox": "所有客戶，一個收件匣",
   "One inbox for every customer conversation, answered by your own team. Local phone numbers, SLAs, satisfaction surveys, a public help centre and AI-drafted replies. Pay for the people who answer, not the people who watch.":
-    "一個收件匣處理所有客戶對話，由你自己的團隊回覆。本地電話號碼、SLA、滿意度調查、公開的幫助中心，以及由 AI 草擬的回覆。只為負責回覆的人付費，旁觀的人不用付。",
+    "一個收件匣處理所有客戶對話，由你自己的團隊回覆。本地電話號碼、SLA、滿意度調查、公開的幫助中心，以及由 AI 草擬的回覆。客服人員帳號只計負責回覆的人，旁觀的人不用付。",
   "Help Desk Software Singapore: Calls, Email & Chat | Lead Mighty": "香港客服中心軟件：電話、電郵及即時聊天 | 領先",
   "One inbox for phone calls, email and website chat, with Singapore numbers bought in-app, SLAs, a help centre and AI-drafted replies. $35 per agent a month.":
-    "一個收件匣處理電話、電郵及網站聊天，可在應用程式內購買新加坡號碼，並設有 SLA、幫助中心及 AI 草擬回覆。每位客服人員每月 {$35}。",
+    "一個收件匣處理電話、電郵及網站聊天，可在應用程式內購買新加坡號碼，並設有 SLA、幫助中心及 AI 草擬回覆。系統每月 {$system}，另加每位客服人員每月 {$35}。",
   "per agent, per month": "每位客服人員每月",
+  "for the system, per month": "系統每月",
+  "system + per agent, per month": "系統 + 每位客服人員，每月",
+  "the system and one agent, per month": "系統連一位客服人員，每月",
   "A website chat open in the Help Desk inbox": "客服中心收件匣中開啟的網站聊天",
   "Phone, email and chat together": "電話、電郵及聊天集於一處",
   "Local phone numbers, bought in-app": "在應用程式內購買本地電話號碼",
@@ -531,7 +534,7 @@ export const SITE_DATA: Dictionary = {
     "可以，這正是設計的用意。外勤員工用基本版，配考勤、假期及報銷；辦公室員工用成長版；項目團隊則用專業版。每組只為自己的方案付費，而每個方案都包括員工管理、資產及存貨管理、公司雲端硬碟及公司消息。",
   "Do I need the HRMS to use Accounting, Help Desk or Business?": "要使用會計、客服中心或商務，必須先用 HRMS 嗎？",
   "No. Each has its own sign-up and works on its own: Accounting is $49 per company per month, Help Desk is $35 per agent per month, Business is $29 per seller per month. If you also use the HRMS, they share one login and one bill, and payroll and claims post into the books automatically.":
-    "不需要。每個產品都可獨立登記、獨立使用：會計每間公司每月 {$49}，客服中心每位客服人員每月 {$35}，商務每位銷售人員每月 {$29}。如果你同時使用 HRMS，它們會共用同一個登入帳戶和同一張賬單，薪酬及報銷亦會自動記入賬簿。",
+    "不需要。每個產品都可獨立登記、獨立使用：會計每間公司每月 {$49}，客服中心系統每月 {$system}，另加每位客服人員每月 {$35}；商務每位銷售人員每月 {$29}。如果你同時使用 HRMS，它們會共用同一個登入帳戶和同一張賬單，薪酬及報銷亦會自動記入賬簿。",
   "What does the free trial include?": "免費試用包括甚麼？",
   "30 days with the modules you pick, for up to 30 people. After that, you pay for the package each person is on.":
     "30 天內可使用你選擇的模組，最多 30 人。之後，按每人所用的方案付費。",

@@ -326,6 +326,8 @@ export type HrPackage = {
   name: string;
   /** Per person, per month, in dollars. */
   price: number;
+  /** The same on the Hong Kong pages, in Hong Kong dollars: set by the owner, not converted. */
+  hkd: number;
   /** How many functions each person picks; `null` takes every one. */
   picks: number | null;
   line: string;
@@ -336,6 +338,7 @@ export const PACKAGES: HrPackage[] = [
     key: "essentials",
     name: "Essentials",
     price: 5,
+    hkd: 35,
     picks: 3,
     line: "The basics, such as leave, claims and payroll.",
   },
@@ -343,6 +346,7 @@ export const PACKAGES: HrPackage[] = [
     key: "growth",
     name: "Growth",
     price: 7,
+    hkd: 50,
     picks: 5,
     line: "Bring attendance and appraisals off spreadsheets too.",
   },
@@ -350,6 +354,7 @@ export const PACKAGES: HrPackage[] = [
     key: "professional",
     name: "Professional",
     price: 11,
+    hkd: 70,
     picks: null,
     line: "Every function on every person, Projects & Tasks included.",
   },
@@ -520,6 +525,23 @@ export const TOTAL_UNITS = CORE.length + PICK_UNITS;
 export const ACCOUNTING_PRICE = 49; // per company, per month
 export const AGENT_PRICE = 35; // per Help Desk agent, per month
 export const BUSINESS_PRICE = 29; // per Business user (seller), per month
+
+/**
+ * List prices with a Hong Kong price of their own, by the Singapore figure.
+ * Any other price is converted (`amountIn` in app/_i18n/core.tsx), so a new
+ * product at one of these figures would take the Hong Kong price given here.
+ */
+export const HKD_PRICES: Record<number, number> = {
+  ...Object.fromEntries(PACKAGES.map((p) => [p.price, p.hkd])),
+  [ACCOUNTING_PRICE]: 300,
+  [AGENT_PRICE]: 190,
+};
+/**
+ * Hong Kong only: what the Help Desk costs a company a month before its
+ * agents, in Hong Kong dollars. The Singapore pages charge by the agent alone.
+ */
+export const DESK_SYSTEM_HKD = 1000;
+
 export const TRIAL_DAYS = 30;
 /** Working days from a free-month request to a company set up and ready. */
 export const SETUP_DAYS = 3;
@@ -694,7 +716,8 @@ export type Product = {
    * a plain sentence of up to ~160 characters that says only what the page says.
    */
   seo: { title: string; description: string };
-  price: { amount: number; unit: string; from?: boolean };
+  /** `system`: in Hong Kong a monthly system fee comes before the unit price (`deskSystem` in app/_i18n/core.tsx). */
+  price: { amount: number; unit: string; from?: boolean; system?: boolean };
   accent: string;
   signUp: string;
   hero: Shot;
@@ -841,7 +864,7 @@ export const PRODUCTS: Product[] = [
       title: "Help Desk Software Singapore: Calls, Email & Chat | Lead Mighty",
       description: `One inbox for phone calls, email and website chat, with Singapore numbers bought in-app, SLAs, a help centre and AI-drafted replies. ${money(AGENT_PRICE)} per agent a month.`,
     },
-    price: { amount: AGENT_PRICE, unit: "per agent, per month" },
+    price: { amount: AGENT_PRICE, unit: "per agent, per month", system: true },
     accent: "var(--amber)",
     signUp: signUpFor("desk"),
     hero: { src: `${DESK}/inbox.png`, w: 2410, h: 1582, alt: "A website chat open in the Help Desk inbox" },

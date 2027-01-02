@@ -132,7 +132,11 @@ function Highlights({ items }: { items: Highlight[] }) {
  * chosen are hidden.
  */
 export function SuiteTabs() {
-  const { t, lp, price, story } = useT();
+  const { t, lp, price, cash, deskSystem, story } = useT();
+  const priceLine = (p: Product) =>
+    p.price.system && deskSystem > 0
+      ? t("{system} a month for the system + {price} per agent, per month", { system: cash(deskSystem), price: price(p.price.amount) })
+      : t("{price} {unit}", { price: price(p.price.amount), unit: t(p.price.unit) });
   const [active, setActive] = React.useState(0);
   const [open, setOpen] = React.useState<number | null>(null);
   const tabs = React.useRef<(HTMLButtonElement | null)[]>([]);
@@ -187,7 +191,7 @@ export function SuiteTabs() {
             >
               <span className="lm-suite-tab-name">{t(p.short)}</span>
               <span className="text-sm max-md:hidden" style={{ color: "var(--muted)" }}>
-                {t("{price} {unit}", { price: price(p.price.amount), unit: t(p.price.unit) })}
+                {priceLine(p)}
               </span>
             </button>
           ))}
@@ -214,7 +218,7 @@ export function SuiteTabs() {
                 </div>
                 {/* A phone's tabs carry the names only: the price sits here. */}
                 <p className="mt-4 text-sm md:hidden" style={{ color: "var(--muted)" }}>
-                  {t("{price} {unit}", { price: price(p.price.amount), unit: t(p.price.unit) })}
+                  {priceLine(p)}
                 </p>
               </div>
               <Screen shot={heroOf(p)} url={HERO[p.slug].url} className="lm-hrms-hero" sizes="(min-width: 1024px) 40rem, 100vw" />

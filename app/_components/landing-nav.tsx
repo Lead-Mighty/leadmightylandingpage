@@ -13,13 +13,14 @@ import { useT } from "../_i18n/client";
 
 // "Products" opens a pocket rate card: a row per product, its line and its
 // price, the same card the home page prints, then websites under a rule.
-type MenuItem = { href: string; name: string; line: string; from?: boolean; price: number; unit: string; Icon: LucideIcon };
+type MenuItem = { href: string; name: string; line: string; from?: boolean; system?: boolean; price: number; unit: string; Icon: LucideIcon };
 
 const PRODUCT_ITEMS: MenuItem[] = PRODUCTS.map((p) => ({
   href: `/products/${p.slug}`,
   name: p.short,
   line: p.tagline,
   from: p.price.from,
+  system: p.price.system,
   price: p.price.amount,
   unit: p.price.unit,
   Icon: PRODUCT_ICONS[p.slug],
@@ -51,8 +52,9 @@ const RESOURCE_ITEMS: ResourceItem[] = [
 type MenuKey = "products" | "resources";
 
 function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
-  const { t, rich, lp, price } = useT();
+  const { t, rich, lp, price, cash, deskSystem } = useT();
   const { Icon } = item;
+  const system = item.system ? deskSystem : 0;
   return (
     <Link href={lp(item.href)} className="lm-menu-row" onClick={onPick}>
       <span className="lm-menu-icon" aria-hidden>
@@ -65,10 +67,10 @@ function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
       <span className="lm-menu-price">
         {item.from
           ? rich("{from}{price}", { from: <span className="lm-menu-from">{t("from ")}</span>, price: price(item.price) })
-          : price(item.price)}
+          : system > 0 ? `${cash(system)} + ${price(item.price)}` : price(item.price)}
       </span>
       <span className="lm-menu-line">{t(item.line)}</span>
-      <span className="lm-menu-unit">{t(item.unit)}</span>
+      <span className="lm-menu-unit">{t(system > 0 ? "system + per agent, per month" : item.unit)}</span>
     </Link>
   );
 }

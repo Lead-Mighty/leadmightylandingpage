@@ -33,6 +33,7 @@ export const PRICING: Dictionary = {
   "Business": "商務",
   "company": "公司",
   "agent": "客服人員",
+  "system": "系統",
   "seller": "銷售人員",
   "/ {unit} / mo": "/ {unit} / 月",
   "GST F5, invoices, bills and bank reconciliation. Pay runs and claims post themselves.":
@@ -48,6 +49,7 @@ export const PRICING: Dictionary = {
   "How many employees?": "有多少名員工？",
   "employees": "員工",
   "Employees": "員工人數",
+  "Help Desk system": "客服中心系統",
   "Help Desk agents": "客服中心人員",
   "Business sellers": "商務銷售人員",
   "{n} still to pick": "尚可自選 {n} 項",

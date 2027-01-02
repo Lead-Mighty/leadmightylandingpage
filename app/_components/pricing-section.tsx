@@ -55,7 +55,7 @@ const TABS: Tab[] = [...PACKAGES.map((p) => p.key), "enterprise"];
  * quote beside it is the one total on the page.
  */
 export function PricingSection() {
-  const { t, lp, price, amount, cash } = useT();
+  const { t, lp, price, amount, cash, deskSystem } = useT();
   const q = useQuote();
   // Enterprise has no price to add up, so it lives here rather than in the
   // quote every other part of the page reads.
@@ -265,7 +265,7 @@ export function PricingSection() {
                   {t("Add to my quote")}
                 </button>
               </AddOn>
-              <AddOn product="help-desk" name={t("Help Desk")} price={AGENT_PRICE} unit={t("agent")}
+              <AddOn product="help-desk" name={t("Help Desk")} system={deskSystem} price={AGENT_PRICE} unit={t("agent")}
                 line={t("Calls, email and website chat in one inbox, with SLAs and AI-drafted replies.")}>
                 <Stepper value={q.agents} onChange={q.setAgents} label={t("agents")} />
               </AddOn>
@@ -328,6 +328,7 @@ export function PricingSection() {
               {q.accounting && (
                 <QuoteLine name={t("Accounting")} total={amount(ACCOUNTING_PRICE)} />
               )}
+              {q.agents > 0 && deskSystem > 0 && <QuoteLine name={t("Help Desk system")} total={deskSystem} />}
               {q.agents > 0 && (
                 <QuoteLine name={t("Help Desk agents")} calc={`${price(AGENT_PRICE)} × ${q.agents}`} total={amount(AGENT_PRICE) * q.agents} />
               )}
@@ -398,6 +399,7 @@ function SlotTray({ keys, open }: { keys: readonly HrModule["key"][]; open: numb
 function AddOn({
   product,
   name,
+  system = 0,
   price,
   unit,
   line,
@@ -405,18 +407,26 @@ function AddOn({
 }: {
   product: "accounting" | "help-desk" | "business";
   name: string;
+  /** A monthly fee before the unit price, in the page's own money. */
+  system?: number;
   price: number;
   unit: string;
   line: string;
   children: React.ReactNode;
 }) {
-  const { t, price: print } = useT();
+  const { t, price: print, cash } = useT();
   return (
     <div className="lm-card flex flex-col gap-1.5 p-4">
       <h3 className="lm-product-name text-[1.1rem]" data-product={product}>
         {name}
       </h3>
+      {system > 0 && (
+        <p className="text-xs" style={{ color: "var(--muted)" }}>
+          <span className="lm-total text-[0.95rem]" style={{ color: "var(--ink)" }}>{cash(system)}</span> {t("/ {unit} / mo", { unit: t("system") })}
+        </p>
+      )}
       <p className="text-xs" style={{ color: "var(--muted)" }}>
+        {system > 0 && "+ "}
         <span className="lm-total text-[0.95rem]" style={{ color: "var(--ink)" }}>{print(price)}</span> {t("/ {unit} / mo", { unit })}
       </p>
       <p className="text-[0.8rem] leading-snug" style={{ color: "var(--ink-2)" }}>
